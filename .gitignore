@@ -47,3 +47,4 @@ next-env.d.ts
 
 # frameby webOS paketi
 /tv/webos/build/
+/tv/tizen/build/

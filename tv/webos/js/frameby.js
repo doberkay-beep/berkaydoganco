@@ -1130,6 +1130,11 @@
    *  Galeri resim modu); Screen Wake Lock destekleyen motorlarda (webOS 22+, tarayıcı) ayrıca kilit. */
   var uyanikKilit = null;
   function uyanikTut() {
+    // Samsung Tizen: ekran koruyucu uygulama açıkken kapalı (webapis.js yalnız Tizen paketinde yüklenir).
+    try {
+      if (window.webapis && webapis.appcommon && webapis.appcommon.setScreenSaver)
+        webapis.appcommon.setScreenSaver(webapis.appcommon.AppCommonScreenSaverState.SCREEN_SAVER_OFF);
+    } catch (e) {}
     if (!navigator.wakeLock || document.hidden) return;
     navigator.wakeLock.request("screen").then(function (k) { uyanikKilit = k; }).catch(function () {});
   }
@@ -1160,12 +1165,27 @@
 
   // ---------------------------------------------------------------- Kumanda
 
-  var TUS = { SOL: 37, YUKARI: 38, SAG: 39, ASAGI: 40, TAMAM: 13, GERI: 461, BACKSPACE: 8, ESC: 27,
-    OYNAT: 415, DURAKLAT: 19, OYNAT_DURAKLAT: 179, DURDUR: 413, BOSLUK: 32 };
+  // Geri: webOS 461, Samsung Tizen 10009. Oynat/Duraklat tek tuşu: tarayıcı 179, Tizen 10252.
+  var TUS = { SOL: 37, YUKARI: 38, SAG: 39, ASAGI: 40, TAMAM: 13, GERI: 461, GERI_TIZEN: 10009, BACKSPACE: 8, ESC: 27,
+    OYNAT: 415, DURAKLAT: 19, OYNAT_DURAKLAT: 179, OYNAT_DURAKLAT_TIZEN: 10252, DURDUR: 413, BOSLUK: 32 };
+  function geriMi(k) { return k === TUS.GERI || k === TUS.GERI_TIZEN || k === TUS.BACKSPACE || k === TUS.ESC; }
+
+  /** Samsung Tizen: medya tuşları uygulamaya ancak kaydedilince gelir (privilege: tv.inputdevice). */
+  function tizenTuslariniKaydet() {
+    try {
+      if (!window.tizen || !tizen.tvinputdevice) return;
+      var adlar = ["MediaPlay", "MediaPause", "MediaPlayPause", "MediaStop"];
+      for (var i = 0; i < adlar.length; i++) { try { tizen.tvinputdevice.registerKey(adlar[i]); } catch (e) {} }
+    } catch (e) {}
+  }
 
   function cik() {
     // webOS: sistemin "geri" davranışı (ana ekrana döner). Tarayıcıda yalnız bildirir.
     if (window.PalmSystem && window.PalmSystem.platformBack) { window.PalmSystem.platformBack(); return; }
+    // Samsung Tizen: uygulamayı kapatır, TV'nin önceki ekranına döner.
+    try {
+      if (window.tizen && tizen.application) { tizen.application.getCurrentApplication().exit(); return; }
+    } catch (e) {}
     bildir(L("Geri: TV'de uygulamadan çıkar", "Back: exits the app on the TV"));
   }
 
@@ -1176,12 +1196,12 @@
     sonTuslar.push(k); if (sonTuslar.length > 20) sonTuslar.shift();
     Calar.izinVerildi();
     // Uyku zamanlayıcısı dolmuşsa: Geri dışındaki her tuş galeriyi uyandırır.
-    if (G.uyudu && k !== TUS.GERI && k !== TUS.BACKSPACE && k !== TUS.ESC) { G.uyan(); e.preventDefault(); return; }
+    if (G.uyudu && !geriMi(k)) { G.uyan(); e.preventDefault(); return; }
     if (G.menuAcik) {
       if (k === TUS.YUKARI) G.menuyuKaydir(-1);
       else if (k === TUS.ASAGI) G.menuyuKaydir(1);
       else if (k === TUS.TAMAM || k === TUS.BOSLUK) { var s = G._satirlar[G.menuOdak]; if (s) s.s.eylem(); }
-      else if (k === TUS.GERI || k === TUS.BACKSPACE || k === TUS.ESC || k === TUS.SOL) G.menuGeri();
+      else if (geriMi(k) || k === TUS.SOL) G.menuGeri();
       else return;
       e.preventDefault();
       return;
@@ -1190,11 +1210,11 @@
     else if (k === TUS.SOL) G.geri();
     else if (k === TUS.ASAGI) G.menuyuAc();
     else if (k === TUS.YUKARI || k === TUS.TAMAM) G.koseAcKapat();
-    else if (k === TUS.OYNAT || k === TUS.DURAKLAT || k === TUS.OYNAT_DURAKLAT || k === TUS.DURDUR || k === TUS.BOSLUK) {
+    else if (k === TUS.OYNAT || k === TUS.DURAKLAT || k === TUS.OYNAT_DURAKLAT || k === TUS.OYNAT_DURAKLAT_TIZEN || k === TUS.DURDUR || k === TUS.BOSLUK) {
       Calar.sessizYap(!Calar.sessiz);
       bildir(Calar.sessiz ? L("Sessiz", "Silent") : L("Ses", "Sound") + " · " + L("Açık", "On"));
     }
-    else if (k === TUS.GERI || k === TUS.BACKSPACE || k === TUS.ESC) cik();
+    else if (geriMi(k)) cik();
     else return;
     e.preventDefault();
   }
@@ -1205,6 +1225,7 @@
     olcekle();
     window.addEventListener("resize", olcekle);
     document.addEventListener("keydown", tus);
+    tizenTuslariniKaydet();
     // TV'nin dili değişince (LG kontrol listesi 1.6) uygulama yeni dille yeniden açılır.
     window.addEventListener("languagechange", function () { location.reload(); });
     document.addEventListener("webOSLocaleChange", function () { location.reload(); });
