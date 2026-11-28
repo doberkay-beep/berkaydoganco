@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- frameby. — Samsung Tizen TV. Kod tv/webos ile ortak; paketle.sh dosyaları oradan kopyalar. -->
+<widget xmlns="http://www.w3.org/ns/widgets" xmlns:tizen="http://tizen.org/ns/widgets" id="https://www.berkaydogan.co/frameby" version="1.0.0" viewmodes="maximized">
+    <tizen:application id="FrmbyBdg26.frameby" package="FrmbyBdg26" required_version="3.0"/>
+    <tizen:profile name="tv-samsung"/>
+    <content src="index.html"/>
+    <name>frameby.</name>
+    <description>İstanbul'dan zaman kareleri, arkada o an canlı çalan bir radyo.</description>
+    <author href="https://www.berkaydogan.co" email="hello@berkaydogan.co">Berkay Doğan · by. atölyesi</author>
+    <icon src="img/icon.png"/>
+    <feature name="http://tizen.org/feature/screen.size.all"/>
+    <tizen:privilege name="http://tizen.org/privilege/internet"/>
+    <tizen:privilege name="http://tizen.org/privilege/tv.inputdevice"/>
+    <!-- Kareler berkaydogan.co'dan, radyo listesi Supabase'den, hava Open-Meteo'dan; yayınlar her radyonun kendi adresinden. -->
+    <access origin="*" subdomains="true"/>
+    <tizen:setting screen-orientation="landscape" context-menu="disable" background-support="disable" encryption="disable" install-location="auto" hwkey-event="enable"/>
+</widget>
