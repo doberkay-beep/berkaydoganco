@@ -30,6 +30,9 @@ export type Kitap = {
   video?: { id: string; baslik: string; ust: string; alt: string; poster: string }; // kitap sayfasındaki YouTube bloğu
 };
 
+const KITAPYURDU_TASFIYE = "https://www.kitapyurdu.com/kitap/tasfiye/765322.html";
+const KITAPYURDU_MVK = "https://www.kitapyurdu.com/kitap/murekkep-ve-koz/740626.html";
+
 /* /git/[kanal] hedefleri — Vercel Analytics'te her kanal ayrı sayfa görüntülemesi
    olarak sayılır. Bilinmeyen kanal ana sayfaya döner. */
 export const GIT_HEDEFLER: Record<string, string> = {
@@ -38,13 +41,23 @@ export const GIT_HEDEFLER: Record<string, string> = {
   "bkmkitap": "https://www.bkmkitap.com/tasfiye-982681",
   "kitapstore": "https://www.kitapstore.com/urun/785011/kitap/iskenderiye-kitap/berkay-dogan/tasfiye/",
   "iskenderiye": "https://www.iskenderiyekitap.com/urun/tasfiye-berkay-dogan-9786259031248",
-  "kitapyurdu": "https://www.kitapyurdu.com/kitap/tasfiye/765322.html",
+  "kitapyurdu": KITAPYURDU_TASFIYE,
   "hepsiburada": "https://www.hepsiburada.com/tasfiye-pm-HBC0000I0GO81",
   "istanbulkitapcisi": "https://www.istanbulkitapcisi.com/tasfiye-1070533",
   // Mürekkep ve Köz
   "mvk-trendyol": TRENDYOL_URL,
   "mvk-bkmkitap": "https://www.bkmkitap.com/murekkep-ve-koz",
   "mvk-iskenderiye": "https://www.iskenderiyekitap.com/urun/murekkep-ve-koz-bir-sairin-hesabi-berkay-dogan-9786259620329",
+  "mvk-kitapyurdu": KITAPYURDU_MVK,
+  // Kitap köprüsü (29 Kas 2026): uygulamalardaki "Kitabı al" bağlantıları. Uygulama hiçbir şey
+  // saymaz; hangi uygulamanın okur getirdiği burada, kanal başına kimliksiz sayılır.
+  // Ek yoksa Tasfiye, "-mvk" Mürekkep ve Köz; hepsi Kitapyurdu.
+  "hereby-kitapyurdu": KITAPYURDU_TASFIYE,
+  "hereby-mvk-kitapyurdu": KITAPYURDU_MVK,
+  "nowby-kitapyurdu": KITAPYURDU_TASFIYE,
+  "nowby-mvk-kitapyurdu": KITAPYURDU_MVK,
+  "frameby-kitapyurdu": KITAPYURDU_TASFIYE,
+  "frameby-mvk-kitapyurdu": KITAPYURDU_MVK,
   // Sosyal medya kanalları (12 Eki 2026) — hangi kanal satıyor, ayrı sayılsın.
   // Ek yoksa Tasfiye, "-mvk" Mürekkep ve Köz (ikisi de Trendyol).
   "ig-bio": "/kitaplar/",
