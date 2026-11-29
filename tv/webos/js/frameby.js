@@ -137,7 +137,7 @@
   // ---------------------------------------------------------------- Katalog
 
   var Katalog = {
-    hepsi: [], katmanlar: [], disarida: {}, ozelGunler: [], mevsimler: [], gorselKoku: "/frameby/kareler/", guncelleme: "",
+    hepsi: [], katmanlar: [], disarida: {}, ozelGunler: [], mevsimler: [], sairDizeleri: { oran: 0, dizeler: [] }, gorselKoku: "/frameby/kareler/", guncelleme: "",
 
     uygula: function (d) {
       if (!d || !d.kareler || !d.kareler.length) return false;
@@ -148,6 +148,7 @@
       for (var i = 0; i < (d.disarida || []).length; i++) this.disarida[d.disarida[i]] = true;
       this.ozelGunler = (d.ozelGun ? [d.ozelGun] : []).concat(d.ozelGunler || []);
       this.mevsimler = d.mevsimler || [];
+      this.sairDizeleri = sairDizeleriniOku(d.sairDizeleri);
       this.gorselKoku = d.gorselKoku || this.gorselKoku;
       this.guncelleme = d.guncelleme || "";
       return true;
@@ -262,6 +263,48 @@
   }
   function dizeKunyesi(d) {
     return "Berkay Doğan · " + (d.k === "mvk" ? "Mürekkep ve Köz" : "Tasfiye") + (d.p ? ", " + LF("s. %@", "p. %@", d.p) : "");
+  }
+
+  // ----- İzinli şairlerin dizeleri. Karar (Berkay, 28–29 Kas 2026): yaşayan şairlerin dizeleri yazılı izinle, adı,
+  // kitabı, sayfası ve yayıneviyle; bir günde en çok bir şair dizesi ve o gün Berkay'ın dizesi gösterilmez. Dizeler
+  // katalog.json'da (`sairDizeleri`): izin gelince ya da geri çekilince paket güncellemesi gerekmez. Seçim iOS ve
+  // Android'dekiyle (ve by-atolye/frameby/sair-dizesi/referans.py ile) birebir aynı.
+  function sairDizeleriniOku(o) {
+    var dizeler = ((o && o.dizeler) || []).filter(function (d) {
+      return d && typeof d.id === "string" && typeof d.sair === "string" && typeof d.s === "string" && typeof d.dil === "string" && typeof d.baslangic === "string";
+    });
+    return { oran: (o && +o.oran) || 0, dizeler: dizeler };
+  }
+  /** Bugün şair günü mü; öyleyse hangi dize. */
+  function sairGunu(gun, sairler) {
+    var aktif = sairler.dizeler.filter(function (d) { return d.baslangic <= gun && (!d.bitis || gun < d.bitis); });
+    if (!aktif.length || sairler.oran < 1) return null;
+    var tohum = 0, metin = gun + "\u00b7sair", i;
+    for (i = 0; i < metin.length; i++) tohum = (Math.imul(tohum, 31) + metin.charCodeAt(i)) >>> 0;
+    function sonraki() { tohum = (Math.imul(tohum, 1664525) + 1013904223) >>> 0; return tohum >>> 8; }
+    if (sonraki() % sairler.oran !== 0) return null;
+    return aktif[sonraki() % aktif.length];
+  }
+  /** Bu dilde ne görünür: aslının dili → aslı; onaylı çeviri → çeviri; şair izin verdiyse aslı; yoksa null. */
+  function sairMetni(d, dil) {
+    if (dil === d.dil) return { s: d.s, cevirmen: null };
+    var c = d.ceviriler && d.ceviriler[dil];
+    if (c && typeof c.s === "string") return { s: c.s, cevirmen: c.cevirmen || null };
+    return d.asliYoksa ? { s: d.s, cevirmen: null } : null;
+  }
+  function sairKunyesi(d) {
+    var p = [d.sair];
+    if (d.kitap) p.push(d.kitap + (d.p ? ", " + LF("s. %@", "p. %@", d.p) : ""));
+    if (d.yayinevi) p.push(d.yayinevi);
+    return p.join(" · ");
+  }
+  /** Günün dizesi (Berkay'ın ya da bir şairin) ve karesi: { metin, kunye, sira }. TV'de bağlantı yok, yalnız künye. */
+  function gununGosterimi(gun) {
+    var g = gununDizesi(gun);
+    if (!g) return null;
+    var s = sairGunu(gun, Katalog.sairDizeleri), m = s && sairMetni(s, DIL);
+    if (m) return { metin: m.s, kunye: sairKunyesi(s) + (m.cevirmen ? " · " + LF("çev. %@", "trans. %@", m.cevirmen) : ""), sira: g.sira, sair: s.id };
+    return { metin: g.dize.s, kunye: dizeKunyesi(g.dize), sira: g.sira, sair: null };
   }
 
   function bul(id) {
@@ -702,10 +745,10 @@
       $("kSemt").textContent = k.semt || k.saat;
       $("kSarki").textContent = k.sarki ? LF("o sırada çalan: %@", "playing then: %@", k.sarki) : "";
       $("kNot").textContent = k.not || "";
-      var gd = gununDizesi(bugunIstanbul());
+      var gd = gununGosterimi(bugunIstanbul());
       var dizeVar = gd && this.gun.length && this.sira === Math.min(gd.sira, this.gun.length - 1);
-      $("kDize").textContent = dizeVar ? "\u201c" + gd.dize.s + "\u201d" : "";
-      $("kKunye").textContent = dizeVar ? dizeKunyesi(gd.dize) : "";
+      $("kDize").textContent = dizeVar ? "\u201c" + gd.metin + "\u201d" : "";
+      $("kKunye").textContent = dizeVar ? gd.kunye : "";
       $("kSaat").textContent = k.semt ? (k.fotografci ? k.saat + " · " + k.fotografci : k.saat) : "";
       $("kHava").textContent = oGunYazisi(k);
       var n = yilDonumu(k, bugunIstanbul());
@@ -1303,7 +1346,7 @@
           sessiz: Calar.sessiz, ses: a.volume, radyo: Calar.calan, caliyor: !a.paused && a.currentTime > 0, an: Math.round(a.currentTime),
           gizli: document.hidden, yazi: getComputedStyle($("kSaat")).fontFamily.split(",")[0] });
       },
-      tuslar: sonTuslar, G: G, Calar: Calar, Katalog: Katalog, gununKareleri: gununKareleri };
+      tuslar: sonTuslar, gununGosterimi: gununGosterimi, sairGunu: sairGunu, G: G, Calar: Calar, Katalog: Katalog, gununKareleri: gununKareleri };
   }
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", basla);

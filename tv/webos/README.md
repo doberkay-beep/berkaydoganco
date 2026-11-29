@@ -256,3 +256,11 @@ kontrol edilmeli. Hangisinin seçileceği Berkay'ın kararı.
   menü, Geri ile sistemin çıkış penceresi, kalıcı sessizlik. `.ipk` ares-package 3.2.6 ile uyarısız.
 - Hedef webOS 3.0+ (2016) olarak ES5 ile yazıldı; 6.0'dan (2021) eski motorlarda (Chromium 38/53/68, webOS 3–5)
   denenmedi: LG'nin simülatörleri 6.0'dan başlıyor, daha eskisi için gerçek TV gerekir.
+
+## İzinli şairlerin dizeleri
+
+Günün dizesi bazı günler Berkay'ın değil, yazılı izin vermiş bir şairin dizesi olur (bir günde en çok bir şair dizesi;
+o gün Berkay'ın dizesi gösterilmez). Dizeler `public/frameby/katalog.json` içindeki `sairDizeleri`nden gelir; şema ve
+ekleme yolu `by-atolye/frameby/sair-dizesi/BENIOKU.md`. Seçim iOS ve Android ile birebir aynı (`referans.py`).
+Deneme: `?katalog=<sairDizeleri olan bir katalog>&bugun=2026-12-01&dil=en`.
+
