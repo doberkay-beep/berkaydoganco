@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 
 export default function GizlilikPage() {
   return (
-    <HerebySayfa ust="Hereby" baslik="Gizlilik politikası" guncelleme="8 Kasım 2026">
+    <HerebySayfa ust="Hereby" baslik="Gizlilik politikası" guncelleme="29 Kasım 2026">
       <p>Hereby'yi Berkay Doğan geliştirir. Bu sayfa, uygulamanın hangi bilgileri neden kullandığını açıklar.</p>
       <h2 style={h2}>Hesap</h2>
       <p>Hereby kayıt istemez. Uygulama açıldığında telefonuna özel, anonim bir kimlik oluşturulur. Adın, e-postan ya da telefon numaran alınmaz. Bu kimlik telefonunun Anahtar Zinciri'nde saklanır; uygulamayı silip yeniden kursan da izlerin seninle kalır.</p>
@@ -39,6 +39,8 @@ export default function GizlilikPage() {
       <p>Şikâyet ettiğin izler ve sebebi incelenmek üzere kaydedilir. Engellediğin kişiyle ilgili kayıt, onun izlerini sana göstermemek için tutulur; engellenen kişi bunu bilmez.</p>
       <h2 style={h2}>Reklam ve takip yok</h2>
       <p>Hereby reklam göstermez, seni başka uygulamalar ya da siteler arasında takip etmez ve verini satmaz.</p>
+      <h2 style={h2}>"Kitabı al" bağlantısı</h2>
+      <p>Berkay Doğan'ın kitaplarından gelen "Yazarın izi" kartlarındaki "Kitabı al" bağlantısı, kitabın Kitapyurdu sayfasını berkaydogan.co üzerinden açar. berkaydogan.co, bu bağlantıya kaç kez dokunulduğunu yalnız uygulama ve kitap adıyla sayar; seni, cihazını, konumunu ya da hangi izi açtığını bilmez. Hereby bunun için hiçbir şey göndermez; sayım, bağlantı tarayıcında açılınca sitede yapılır. Kitapyurdu'nda olanlar Kitapyurdu'nun kendi gizlilik politikasına tabidir.</p>
       <h2 style={h2}>Verilerin nerede?</h2>
       <p>Veriler, Supabase altyapısıyla Avrupa Birliği'nde (Frankfurt) bulunan sunucularda saklanır.</p>
       <h2 style={h2}>Silme</h2>

@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 
 export default function PrivacyPage() {
   return (
-    <HerebySayfa en ust="Hereby" baslik="Privacy policy" guncelleme="November 8, 2026">
+    <HerebySayfa en ust="Hereby" baslik="Privacy policy" guncelleme="November 29, 2026">
       <p>Hereby is developed by Berkay Doğan. This page explains what information the app uses and why.</p>
       <h2 style={h2}>Account</h2>
       <p>Hereby doesn't ask you to sign up. When the app opens, an anonymous identity unique to your phone is created. Your name, email or phone number is never collected. This identity is kept in your phone's Keychain, so your traces stay yours even if you delete and reinstall the app.</p>
@@ -39,6 +39,8 @@ export default function PrivacyPage() {
       <p>Traces you report and the reason are recorded for review. A record of the people you block is kept so their traces aren't shown to you; the blocked person doesn't know.</p>
       <h2 style={h2}>No ads, no tracking</h2>
       <p>Hereby shows no ads, doesn't track you across other apps or websites, and doesn't sell your data.</p>
+      <h2 style={h2}>The "Get the book" link</h2>
+      <p>On "Author's trace" cards that come from Berkay Doğan's books, the "Get the book" link opens the book's Kitapyurdu page by way of berkaydogan.co. berkaydogan.co counts how many times the link is tapped, only by app and book; it doesn't know who you are, your device, your location or which trace you opened. Hereby sends nothing for this; the count happens on the site when the link opens in your browser. What happens on Kitapyurdu is covered by Kitapyurdu's own privacy policy.</p>
       <h2 style={h2}>Where is your data?</h2>
       <p>Data is stored on servers in the European Union (Frankfurt), using Supabase infrastructure.</p>
       <h2 style={h2}>Deletion</h2>
