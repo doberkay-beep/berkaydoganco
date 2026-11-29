@@ -248,6 +248,22 @@
     }).slice(0, AYAR.gunlukKare);
   }
 
+  // ----- Günün dizesi (kitap köprüsü). Karar (Berkay, 29 Kas 2026): her 12 karelik günde bir dize, bir karenin
+  // altında; TV'de tarayıcı olmadığı için yalnız künye (bağlantı yok). Seçim iOS'taki gununDizesi ile birebir aynı:
+  // aynı gün, bütün ekranlarda aynı dize aynı karede. İlk kare hiç seçilmez (yıl dönümü karesi olabilir).
+  var DIZELER = window.FRAMEBY_DIZELER || [];
+  function gununDizesi(gun) {
+    if (!DIZELER.length) return null;
+    var tohum = 0, metin = gun + "\u00b7dize", i;
+    for (i = 0; i < metin.length; i++) tohum = (Math.imul(tohum, 31) + metin.charCodeAt(i)) >>> 0;
+    function sonraki() { tohum = (Math.imul(tohum, 1664525) + 1013904223) >>> 0; return tohum >>> 8; }
+    var d = DIZELER[sonraki() % DIZELER.length];
+    return { dize: d, sira: 1 + sonraki() % (AYAR.gunlukKare - 1) };
+  }
+  function dizeKunyesi(d) {
+    return "Berkay Doğan · " + (d.k === "mvk" ? "Mürekkep ve Köz" : "Tasfiye") + (d.p ? ", " + LF("s. %@", "p. %@", d.p) : "");
+  }
+
   function bul(id) {
     for (var i = 0; i < Katalog.hepsi.length; i++) if (Katalog.hepsi[i].id === id) return Katalog.hepsi[i];
     return null;
@@ -686,6 +702,10 @@
       $("kSemt").textContent = k.semt || k.saat;
       $("kSarki").textContent = k.sarki ? LF("o sırada çalan: %@", "playing then: %@", k.sarki) : "";
       $("kNot").textContent = k.not || "";
+      var gd = gununDizesi(bugunIstanbul());
+      var dizeVar = gd && this.gun.length && this.sira === Math.min(gd.sira, this.gun.length - 1);
+      $("kDize").textContent = dizeVar ? "\u201c" + gd.dize.s + "\u201d" : "";
+      $("kKunye").textContent = dizeVar ? dizeKunyesi(gd.dize) : "";
       $("kSaat").textContent = k.semt ? (k.fotografci ? k.saat + " · " + k.fotografci : k.saat) : "";
       $("kHava").textContent = oGunYazisi(k);
       var n = yilDonumu(k, bugunIstanbul());
