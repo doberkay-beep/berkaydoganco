@@ -405,6 +405,8 @@
     // Ayarlar (menünün Ayarlar sayfası; iOS'taki gibi cihazda saklanır)
     gercekSaat: depoOku("frameby.gercekSaat") === "1",
     tekKare: depoOku("frameby.tekKare") === "1",
+    // Yalnız kareler (mekânlar için): radyo hiç bağlanmaz, radyo hapı görünmez. Hatırlanır. Deneme: ?kareler=1.
+    yalnizKareler: Q.kareler === "1" || depoOku("frameby.yalnizKareler") === "1",
     /** Yalnız mağaza görüntüleri için (?kare=): ayarlara yansımadan tek kare. */
     sabitKare: false,
     geceYumusatma: depoOku("frameby.geceYumusatma") !== "0",
@@ -695,10 +697,6 @@
       // Dikey kare (üçlüsü yoksa) ortada durur; yazı yandaki boşluğa sığsın.
       var yanda = k.dikey && ucluUyeleri(k, Katalog.hepsi).length < 3;
       $("koseMetin").className = yanda ? "yanda" : "";
-      // OLED koruması: köşe yazısı her karede birkaç piksel kayar (yanık izi kalmasın).
-      var kay = [[0, 0], [7, -5], [-6, 4], [5, 7], [-7, -4], [3, -7]][sayac % 6];
-      var t = "translate(" + kay[0] + "px," + kay[1] + "px)";
-      $("kose").style.webkitTransform = t; $("kose").style.transform = t;
     },
 
     istanbulSaatiniYaz: function () {
@@ -708,7 +706,7 @@
     },
 
     hapiYaz: function () {
-      var r = Calar.calan && this.radyolar[Calar.calan];
+      var r = !this.yalnizKareler && Calar.calan && this.radyolar[Calar.calan];
       $("kHap").className = "hap" + (r ? "" : " gizli");
       if (!r) return;
       $("kRadyo").textContent = r.name;
@@ -865,6 +863,7 @@
         satir("tek", L("Tek kare", "Single frame"), this.acikKapali(this.tekKare), function () {
           self.tekKare = !self.tekKare; depoYaz("frameby.tekKare", self.tekKare ? "1" : "0"); self.bastan(); self.menuyuCiz("tek");
         });
+        satir("kareler", L("Yalnız kareler", "Frames only"), this.acikKapali(this.yalnizKareler), function () { self.yalnizKareleriDegistir(); self.menuyuCiz("kareler"); });
         if (this.yerler().length) satir("yer", L("Yer", "Place"), this.yer || L("Hepsi", "All"), function () { self.yeriDegistir(); self.menuyuCiz("yer"); });
         satir("sabah", L("Sabah", "Morning"), this.sabahYazisi(), function () { self.sabahiDegistir(); self.menuyuCiz("sabah"); });
         satir("uyku", L("Uyku zamanlayıcı", "Sleep timer"), this.uykuYazisi(), function () { self.uykuyuDegistir(); self.menuyuCiz("uyku"); });
@@ -903,7 +902,8 @@
         });
         if (this.cebim.length) satir("cebim", L("Cebim", "My pocket"), LF("%@ kare", "%@ frames", this.cebim.length), function () { self.cebimiAcKapat(); }, this.cebimAcik);
         s.push(null);
-        satir("ses", L("Ses", "Sound"), this.acikKapali(!Calar.sessiz), function () { Calar.sessizYap(!Calar.sessiz); self.menuyuCiz("ses"); });
+        if (this.yalnizKareler) satir("ses", L("Ses", "Sound"), L("Yalnız kareler", "Frames only"), function () { self.sayfayaGit(1, "kareler"); });
+        else satir("ses", L("Ses", "Sound"), this.acikKapali(!Calar.sessiz), function () { Calar.sessizYap(!Calar.sessiz); self.menuyuCiz("ses"); });
         if (this.hal === "kare" && this.gun[this.sira]) {
           satir("cep", this.cepteMi(this.gun[this.sira]) ? L("Cepten çıkar", "Take out of pocket") : L("Cebime koy", "Put in my pocket"), "", function () {
             self.cebeKoyCikar(); self.menuyuCiz("cep");
@@ -912,6 +912,14 @@
         satir("ayarlar", L("Ayarlar", "Settings"), "›", function () { self.sayfayaGit(1, "sira"); });
       }
       return s;
+    },
+    /** Yalnız kareler açılınca yayın hemen kapanır; kapanınca o karenin radyosu yeniden başlar. */
+    yalnizKareleriDegistir: function () {
+      this.yalnizKareler = !this.yalnizKareler;
+      depoYaz("frameby.yalnizKareler", this.yalnizKareler ? "1" : "0");
+      if (this.yalnizKareler) { Calar.durdur(); this._izlenen = null; clearInterval(this.sarkiGorevi); this.sarki = null; }
+      else if (this.hal === "kare") this.radyoyuCal();
+      this.hapiYaz();
     },
     seninGununYazisi: function () {
       var g = this.seninGunun;
@@ -1015,7 +1023,7 @@
     radyoyuCal: function () {
       var k = this.gun[this.sira];
       // Arka plandayken yayın başlamaz (6.0 simülatöründe görüldü); öne gelince akışla birlikte başlar.
-      if (!k || document.hidden) return;
+      if (!k || document.hidden || this.yalnizKareler) return;
       var r = this.radyolar[k.radyo] || (Calar.calan && this.radyolar[Calar.calan]) || this.herhangiRadyo();
       if (!r) return;
       Calar.cal(r.slug, r.stream_url);
@@ -1028,6 +1036,7 @@
       return adaylar.length ? adaylar[Math.floor(Math.random() * adaylar.length)] : null;
     },
     yedegeGec: function (dusen) {
+      if (this.yalnizKareler) return;
       var y = this.herhangiRadyo(dusen);
       if (!y) return;
       Calar.cal(y.slug, y.stream_url);
@@ -1139,6 +1148,16 @@
     navigator.wakeLock.request("screen").then(function (k) { uyanikKilit = k; }).catch(function () {});
   }
 
+  /** OLED koruması: köşe yazısı ve imza birkaç dakikada bir birkaç piksel kayar (en çok 7 px, 2 sn'de yumuşakça);
+   *  kare değişmese de (tek kare, gerçek saat) ekranda saatlerce aynı yerde duran öğe kalmasın. Deneme: ?oled=5 (sn). */
+  var OLED_KAYMA = [[0, 0], [7, -5], [-6, 4], [5, 7], [-7, -4], [3, -7], [-4, 6], [6, 2]];
+  var oledAdim = 0;
+  function oledKaydir() {
+    oledAdim = (oledAdim + 1) % OLED_KAYMA.length;
+    var k = OLED_KAYMA[oledAdim], t = "translate(" + k[0] + "px," + k[1] + "px)";
+    $("kose").style.webkitTransform = t; $("kose").style.transform = t;
+  }
+
   function geceyiDenetle() {
     // Gece yarısından sabah altıya (cihazın saati) ekran biraz kararır; menüdeki "Gece yumuşatma" ile kapanır.
     var gece = G.geceYumusatma && new Date().getHours() < 6;
@@ -1211,6 +1230,7 @@
     else if (k === TUS.ASAGI) G.menuyuAc();
     else if (k === TUS.YUKARI || k === TUS.TAMAM) G.koseAcKapat();
     else if (k === TUS.OYNAT || k === TUS.DURAKLAT || k === TUS.OYNAT_DURAKLAT || k === TUS.OYNAT_DURAKLAT_TIZEN || k === TUS.DURDUR || k === TUS.BOSLUK) {
+      if (G.yalnizKareler) { bildir(L("Yalnız kareler", "Frames only")); e.preventDefault(); return; }
       Calar.sessizYap(!Calar.sessiz);
       bildir(Calar.sessiz ? L("Sessiz", "Silent") : L("Ses", "Sound") + " · " + L("Açık", "On"));
     }
@@ -1241,6 +1261,7 @@
     Calar.susunca = function (slug) { G.yedegeGec(slug); };
     geceyiDenetle();
     setInterval(geceyiDenetle, 60000);
+    setInterval(oledKaydir, Q.oled ? +Q.oled * 1000 : 180000);
     setInterval(function () { if (G.hal === "kare") G.istanbulSaatiniYaz(); }, 30000);
     uyanikTut();
     ipucu();
@@ -1280,7 +1301,7 @@
       durum: function () {
         var a = Calar.a, m = navigator.userAgent.match(/Chrome\/[\d.]+/);
         return JSON.stringify({ motor: m && m[0], dil: DIL, uyudu: G.uyudu, tuslar: sonTuslar, hal: G.hal, sira: G.sira, menu: G.menuAcik, katman: G.katman,
-          sessiz: Calar.sessiz, ses: a.volume, radyo: Calar.calan, caliyor: !a.paused && a.currentTime > 0, an: Math.round(a.currentTime),
+          sessiz: Calar.sessiz, yalnizKareler: G.yalnizKareler, kayma: OLED_KAYMA[oledAdim], ses: a.volume, radyo: Calar.calan, caliyor: !a.paused && a.currentTime > 0, an: Math.round(a.currentTime),
           gizli: document.hidden, yazi: getComputedStyle($("kSaat")).fontFamily.split(",")[0] });
       },
       tuslar: sonTuslar, G: G, Calar: Calar, Katalog: Katalog, gununKareleri: gununKareleri };

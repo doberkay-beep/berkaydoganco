@@ -20,7 +20,8 @@ Samsung televizyonlar için frameby. (ilk sürüm 1.0.0, ABD, Public Seller). **
   açılışta `tizen.tvinputdevice.registerKey(...)`. Sesi kapatıp açar.
 - **Ekran koruyucu:** `webapis.appcommon.setScreenSaver(SCREEN_SAVER_OFF)`. `webapis.js` yalnız Tizen paketinde
   yüklenir (`paketle.sh` `index.html`'e ekler; `$WEBAPIS` yolu yalnız TV'de çözülür, tarayıcıda 404 verir, zararsız).
-  OLED yanığına karşı köşe yazısı her karede birkaç piksel kayar (webOS'taki gibi).
+  OLED yanığına karşı köşe yazısı ve imza 3 dakikada bir birkaç piksel kayar; "Yalnız kareler" ayarı radyoyu hiç
+  açmaz (ikisi de webOS ile ortak kod, `tv/webos/README.md`).
 - webOS'a dokunmaz: bu satırlar `window.tizen` / `window.webapis` yoksa hiçbir şey yapmaz. webOS paketi aynı kodla
   yeniden üretildi (ares-package uyarısız).
 

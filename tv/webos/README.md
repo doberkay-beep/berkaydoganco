@@ -61,7 +61,14 @@ Tarayıcıda Backspace ve Esc Geri yerine geçer.
 - Screen Wake Lock API destekleyen motorlarda (webOS 22+, tarayıcı) ayrıca ekran kilidi istenir.
 - LG belgelerinde web uygulamasının ekran koruyucusunu tamamen kapatmasının bir yolu yok (yalnız tam ekran video
   oynarken çıkmıyor). TV'nin enerji kuralı gereği "4 saat sonra kapan" ayarı da uygulamadan aşılamaz.
-- OLED yanığına karşı köşe yazısı her karede birkaç piksel kayar.
+- OLED yanığına karşı köşe yazısı ve imza **3 dakikada bir** birkaç piksel (en çok 7 px) yumuşakça kayar; kareden
+  bağımsız, yani tek kare ve gerçek saatte de (Berkay, 29 Kas). Deneme: `?oled=2` (2 sn'de bir).
+
+### Yalnız kareler (mekânlar için)
+
+Ayarlar › **Yalnız kareler**: radyo hiç bağlanmaz (yalnız sessize alınmaz, yayın açılmaz), radyo hapı görünmez,
+medya tuşları sesi açmaz. Ana menüde "Ses" satırı "Yalnız kareler" der ve ayara götürür. Ayar TV'de hatırlanır.
+Mekânda radyo çalmak ayrı lisans konusu (MESAM/MSG); bu mod onu dışarıda bırakır. Deneme: `?kareler=1`.
 
 ### Radyo kesilirse
 
@@ -79,7 +86,7 @@ python3 -m http.server 8790 --directory tv/webos
 
 Sonra `http://localhost:8790/` (pencere 1920×1080'e ölçeklenir). Deneme parametreleri:
 `?sure=12&sonu=6` (kare 12 sn, günün sonu 6 sn), `&sessiz=1`, `&hava=yagmur`, `&bugun=2026-04-18`,
-`&katman=arsiv`, `&dil=en`. Chrome'da ses ilk tuş basışında başlar (otomatik oynatma kuralı; TV'de bu engel yok).
+`&katman=arsiv`, `&dil=en`, `&kareler=1` (yalnız kareler), `&oled=2` (kayma 2 sn'de bir). Chrome'da ses ilk tuş basışında başlar (otomatik oynatma kuralı; TV'de bu engel yok).
 Konsolda `frameby.G` galeriyi, `frameby.Calar` çalıcıyı gösterir.
 
 ## LG simülatöründe deneme (TV gerekmez)
