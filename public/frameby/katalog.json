@@ -5,6 +5,10 @@
  "ozelKoku": "/api/frameby/kare/",
  "anahtarAdresi": "/api/frameby/anahtar/",
  "disarida": [],
+ "sairDizeleri": {
+  "oran": 3,
+  "dizeler": []
+ },
  "katmanlar": [
   {
    "id": "gun",
