@@ -1,4 +1,4 @@
-/* ÖĞRETMEN KİTİ — public/ogretmen-kiti.pdf (4 sayfa A4, yazar-noir dili).
+/* ÖĞRETMEN KİTİ — public/ogretmen-kiti.pdf (4 sayfa A4, "ilk sayfa" teması, 29 Kas).
    Kaynak: lib/ogrenciler.ts (12 cümle + tartışma sorusu; cümleler yalnız lib/sozler.ts
    korpusundan, baskıdan doğrulanmış), lib/basinKiti.ts (biyografi), lib/kitaplar.ts değil:
    künye satırları aşağıda sabit (ISBN'ler Berkay teyitli).
@@ -43,41 +43,43 @@ const ust = (sol: string, no: number) =>
 const alt = (no: number) => `<div class="alt"><span>Berkay Doğan · Öğretmen kiti 2026</span><span>${no} / 4</span></div>`;
 
 const html = `<!doctype html><html lang="tr"><head><meta charset="utf-8">
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=block" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Display&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Libre+Franklin:wght@400;600&display=block" rel="stylesheet">
 <style>
 @page{size:A4;margin:0}*{margin:0;padding:0;box-sizing:border-box}
-html,body{background:#FAF8F2}
-body{font-family:"Inter Tight",sans-serif;color:#191813;font-size:9pt;line-height:1.5}
-.sayfa{width:210mm;height:297mm;padding:15mm 16mm 12mm;display:flex;flex-direction:column;page-break-after:always;position:relative;
-  background-image:linear-gradient(to right,rgba(25,24,19,.06) 1px,transparent 1px);background-size:44.5mm 100%;background-position:16mm 0}
+html,body{background:#f2eee6}
+body{font-family:"Libre Caslon Text",Georgia,serif;color:#0e0d0c;font-size:8.8pt;line-height:1.55}
+.ust,.alt,.k,.no,.kaynak,.soru span,.etk b,li,.alt-baslik,.iletisim{font-family:"Libre Franklin",Arial,sans-serif}
+.sayfa{width:210mm;height:297mm;padding:16mm 17mm 12mm;display:flex;flex-direction:column;page-break-after:always;position:relative}
 .sayfa:last-child{page-break-after:auto}
-.ust{display:flex;justify-content:space-between;font-size:6.8pt;letter-spacing:.24em;text-transform:uppercase;color:#6C685E;border-bottom:1px solid #191813;padding-bottom:3mm}
-.ust b{color:#191813;font-weight:600}
-.alt{margin-top:auto;display:flex;justify-content:space-between;border-top:1px solid #191813;padding-top:2.5mm;font-size:7pt;letter-spacing:.12em;text-transform:uppercase;color:#6C685E}
-h1{font-weight:600;font-size:40pt;letter-spacing:-.04em;line-height:.95;margin-top:10mm}
-.alt-baslik{font-size:12pt;color:#6C685E;margin-top:3mm;max-width:130mm}
+.ust{display:flex;justify-content:space-between;font-size:7.6pt;color:#5f5a52;border-bottom:.5px solid rgba(14,13,12,.16);padding-bottom:3mm}
+.ust b{color:#0e0d0c;font-weight:600}
+.alt{margin-top:auto;display:flex;justify-content:space-between;border-top:.5px solid rgba(14,13,12,.16);padding-top:2.5mm;font-size:7.4pt;color:#5f5a52}
+h1{font-family:"Libre Caslon Display",Georgia,serif;font-weight:400;font-size:44pt;letter-spacing:-.01em;line-height:1;margin-top:11mm}
+.alt-baslik{font-size:10.5pt;color:#5f5a52;margin-top:4mm;max-width:130mm;line-height:1.45}
 .kapaklar{display:flex;gap:8mm;margin-top:9mm}
-.kapaklar img{height:78mm;display:block;outline:.5px solid rgba(25,24,19,.25)}
-.bio{font-size:9.4pt;line-height:1.62;margin-top:8mm;color:#2b2a25}
-.kutu{margin-top:7mm;border-top:1px solid #191813;border-bottom:1px solid #191813;padding:4mm 0;font-size:9pt;line-height:1.55}
-.kutu b{font-weight:600}
-.k{font-size:6.6pt;letter-spacing:.24em;text-transform:uppercase;color:#6C685E;font-weight:600;margin:7mm 0 2.5mm}
-.kartlar{display:grid;grid-template-columns:1fr 1fr;gap:6mm 8mm;margin-top:8mm}
-.kart{border-top:1px solid #191813;padding-top:3mm;min-height:72mm;display:flex;flex-direction:column}
-.no{font-size:8pt;font-weight:600;letter-spacing:.1em;color:#6C685E}
-.cumle{font-size:14pt;font-weight:500;letter-spacing:-.015em;line-height:1.28;margin-top:2.5mm}
-.kaynak{font-size:7pt;letter-spacing:.14em;text-transform:uppercase;color:#6C685E;margin-top:2.5mm}
-.soru{margin-top:auto;padding-top:4mm;font-size:9.2pt;line-height:1.45}
-.soru span{display:block;font-size:6.4pt;letter-spacing:.22em;text-transform:uppercase;color:#6C685E;font-weight:600;margin-bottom:1mm}
+.kapaklar img{height:78mm;display:block;outline:.5px solid rgba(14,13,12,.2)}
+.bio{font-size:9.3pt;line-height:1.65;margin-top:8mm}
+.kutu{margin-top:7mm;border-top:.5px solid rgba(14,13,12,.16);border-bottom:.5px solid rgba(14,13,12,.16);padding:4mm 0;font-size:8.9pt;line-height:1.6}
+.kutu b{font-weight:700}
+.k{font-size:7.6pt;color:#5f5a52;font-weight:600;margin:7mm 0 2.5mm}
+.k::before{content:"";display:inline-block;width:1.5mm;height:1.5mm;border-radius:50%;background:#e5382c;margin-right:2.2mm;vertical-align:.1em}
+.kartlar{display:grid;grid-template-columns:1fr 1fr;gap:6mm 9mm;margin-top:8mm}
+.kart{border-top:.5px solid rgba(14,13,12,.16);padding-top:3mm;min-height:72mm;display:flex;flex-direction:column}
+.no{font-size:7.6pt;font-weight:600;color:#5f5a52}
+.no::before{content:"";display:inline-block;width:1.5mm;height:1.5mm;border-radius:50%;background:#e5382c;margin-right:2mm;vertical-align:.1em}
+.cumle{font-family:"Libre Caslon Display",Georgia,serif;font-size:15.5pt;font-weight:400;letter-spacing:-.005em;line-height:1.28;margin-top:2.5mm}
+.kaynak{font-size:7.2pt;color:#5f5a52;margin-top:2.5mm}
+.soru{margin-top:auto;padding-top:4mm;font-size:9pt;line-height:1.5;font-style:italic}
+.soru span{display:block;font-size:7.2pt;color:#5f5a52;font-weight:600;margin-bottom:1mm;font-style:normal}
 .etk{display:grid;grid-template-columns:repeat(3,1fr);gap:6mm}
-.etk div{border-top:1px solid #191813;padding-top:2.5mm}
-.etk b{display:block;font-weight:600;font-size:10pt;margin-bottom:1.5mm}
-ul{list-style:none}li{padding:1.4mm 0;border-top:.5px solid rgba(25,24,19,.16)}
+.etk div{border-top:.5px solid rgba(14,13,12,.16);padding-top:2.5mm}
+.etk b{display:block;font-weight:600;font-size:8.6pt;margin-bottom:1.5mm}
+ul{list-style:none}li{font-size:8.2pt;padding:1.4mm 0;border-top:.5px solid rgba(14,13,12,.12)}
 li b{font-weight:600}
 .iki{display:grid;grid-template-columns:1fr 1fr;gap:8mm}
-.cagri{margin-top:7mm;border-top:1px solid #191813;border-bottom:1px solid #191813;padding:4mm 0}
-.cagri b{font-weight:600;font-size:11pt;display:block;margin-bottom:1mm;border-bottom:1px solid #191813;display:inline-block}
-.iletisim{margin-top:6mm;font-size:10pt}
+.cagri{margin-top:7mm;border-top:.5px solid rgba(14,13,12,.16);border-bottom:.5px solid rgba(14,13,12,.16);padding:4mm 0}
+.cagri b{font-family:"Libre Caslon Display",Georgia,serif;font-weight:400;font-size:13pt;display:block;margin-bottom:1.5mm}
+.iletisim{margin-top:6mm;font-size:9pt}
 .iletisim b{font-weight:600}
 </style></head><body>
 

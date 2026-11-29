@@ -63,32 +63,34 @@ const GORSEL: [string, string][] = [
 ];
 for (const [kaynak, ad] of GORSEL) copyFileSync(join(KOK, "public", kaynak), join(GECICI, "gorseller", ad));
 
-/* 3) PDF bülten — tek sayfa A4, yazar-noir dili (kırık beyaz kâğıt, Inter Tight, ince ızgara, vurgu alt çizgi; kızıl yok) */
+/* 3) PDF bülten — tek sayfa A4, "ilk sayfa" teması (29 Kas): by. kremi, mürekkep siyahı, Libre Caslon + Libre Franklin, tek ince çizgi; kızıl yalnız etiket noktalarında */
 const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;");
 const kitapSatiri = KUNYE.find((f) => f.k === "Kitaplar")?.v ?? "";
 const ytSatiri = KUNYE.find((f) => f.k === "YouTube")?.v ?? "";
 const html = `<!doctype html><html lang="tr"><head><meta charset="utf-8">
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,400;0,500;0,600;0,700;1,400&display=block" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Display&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Libre+Franklin:wght@400;600&display=block" rel="stylesheet">
 <style>
 @page{size:A4;margin:0}*{margin:0;padding:0;box-sizing:border-box}
-body{font-family:"Inter Tight",sans-serif;color:#191813;background:#FAF8F2;width:210mm;height:297mm;padding:15mm 16mm 13mm;display:flex;flex-direction:column;font-size:8.6pt;line-height:1.5;
-  background-image:linear-gradient(to right,rgba(25,24,19,.06) 1px,transparent 1px);background-size:44.5mm 100%;background-position:16mm 0}
-.ust{display:flex;justify-content:space-between;align-items:center;font-size:6.8pt;letter-spacing:.24em;text-transform:uppercase;color:#6C685E;border-bottom:1px solid #191813;padding-bottom:3mm}
-.ust b{color:#191813;font-weight:600}
-h1{font-weight:600;font-size:34pt;letter-spacing:-.035em;margin-top:7mm;line-height:.95}
-.unvan{font-size:11pt;color:#6C685E;margin-top:2mm;letter-spacing:-.005em}
-.imza{font-style:italic;font-size:11.5pt;margin-top:5mm;display:inline-block;border-bottom:1px solid #191813;padding-bottom:.6mm}
-.lead{font-size:9.4pt;line-height:1.6;margin-top:5mm;color:#2b2a25}
-.k{font-size:6.4pt;letter-spacing:.24em;text-transform:uppercase;color:#6C685E;font-weight:600;margin:5.5mm 0 2mm}
-.rak{display:grid;grid-template-columns:repeat(4,1fr);gap:3mm}
-.rak div{border-top:1px solid #191813;padding-top:1.6mm}
-.rak b{display:block;font-size:17pt;font-weight:600;letter-spacing:-.03em}
-.rak span{font-size:7pt;color:#6C685E;line-height:1.35;display:block;margin-top:.5mm}
-.iki{display:grid;grid-template-columns:1fr 1fr;gap:7mm}
-ul{list-style:none}li{padding:1.1mm 0;border-top:.5px solid rgba(25,24,19,.16)}
-.al{font-style:italic;font-size:10.2pt;line-height:1.42;padding-left:3mm;border-left:1px solid #191813;margin-bottom:2.2mm}
-.alt{margin-top:auto;display:flex;justify-content:space-between;align-items:flex-end;border-top:1px solid #191813;padding-top:3mm;font-size:8pt}
-.alt b{font-size:9.6pt;font-weight:600}
+body{font-family:"Libre Caslon Text",Georgia,serif;color:#0e0d0c;background:#f2eee6;width:210mm;height:297mm;padding:16mm 17mm 13mm;display:flex;flex-direction:column;font-size:8.4pt;line-height:1.5}
+.et,.ust,.k,.rak span,.alt,li,.kay{font-family:"Libre Franklin",Arial,sans-serif}
+.ust{display:flex;justify-content:space-between;align-items:center;font-size:7.6pt;color:#5f5a52;border-bottom:.5px solid rgba(14,13,12,.16);padding-bottom:3mm}
+.ust b{color:#0e0d0c;font-weight:600}
+h1{font-family:"Libre Caslon Display",Georgia,serif;font-weight:400;font-size:38pt;letter-spacing:-.01em;margin-top:8mm;line-height:1}
+.unvan{font-family:"Libre Franklin",Arial,sans-serif;font-size:9.5pt;color:#5f5a52;margin-top:2.5mm}
+.imza{font-style:italic;font-size:12pt;margin-top:5mm}
+.lead{font-size:9.2pt;line-height:1.62;margin-top:4.5mm}
+.k{font-size:7.6pt;color:#5f5a52;font-weight:600;margin:6mm 0 2mm}
+.k::before{content:"";display:inline-block;width:1.5mm;height:1.5mm;border-radius:50%;background:#e5382c;margin-right:2.2mm;vertical-align:.1em}
+.rak{display:grid;grid-template-columns:repeat(4,1fr);gap:4mm}
+.rak div{border-top:.5px solid rgba(14,13,12,.16);padding-top:2mm}
+.rak b{display:block;font-family:"Libre Caslon Display",Georgia,serif;font-size:19pt;font-weight:400;letter-spacing:-.01em;line-height:1.1}
+.rak span{font-size:6.9pt;color:#5f5a52;line-height:1.4;display:block;margin-top:.8mm}
+.iki{display:grid;grid-template-columns:1fr 1fr;gap:8mm}
+ul{list-style:none}li{font-size:7.9pt;padding:1.1mm 0;border-top:.5px solid rgba(14,13,12,.12)}
+li b{font-weight:600}
+.al{font-style:italic;font-size:10pt;line-height:1.42;margin-bottom:2.4mm}
+.alt{margin-top:auto;display:flex;justify-content:space-between;align-items:flex-end;border-top:.5px solid rgba(14,13,12,.16);padding-top:3mm;font-size:7.8pt;color:#5f5a52}
+.alt b{font-family:"Libre Caslon Display",Georgia,serif;font-size:12pt;font-weight:400;color:#0e0d0c}
 </style></head><body>
 <div class="ust"><span><b>Basın bülteni</b> · ${esc(new Date().toLocaleDateString("tr-TR", { month: "long", year: "numeric" }))}</span><span>berkaydogan.co/press</span></div>
 <h1>Berkay Doğan</h1>
@@ -101,14 +103,14 @@ ul{list-style:none}li{padding:1.1mm 0;border-top:.5px solid rgba(25,24,19,.16)}
 <div class="iki">
   <div>
     <p class="k">Basında</p>
-    <ul>${BASIN.slice(0, 8).map((b) => `<li><b>${esc(b.yayin)}</b> · ${esc(BASIN_TUR[b.tur].tr)} · ${esc(tarihTR(b.tarihISO, b.sadeceAy))}</li>`).join("")}${BASIN.length + EKRAN.length > 8 ? `<li style="color:#6C685E">ve ${BASIN.length + EKRAN.length - 8} çıkış daha (TV dahil) — tam liste basın kitinde</li>` : ""}</ul>
+    <ul>${BASIN.slice(0, 8).map((b) => `<li><b>${esc(b.yayin)}</b> · ${esc(BASIN_TUR[b.tur].tr)} · ${esc(tarihTR(b.tarihISO, b.sadeceAy))}</li>`).join("")}${BASIN.length + EKRAN.length > 8 ? `<li style="color:#5f5a52">ve ${BASIN.length + EKRAN.length - 8} çıkış daha (TV dahil) — tam liste basın kitinde</li>` : ""}</ul>
     <p class="k">Söyleşi konuları</p>
     <ul>${KONULAR.slice(0, 4).map((k) => `<li>${esc(k)}</li>`).join("")}</ul>
   </div>
   <div>
     <p class="k">Kendi sözleriyle</p>
     ${ALINTI_GRUPLARI.flatMap((g) => g.cumleler.slice(0, 2)).map((a) => `<p class="al">“${esc(a)}”</p>`).join("")}
-    <p style="font-size:6.8pt;color:#6C685E">${ALINTI_GRUPLARI.map((g) => esc(g.kaynak.ad)).join(" · ")}</p>
+    <p class="kay" style="font-size:6.8pt;color:#5f5a52">${ALINTI_GRUPLARI.map((g) => esc(g.kaynak.ad)).join(" · ")}</p>
     <p class="k">Kitaplar</p>
     <p>${esc(kitapSatiri)} — İskenderiye Yayınları</p>
     ${ytSatiri ? `<p class="k">İzle</p><p>${esc(ytSatiri)}</p>` : ""}
