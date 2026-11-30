@@ -80,8 +80,8 @@ export default function OgrencilerPage() {
         </p>
         <div style={{ display: "grid", gap: "0.9rem", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 340px), 1fr))", marginBottom: "1.6rem" }}>
           {[
-            ["Kimler", "Türkiye'deki lise ve üniversite öğrencileri"],
-            ["Ne", "Kısa bir şiir (en fazla 30 dize) ya da kısa bir deneme (en fazla 500 kelime). Tema serbest."],
+            ["Kimler", "Türkçe yazan lise ve üniversite öğrencileri; Türkiye'de ya da dünyanın herhangi bir yerinde"],
+            ["Ne", "Türkçe kısa bir şiir (en fazla 30 dize) ya da kısa bir deneme (en fazla 500 kelime). Tema serbest."],
             ["Son gün", "21 Aralık 2026"],
             ["Sonra", "Seçilen 5 metin bu sitede yayımlanır; ilk üç metnin yazarına imzalı kitap seti gönderilir."],
             ["Sonuç", "21 Mart 2027, Dünya Şiir Günü. Seçilenlere 1 Mart'a kadar e-postayla haber veririm."],
@@ -96,10 +96,11 @@ export default function OgrencilerPage() {
           <li>Metin sana ait ve özgün olmalı; yapay zekâyla yazılmamış olmalı.</li>
           <li>Metnin hakları sende kalır; yalnızca bu sitede yayımlama izni isterim.</li>
           <li>18 yaşından küçüksen, metnin yayımlanmadan önce velinin onayını isterim. İstersen adın yerine yalnızca ilk adın ya da bir takma ad görünür.</li>
+          <li>Yurt dışında yaşıyorsan da katılabilirsin; imzalı kitaplar bulunduğun ülkeye postayla gönderilir.</li>
           <li>Her metni kendim okuyorum; seçilenlere e-postayla haber veririm.</li>
         </ul>
         <div style={{ marginTop: "1.6rem" }}>
-          <a href={mailto("Sesin Duyulsun — [şiir / deneme]", "Ad soyad: \nOkul ve sınıf: \nYaş: \nYayında görünmesini istediğim ad (ad, ilk ad ya da takma ad): \n\nMetnim (şiir ya da deneme):\n\n")} style={buton}>
+          <a href={mailto("Sesin Duyulsun — [şiir / deneme]", "Ad soyad: \nOkul ve sınıf: \nÜlke ve şehir: \nYaş: \nYayında görünmesini istediğim ad (ad, ilk ad ya da takma ad): \n\nMetnim (şiir ya da deneme):\n\n")} style={buton}>
             Metnimi gönder
           </a>
         </div>
