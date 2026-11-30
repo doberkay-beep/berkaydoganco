@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 
 export default function PrivacyPage() {
   return (
-    <HerebySayfa en ust="Hereby" baslik="Privacy policy" guncelleme="November 8, 2026">
+    <HerebySayfa en ust="Hereby" baslik="Privacy policy" guncelleme="November 30, 2026">
       <p>Hereby is developed by Berkay Doğan. This page explains what information the app uses and why.</p>
       <h2 style={h2}>Account</h2>
       <p>Hereby doesn't ask you to sign up. When the app opens, an anonymous identity unique to your phone is created. Your name, email or phone number is never collected. This identity is kept in your phone's Keychain, so your traces stay yours even if you delete and reinstall the app.</p>
@@ -41,14 +41,15 @@ export default function PrivacyPage() {
       <p>Hereby shows no ads, doesn't track you across other apps or websites, and doesn't sell your data.</p>
       <h2 style={h2}>Where is your data?</h2>
       <p>Data is stored on servers in the European Union (Frankfurt), using Supabase infrastructure.</p>
+      <p>So that nothing is lost, an encrypted backup is made every night. Backups are kept for 30 days on our own server in Germany and on Berkay Doğan's computer, then deleted. Only the key held by Berkay Doğan can open them.</p>
       <h2 style={h2}>Deletion</h2>
-      <p>In the app, My traces → Delete my data permanently deletes all your traces, replies, photos and your anonymous identity.</p>
+      <p>In the app, My traces → Delete my data permanently deletes all your traces, replies, photos and your anonymous identity. Deleted data also disappears from the encrypted backups within 30 days at most.</p>
       <h2 style={h2}>Notice under Turkish data protection law (KVKK)</h2>
       <p><strong>Data controller:</strong> Berkay Doğan (contact: hello@berkaydogan.co).</p>
       <p><strong>Data processed:</strong> an anonymous identifier unique to your phone; the text, date, location and neighbourhood name of the traces, replies and writtenby. lines you leave; your print permission choice; your optional pen name; photos you add to traces; records of who opened "Leave it for someone" links; report and block records. No identity information such as name, email or phone number is processed.</p>
       <p><strong>Purpose and legal basis:</strong> data is processed to provide the Hereby service (Law No. 6698, Art. 5/2-c, performance of a contract) and to keep users safe and review content that breaks the rules (Art. 5/2-f, legitimate interest). It is never processed for advertising, profiling or sale.</p>
-      <p><strong>Transfer:</strong> data is stored on servers in Germany (European Union) using Supabase infrastructure for hosting, which means it is transferred abroad. The photo review notification is delivered through the ntfy.sh service and contains only the photo's link. Beyond this, data is not shared with any other third party, except with competent authorities where legally required.</p>
-      <p><strong>Retention:</strong> your traces and replies are kept until you delete them or they are removed for breaking the rules. When you choose Delete my data, everything is permanently deleted along with your anonymous identity.</p>
+      <p><strong>Transfer:</strong> data is stored on servers in Germany (European Union) using Supabase infrastructure for hosting and Hetzner infrastructure for encrypted backups, which means it is transferred abroad. A copy of the encrypted backup is kept on the data controller's computer. The photo review notification is delivered through the ntfy.sh service and contains only the photo's link. Beyond this, data is not shared with any other third party, except with competent authorities where legally required.</p>
+      <p><strong>Retention:</strong> your traces and replies are kept until you delete them or they are removed for breaking the rules. When you choose Delete my data, everything is permanently deleted along with your anonymous identity. Encrypted backups are kept for 30 days; deleted data leaves the backups within 30 days at most.</p>
       <p><strong>Your rights (Art. 11):</strong> you have the right to learn whether your data is processed, to request information, to learn the purpose of processing, to know who it is transferred to, to request correction or deletion, to object, and to claim compensation for any damage. Write to hello@berkaydogan.co; you will receive a reply within 30 days at the latest. Because Hereby works with anonymous identities, you may need to tell us which trace your request is about.</p>
     </HerebySayfa>
   );
