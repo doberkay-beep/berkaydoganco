@@ -84,6 +84,7 @@ export default function OgrencilerPage() {
             ["Ne", "Kısa bir şiir (en fazla 30 dize) ya da kısa bir deneme (en fazla 500 kelime). Tema serbest."],
             ["Son gün", "21 Aralık 2026"],
             ["Sonra", "Seçilen 5 metin bu sitede yayımlanır; ilk üç metnin yazarına imzalı kitap seti gönderilir."],
+            ["Sonuç", "21 Mart 2027, Dünya Şiir Günü. Seçilenlere 1 Mart'a kadar e-postayla haber veririm."],
           ].map(([b, a]) => (
             <div key={b} style={{ border: "1px solid var(--line)", borderRadius: "14px", padding: "1rem 1.2rem" }}>
               <div style={{ ...mono, fontSize: "0.62rem", color: "var(--accent-2)" }}>{b}</div>
