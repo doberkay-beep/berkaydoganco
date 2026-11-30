@@ -17,7 +17,8 @@
 "ad": "Joy Türk",
 "slug": "joy-turk",
 "renk": "#c65a8a",
-"ulke": "tr"
+"ulke": "tr",
+"logo": "https://nowby.co/logolar/joy-turk.png"
 },
 {
 "ad": "Damar Türk FM",
@@ -29,7 +30,8 @@
 "ad": "Pop 90",
 "slug": "pop-90",
 "renk": "#e06c9f",
-"ulke": "tr"
+"ulke": "tr",
+"logo": "https://nowby.co/logolar/pop-90.png"
 },
 {
 "ad": "Kurd1 Radyo",
@@ -41,7 +43,8 @@
 "ad": "JoyTürk Rock",
 "slug": "joyturk-rock",
 "renk": "#8b3a3a",
-"ulke": "tr"
+"ulke": "tr",
+"logo": "https://nowby.co/logolar/joyturk-rock.png"
 },
 {
 "ad": "Türk Rock FM",
@@ -66,7 +69,8 @@
 "ad": "Borusan Klasik",
 "slug": "borusan-klasik",
 "renk": "#1b4f8a",
-"ulke": "tr"
+"ulke": "tr",
+"logo": "https://nowby.co/logolar/borusan-klasik.png"
 },
 {
 "ad": "Baba Radyo",
@@ -238,7 +242,8 @@
 "ad": "Mydonose",
 "slug": "radio-mydonose",
 "renk": "#e0338a",
-"ulke": "tr"
+"ulke": "tr",
+"logo": "https://nowby.co/logolar/radio-mydonose.png"
 },
 {
 "ad": "CLASSIC HITS RADIO Italia",
@@ -283,13 +288,15 @@
 "ad": "Retro Türk",
 "slug": "retro-turk",
 "renk": "#c07a3c",
-"ulke": "tr"
+"ulke": "tr",
+"logo": "https://nowby.co/logolar/retro-turk.png"
 },
 {
 "ad": "JoyTürk Akustik",
 "slug": "joyturk-akustik",
 "renk": "#c65a8a",
-"ulke": "tr"
+"ulke": "tr",
+"logo": "https://nowby.co/logolar/joyturk-akustik.png"
 },
 {
 "ad": "FM4",
