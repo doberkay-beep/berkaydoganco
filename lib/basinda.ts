@@ -29,6 +29,8 @@ export type Basin = {
   alinti?: string;      // Türkçe, aslı gibi
   url: string;
   sadeceAy?: boolean;   // gün bilinmiyorsa (dergi sayısı) yalnız ay gösterilir
+  // Başka sitelerin aynı haberi aktarması: ayrı kart değil, kartın altında küçük not.
+  yeniden?: { yayin: string; dil?: { tr: string; en: string }; url: string }[];
 };
 
 export const BASIN_TUR: Record<BasinTur, { tr: string; en: string }> = {
@@ -62,6 +64,9 @@ export const BASIN: Basin[] = [
     tur: "haber",
     baslik: { tr: "hereby, iPhone'daki notları yalnızca bulunduğu yerde açıyor", en: "hereby opens iPhone notes only where they were left" },
     url: "https://www.teknoblog.com/hereby-iphonedaki-notlari-yalnizca-bulundugu-yerde-aciyor/",
+    yeniden: [
+      { yayin: "KRGL Studio", url: "https://krglstudio.com/haber.php?slug=hereby-iphone-daki-notlari-yalnizca-bulundugu-yerde-aciyor" },
+    ],
   },
   {
     // Berkay'ın kararıyla eklendi (13 Kas). Not: foro3d başka yayınları otomatik yeniden yazan bir site;
@@ -78,6 +83,9 @@ export const BASIN: Basin[] = [
     tur: "haber",
     baslik: { tr: "Konuma bağlı dijital izler bırakmayı sağlayan iOS uygulaması: hereby", en: "hereby: an iOS app for leaving digital traces tied to a place" },
     url: "https://webrazzi.com/2026/11/12/konuma-bagli-dijital-izler-birakmayi-saglayan-ios-uygulamasi-hereby",
+    yeniden: [
+      { yayin: "大数跨境", dil: { tr: "Çince", en: "Chinese" }, url: "https://www.10100.com/article/158773638" },
+    ],
   },
   {
     tarihISO: "2026-10-30",

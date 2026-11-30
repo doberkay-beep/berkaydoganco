@@ -22,6 +22,7 @@ export function BasinDuvari({ lang }: { lang: Lang }) {
     url: e.link,
     gun: true,
     izle: true,
+    yeniden: undefined as { yayin: string; dil?: { tr: string; en: string }; url: string }[] | undefined,
   }));
   const yazili = BASIN.map((b) => ({
     tarihISO: b.tarihISO,
@@ -32,6 +33,7 @@ export function BasinDuvari({ lang }: { lang: Lang }) {
     url: b.url as string | undefined,
     gun: !b.sadeceAy,
     izle: false,
+    yeniden: b.yeniden,
   }));
   const kartlar = [...ekran, ...yazili].sort((a, b) => b.tarihISO.localeCompare(a.tarihISO));
 
@@ -59,10 +61,27 @@ export function BasinDuvari({ lang }: { lang: Lang }) {
               )}
             </>
           );
-          return k.url ? (
-            <a key={k.url} href={k.url} target="_blank" rel="noopener noreferrer" className="bd-kart">{govde}</a>
+          const kart = k.url ? (
+            <a href={k.url} target="_blank" rel="noopener noreferrer" className="bd-kart" style={{ flex: 1 }}>{govde}</a>
           ) : (
-            <div key={k.tarihISO + k.yayin} className="bd-kart">{govde}</div>
+            <div className="bd-kart" style={{ flex: 1 }}>{govde}</div>
+          );
+          return (
+            <div key={(k.url ?? "") + k.tarihISO + k.yayin} style={{ display: "flex", flexDirection: "column" }}>
+              {kart}
+              {k.yeniden && k.yeniden.length > 0 && (
+                <span style={{ display: "block", marginTop: "0.45rem", paddingLeft: "0.25rem", fontSize: "0.76rem", lineHeight: 1.45, color: "var(--muted)" }}>
+                  {tr ? "Aktaran: " : "Also carried by: "}
+                  {k.yeniden.map((y, i) => (
+                    <span key={y.url}>
+                      {i > 0 && " · "}
+                      <a href={y.url} target="_blank" rel="noopener noreferrer" className="cg-link" style={{ color: "var(--muted)" }}>{y.yayin}</a>
+                      {y.dil && ` (${y.dil[lang]})`}
+                    </span>
+                  ))}
+                </span>
+              )}
+            </div>
           );
         })}
       </div>
