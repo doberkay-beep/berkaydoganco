@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 
 export default function PrivacyPage() {
   return (
-    <NowbyYasal en baslik="Privacy policy" guncelleme="November 25, 2026">
+    <NowbyYasal en baslik="Privacy policy" guncelleme="November 29, 2026">
       <p>nowby. is developed by Berkay Doğan. This page explains what information the nowby. apps on iPhone, iPad, Mac, Apple TV, Apple Watch, Android and Windows, and the nowby. Alexa skill, use and why.</p>
       <h2 style={h2}>No account</h2>
       <p>nowby. doesn't ask you to sign up. Your name, email, phone number or location is never collected.</p>
@@ -36,6 +36,8 @@ export default function PrivacyPage() {
       <p>Your favourites, Song Catches, listening time, radio alarm and settings are stored only on your device. To sync them between your devices, Apple's iCloud is used; this data stays in your iCloud account and never reaches us. The connection between Apple Watch and iPhone and the Home Screen widget also work only between your devices. Radio alarm notifications are created on your phone. On Android this data is not synced and is not included in your phone's backup; it stays only on your phone.</p>
       <h2 style={h2}>No ads, third-party analytics or tracking</h2>
       <p>nowby. shows no ads, uses no third-party analytics or advertising tools, doesn't track you across other apps or websites, and doesn't sell your data. nowby. counts songs and listens, not people.</p>
+      <h2 style={h2}>The "Get the book" link</h2>
+      <p>The "Get the book" link in Frequency Fortune opens the Kitapyurdu page of the book the line comes from, by way of berkaydogan.co. berkaydogan.co counts how many times the link is tapped, only by app and book; it doesn't know who you are, which device you use or which line you read. nowby. sends nothing for this; the count happens on the site when the link opens in your browser. What happens on Kitapyurdu is covered by Kitapyurdu's own privacy policy.</p>
       <h2 style={h2}>Where is the data?</h2>
       <p>Station notes, listening records, memory-code backups and reports are stored on Supabase servers in Japan (Tokyo); the nowby.co website runs on Vercel.</p>
       <h2 style={h2}>Your rights</h2>
