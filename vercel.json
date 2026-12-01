@@ -82,17 +82,27 @@
     },
     {
       "source": "/en/medya",
-      "destination": "/medya/",
+      "destination": "/video/",
       "permanent": true
     },
     {
       "source": "/en/medya/",
-      "destination": "/medya/",
+      "destination": "/video/",
       "permanent": true
     },
     {
       "source": "/en",
       "destination": "/en/",
+      "permanent": true
+    },
+    {
+      "source": "/en/press",
+      "destination": "/press/",
+      "permanent": true
+    },
+    {
+      "source": "/en/press/",
+      "destination": "/press/",
       "permanent": true
     },
     {
