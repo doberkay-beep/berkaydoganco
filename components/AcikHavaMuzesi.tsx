@@ -1,0 +1,278 @@
+import Link from "next/link";
+
+/* hereby. · Açık Hava Edebiyat Müzesi / Open-Air Museum of Literature (21 Aralık 2026 açılışı için, 2 Ara 2026 taslak).
+   Koleksiyon hereby'deki CANLI yazar izlerinden (2 Ara'da veritabanından okundu): Orhan Veli 10, Sait Faik 7, Tevfik Fikret 2
+   (İstanbul), Evaristo Carriego 1 + Alfonsina Storni 1 (Buenos Aires, Biblioteca Evaristo Carriego ile), Lee Keun Ho 1 (konuk,
+   kendi izniyle). Gizli izler (Montréal/Nelligan vb.) ve mektup gönderilip cevap bekleyen kurumlar anılmaz.
+   Sözler sayfada yazmaz: yalnız oraya gidene açılır. Koordinatlar canlı izlerle aynı. */
+
+const KIZIL = "#E5382C";
+const KAGIT = "#F2ECE4";
+const MUREKKEP = "#16141A";
+const GECE = "#0a0a0a";
+
+const serif: React.CSSProperties = { fontFamily: "ui-serif, 'New York', var(--font-serif, Georgia), Georgia, serif" };
+const etiket: React.CSSProperties = { fontFamily: "var(--font-grotesk), system-ui, sans-serif", fontSize: "0.7rem", fontWeight: 700, letterSpacing: "0.16em", textTransform: "uppercase" };
+
+type Dil = "tr" | "en";
+type Eser = { yer: string; yerEn?: string; eser: string; lat: number; lon: number };
+type Salon = { yazar: string; yillar: string; aciklama: Record<Dil, string>; eserler: Eser[]; ortak?: Record<Dil, string> };
+type Kanat = { ad: Record<Dil, string>; alt: Record<Dil, string>; salonlar: Salon[] };
+
+const KANATLAR: Kanat[] = [
+  {
+    ad: { tr: "İstanbul Kanadı", en: "Istanbul Wing" },
+    alt: { tr: "Şehrin yazarları, anlattıkları sokaklarda.", en: "The city’s writers, in the streets they wrote about." },
+    salonlar: [
+      {
+        yazar: "Orhan Veli",
+        yillar: "1914–1950",
+        aciklama: {
+          tr: "“İstanbul’u Dinliyorum”un altı kıtası şiirin andığı yerlerde, Gülhane’den Aşiyan’a. Yanında Galata Köprüsü, Kapalıçarşı, Yüksekkaldırım ve Rumelihisarı’nda dört şiir daha.",
+          en: "The six stanzas of “I Am Listening to Istanbul” at the places the poem names, from Gülhane to Aşiyan. Beside them, four more poems at the Galata Bridge, the Grand Bazaar, Yüksekkaldırım and Rumelihisarı.",
+        },
+        eserler: [
+          { yer: "Gülhane Parkı", yerEn: "Gülhane Park", eser: "İstanbul’u Dinliyorum · 1", lat: 41.01303, lon: 28.9809 },
+          { yer: "Rumelihisarı İskelesi", yerEn: "Rumelihisarı pier", eser: "İstanbul’u Dinliyorum · 2", lat: 41.08812, lon: 29.05692 },
+          { yer: "Mahmutpaşa", eser: "İstanbul’u Dinliyorum · 3", lat: 41.0112, lon: 28.97138 },
+          { yer: "Anadoluhisarı · yalılar", yerEn: "Anadoluhisarı waterside houses", eser: "İstanbul’u Dinliyorum · 4", lat: 41.08209, lon: 29.06705 },
+          { yer: "Tünel · Asmalımescit", eser: "İstanbul’u Dinliyorum · 5", lat: 41.02834, lon: 28.97399 },
+          { yer: "Aşiyan Mezarlığı", yerEn: "Aşiyan Cemetery", eser: "İstanbul’u Dinliyorum · 6", lat: 41.08279, lon: 29.05545 },
+          { yer: "Galata Köprüsü", yerEn: "Galata Bridge", eser: "Galata Köprüsü", lat: 41.02, lon: 28.9733 },
+          { yer: "Kapalıçarşı", yerEn: "Grand Bazaar", eser: "Kapalı Çarşı", lat: 41.0106, lon: 28.968 },
+          { yer: "Yüksekkaldırım", eser: "Dedikodu", lat: 41.024585, lon: 28.974917 },
+          { yer: "Rumelihisarı", eser: "İstanbul Türküsü", lat: 41.084917, lon: 29.056713 },
+        ],
+      },
+      {
+        yazar: "Sait Faik Abasıyanık",
+        yillar: "1906–1954",
+        aciklama: {
+          tr: "120. doğum gününde öykülerinden altı cümle, öykülerin geçtiği yerlerde. Yedincisi Burgazada’da, Sait Faik Müzesi’nin kapısında.",
+          en: "For his 120th birthday, six sentences from his stories, where the stories happen. A seventh waits at the door of the Sait Faik Museum on Burgazada.",
+        },
+        eserler: [
+          { yer: "Galata Rıhtımı", yerEn: "Galata quay", eser: "Bir Vapur", lat: 41.025776, lon: 28.982866 },
+          { yer: "Süleymaniye", eser: "Bir Karpuz Sergisi", lat: 41.016229, lon: 28.963955 },
+          { yer: "Tünel · Karaköy", eser: "Tüneldeki Çocuk", lat: 41.022865, lon: 28.974039 },
+          { yer: "Burgazada · Kalpazankaya yolu", yerEn: "Burgazada, Kalpazankaya road", eser: "Hişt Hişt!..", lat: 40.878179, lon: 29.052923 },
+          { yer: "Alemdağı", eser: "Alemdağ’da Var Bir Yılan", lat: 41.044712, lon: 29.220063 },
+          { yer: "Kumkapı sahili", yerEn: "Kumkapı shore", eser: "Bir Karpuz Sergisi", lat: 41.003365, lon: 28.9629 },
+          { yer: "Sait Faik Müzesi · Burgazada", yerEn: "Sait Faik Museum, Burgazada", eser: "Haritada Bir Nokta", lat: 40.8815, lon: 29.066 },
+        ],
+      },
+      {
+        yazar: "Tevfik Fikret",
+        yillar: "1867–1915",
+        aciklama: {
+          tr: "“Sis”, şehre en sert bakan şiirlerden biri: bir dizesi Sarayburnu’nda, bir dizesi Aşiyan’da, şairin kendi evinin önünde.",
+          en: "“Sis” (Fog), one of the harshest poems ever written about the city: one passage at Sarayburnu, one at Aşiyan, in front of the poet’s own house.",
+        },
+        eserler: [
+          { yer: "Sarayburnu", eser: "Sis", lat: 41.015542, lon: 28.986768 },
+          { yer: "Aşiyan · Tevfik Fikret’in evi", yerEn: "Aşiyan, Tevfik Fikret’s house", eser: "Sis", lat: 41.082658, lon: 29.053452 },
+        ],
+      },
+    ],
+  },
+  {
+    ad: { tr: "Dünya Kanadı", en: "World Wing" },
+    alt: { tr: "Başka şehirlerin yazarları, kendi dillerinde, kendi sokaklarında.", en: "Other cities’ writers, in their own language, in their own streets." },
+    salonlar: [
+      {
+        yazar: "Evaristo Carriego · Alfonsina Storni",
+        yillar: "Buenos Aires",
+        aciklama: {
+          tr: "Carriego’nun evinin, bugün onun adını taşıyan şiir kütüphanesinin kapısında kendi dizeleri; Calle Florida’da Storni’nin bir köşede başlayan şiiri. İspanyolca aslıyla.",
+          en: "At the door of Carriego’s house, today a poetry library bearing his name, his own lines; on Calle Florida, Storni’s poem that begins on a street corner. In the original Spanish.",
+        },
+        ortak: { tr: "Biblioteca Evaristo Carriego ile birlikte", en: "Together with the Biblioteca Evaristo Carriego" },
+        eserler: [
+          { yer: "Casa de Carriego · Palermo", eser: "El camino de nuestra casa (1913)", lat: -34.594216, lon: -58.416043 },
+          { yer: "Calle Florida", eser: "Encuentro (1925)", lat: -34.607571, lon: -58.374453 },
+        ],
+      },
+    ],
+  },
+  {
+    ad: { tr: "Konuk Kanadı", en: "Guest Wing" },
+    alt: { tr: "Yaşayan şairler, kendi izinleriyle.", en: "Living poets, with their own permission." },
+    salonlar: [
+      {
+        yazar: "Lee Keun Ho",
+        yillar: "Seul · İstanbul",
+        aciklama: {
+          tr: "Koreli şair Lee Keun Ho’nun bir dizesi Bakırköy’de bir peronda, Korece aslı ve Türkçesiyle. Karşılığında İstanbul’dan bir dize Seul’de, Dosan Parkı’nda bekliyor.",
+          en: "A line by the Korean poet Lee Keun Ho waits on a platform in Bakırköy, in Korean and Turkish. In return, a line from Istanbul waits in Seoul, in Dosan Park.",
+        },
+        eserler: [{ yer: "Bakırköy · istasyon", yerEn: "Bakırköy station", eser: "첫차는 젖은 사람부터 태운다", lat: 40.98036, lon: 28.87243 }],
+      },
+    ],
+  },
+];
+
+const METIN = {
+  tr: {
+    ust: "hereby. · Açık Hava Edebiyat Müzesi",
+    baslik: "Duvarı olmayan bir müze",
+    giris1: "Eserler, yazıldıkları yerde asılı. Bilet yok, saat yok, sıra yok. Tek kural: esere gitmen gerek.",
+    giris2: "hereby., İstanbullu şair Berkay Doğan’ın küçük bir uygulaması. Bir yere bir satır bırakılır; yalnız oraya yürüyen okuyabilir. Açık Hava Edebiyat Müzesi bu uygulamanın içinde: yazarların sözleri, anlattıkları sokaklarda, kıyılarda ve evlerde bekliyor. Sözler bu sayfada yazmıyor; oraya gitmen gerek.",
+    acilis: "21 Aralık 2026’da açıldı.",
+    canli: "canlı",
+    kilit: "🔒 Yalnız orada açılır",
+    harita: "Haritada aç",
+    ilkeBaslik: "Koleksiyon ilkeleri",
+    ziyaretBaslik: "Nasıl gezilir",
+    ziyaret: [
+      "hereby.’yi indir, haritada bir salon seç; süresi ve mesafesi yazar.",
+      "Sinyal zayıfsa yürüyüşü önceden indir; eserler çevrimdışı da açılır.",
+      "Esere yaklaşınca söz, künyesiyle birlikte açılır.",
+      "İstersen yanına kendi satırını bırak: müzenin ziyaretçi defteri.",
+    ],
+    kurumBaslik: "Yazar evleri, arşivler ve edebiyat müzeleri için",
+    kurum: "Her şehrin yazarlarının kendi sokaklarında beklemesini istiyoruz; bunu da onların hatırasını yaşatanlarla birlikte yapmak istiyoruz. Sözleri ve yerleri siz seçersiniz, her eser sizin adınızı taşır; gerisini biz ücretsiz yaparız.",
+    magaza: "App Store’da hereby.",
+    nedir: "hereby. nedir?",
+    alt1: "Metinler: kamu malı baskılardan harfi harfine. Seçki ve yerleştirme: Berkay Doğan.",
+    alt2: "Reklam yok · Beğeni yok · Sıralama yok",
+    eser: "eser",
+  },
+  en: {
+    ust: "hereby. · Open-Air Museum of Literature",
+    baslik: "A museum without walls",
+    giris1: "The works hang where they were written. No ticket, no opening hours, no queue. One rule: you have to go to the work.",
+    giris2: "hereby. is a small app by the Istanbul poet Berkay Doğan. A line is left at a place, and only someone who walks there can read it. The Open-Air Museum of Literature lives inside the app: writers’ words wait in the streets, on the shores and at the houses they wrote about. The words are not on this page; you have to go there.",
+    acilis: "Opened on 21 December 2026.",
+    canli: "live",
+    kilit: "🔒 Opens only there",
+    harita: "Open in Maps",
+    ilkeBaslik: "Collection principles",
+    ziyaretBaslik: "How to visit",
+    ziyaret: [
+      "Get hereby. and pick a room on the map; it shows the distance and time.",
+      "If the signal is weak, download the walk first; the works open offline too.",
+      "When you reach a work, the words open with their credit line.",
+      "If you like, leave a line of your own beside it: the museum’s visitors’ book.",
+    ],
+    kurumBaslik: "For writers’ houses, archives and literary museums",
+    kurum: "We would like every city’s writers to wait in their own streets, and we would like to do it with the people who keep their memory. You choose the words and the places, and each work carries your name; we do the rest, free of charge.",
+    magaza: "hereby. on the App Store",
+    nedir: "What is hereby.?",
+    alt1: "Texts: copied letter for letter from public-domain editions. Selection and placement: Berkay Doğan.",
+    alt2: "No ads · No likes · No rankings",
+    eser: "works",
+  },
+} as const;
+
+const ILKELER: Record<Dil, { b: string; a: string }[]> = {
+  tr: [
+    { b: "Yalnız yayımlanmış söz", a: "Her eser yayımlanmış bir baskıdan harfi harfine alınır ve ikinci bir kaynakla karşılaştırılır. Atfedilen ya da uydurma söz yok." },
+    { b: "Kendi dilinde", a: "Carriego İspanyolca, Orhan Veli Türkçe. Çeviri ancak bizimse ya da izinliyse, çevirmenin adıyla." },
+    { b: "Doğru yer", a: "Söz, andığı sokağa, kıyıya ya da yazıldığı eve gider. Yer bağı bizim yorumumuzsa bunu açıkça söyleriz." },
+    { b: "Telif", a: "Kamu malı metinler; yaşayan ya da telifli yazar yalnız kendi ya da mirasçısının izniyle." },
+    { b: "Kurum karar verir", a: "Bir yazar eviyle ya da müzeyle çalıştığımızda her metni ve her yeri onlar onaylar; eser onların adını taşır." },
+    { b: "Satılık değil", a: "Okumak ücretsiz; reklam, beğeni, sıralama yok. Ortak istediği gün eser kaldırılır." },
+  ],
+  en: [
+    { b: "Only published words", a: "Every work is copied letter for letter from a published edition and checked against a second source. No paraphrases, no “attributed” quotes." },
+    { b: "In the original language", a: "Carriego stays in Spanish, Orhan Veli in Turkish. A translation only if it is ours or permitted, with the translator’s name." },
+    { b: "Where the words belong", a: "A line goes to the street, shore or house it speaks of, or where it was written. If the link is our reading, we say so." },
+    { b: "Copyright", a: "Public-domain texts; living or protected writers only with their own or their heirs’ permission." },
+    { b: "The partner decides", a: "When we work with a writer’s house or a museum, they approve every text and place, and the work carries their name." },
+    { b: "Nothing to sell", a: "Free to read; no ads, likes or rankings. Any work is removed the day a partner asks." },
+  ],
+};
+
+function haritaLink(e: Eser) {
+  return `https://maps.apple.com/?ll=${e.lat},${e.lon}&q=${encodeURIComponent(e.yer)}`;
+}
+
+export function AcikHavaMuzesi({ dil }: { dil: Dil }) {
+  const m = METIN[dil];
+  const kenar = "max(16px, env(safe-area-inset-left, 0px))";
+  const govde: React.CSSProperties = { ...serif, fontSize: "clamp(1.12rem, 2.5vw, 1.35rem)", lineHeight: 1.55, opacity: 0.88, textWrap: "pretty" };
+  const toplam = KANATLAR.reduce((t, k) => t + k.salonlar.reduce((s, x) => s + x.eserler.length, 0), 0);
+  return (
+    <main lang={dil} style={{ background: GECE, color: KAGIT }}>
+      <style>{`
+        .ahm-eserler{display:grid;gap:0.7rem;grid-template-columns:minmax(0,1fr)}
+        @media (min-width:700px){.ahm-eserler{grid-template-columns:repeat(3,minmax(0,1fr))}}
+      `}</style>
+
+      <section style={{ maxWidth: 760, margin: "0 auto", padding: `max(84px, 9vh) ${kenar} 1.2rem` }}>
+        <p style={{ ...etiket, color: KIZIL }}>{m.ust}</p>
+        <h1 style={{ ...serif, fontSize: "clamp(2.5rem, 8.5vw, 4.4rem)", fontWeight: 700, lineHeight: 1.02, margin: "0.7rem 0 1.4rem", letterSpacing: "-0.01em" }}>
+          {m.baslik}<span style={{ color: KIZIL }}>.</span>
+        </h1>
+        <p style={{ ...govde, fontStyle: "italic" }}>{m.giris1}</p>
+        <p style={{ ...govde, marginTop: "0.8rem" }}>{m.giris2}</p>
+        <p style={{ ...etiket, opacity: 0.6, marginTop: "1.2rem" }}>{m.acilis} · {toplam} {m.eser}</p>
+      </section>
+
+      {KANATLAR.map((k) => (
+        <section key={k.ad.tr} style={{ maxWidth: 980, margin: "0 auto", padding: `2.6rem ${kenar} 0` }}>
+          <h2 style={{ ...serif, fontSize: "clamp(1.9rem, 5.5vw, 2.7rem)", fontWeight: 700, lineHeight: 1.05, margin: 0 }}>{k.ad[dil]}</h2>
+          <p style={{ ...serif, fontStyle: "italic", opacity: 0.7, margin: "0.35rem 0 0" }}>{k.alt[dil]}</p>
+          {k.salonlar.map((s) => (
+            <div key={s.yazar} style={{ marginTop: "1.8rem" }}>
+              <p style={{ ...etiket, color: KIZIL, marginBottom: "0.4rem" }}>{s.yillar} · {m.canli}</p>
+              <h3 style={{ ...serif, fontSize: "clamp(1.4rem, 4vw, 1.9rem)", fontWeight: 700, lineHeight: 1.1, margin: 0 }}>{s.yazar}</h3>
+              <p style={{ maxWidth: 680, opacity: 0.75, lineHeight: 1.55, margin: "0.5rem 0 0.4rem" }}>{s.aciklama[dil]}</p>
+              {s.ortak ? <p style={{ ...serif, fontStyle: "italic", color: KIZIL, margin: "0 0 0.9rem" }}>{s.ortak[dil]}</p> : <div style={{ height: "0.5rem" }} />}
+              <ol className="ahm-eserler" style={{ listStyle: "none", padding: 0, margin: 0 }}>
+                {s.eserler.map((e) => (
+                  <li key={e.yer + e.eser} style={{ background: KAGIT, color: MUREKKEP, borderRadius: 18, padding: "0.95rem 1.05rem", display: "grid", gap: "0.25rem" }}>
+                    <span style={{ ...serif, fontSize: "1.2rem", fontWeight: 700, lineHeight: 1.15 }}>{dil === "en" && e.yerEn ? e.yerEn : e.yer}</span>
+                    <span style={{ ...serif, fontStyle: "italic", fontSize: "0.92rem", opacity: 0.75 }}>{e.eser}</span>
+                    <span style={{ fontSize: "0.82rem", opacity: 0.75, display: "flex", justifyContent: "space-between", gap: "0.6rem", flexWrap: "wrap", marginTop: "0.2rem" }}>
+                      <span>{m.kilit}</span>
+                      <a href={haritaLink(e)} target="_blank" rel="noopener noreferrer" style={{ color: "inherit" }}>{m.harita}</a>
+                    </span>
+                  </li>
+                ))}
+              </ol>
+            </div>
+          ))}
+        </section>
+      ))}
+
+      <section style={{ maxWidth: 760, margin: "0 auto", padding: `3rem ${kenar} 0` }}>
+        <p style={{ ...etiket, color: KIZIL, marginBottom: "1rem" }}>{m.ziyaretBaslik}</p>
+        <ol style={{ ...govde, paddingLeft: "1.3rem", margin: 0, display: "grid", gap: "0.5rem" }}>
+          {m.ziyaret.map((z) => <li key={z}>{z}</li>)}
+        </ol>
+      </section>
+
+      <section style={{ maxWidth: 760, margin: "0 auto", padding: `3rem ${kenar} 0` }}>
+        <p style={{ ...etiket, color: KIZIL, marginBottom: "1rem" }}>{m.ilkeBaslik}</p>
+        <div style={{ borderRadius: 22, overflow: "hidden", border: "1px solid rgba(242,236,228,.1)" }}>
+          {ILKELER[dil].map((y, i) => (
+            <div key={y.b} style={{ padding: "1.1rem 1.3rem", borderTop: i ? "1px solid rgba(242,236,228,.08)" : "none", display: "grid", gridTemplateColumns: "2rem minmax(0,1fr)", gap: "0.2rem 0.8rem" }}>
+              <span style={{ gridRow: "span 2", color: KIZIL, fontWeight: 700, fontSize: "1.1rem" }}>{i + 1}</span>
+              <span style={{ fontWeight: 600 }}>{y.b}</span>
+              <span style={{ opacity: 0.7, fontSize: "0.95rem", lineHeight: 1.5 }}>{y.a}</span>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section style={{ maxWidth: 760, margin: "0 auto", padding: `3rem ${kenar} 0` }}>
+        <p style={{ ...etiket, color: KIZIL, marginBottom: "0.8rem" }}>{m.kurumBaslik}</p>
+        <p style={govde}>{m.kurum}</p>
+        <p style={{ marginTop: "1.6rem", display: "flex", gap: "0.8rem", flexWrap: "wrap" }}>
+          <a href="https://apps.apple.com/app/id6825787016" target="_blank" rel="noopener noreferrer" style={{ display: "inline-block", padding: "0.85rem 1.5rem", borderRadius: 999, background: KAGIT, color: MUREKKEP, fontWeight: 700, textDecoration: "none" }}>{m.magaza}</a>
+          <a href="mailto:hello@berkaydogan.co" style={{ display: "inline-block", padding: "0.85rem 1.5rem", borderRadius: 999, border: "1px solid rgba(242,236,228,.3)", color: KAGIT, fontWeight: 600, textDecoration: "none" }}>hello@berkaydogan.co</a>
+          <Link href={dil === "en" ? "/en/hereby" : "/hereby"} style={{ display: "inline-block", padding: "0.85rem 1.5rem", borderRadius: 999, border: "1px solid rgba(242,236,228,.3)", color: KAGIT, fontWeight: 600, textDecoration: "none" }}>{m.nedir}</Link>
+        </p>
+      </section>
+
+      <footer style={{ maxWidth: 760, margin: "0 auto", padding: `3.5rem ${kenar} 4rem`, textAlign: "center", opacity: 0.6, fontSize: "0.9rem", lineHeight: 1.6 }}>
+        <p>{m.alt1}</p>
+        <p style={{ marginTop: "0.4rem" }}>{m.alt2}</p>
+        <p style={{ marginTop: "0.5rem" }}>
+          <Link href={dil === "en" ? "/hereby/muze" : "/en/hereby/museum"} style={{ color: "inherit" }}>{dil === "en" ? "Türkçe" : "English"}</Link>
+        </p>
+      </footer>
+    </main>
+  );
+}
