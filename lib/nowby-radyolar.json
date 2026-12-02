@@ -315,7 +315,8 @@
 "ad": "SceneSat Radio",
 "slug": "scenesat-radio-mp3",
 "renk": "#cd4293",
-"ulke": "se"
+"ulke": "se",
+"logo": "https://nowby.co/logolar/scenesat-radio-mp3.png"
 },
 {
 "ad": "World Music Radio (WMR)",
@@ -609,5 +610,17 @@
 "renk": "#c89a30",
 "ulke": "tr",
 "logo": "https://nowby.co/logolar/viva-trend-pop.png"
+},
+{
+"ad": "Radio Swiss Classic",
+"slug": "radio-swiss-classic",
+"renk": "#6b5b95",
+"ulke": "ch"
+},
+{
+"ad": "Radio Swiss Jazz",
+"slug": "radio-swiss-jazz",
+"renk": "#a86f4a",
+"ulke": "ch"
 }
 ]
