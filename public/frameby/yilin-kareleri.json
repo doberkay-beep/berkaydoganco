@@ -1,0 +1,112 @@
+{
+ "kareler": [
+  {
+   "id": "iph-20260109-141",
+   "semt": "Bebek",
+   "saat": "16:39",
+   "radyo": "kiyi-caz",
+   "dikey": false,
+   "fotografci": null,
+   "ay": 1
+  },
+  {
+   "id": "arsiv-galata-koprusu",
+   "semt": "Galata Köprüsü",
+   "saat": "1880'ler",
+   "radyo": "a-mississippi-blues",
+   "dikey": false,
+   "fotografci": "Guillaume Berggren",
+   "ay": 2
+  },
+  {
+   "id": "arsiv-kagithane",
+   "semt": "Kağıthane",
+   "saat": "19. yüzyıl",
+   "radyo": "kiyi-caz",
+   "dikey": false,
+   "fotografci": "Abdullah Frères",
+   "ay": 3
+  },
+  {
+   "id": "iph-20260404-231",
+   "semt": "Etiler",
+   "saat": "19:41",
+   "radyo": "dkfm-shoegaze-radio",
+   "dikey": true,
+   "fotografci": null,
+   "ay": 4
+  },
+  {
+   "id": "iph-20260509-235",
+   "semt": "Büyükada",
+   "saat": "14:01",
+   "radyo": "joyturk-akustik",
+   "dikey": true,
+   "fotografci": null,
+   "ay": 5
+  },
+  {
+   "id": "iph-20260612-171",
+   "semt": "Arnavutköy",
+   "saat": "14:46",
+   "radyo": "kiyi-turkce",
+   "dikey": false,
+   "fotografci": null,
+   "ay": 6
+  },
+  {
+   "id": "iph-20260704-238",
+   "semt": "Kandilli",
+   "saat": "22:07",
+   "radyo": "kiyi-gece",
+   "dikey": false,
+   "fotografci": null,
+   "ay": 7
+  },
+  {
+   "id": "iph-20260820-245",
+   "semt": "Beyoğlu, çatıdan",
+   "saat": "16:19",
+   "radyo": "kiyi-caz",
+   "dikey": true,
+   "fotografci": null,
+   "ay": 8
+  },
+  {
+   "id": "iph-20260915-240",
+   "semt": "Galata",
+   "saat": "21:02",
+   "radyo": "dkfm-shoegaze-radio",
+   "dikey": true,
+   "fotografci": null,
+   "ay": 9
+  },
+  {
+   "id": "iph-20261014-243",
+   "semt": "Esenyurt",
+   "saat": "22:48",
+   "radyo": "airport-lounge-radio-ca",
+   "dikey": true,
+   "fotografci": null,
+   "ay": 10
+  },
+  {
+   "id": "iph-20261110-244",
+   "semt": "Haliç, vapurdan",
+   "saat": "16:43",
+   "radyo": "borusan-klasik",
+   "dikey": false,
+   "fotografci": null,
+   "ay": 11
+  },
+  {
+   "id": "r50-0968",
+   "semt": "Karaköy, Galata Köprüsü",
+   "saat": "16:41",
+   "radyo": "radio-paradise-mellow",
+   "dikey": false,
+   "fotografci": null,
+   "ay": 12
+  }
+ ]
+}
