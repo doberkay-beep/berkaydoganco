@@ -31,6 +31,7 @@ export const KARELER: Kare[] = [
 export type OzelGun = { gun: string; no: string; git: string };
 
 export const OZEL_GUNLER: OzelGun[] = [
-  // { gun: "03-21", no: "?", git: "siirgunu-mvk-kitapyurdu" },  // Dünya Şiir Günü: Berkay seçer
-  // { gun: "04-23", no: "?", git: "kitapgunu-kitapyurdu" },     // Dünya Kitap Günü: Berkay seçer
+  // Karar (Berkay, 3 Ara 2026).
+  { gun: "03-21", no: "0406", git: "siirgunu-mvk-kitapyurdu" }, // Dünya Şiir Günü · Mürekkep ve Köz
+  { gun: "04-23", no: "0599", git: "kitapgunu-kitapyurdu" },    // Dünya Kitap Günü · Tasfiye, s. 96
 ];
