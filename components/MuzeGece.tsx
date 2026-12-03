@@ -5,11 +5,23 @@ import { useEffect, useState } from "react";
 /* En Uzun Gece · müzenin gece katmanı (3 Ara 2026 taslak, yayında değil).
    21 Aralık 2026 gün batımı 17:39 → 22 Aralık gün doğumu 08:26 (İstanbul, UTC+3). Gün dönümü 23:50.
    Yalnız bu gece görünür; önizleme için ?gece=1 (saati taklit etmek için ?saat=23:50 de eklenebilir).
-   Dize yok: hangi dizelerin hangi saatte açılacağı Berkay'ın kararı (PLAN.md, karar 2). */
+   Dizeler: Berkay 3 Ara'da seçti (3-Basin-Tanitim/en-uzun-gece/DIZE-ADAYLARI.md); yalnız lib/sozler.ts'teki
+   doğrulanmış satırlar. Her dize kendi anında açılır; EN sayfada da Türkçe aslıyla durur. */
 
 const BATIM = Date.UTC(2026, 11, 21, 14, 39); // 17:39 İstanbul
 const DONUM = Date.UTC(2026, 11, 21, 20, 50); // 23:50 İstanbul
 const DOGUM = Date.UTC(2026, 11, 22, 5, 26); //  08:26 İstanbul
+
+const GECE_YARISI = Date.UTC(2026, 11, 21, 21, 0); // 00:00 İstanbul, 22 Aralık
+const GUN_SONU = Date.UTC(2026, 11, 22, 21, 0); // 22 Aralık bitişi
+
+type Dize = { an: number; saat: string; s: string; kitap: string; sayfa: number };
+const DIZELER: Dize[] = [
+  { an: BATIM, saat: "17:39", s: "Üç mevsim yaşıyordum içimde: Aydınlık, karanlık ve rengarenk.", kitap: "Mürekkep ve Köz", sayfa: 49 },
+  { an: DONUM, saat: "23:50", s: "Zamanı kuran insan, artık zamanın kölesi değil, efendisidir.", kitap: "Tasfiye", sayfa: 144 },
+  { an: GECE_YARISI, saat: "00:00", s: "Benim hikâyem yeni başladı.", kitap: "Mürekkep ve Köz", sayfa: 38 },
+  { an: DOGUM, saat: "08:26", s: "Bembeyaz bir gelecekte, rengarenk kalbimle büyüyordum.", kitap: "Mürekkep ve Köz", sayfa: 49 },
+];
 
 const KIZIL = "#E5382C";
 const KAGIT = "#F2ECE4";
@@ -30,6 +42,11 @@ const METIN = {
     sureYaz: (s: number, d: number) => (s ? `${s} sa ${d} dk` : `${d} dk`),
     sure: "14 saat 47 dakikalık gece",
     yer: "İstanbul saatiyle",
+    dizeBaslik: "Bu gece açılan dizeler",
+    acilir: (saat: string) => `${saat}'${saat === "23:50" ? "de" : "da"} açılır`,
+    sayfa: "s.",
+    sabahUst: "En uzun gece bitti · 22 Aralık",
+    sabahAlt: "Gün doğdu. Gecenin son dizesi müzede kalıyor.",
   },
   en: {
     ust: "The longest night · 21–22 December",
@@ -44,6 +61,11 @@ const METIN = {
     sureYaz: (s: number, d: number) => (s ? `${s} h ${d} min` : `${d} min`),
     sure: "a night of 14 hours 47 minutes",
     yer: "Istanbul time",
+    dizeBaslik: "Lines opened tonight (in the original Turkish)",
+    acilir: (saat: string) => `opens at ${saat}`,
+    sayfa: "p.",
+    sabahUst: "The longest night is over · 22 December",
+    sabahAlt: "The sun is up. The night's last line stays in the museum.",
   },
 } as const;
 
@@ -56,7 +78,7 @@ const YILDIZLAR = Array.from({ length: 90 }, (_, i) => {
   return { x: r(1) * 100, y: r(2) * 100, b: 0.6 + r(3) * 1.6, o: 0.25 + r(4) * 0.6, g: r(5) * 6 };
 });
 
-function simdiyiBul(): { goster: boolean; an: number } {
+function simdiyiBul(): { goster: boolean; sabah: boolean; an: number } {
   const q = new URLSearchParams(window.location.search);
   let an = Date.now();
   const saat = q.get("saat");
@@ -66,15 +88,18 @@ function simdiyiBul(): { goster: boolean; an: number } {
     const gun = h * 60 + m >= 17 * 60 + 39 ? 21 : 22;
     an = Date.UTC(2026, 11, gun, h - 3, m);
   }
+  if (saat && q.get("sabah") === "1") an = Date.UTC(2026, 11, 22, Number(saat.split(":")[0]) - 3, Number(saat.split(":")[1]));
   const gecede = an >= BATIM && an < DOGUM;
+  const sabah = an >= DOGUM && an < GUN_SONU;
   const zorla = q.get("gece");
-  if (zorla === "0") return { goster: false, an };
-  if (zorla === "1") return { goster: true, an: gecede ? an : DONUM - 2 * 3600_000 };
-  return { goster: gecede, an };
+  if (zorla === "0") return { goster: false, sabah: false, an };
+  if (q.get("sabah") === "1") return { goster: false, sabah: true, an: sabah ? an : DOGUM + 3600_000 };
+  if (zorla === "1") return { goster: true, sabah: false, an: gecede ? an : DONUM - 2 * 3600_000 };
+  return { goster: gecede, sabah, an };
 }
 
 export function MuzeGece({ dil }: { dil: Dil }) {
-  const [durum, setDurum] = useState<{ goster: boolean; an: number } | null>(null);
+  const [durum, setDurum] = useState<{ goster: boolean; sabah: boolean; an: number } | null>(null);
 
   useEffect(() => {
     const guncelle = () => setDurum(simdiyiBul());
@@ -83,8 +108,21 @@ export function MuzeGece({ dil }: { dil: Dil }) {
     return () => clearInterval(t);
   }, []);
 
-  if (!durum?.goster) return null;
   const m = METIN[dil];
+  if (durum?.sabah) {
+    const d = DIZELER[3];
+    return (
+      <section aria-label={m.sabahUst} style={{ background: KAGIT, color: "#111", borderBottom: "1px solid rgba(0,0,0,.08)" }}>
+        <div style={{ maxWidth: 760, margin: "0 auto", padding: "max(72px, 7vh) max(16px, env(safe-area-inset-left, 0px)) 2.2rem" }}>
+          <p style={{ fontFamily: "var(--font-grotesk), system-ui, sans-serif", fontSize: "0.7rem", fontWeight: 700, letterSpacing: "0.16em", textTransform: "uppercase", color: KIZIL }}>{m.sabahUst}</p>
+          <blockquote lang="tr" style={{ fontFamily: "ui-serif, 'New York', var(--font-serif, Georgia), Georgia, serif", fontSize: "clamp(1.6rem, 4.6vw, 2.4rem)", lineHeight: 1.25, margin: "0.9rem 0 0.6rem" }}>{d.s}</blockquote>
+          <p style={{ fontSize: "0.85rem", opacity: 0.65 }}>{d.kitap}, {m.sayfa} {d.sayfa} · {d.saat}</p>
+          <p style={{ marginTop: "0.9rem", fontStyle: "italic", fontFamily: "ui-serif, Georgia, serif", opacity: 0.75 }}>{m.sabahAlt}</p>
+        </div>
+      </section>
+    );
+  }
+  if (!durum?.goster) return null;
   const ilerleme = Math.min(1, Math.max(0, (durum.an - BATIM) / (DOGUM - BATIM)));
   const donumIlerleme = (DONUM - BATIM) / (DOGUM - BATIM);
   const kalanDk = Math.max(0, Math.round((DOGUM - durum.an) / 60_000));
@@ -172,6 +210,32 @@ export function MuzeGece({ dil }: { dil: Dil }) {
             : `${m.gecti} ${m.kalan(Math.floor(kalanDk / 60), kalanDk % 60)}`}
         </p>
         <p style={{ marginTop: "0.3rem", fontSize: "0.78rem", opacity: 0.5 }}>{m.sure} · {m.yer}</p>
+
+        <div style={{ marginTop: "2.2rem", borderTop: "1px solid rgba(242,236,228,.15)", paddingTop: "1.2rem" }}>
+          <p style={{ fontFamily: "var(--font-grotesk), system-ui, sans-serif", fontSize: "0.68rem", fontWeight: 700, letterSpacing: "0.14em", textTransform: "uppercase", opacity: 0.6 }}>{m.dizeBaslik}</p>
+          <ol style={{ listStyle: "none", padding: 0, margin: "0.8rem 0 0", display: "grid", gap: "1rem" }}>
+            {DIZELER.slice(0, 3).map((d) => {
+              const acik = durum.an >= d.an;
+              return (
+                <li key={d.saat} style={{ display: "grid", gridTemplateColumns: "3.4rem 1fr", gap: "0.8rem", alignItems: "baseline", opacity: acik ? 1 : 0.4 }}>
+                  <span style={{ fontSize: "0.8rem", color: d.an === DONUM ? KIZIL : KAGIT, opacity: 0.85 }}>{d.saat}</span>
+                  {acik ? (
+                    <span>
+                      <span lang="tr" style={{ fontFamily: "ui-serif, 'New York', Georgia, serif", fontSize: "clamp(1.1rem, 2.6vw, 1.35rem)", lineHeight: 1.4 }}>{d.s}</span>
+                      <span style={{ display: "block", fontSize: "0.75rem", opacity: 0.55, marginTop: "0.2rem" }}>{d.kitap}, {m.sayfa} {d.sayfa}</span>
+                    </span>
+                  ) : (
+                    <span style={{ fontSize: "0.85rem", fontStyle: "italic" }}>{m.acilir(d.saat)}</span>
+                  )}
+                </li>
+              );
+            })}
+            <li style={{ display: "grid", gridTemplateColumns: "3.4rem 1fr", gap: "0.8rem", alignItems: "baseline", opacity: 0.4 }}>
+              <span style={{ fontSize: "0.8rem" }}>08:26</span>
+              <span style={{ fontSize: "0.85rem", fontStyle: "italic" }}>{m.acilir("08:26")}</span>
+            </li>
+          </ol>
+        </div>
       </div>
     </section>
   );
