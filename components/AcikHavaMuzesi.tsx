@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { MuzeGece } from "@/components/MuzeGece";
 
 /* hereby. · Açık Hava Edebiyat Müzesi / Open-Air Museum of Literature (21 Aralık 2026 açılışı için, 2 Ara 2026 taslak).
    Koleksiyon hereby'deki CANLI yazar izlerinden (2 Ara'da veritabanından okundu): Orhan Veli 10, Sait Faik 7, Tevfik Fikret 2
@@ -198,6 +199,8 @@ export function AcikHavaMuzesi({ dil }: { dil: Dil }) {
         .ahm-eserler{display:grid;gap:0.7rem;grid-template-columns:minmax(0,1fr)}
         @media (min-width:700px){.ahm-eserler{grid-template-columns:repeat(3,minmax(0,1fr))}}
       `}</style>
+
+      <MuzeGece dil={dil} />
 
       <section style={{ maxWidth: 760, margin: "0 auto", padding: `max(84px, 9vh) ${kenar} 1.2rem` }}>
         <p style={{ ...etiket, color: KIZIL }}>{m.ust}</p>
