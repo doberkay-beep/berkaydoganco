@@ -7,7 +7,7 @@ import { site, EMAIL, YOUTUBE_URL, INSTAGRAM_URL, SUBSTACK_URL } from "@/lib/sit
 import { BASIN } from "@/lib/basinda";
 import { YAYINDA } from "@/lib/yazilar";
 import { menuGruplari } from "@/lib/menu";
-import { KARELER } from "@/lib/goruntu";
+import { KARELER, OZEL_GUNLER } from "@/lib/goruntu";
 import { TemaDugmesi } from "@/components/TemaDugmesi";
 import { MenuDugmesi } from "@/components/anasayfa/MenuDugmesi";
 import { SON_HABER } from "@/lib/haber";
@@ -45,6 +45,10 @@ const KITAP_ADI = { mvk: "Mürekkep ve Köz", tas: "Tasfiye" } as const;
 const kaynak = (k: (typeof KARELER)[number]) => `${KITAP_ADI[k.k]}${k.p ? `, s. ${k.p}` : ""}`;
 const KARELER_GUN: GunKaresi[] = KARELER.map((k) => ({ no: k.no, w: k.w, h: k.h, s: k.s, kaynak: kaynak(k) }));
 const ILK = KARELER_GUN.find((k) => k.no === "0323")!;
+// Özel günlerde ("AA-GG") dönen sıra yerine sabit kare; kaynak satırı kitaba bağlanır.
+const OZEL: Record<string, GunKaresi> = Object.fromEntries(
+  OZEL_GUNLER.map((o) => [o.gun, { ...KARELER_GUN.find((k) => k.no === o.no)!, git: o.git }]),
+);
 
 // Şerit: açılıştakinden farklı, kısa dizeli üç kare (sabit; sayfa her gün aynı üçlüyü göstermesin diye açılış döner).
 const SERIT = KARELER_GUN.filter((k) => ["0219", "0734", "0254"].includes(k.no));
@@ -95,6 +99,7 @@ export default function Page() {
           <GununKaresi
             kareler={KARELER_GUN}
             ilk={ILK}
+            ozel={OZEL}
             imza={<p className={s.imza}><b>Berkay Doğan<span className={s.nokta} aria-hidden /></b>Şair ve yazar. İstanbul.</p>}
           />
         </section>

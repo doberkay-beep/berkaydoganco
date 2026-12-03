@@ -58,6 +58,9 @@ export const GIT_HEDEFLER: Record<string, string> = {
   "nowby-mvk-kitapyurdu": KITAPYURDU_MVK,
   "frameby-kitapyurdu": KITAPYURDU_TASFIYE,
   "frameby-mvk-kitapyurdu": KITAPYURDU_MVK,
+  // Özel günler (lib/goruntu OZEL_GUNLER): ana sayfanın o günkü dizesinden kitaba.
+  "siirgunu-mvk-kitapyurdu": KITAPYURDU_MVK,
+  "kitapgunu-kitapyurdu": KITAPYURDU_TASFIYE,
   // Sosyal medya kanalları (12 Eki 2026) — hangi kanal satıyor, ayrı sayılsın.
   // Ek yoksa Tasfiye, "-mvk" Mürekkep ve Köz (ikisi de Trendyol).
   "ig-bio": "/kitaplar/",

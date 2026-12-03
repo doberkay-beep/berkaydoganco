@@ -23,3 +23,14 @@ export const KARELER: Kare[] = [
   { no: "0720", w: 1067, h: 1600, s: "Renginizi kaçırmayın.", k: "mvk" },
   { no: "0254", w: 1600, h: 1067, s: "Ânı yaşadım, ani yaşadım.", k: "mvk", p: 80 },
 ];
+
+/* ÖZEL GÜNLER — o gün ana sayfa dönmez, buradaki kare ve dizesiyle açılır; kaynak satırı kitaba bağlanır
+   (/git/<kanal>/, kanal başına kimliksiz sayılır). gun: "AA-GG", her yıl tekrarlar. no: KARELER'den bir kare
+   (dize zaten onunla eşleşmiş, korpustan). Kareyi Berkay seçer; seçilmeyen gün listeye girmez.
+   SIIR-VE-KITAP-GUNLERI-2027.md: 21 Mart Mürekkep ve Köz, 23 Nisan Tasfiye. */
+export type OzelGun = { gun: string; no: string; git: string };
+
+export const OZEL_GUNLER: OzelGun[] = [
+  // { gun: "03-21", no: "?", git: "siirgunu-mvk-kitapyurdu" },  // Dünya Şiir Günü: Berkay seçer
+  // { gun: "04-23", no: "?", git: "kitapgunu-kitapyurdu" },     // Dünya Kitap Günü: Berkay seçer
+];
