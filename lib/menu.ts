@@ -11,6 +11,7 @@ const ESLER: [tr: string, en: string][] = [
   ["/gidis/", "/en/departures/"],
   ["/studio/", "/en/studio/"],
   ["/yuruyus/galata-taksim/", "/en/walk/galata-taksim/"],
+  ["/goruntu/", "/en/photographs/"],
 ];
 export function digerDil(yol: string): string {
   const y = yol.endsWith("/") ? yol : `${yol}/`;
@@ -64,7 +65,7 @@ export function menuGruplari(lang: "tr" | "en"): Grup[] {
         ...(ETKINLIKLER.length > 0 ? [["/sahne/", tr ? "Sahne" : "On Stage"] as Baglanti] : []),
         ["", tr ? "Posterler ve görsel çalışmalar" : "Posters and visual work", "ara"],
         ["/posterler/", tr ? "Posterler" : "Posters"],
-        ...(tr ? [["/goruntu/", "Görüntü ve Dize"] as Baglanti] : []),
+        [tr ? "/goruntu/" : "/en/photographs/", tr ? "Görüntü ve Dize" : "Image and Line"] as Baglanti,
         ["", tr ? "by. atölyesi ve uygulamalar" : "by. workshop and apps", "ara"],
         [tr ? "/by/" : "/en/by/", tr ? "by. atölyesi" : "by. workshop"],
         [tr ? "/hereby/" : "/en/hereby/", "hereby."],

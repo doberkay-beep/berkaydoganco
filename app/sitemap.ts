@@ -65,6 +65,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
       url: `${SITE}/goruntu/`,
       changeFrequency: "monthly" as const,
       priority: 0.6,
+      alternates: { languages: { tr: `${SITE}/goruntu/`, en: `${SITE}/en/photographs/` } },
+    },
+    {
+      url: `${SITE}/en/photographs/`,
+      changeFrequency: "monthly" as const,
+      priority: 0.4,
+      alternates: { languages: { tr: `${SITE}/goruntu/`, en: `${SITE}/en/photographs/` } },
     },
     {
       url: `${SITE}/tek-soz/`,

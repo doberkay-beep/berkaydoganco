@@ -4,7 +4,7 @@ import { KARELER } from "@/lib/goruntu";
 export const metadata: Metadata = {
   title: { absolute: "Görüntü ve Dize — Berkay Doğan" },
   description: "Berkay Doğan'ın fotoğrafları ve her birinin yanında kitaplarından bir dize: Mürekkep ve Köz ve Tasfiye.",
-  alternates: { canonical: "/goruntu" },
+  alternates: { canonical: "/goruntu/", languages: { tr: "/goruntu/", en: "/en/photographs/" } },
   openGraph: { title: "Görüntü ve Dize — Berkay Doğan", description: "Fotoğraflar ve kitaplardan dizeler.", images: ["/goruntu/0219.jpg"] },
 };
 
