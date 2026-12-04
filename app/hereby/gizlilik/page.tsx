@@ -9,15 +9,16 @@ export const metadata: Metadata = {
 
 export default function GizlilikPage() {
   return (
-    <HerebySayfa ust="Hereby" baslik="Gizlilik politikası" guncelleme="1 Aralık 2026">
+    <HerebySayfa ust="Hereby" baslik="Gizlilik politikası" guncelleme="4 Aralık 2026">
       <p>Hereby'yi Berkay Doğan geliştirir. Bu sayfa, uygulamanın hangi bilgileri neden kullandığını açıklar.</p>
       <h2 style={h2}>Hesap</h2>
-      <p>Hereby kayıt istemez. Uygulama açıldığında telefonuna özel, anonim bir kimlik oluşturulur. Adın, e-postan ya da telefon numaran alınmaz. Bu kimlik telefonunun Anahtar Zinciri'nde saklanır; uygulamayı silip yeniden kursan da izlerin seninle kalır.</p>
+      <p>Hereby kayıt istemez. Uygulama açıldığında telefonuna özel, anonim bir kimlik oluşturulur. Adın, e-postan ya da telefon numaran alınmaz. iPhone'da bu kimlik telefonunun Anahtar Zinciri'nde saklanır; uygulamayı silip yeniden kursan da izlerin seninle kalır. Android'de kimlik, uygulamanın telefondaki kendi alanında saklanır.</p>
+      <p>Android'de telefonunun Google yedeklemesi açıksa, Android uygulamanın telefondaki verilerini (anonim kimlik ve aşağıda anlatılan, sık bulunduğun yerlere dair telefondaki kayıtlar dahil) kendi yedeğine alabilir. Bu yedek senin Google hesabında durur, bize gelmez; uygulamayı yeniden kurduğunda ya da yeni telefona geçtiğinde izlerin bu yedekle geri gelebilir. İstemezsen telefonunun ayarlarından Google yedeklemesini kapatabilirsin.</p>
       <h2 style={h2}>Konum</h2>
       <p>Yakınındaki izleri göstermek ve bırakacağın izin yerini belirlemek için konumun kullanılır. Anlık konumun başka kullanıcılara gösterilmez ve sunucuda saklanmaz. Bir iz ya da satır bıraktığında o yerin konumu yaklaşık 10 metre hassasiyetle saklanır; diğer kullanıcılara ise tam nokta yerine yaklaşık 150 metrelik bir alan olarak gösterilir.</p>
       <p>Sık bulunduğun yerlere (evin, okulun gibi) iz bırakmadan önce seni uyarmak için, hangi bölgede kaç farklı gün bulunduğun yalnızca telefonunda tutulur; hiçbir sunucuya gönderilmez.</p>
-      <h2 style={h2}>Yakınlık bildirimi (isteğe bağlı)</h2>
-      <p>"Yakınında bir iz olunca haber ver" ayarı kapalı gelir. Açarsan, konumun arka planda ve yalnızca önemli yer değişikliklerinde (yaklaşık 500 metrede bir) kullanılır: uygulama sunucuya yakınında açılabilir bir iz olup olmadığını sorar ve varsa sana bildirim gönderir. Bu sorgularda konumun saklanmaz. Ayarı istediğin zaman kapatabilirsin.</p>
+      <h2 style={h2}>Yakınlık bildirimi (isteğe bağlı, iPhone)</h2>
+      <p>Bu ayar şimdilik yalnız iPhone'da var; Android sürümü konumunu arka planda kullanmaz. "Yakınında bir iz olunca haber ver" ayarı kapalı gelir. Açarsan, konumun arka planda ve yalnızca önemli yer değişikliklerinde (yaklaşık 500 metrede bir) kullanılır: uygulama sunucuya yakınında açılabilir bir iz olup olmadığını sorar ve varsa sana bildirim gönderir. Bu sorgularda konumun saklanmaz. Ayarı istediğin zaman kapatabilirsin.</p>
       <h2 style={h2}>Mahlas (isteğe bağlı)</h2>
       <p>İstersen bir mahlas seçip izlerini onunla imzalayabilirsin; her izde ayrıca sorulur. Mahlas yalnızca imzaladığın izlerde, o izi okuyan kişilere görünür; mahlastan bir kişinin bütün izlerine ulaşılamaz. Mahlası kaldırdığında geçmiş imzaların da adsız olur.</p>
       <h2 style={h2}>Kendine izler ve zaman kapsülleri</h2>

@@ -9,15 +9,16 @@ export const metadata: Metadata = {
 
 export default function PrivacyPage() {
   return (
-    <HerebySayfa en ust="Hereby" baslik="Privacy policy" guncelleme="December 1, 2026">
+    <HerebySayfa en ust="Hereby" baslik="Privacy policy" guncelleme="December 4, 2026">
       <p>Hereby is developed by Berkay Doğan. This page explains what information the app uses and why.</p>
       <h2 style={h2}>Account</h2>
-      <p>Hereby doesn't ask you to sign up. When the app opens, an anonymous identity unique to your phone is created. Your name, email or phone number is never collected. This identity is kept in your phone's Keychain, so your traces stay yours even if you delete and reinstall the app.</p>
+      <p>Hereby doesn't ask you to sign up. When the app opens, an anonymous identity unique to your phone is created. Your name, email or phone number is never collected. On iPhone this identity is kept in your phone's Keychain, so your traces stay yours even if you delete and reinstall the app. On Android it is kept in the app's own storage on your phone.</p>
+      <p>On Android, if your phone's Google backup is on, Android may include the app's on-device data in its own backup (including the anonymous identity and the on-device records about places you are often at, described below). That backup stays in your Google account and never comes to us; your traces may come back with it when you reinstall the app or move to a new phone. If you prefer not, you can turn off Google backup in your phone's settings.</p>
       <h2 style={h2}>Location</h2>
       <p>Your location is used to show traces near you and to set where the traces you leave are placed. Your current location is never shown to other users and is not stored on the server. When you leave a trace or a line, the location of that place is stored to about 10 meters; to other users it is shown as an approximate area of about 150 meters rather than an exact point.</p>
       <p>To warn you before you leave a trace at places you are often at (such as your home or school), how many different days you've been in an area is kept only on your phone and is never sent to any server.</p>
-      <h2 style={h2}>Nearby notifications (optional)</h2>
-      <p>The "Let me know when a trace is nearby" setting is off by default. If you turn it on, your location is used in the background, only on significant location changes (about every 500 meters): the app asks the server whether there is a trace you can open nearby and notifies you if there is. Your location is not stored in these requests. You can turn the setting off at any time.</p>
+      <h2 style={h2}>Nearby notifications (optional, iPhone)</h2>
+      <p>For now this setting exists only on iPhone; the Android version does not use your location in the background. The "Let me know when a trace is nearby" setting is off by default. If you turn it on, your location is used in the background, only on significant location changes (about every 500 meters): the app asks the server whether there is a trace you can open nearby and notifies you if there is. Your location is not stored in these requests. You can turn the setting off at any time.</p>
       <h2 style={h2}>Pen name (optional)</h2>
       <p>You can choose a pen name and sign your traces with it; you're asked each time. It appears only on traces you sign, to people who read them; a pen name cannot be used to find all of someone's traces. If you remove it, your past signatures become anonymous too.</p>
       <h2 style={h2}>Notes to self and time capsules</h2>

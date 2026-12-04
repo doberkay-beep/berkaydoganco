@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 
 export default function KosullarPage() {
   return (
-    <HerebySayfa ust="Hereby" baslik="Kullanım koşulları" guncelleme="20 Ekim 2026">
+    <HerebySayfa ust="Hereby" baslik="Kullanım koşulları" guncelleme="4 Aralık 2026">
       <p>Bir yere yazmak, birini o yere çağırmaktır. Hereby'yi kullanarak aşağıdaki kuralları kabul etmiş olursun.</p>
       <h2 style={h2}>Burada düşünceler bırakılır</h2>
       <p>Hereby, bir yerin sana düşündürdüklerini bırakman için. Bir satır, bir dize, bir itiraf. Bir iz en fazla 280 karakterdir.</p>
@@ -26,7 +26,7 @@ export default function KosullarPage() {
       <h2 style={h2}>İçeriğin sana ait</h2>
       <p>Bıraktığın satırlar sana aittir. Onları Hereby'de, o yere gelenlere gösterilmek üzere paylaşırsın. İzlerini ve hesabını uygulama içinden istediğin zaman silebilirsin.</p>
       <h2 style={h2}>Sorumluluk</h2>
-      <p>Hereby deneme aşamasında bir uygulamadır ve olduğu gibi sunulur. İzlerin içeriğinden onları yazan kullanıcılar sorumludur.</p>
+      <p>Hereby, iPhone, Apple Watch ve Android'de ücretsiz olarak ve olduğu gibi sunulur; kesintisiz ya da hatasız çalışacağı garanti edilmez. İzlerin içeriğinden onları yazan kullanıcılar sorumludur.</p>
     </HerebySayfa>
   );
 }

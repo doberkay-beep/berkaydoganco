@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 
 export default function TermsPage() {
   return (
-    <HerebySayfa en ust="Hereby" baslik="Terms of use" guncelleme="October 20, 2026">
+    <HerebySayfa en ust="Hereby" baslik="Terms of use" guncelleme="December 4, 2026">
       <p>To write somewhere is to call someone to that place. By using Hereby, you agree to the rules below.</p>
       <h2 style={h2}>Thoughts are left here</h2>
       <p>Hereby is for leaving what a place makes you think. A line, a verse, a confession. A trace is at most 280 characters.</p>
@@ -26,7 +26,7 @@ export default function TermsPage() {
       <h2 style={h2}>Your content is yours</h2>
       <p>The lines you leave belong to you. You share them on Hereby to be shown to people who come to that place. You can delete your traces and your account from within the app at any time.</p>
       <h2 style={h2}>Liability</h2>
-      <p>Hereby is an app in testing and is provided as is. Users are responsible for the content of the traces they write.</p>
+      <p>Hereby is offered free of charge on iPhone, Apple Watch and Android, and is provided as is; it is not guaranteed to run without interruption or errors. Users are responsible for the content of the traces they write.</p>
     </HerebySayfa>
   );
 }
