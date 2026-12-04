@@ -37,7 +37,7 @@ export default function GomluSoz() {
         <span style={{ fontFamily: "var(--font-grotesk)", fontSize: "0.6rem", letterSpacing: "0.16em", textTransform: "uppercase", color: "#9a948a" }}>
           — Berkay Doğan · {KITAP_ADI[soz.k]}
         </span>
-        <a href="https://www.berkaydogan.co/sozler/" target="_top" rel="noopener"
+        <a href="https://www.berkaydogan.co/sozluk/" target="_top" rel="noopener"
           style={{ fontFamily: "var(--font-grotesk)", fontSize: "0.6rem", fontWeight: 500, letterSpacing: "0.14em", textTransform: "uppercase", color: "#e5382c", textDecoration: "none", borderBottom: "1px solid #e5382c", paddingBottom: "1px" }}>
           berkaydogan.co
         </a>

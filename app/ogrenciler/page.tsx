@@ -154,7 +154,7 @@ export default function OgrencilerPage() {
           ))}
         </div>
         <p style={{ fontSize: "0.9rem", color: "var(--muted)", marginTop: "1.6rem" }}>
-          Daha fazlası: <Link href="/sozler/" style={{ borderBottom: "1px solid var(--accent)" }}>Sözler</Link> sayfasında kitaplardan iki yüz cümle.
+          Daha fazlası: <Link href="/sozluk/" style={{ borderBottom: "1px solid var(--accent)" }}>Kavramlar Sözlüğü</Link>.
         </p>
       </section>
 
