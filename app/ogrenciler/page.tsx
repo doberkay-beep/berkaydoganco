@@ -84,7 +84,7 @@ export default function OgrencilerPage() {
           {[
             ["Kimler", "Türkçe yazan lise ve üniversite öğrencileri; Türkiye'de ya da dünyanın herhangi bir yerinde"],
             ["Ne", "Türkçe kısa bir şiir (en fazla 30 dize) ya da kısa bir deneme (en fazla 500 kelime). Tema serbest."],
-            ["Son gün", "21 Aralık 2026"],
+            ["Son gün", "22 Aralık 2026 sabahı, gün doğana kadar (08:26, İstanbul saati). Yılın en uzun gecesi, son gecemiz."],
             ["Sonra", "Seçilen 5 metin bu sitede yayımlanır; ilk üç metnin yazarına imzalı kitap seti gönderilir."],
             ["Sonuç", "21 Mart 2027, Dünya Şiir Günü. Seçilenlere 1 Mart'a kadar e-postayla haber veririm."],
           ].map(([b, a]) => (
