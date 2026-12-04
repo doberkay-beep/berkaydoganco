@@ -66,7 +66,7 @@ export const HEREBY_TR: Metin = {
   kitaplar: "Kitapları tanı",
   ilkeEtiket: "İlkeler",
   ilkeler: [
-    { b: "Beğeni yok.", m: "İzler sayılmaz, sıralanmaz. Hangi izin kaç kez okunduğunu kimse göremez." },
+    { b: "Beğeni yok.", m: "İzler sayılmaz, sıralanmaz. Okuyan isterse yanına kendi satırını bırakır." },
     { b: "Konum bulanık.", m: "İzin tam noktası değil, yaklaşık bir alan görünür. Kimin nerede olduğunu kimse göremez." },
     { b: "Kayıt yok.", m: "Ad, e-posta, telefon istenmez. Telefonuna özel anonim bir kimlikle başlarsın." },
     { b: "Reklam yok.", m: "Seni takip etmez, verini satmaz. Veriler Avrupa Birliği'nde saklanır." },
@@ -115,7 +115,7 @@ export const HEREBY_EN: Metin = {
   kitaplar: "Discover the books",
   ilkeEtiket: "Principles",
   ilkeler: [
-    { b: "No likes.", m: "Traces are not counted or ranked. No one can see how many times a trace was read." },
+    { b: "No likes.", m: "Traces are not counted or ranked. A reader can leave a line of their own beside it." },
     { b: "Blurred location.", m: "A trace shows an approximate area, not an exact point. No one can see where anyone is." },
     { b: "No sign-up.", m: "No name, email or phone number. You start with an anonymous identity unique to your phone." },
     { b: "No ads.", m: "It doesn't track you or sell your data. Data is stored in the European Union." },

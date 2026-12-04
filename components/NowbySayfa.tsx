@@ -4,7 +4,7 @@ import { IzinliRadyolar } from "@/components/IzinliRadyolar";
 import { NowbyIlkeler } from "@/components/NowbyIlkeler";
 
 /* nowby. — by. atölyesinin ikinci işi. Türkiye'nin radyolarında şu an ne çalıyor?
-   Canlı radyo sitesi nowby.co'da; bu sayfa uygulamaları (iPhone, iPad, Mac, Apple TV, Apple Watch; Windows ve Android yolda) tanıtır. */
+   Canlı radyo sitesi nowby.co'da; bu sayfa uygulamaları (iPhone, iPad, Mac, Apple TV, Apple Watch; Windows; Android yolda) tanıtır. */
 
 const TURUNCU = "#c9241a";
 const appYazi: React.CSSProperties = { fontFamily: "ui-serif, 'New York', Georgia, serif", fontWeight: 700, lineHeight: 1 };
@@ -32,8 +32,8 @@ export const NOWBY_TR: NowbyMetin = {
   alt: "Radyoda şu an ne çalıyor?",
   giris: "Radyolarda tam bu dakika ne çaldığını gösterir, tek dokunuşla dinletir. Gerçek sayıma dayanan listeler, dünyanın radyoları, kitaplardan dizelerle Frekans Falı.",
   durum: "App Store'da: iPhone, iPad, Mac, Apple TV, Apple Watch, CarPlay",
-  yakinda: "Yakında Windows ve Android'de de",
-  dinle: "Web'de dinle: nowby.co",
+  yakinda: "Windows için Microsoft Store'da · Android yakında",
+  dinle: "nowby.co: radyoda şu an ne çalıyor",
   indir: "App Store'dan indir",
   cihazlarAlt: "nowby. beş cihazda aynı anda: Apple TV, MacBook, iPad, iPhone ve Apple Watch. Hepsinde aynı radyo, aynı şarkı.",
   ekranEtiket: "Her ekranda",
@@ -44,8 +44,8 @@ export const NOWBY_TR: NowbyMetin = {
     { c: "Mac", b: "Masanda, yan panelde.", s: "Kenar çubuğu, şarkı kartları, altta boydan boya çalar." },
     { c: "Apple TV", b: "Salonda, kocaman.", s: "Kanepeden okunan şarkı adları." },
     { c: "Apple Watch", b: "Bileğinde, tek dokunuş.", s: "Telefondaki çaların kumandası; şarkıyı oradan yakala." },
-    { c: "Web", b: "Tarayıcında, kurmadan.", s: "nowby.co'da aynı çalar; hiçbir şey indirmeden dinle." },
-    { c: "Windows", d: "Yakında", b: "Bilgisayarında, Store'dan.", s: "Microsoft Store'dan kurulan nowby." },
+    { c: "Web", b: "Tarayıcında, kurmadan.", s: "nowby.co'da radyolarda şu an ne çaldığını gör; dinlemek uygulamada." },
+    { c: "Windows", b: "Bilgisayarında, Store'dan.", s: "Microsoft Store'dan kurulan nowby." },
     { c: "Android", d: "Testte", b: "Telefonunda, Play'den.", s: "Google Play'de kapalı testte; yakında herkese." },
     { c: "CarPlay", b: "Arabada, gözün yolda.", s: "Şimdi çalanlar ve favorilerin araba ekranında; dokun, dinle." },
   ],
@@ -54,7 +54,7 @@ export const NOWBY_TR: NowbyMetin = {
   arabaMetin: "nowby. artık CarPlay'de. Araba ekranında iki sekme var: radyolarda şu an çalanlar ve favorilerin. Bir radyoya dokunursun, çalar; gerisi direksiyondaki tuşlarda. Yazı yok, kaydırma yok, göz yolda kalır.",
   arabaAlt1: "nowby. CarPlay'de: radyolarda şu an çalanlar",
   arabaAlt2: "nowby. CarPlay'de: favori radyolar ve çalan şarkılar",
-  arabaNot: "Apple incelemesinde; onaylanınca iPhone güncellemesiyle gelir.",
+  arabaNot: "",
   radyoEtiket: "Radyolar için",
   radyoBaslik: "Yalnız izin veren radyolar.",
   radyoMetin: "nowby. yayınları kaydetmez ve aktarmaz; dinleyiciyi radyonun kendi resmî yayınına götürür. Uygulamalarda yalnız yazılı izin veren radyolar yer alır; izin veren radyo aynı gün eklenir, istemeyen aynı gün çıkar.",
@@ -88,8 +88,8 @@ export const NOWBY_EN: NowbyMetin = {
   alt: "What is playing on the radio right now?",
   giris: "It shows what stations are playing this very minute and lets you listen with one tap. Charts built on real airplay counts, the world's radio, and a Frequency Fortune with lines from the books.",
   durum: "On the App Store: iPhone, iPad, Mac, Apple TV, Apple Watch, CarPlay",
-  yakinda: "Coming soon to Windows and Android",
-  dinle: "Listen on the web: nowby.co",
+  yakinda: "Windows on the Microsoft Store · Android coming soon",
+  dinle: "nowby.co: what's playing right now",
   indir: "Download on the App Store",
   cihazlarAlt: "nowby. on five devices: Apple TV, MacBook, iPad, iPhone and Apple Watch, each showing what a station is playing right now.",
   ekranEtiket: "On every screen",
@@ -100,8 +100,8 @@ export const NOWBY_EN: NowbyMetin = {
     { c: "Mac", b: "On your desk, in a side panel.", s: "A sidebar, song cards and a full-width player along the bottom." },
     { c: "Apple TV", b: "In the living room, huge.", s: "Song titles you can read from the couch." },
     { c: "Apple Watch", b: "On your wrist, one tap.", s: "A remote for the player on your phone; catch the song from there." },
-    { c: "Web", b: "In your browser, nothing to install.", s: "The same player on nowby.co; listen without downloading anything." },
-    { c: "Windows", d: "Coming soon", b: "On your PC, from the Store.", s: "nowby. installed from the Microsoft Store." },
+    { c: "Web", b: "In your browser, nothing to install.", s: "See what stations are playing right now on nowby.co; listening is in the app." },
+    { c: "Windows", b: "On your PC, from the Store.", s: "nowby. installed from the Microsoft Store." },
     { c: "Android", d: "In testing", b: "On your phone, from Play.", s: "In closed testing on Google Play; open to everyone soon." },
     { c: "CarPlay", b: "In the car, eyes on the road.", s: "What's playing now and your favorites on the car screen; tap and listen." },
   ],
@@ -110,7 +110,7 @@ export const NOWBY_EN: NowbyMetin = {
   arabaMetin: "nowby. is now on CarPlay. The car screen has two tabs: what stations are playing right now, and your favorites. Tap a station and it plays; the rest is on the steering-wheel buttons. No typing, no scrolling, eyes stay on the road.",
   arabaAlt1: "nowby. on CarPlay: what stations are playing now",
   arabaAlt2: "nowby. on CarPlay: favorite stations and their songs",
-  arabaNot: "In Apple review; it arrives with the iPhone update once approved.",
+  arabaNot: "",
   radyoEtiket: "For stations",
   radyoBaslik: "Only stations that said yes.",
   radyoMetin: "nowby. does not record or relay broadcasts; it sends listeners to the station's own official stream. Only stations that have given written permission appear in the apps; a station that says yes is added the same day, and one that would rather not be listed is removed the same day.",
@@ -225,7 +225,7 @@ export function NowbySayfa({ m }: { m: NowbyMetin }) {
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src="/nowby/carplay-favoriler.jpg" alt={m.arabaAlt2} width={1400} height={845} loading="lazy" style={{ width: "100%", height: "auto", borderRadius: "18px", display: "block" }} />
         </div>
-        <p style={{ ...mono, opacity: 0.6, marginTop: "1.2rem", textAlign: "center" }}>{m.arabaNot}</p>
+        {m.arabaNot && <p style={{ ...mono, opacity: 0.6, marginTop: "1.2rem", textAlign: "center" }}>{m.arabaNot}</p>}
       </section>
 
       {/* RADYOLAR İÇİN — 19 Kas 2026: uygulamalar yalnız yazılı izinli radyoları gösterir */}
