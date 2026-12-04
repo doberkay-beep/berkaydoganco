@@ -26,7 +26,7 @@ const COPY: Record<Lang, { etiket: string; satir1: string; satir2: string; geri:
 const LINKLER: { href: string; ad: Record<Lang, string> }[] = [
   { href: "/kitaplar", ad: { tr: "Kitaplar", en: "Books" } },
   { href: "/yazilar", ad: { tr: "Yazılar", en: "Writing" } },
-  { href: "/sozler", ad: { tr: "Sözler", en: "Lines" } },
+  { href: "/sozluk", ad: { tr: "Kavramlar Sözlüğü", en: "Lexicon" } },
   { href: "/mektup", ad: { tr: "Okur Mektupları", en: "Letters" } },
 ];
 

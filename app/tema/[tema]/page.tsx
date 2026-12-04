@@ -46,7 +46,7 @@ export default async function TemaPage({ params }: { params: Promise<{ tema: str
             "@type": "BreadcrumbList",
             itemListElement: [
               { "@type": "ListItem", position: 1, name: "Berkay Doğan", item: "https://www.berkaydogan.co/" },
-              { "@type": "ListItem", position: 2, name: "Sözler", item: "https://www.berkaydogan.co/sozler/" },
+              { "@type": "ListItem", position: 2, name: "Kavramlar Sözlüğü", item: "https://www.berkaydogan.co/sozluk/" },
               { "@type": "ListItem", position: 3, name: `${ad} sözleri`, item: `https://www.berkaydogan.co/tema/${tema}/` },
             ],
           }).replace(/</g, "\\u003c"),
@@ -54,7 +54,7 @@ export default async function TemaPage({ params }: { params: Promise<{ tema: str
       />
       <div className="eski-ust" style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "clamp(3rem, 8vh, 5rem)", flexWrap: "wrap", gap: "1rem" }}>
         <Link href="/" style={{ fontFamily: "var(--font-grotesk)", fontWeight: 700, letterSpacing: "0.02em", color: "var(--ink)" }}>Berkay Doğan</Link>
-        <Link href="/sozler" style={{ ...mono, fontSize: "0.72rem", letterSpacing: "0.14em", color: "var(--muted)", borderBottom: "1px solid var(--accent)", paddingBottom: "2px" }}>Tüm sözler</Link>
+        <Link href="/sozluk" style={{ ...mono, fontSize: "0.72rem", letterSpacing: "0.14em", color: "var(--muted)", borderBottom: "1px solid var(--accent)", paddingBottom: "2px" }}>Kavramlar Sözlüğü</Link>
       </div>
 
       <span style={{ display: "inline-flex", alignItems: "center", gap: "0.6rem", ...mono, letterSpacing: "0.26em", color: "var(--ink)" }}>

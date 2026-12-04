@@ -89,11 +89,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.5,
     },
     {
-      url: `${SITE}/sozler/`,
-      changeFrequency: "weekly" as const,
-      priority: 0.8,
-    },
-    {
       url: `${SITE}/takvim/`,
       changeFrequency: "daily" as const,
       priority: 0.7,

@@ -85,7 +85,7 @@ export default async function SozPage({ params }: { params: Promise<{ slug: stri
     "@type": "BreadcrumbList",
     itemListElement: [
       { "@type": "ListItem", position: 1, name: "Berkay Doğan", item: `${SITE}/` },
-      { "@type": "ListItem", position: 2, name: "Sözler", item: `${SITE}/sozler/` },
+      { "@type": "ListItem", position: 2, name: "Kavramlar Sözlüğü", item: `${SITE}/sozluk/` },
       { "@type": "ListItem", position: 3, name: sozAnahtar(soz.s, 60), item: sayfaUrl },
     ],
   };
@@ -99,7 +99,7 @@ export default async function SozPage({ params }: { params: Promise<{ slug: stri
 
       <div className="eski-ust" style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: "1rem" }}>
         <Link href="/" style={{ fontFamily: "var(--font-grotesk)", fontWeight: 700, letterSpacing: "0.02em", color: "var(--ink)" }}>Berkay Doğan</Link>
-        <Link href="/sozler" style={{ ...mono, fontSize: "0.72rem", letterSpacing: "0.14em", color: "var(--muted)", borderBottom: "1px solid var(--accent)", paddingBottom: "2px" }}>Tüm sözler</Link>
+        <Link href="/sozluk" style={{ ...mono, fontSize: "0.72rem", letterSpacing: "0.14em", color: "var(--muted)", borderBottom: "1px solid var(--accent)", paddingBottom: "2px" }}>Kavramlar Sözlüğü</Link>
       </div>
 
       <article style={{ flex: 1, display: "flex", flexDirection: "column", justifyContent: "center", padding: "3rem 0" }}>
@@ -157,7 +157,7 @@ export default async function SozPage({ params }: { params: Promise<{ slug: stri
                 Tüm {TEMA_ADI[tema]} sözleri
               </Link>
             ))}
-            <Link href="/sozler" style={{ ...mono, fontSize: "0.6rem", color: "var(--muted)" }}>Berkay Doğan sözleri</Link>
+            <Link href="/sozluk" style={{ ...mono, fontSize: "0.6rem", color: "var(--muted)" }}>Kavramlar Sözlüğü</Link>
           </p>
         </section>
       )}
