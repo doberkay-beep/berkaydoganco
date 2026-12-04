@@ -6,6 +6,7 @@ import { useEffect, useRef, useState } from "react";
 import { Muhur } from "./Muhur";
 import { menuGruplari, digerDil } from "@/lib/menu";
 import { TemaDugmesi } from "./TemaDugmesi";
+import { geceMi, temaUygula } from "@/lib/tema";
 
 /* Sitenin tek menüsü. Önce okura en çok gereken beş bağlantı, sonra okuma arşivi, sonra diğer çalışmalar.
    Gizlilik ve koşullar burada değil; ilgili uygulama sayfalarının altında duruyor.
@@ -65,6 +66,11 @@ const GIZLI = ["/embed", "/git", "/writtenby/masa"];
 export function SiteMenu() {
   const yol = usePathname() ?? "/";
   const [acik, setAcik] = useState(false);
+  // İstemci geçişlerinde <html lang> da sayfayla birlikte değişsin (ilk yüklemeyi layout'taki betik yapar).
+  useEffect(() => {
+    document.documentElement.lang = yol.startsWith("/en/") || yol === "/en" ? "en" : "tr";
+    temaUygula(yol);
+  }, [yol]);
   if (GIZLI.some((g) => yol.startsWith(g))) return null;
   const lang = yol.startsWith("/en") ? "en" : "tr";
   const tr = lang === "tr";
@@ -81,7 +87,7 @@ export function SiteMenu() {
             {tr ? <><b>Türkçe</b><a href={digerDil(yol)} lang="en" hrefLang="en">English</a></>
                 : <><a href={digerDil(yol)} lang="tr" hrefLang="tr">Türkçe</a><b>English</b></>}
           </span>
-          <TemaDugmesi lang={lang} className="tema-dugme gz-tema" />
+          {!geceMi(yol) && <TemaDugmesi lang={lang} className="tema-dugme gz-tema" />}
           <button className="gz-menu-ac" onClick={() => setAcik(true)} aria-expanded={acik} aria-haspopup="dialog">{tr ? "Menü" : "Menu"}</button>
         </div>
       </header>

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { DurusmaVideo } from "./DurusmaVideo";
+import { MagazaRozetleri, type Magaza } from "./MagazaRozetleri";
 
 /* by. — Berkay Doğan'ın uygulama atölyesi. hereby., nowby. ve writtenby. bu atölyenin işleri.
    İşaret: New York Bold "by" (maske görseli) + mordan (hereby) turuncuya (nowby) akan nokta.
@@ -40,8 +41,17 @@ type Is = {
   durum?: { c: string; d: string; href?: string }[];
 };
 type Soru = { b: string; s: string; h: string; n: string };
+/* Yön B vitrini (4 Ara 2026): dört uygulama aynı boyda kareler. Cümleler uygulama sayfalarının onaylı metinlerinden. */
+type VitrinKare = {
+  id: string; ad: string; soru: string; cumle: string; href: string;
+  gorsel: string; gorselAlt: string; tur: "telefon" | "kare";
+  platform: string;
+  rozetler?: { magaza: Magaza; href: string }[];
+  icinde?: string;
+};
 export type AtolyeMetin = {
   dil: "tr" | "en";
+  vitrin: VitrinKare[]; birlikte: string;
   alt: string; giris: string;
   byEtiket: string; by: [string, string, string]; islerEtiket: string; isler: Is[];
   soruEtiket: string; soruBaslik: string; sorular: Soru[];
@@ -140,6 +150,46 @@ function Linkler({ i }: { i: Is }) {
   );
 }
 
+const KIZIL = "#E5382C";
+const GECE = "#0E0D0C";
+const KAGIT = "#F2EEE6";
+const bodoni: React.CSSProperties = { fontFamily: "'Bodoni 72', 'Bodoni Moda', Didot, 'Libre Caslon Display', 'Times New Roman', serif", fontWeight: 400, lineHeight: 1 };
+
+/** Dev "by." ve nabız gibi atan tek kızıl nokta. */
+function DevBy() {
+  return (
+    <h1 aria-label="by." style={{ ...bodoni, fontSize: "clamp(7rem, 30vw, 17rem)", letterSpacing: "-0.03em", margin: 0, color: KAGIT }}>
+      by<span className="bv-nokta" aria-hidden />
+    </h1>
+  );
+}
+
+function Vitrin({ m }: { m: AtolyeMetin }) {
+  return (
+    <div className="bv-izgara">
+      {m.vitrin.map((k) => (
+        <article key={k.id} className="bv-kare" id={`kare-${k.id}`}>
+          <a href={k.href} className="bv-ust" aria-label={k.ad + "."}>
+            <span className="bv-soru">{k.soru}</span>
+            <span style={{ ...bodoni, fontSize: "clamp(2.6rem, 5.2vw, 3.6rem)", color: KAGIT }}>{k.ad}<span style={{ color: KIZIL }}>.</span></span>
+            <span className="bv-cumle">{k.cumle}</span>
+          </a>
+          <a href={k.href} className={`bv-sahne ${k.tur === "kare" ? "bv-foto" : "bv-telefon"}`} tabIndex={-1} aria-hidden>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={k.gorsel} alt="" loading="lazy" decoding="async" />
+          </a>
+          <div className="bv-alt">
+            <span className="bv-platform">{k.platform}</span>
+            {k.rozetler
+              ? <MagazaRozetleri dil={m.dil} ortala={false} boy={40} rozetler={k.rozetler} />
+              : <a href={k.href} className="bv-icinde">{k.icinde}</a>}
+          </div>
+        </article>
+      ))}
+    </div>
+  );
+}
+
 export function AtolyeSayfa({ m }: { m: AtolyeMetin }) {
   return (
     <main lang={m.dil}>
@@ -182,20 +232,60 @@ export function AtolyeSayfa({ m }: { m: AtolyeMetin }) {
         @media (prefers-reduced-motion: reduce){.by-telefon video{display:none}}
       `}</style>
 
-      {/* AÇILIŞ: işaret + üç iş */}
-      <section style={{ ...bolum, paddingTop: "max(84px, 9vh)", textAlign: "center" }}>
-        <Isaret boy="clamp(5.5rem, 20vw, 10rem)" />
-        <p style={{ ...mono, opacity: 0.6, marginTop: "1.4rem" }}>{m.alt}</p>
-        <p style={{ ...serif, fontSize: "clamp(1.3rem, 3vw, 1.9rem)", maxWidth: "660px", margin: "1.6rem auto 0", lineHeight: 1.45 }}>{m.giris}</p>
-        <nav className="by-isler" aria-label={m.islerEtiket}>
-          {m.isler.map((i) => (
-            <a key={i.id} href={`#${i.id}`} style={{ color: i.renk }}>
-              <span style={{ ...mono, fontSize: "0.66rem", opacity: 0.85 }}>{i.soru}</span>
-              <span style={{ ...appYazi, fontSize: "1.25rem", color: "var(--ink, inherit)" }}>{i.ad}<span style={{ color: i.renk }}>.</span></span>
-            </a>
-          ))}
-        </nav>
-      </section>
+      <style>{`
+        .by-gece{background:${GECE};color:${KAGIT};margin-top:calc(-1 * var(--gz-bas-yuk, 0px))}
+        .bv-nokta{display:inline-block;width:.115em;height:.115em;border-radius:50%;background:${KIZIL};margin-left:.03em;vertical-align:baseline;position:relative;box-shadow:0 0 0 0 ${KIZIL}88;animation:bv-nabiz 2.4s ease-out infinite}
+        @keyframes bv-nabiz{0%{box-shadow:0 0 0 0 rgba(229,56,44,.55)}70%{box-shadow:0 0 0 .1em rgba(229,56,44,0)}100%{box-shadow:0 0 0 0 rgba(229,56,44,0)}}
+        @media (prefers-reduced-motion: reduce){.bv-nokta{animation:none}}
+        .bv-alt-baslik{font-family:var(--font-etiket, system-ui);font-size:.78rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:rgba(242,238,230,.62);margin-top:clamp(1.6rem,4.5vw,3.4rem)}
+        .bv-izgara{display:grid;gap:clamp(.9rem,2vw,1.4rem);grid-template-columns:minmax(0,1fr);margin-top:clamp(2.5rem,7vh,4.5rem);text-align:left}
+        @media (min-width:820px){.bv-izgara{grid-template-columns:repeat(2,minmax(0,1fr))}}
+        .bv-kare{display:flex;flex-direction:column;background:#161514;border:1px solid rgba(242,238,230,.09);border-radius:22px;overflow:hidden}
+        .bv-kare a{text-decoration:none!important;color:inherit;border:0!important}
+        .bv-ust{display:flex;flex-direction:column;gap:.55rem;padding:clamp(1.4rem,3vw,2rem) clamp(1.4rem,3vw,2rem) 0}
+        .bv-soru{font-family:var(--font-etiket, system-ui);font-size:.72rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:${KIZIL}}
+        .bv-cumle{font-family:var(--font-etiket, system-ui);font-size:1rem;line-height:1.55;color:rgba(242,238,230,.78);max-width:34em}
+        .bv-sahne{display:block;position:relative;height:clamp(220px,26vw,300px);margin-top:1.4rem;overflow:hidden}
+        .bv-telefon{display:flex;justify-content:center;background:radial-gradient(80% 90% at 50% 100%,rgba(229,56,44,.10),transparent 70%)}
+        .bv-telefon img{width:min(52%,210px);height:auto;align-self:flex-start;margin-top:.4rem;border:7px solid #050505;border-bottom:0;border-radius:34px 34px 0 0;box-shadow:0 0 0 1px rgba(242,238,230,.10),0 30px 60px rgba(0,0,0,.5);transition:transform .5s ease}
+        .bv-kare:hover .bv-telefon img{transform:translateY(-10px)}
+        .bv-kare img{display:block}
+        .bv-foto img{width:100%;height:100%;object-fit:cover;transition:transform .8s ease}
+        .bv-kare:hover .bv-foto img{transform:scale(1.03)}
+        .bv-alt{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.9rem 1.2rem;padding:1.1rem clamp(1.4rem,3vw,2rem) 1.4rem;border-top:1px solid rgba(242,238,230,.08)}
+        .bv-platform{font-family:var(--font-etiket, system-ui);font-size:.74rem;letter-spacing:.06em;color:rgba(242,238,230,.6)}
+        .bv-icinde{font-family:var(--font-etiket, system-ui);font-size:.78rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:${KAGIT}!important;padding:.65rem 1rem;border:1px solid rgba(242,238,230,.25)!important;border-radius:10px}
+        .bv-sorular{display:grid;grid-template-columns:minmax(0,1fr);gap:0;border-top:1px solid rgba(242,238,230,.12);border-bottom:1px solid rgba(242,238,230,.12);margin-top:1.6rem;text-align:left}
+        @media (min-width:820px){.bv-sorular{grid-template-columns:repeat(4,minmax(0,1fr))}.bv-sorular>li+li{border-left:1px solid rgba(242,238,230,.12)}}
+        .bv-sorular>li{padding:1.4rem 1.2rem}
+        @media (max-width:819px){.bv-sorular>li+li{border-top:1px solid rgba(242,238,230,.12)}}
+        .bv-birlikte{font-family:var(--font-etiket, system-ui);font-size:.8rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:${KAGIT}!important;text-decoration:none!important;border-bottom:1px solid ${KIZIL}!important;padding-bottom:.25rem}
+      `}</style>
+
+      <div className="by-gece">
+        {/* AÇILIŞ (Yön B): dev by., nabız noktası, dört uygulama */}
+        <section style={{ ...bolum, paddingTop: "max(96px, 11vh)", textAlign: "center" }}>
+          <DevBy />
+          <p className="bv-alt-baslik">{m.alt}</p>
+          <p style={{ fontFamily: "var(--font-etiket, system-ui)", fontSize: "clamp(1.05rem, 2.2vw, 1.3rem)", maxWidth: "620px", margin: "1.4rem auto 0", lineHeight: 1.55, color: "rgba(242,238,230,.82)" }}>{m.giris}</p>
+          <Vitrin m={m} />
+
+          {/* Dört soru: yatay şerit */}
+          <div style={{ marginTop: "clamp(3.5rem, 9vh, 5.5rem)", textAlign: "left" }}>
+            <p className="bv-soru">{m.soruEtiket}</p>
+            <p style={{ ...bodoni, fontSize: "clamp(1.6rem, 3.6vw, 2.4rem)", lineHeight: 1.2, marginTop: ".8rem", maxWidth: "780px" }}>{m.soruBaslik}</p>
+            <ol className="bv-sorular" style={{ listStyle: "none", padding: 0 }}>
+              {m.sorular.map((q, n) => (
+                <li key={q.b}>
+                  <span style={{ ...bodoni, fontSize: "2.4rem", color: KIZIL }}>{n + 1}</span>
+                  <p style={{ ...bodoni, fontSize: "1.45rem", lineHeight: 1.2, marginTop: ".5rem" }}>{q.b}</p>
+                  <p style={{ fontFamily: "var(--font-etiket, system-ui)", fontSize: ".92rem", lineHeight: 1.5, marginTop: ".45rem", color: "rgba(242,238,230,.66)" }}>{q.s}</p>
+                </li>
+              ))}
+            </ol>
+          </div>
+          <p style={{ marginTop: "2.4rem" }}><Link href={m.studioHref} className="bv-birlikte">{m.birlikte}</Link></p>
+        </section>
 
       {/* BY NE DEMEK */}
       <section style={{ ...bolum, maxWidth: "860px" }}>
@@ -254,37 +344,13 @@ export function AtolyeSayfa({ m }: { m: AtolyeMetin }) {
 
       <div className="by-ayrac" />
 
-      {/* DÖRT SORU */}
-      <section style={bolum}>
-        <p style={{ ...mono, opacity: 0.6 }}>{m.soruEtiket}</p>
-        <h2 style={{ ...serif, fontSize: "clamp(1.7rem, 4.4vw, 2.8rem)", lineHeight: 1.2, marginTop: "0.8rem", maxWidth: "760px", fontWeight: 400 }}>
-          {m.soruBaslik}
-        </h2>
-        <div style={{ display: "grid", gap: "1rem", marginTop: "2rem" }}>
-          {m.sorular.map((q, n) => (
-            <div key={q.b} style={{ ...kart, padding: "clamp(1.2rem, 3vw, 1.8rem)" }}>
-              <div className="by-soru">
-                <span style={{ ...appYazi, fontSize: "clamp(3rem, 7vw, 4.2rem)", background: GECIS, WebkitBackgroundClip: "text", backgroundClip: "text", color: "transparent", lineHeight: 0.9 }}>{n + 1}</span>
-                <div>
-                  <p style={{ ...serif, fontSize: "clamp(1.4rem, 3vw, 1.9rem)", lineHeight: 1.2 }}>{q.b}</p>
-                  <p style={{ marginTop: "0.5rem", opacity: 0.65, lineHeight: 1.5 }}>{q.s}</p>
-                </div>
-                <div style={{ display: "grid", gap: "0.6rem", alignContent: "center" }}>
-                  <p style={{ fontSize: "0.95rem", lineHeight: 1.45 }}><span style={{ ...appYazi, color: MOR, marginRight: "0.4rem" }}>hereby.</span>{q.h}</p>
-                  <p style={{ fontSize: "0.95rem", lineHeight: 1.45 }}><span style={{ ...appYazi, color: TURUNCU, marginRight: "0.4rem" }}>nowby.</span>{q.n}</p>
-                </div>
-              </div>
-            </div>
-          ))}
-        </div>
-      </section>
-
       <section style={{ ...bolum, textAlign: "center", paddingBottom: "clamp(4rem, 12vh, 7rem)" }}>
         <Isaret boy="3.2rem" />
         <p style={{ ...serif, fontSize: "clamp(1.3rem, 3vw, 1.8rem)", fontStyle: "italic", marginTop: "1.4rem" }}>{m.kapanis}</p>
         <p style={{ ...mono, opacity: 0.6, marginTop: "1rem" }}>{m.ilkeler}</p>
         <p style={{ marginTop: "1.6rem" }}><Link href={m.studioHref} style={{ ...mono, color: MOR, textDecoration: "none" }}>{m.studio}</Link></p>
       </section>
+      </div>
     </main>
   );
 }
