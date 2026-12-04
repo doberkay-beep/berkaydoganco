@@ -25,6 +25,8 @@ export const DESTEK_EMAIL = "hello@berkaydogan.co";
 // App Store sayfaları (Apple kimlikleri App Store Connect'ten, 27 Eki 2026).
 export const HEREBY_APP_STORE = "https://apps.apple.com/app/id6825787016";
 // nowby. App Store'da (iPhone, iPad, Apple TV) — 3 Kas 2026.
+// hereby. Google Play'de herkese açık — 4 Ara 2026.
+export const HEREBY_PLAY = "https://play.google.com/store/apps/details?id=co.berkaydogan.hereby";
 export const NOWBY_APP_STORE = "https://apps.apple.com/app/id6825787056";
 export const NOWBY_MS_STORE = "https://apps.microsoft.com/detail/9PFGNB14G620";
 export const GOODREADS_URL = "https://www.goodreads.com/book/show/252900764-m-rekkep-ve-k-z";

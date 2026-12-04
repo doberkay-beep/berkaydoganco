@@ -56,13 +56,13 @@ export function HerebyAppSchema() {
         url: `${SITE}/hereby`,
         description: "Aklından geçen satırı geçtiğin yere bırak; yalnızca oraya gelen okuyabilir. Beğeni yok, takipçi yok.",
         applicationCategory: "LifestyleApplication",
-        operatingSystem: "iOS 26 ve üzeri",
+        operatingSystem: "iOS 26 ve üzeri, Android",
         offers: { "@type": "Offer", price: "0", priceCurrency: "TRY" },
         author: { "@id": PERSON_ID },
         creator: { "@id": PERSON_ID },
         datePublished: "2026-10-28",
         inLanguage: ["tr", "en"],
-        sameAs: ["https://apps.apple.com/tr/app/hereby/id6825787016", "https://www.wikidata.org/wiki/Q142153975"],
+        sameAs: ["https://apps.apple.com/tr/app/hereby/id6825787016", "https://play.google.com/store/apps/details?id=co.berkaydogan.hereby", "https://www.wikidata.org/wiki/Q142153975"],
         subjectOf: basinYazilari((b) => b.tur === "haber"),
       }}
     />

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { HEREBY_APP_STORE } from "@/lib/site";
+import { HEREBY_APP_STORE, HEREBY_PLAY } from "@/lib/site";
 import HerebyHarita from "@/components/HerebyHarita";
 
 /* HEREBY — uygulamanın tanıtım sayfası (TR / EN).
@@ -16,7 +16,7 @@ const WEBRAZZI = "https://webrazzi.com/2026/11/12/konuma-bagli-dijital-izler-bir
 
 type Metin = {
   ust: string; baslik: [string, string, string]; alt: string; imza: string;
-  beta: string; betaKonu: string; yakinda: string; basin: string;
+  beta: string; play: string; betaKonu: string; yakinda: string; basin: string;
   manifestoEtiket: string; manifesto: string[];
   adimEtiket: string; adimlar: { b: string; m: string; g: string; alt: string }[];
   ozellikEtiket: string; ozellikBaslik: string; ozellikler: { s: string; b: string; m: string }[];
@@ -31,8 +31,8 @@ export const HEREBY_TR: Metin = {
   ust: "Berkay Doğan'ın bir projesi",
   baslik: ["Düşünceni", "bir yere", "bırak."],
   alt: "Aklından geçen satırı geçtiğin yere bırak. Onu yalnızca oraya gelen biri okuyabilir. Beğeni yok, takipçi yok; sadece yerler ve cümleler.",
-  imza: "iPhone · Apple Watch · App Store'da",
-  beta: "App Store'dan indir", betaKonu: "Hereby beta", yakinda: "Ücretsiz · Reklamsız · Üyelik yok", basin: "Webrazzi'de yer aldı",
+  imza: "iPhone · Apple Watch · Android",
+  beta: "App Store'dan indir", play: "Google Play'den indir", betaKonu: "Hereby beta", yakinda: "Ücretsiz · Reklamsız · Üyelik yok", basin: "Webrazzi'de yer aldı",
   manifestoEtiket: "Manifesto",
   manifesto: ["İnsanlar düşünmeyi unuttu.", "Bazen düşünürken içinden geçirirsin ve o düşünceni ancak o yere yeniden gittiğinde hatırlarsın.", "Değerli olanı hatırlamak önemlidir.", "Hereby bir ayna olsun."],
   adimEtiket: "Nasıl çalışır",
@@ -80,8 +80,8 @@ export const HEREBY_EN: Metin = {
   ust: "A project by Berkay Doğan",
   baslik: ["Leave", "a thought", "in a place."],
   alt: "Leave the line on your mind in the place you pass. Only someone who comes there can read it. No likes, no followers; just places and sentences.",
-  imza: "iPhone · Apple Watch · On the App Store",
-  beta: "Download on the App Store", betaKonu: "Hereby beta", yakinda: "Free · No ads · No sign-up", basin: "Featured on Webrazzi",
+  imza: "iPhone · Apple Watch · Android",
+  beta: "Download on the App Store", play: "Get it on Google Play", betaKonu: "Hereby beta", yakinda: "Free · No ads · No sign-up", basin: "Featured on Webrazzi",
   manifestoEtiket: "Manifesto",
   manifesto: ["People have forgotten how to think.", "Sometimes a thought passes through you, and you only remember it when you return to that place.", "Remembering what is precious matters.", "Let Hereby be a mirror."],
   adimEtiket: "How it works",
@@ -171,8 +171,9 @@ export function HerebyTanitim({ m }: { m: Metin }) {
         <p style={{ fontSize: "clamp(1.05rem, 2.2vw, 1.3rem)", lineHeight: 1.65, color: "var(--muted)", maxWidth: "40rem", margin: "0 auto 2.4rem", position: "relative" }}>{m.alt}</p>
         <div style={{ display: "flex", gap: "1rem", justifyContent: "center", flexWrap: "wrap", position: "relative" }}>
           <a href={betaHref} className="hb-dugme" style={{ background: CIVIT, color: "#fff", boxShadow: `0 12px 34px ${CIVIT}55` }}>{m.beta}</a>
-          <span className="hb-dugme" style={{ border: "1px solid var(--line)", color: "var(--muted)" }}>{m.imza}</span>
+          <a href={HEREBY_PLAY} className="hb-dugme" style={{ border: `1px solid ${CIVIT}`, color: "var(--ink)" }}>{m.play}</a>
         </div>
+        <div style={{ ...mono, color: "var(--muted)", marginTop: "1.2rem", fontSize: "0.72rem", position: "relative" }}>{m.imza}</div>
         <p style={{ ...mono, color: "var(--muted)", marginTop: "1.4rem", fontSize: "0.66rem", position: "relative" }}>{m.yakinda}</p>
         {/* Basın: 12 Kas 2026 Webrazzi girişim incelemesi (lib/basinda.ts ile aynı bağlantı) */}
         <p style={{ marginTop: "1.1rem", fontSize: "0.92rem", position: "relative" }}>
@@ -276,7 +277,10 @@ export function HerebyTanitim({ m }: { m: Metin }) {
         <p style={{ ...serif, fontSize: "clamp(2.2rem, 6vw, 3.8rem)", margin: "0 0 1.8rem", lineHeight: 1.05 }}>
           hereby<span style={{ color: CIVIT }}>.</span>
         </p>
-        <a href={betaHref} className="hb-dugme" style={{ background: CIVIT, color: "#fff", boxShadow: `0 12px 34px ${CIVIT}55` }}>{m.beta}</a>
+        <div style={{ display: "flex", gap: "1rem", justifyContent: "center", flexWrap: "wrap" }}>
+          <a href={betaHref} className="hb-dugme" style={{ background: CIVIT, color: "#fff", boxShadow: `0 12px 34px ${CIVIT}55` }}>{m.beta}</a>
+          <a href={HEREBY_PLAY} className="hb-dugme" style={{ border: `1px solid ${CIVIT}`, color: "var(--ink)" }}>{m.play}</a>
+        </div>
         <nav style={{ display: "flex", gap: "1.4rem", justifyContent: "center", flexWrap: "wrap", marginTop: "2.6rem", ...mono, color: "var(--muted)" }}>
           <Link href={m.kosulHref}>{m.kosullar}</Link>
           <Link href={m.gizlilikHref}>{m.gizlilik}</Link>
