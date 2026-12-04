@@ -8,9 +8,9 @@ import { MuzeGece } from "@/components/MuzeGece";
    Sözler sayfada yazmaz: yalnız oraya gidene açılır. Koordinatlar canlı izlerle aynı. */
 
 const KIZIL = "#E5382C";
-const KAGIT = "#F2ECE4";
-const MUREKKEP = "#16141A";
-const GECE = "#0a0a0a";
+const KAGIT = "#EAF2F9";
+const MUREKKEP = "#0B1A2E";
+const GECE = "#0B1A2E";
 
 const serif: React.CSSProperties = { fontFamily: "ui-serif, 'New York', var(--font-serif, Georgia), Georgia, serif" };
 const etiket: React.CSSProperties = { fontFamily: "var(--font-grotesk), system-ui, sans-serif", fontSize: "0.7rem", fontWeight: 700, letterSpacing: "0.16em", textTransform: "uppercase" };
@@ -248,9 +248,9 @@ export function AcikHavaMuzesi({ dil }: { dil: Dil }) {
 
       <section style={{ maxWidth: 760, margin: "0 auto", padding: `3rem ${kenar} 0` }}>
         <p style={{ ...etiket, color: KIZIL, marginBottom: "1rem" }}>{m.ilkeBaslik}</p>
-        <div style={{ borderRadius: 22, overflow: "hidden", border: "1px solid rgba(242,236,228,.1)" }}>
+        <div style={{ borderRadius: 22, overflow: "hidden", border: "1px solid rgba(234,242,249,.1)" }}>
           {ILKELER[dil].map((y, i) => (
-            <div key={y.b} style={{ padding: "1.1rem 1.3rem", borderTop: i ? "1px solid rgba(242,236,228,.08)" : "none", display: "grid", gridTemplateColumns: "2rem minmax(0,1fr)", gap: "0.2rem 0.8rem" }}>
+            <div key={y.b} style={{ padding: "1.1rem 1.3rem", borderTop: i ? "1px solid rgba(234,242,249,.08)" : "none", display: "grid", gridTemplateColumns: "2rem minmax(0,1fr)", gap: "0.2rem 0.8rem" }}>
               <span style={{ gridRow: "span 2", color: KIZIL, fontWeight: 700, fontSize: "1.1rem" }}>{i + 1}</span>
               <span style={{ fontWeight: 600 }}>{y.b}</span>
               <span style={{ opacity: 0.7, fontSize: "0.95rem", lineHeight: 1.5 }}>{y.a}</span>
@@ -264,8 +264,8 @@ export function AcikHavaMuzesi({ dil }: { dil: Dil }) {
         <p style={govde}>{m.kurum}</p>
         <p style={{ marginTop: "1.6rem", display: "flex", gap: "0.8rem", flexWrap: "wrap" }}>
           <a href="https://apps.apple.com/app/id6825787016" target="_blank" rel="noopener noreferrer" style={{ display: "inline-block", padding: "0.85rem 1.5rem", borderRadius: 999, background: KAGIT, color: MUREKKEP, fontWeight: 700, textDecoration: "none" }}>{m.magaza}</a>
-          <a href="mailto:hello@berkaydogan.co" style={{ display: "inline-block", padding: "0.85rem 1.5rem", borderRadius: 999, border: "1px solid rgba(242,236,228,.3)", color: KAGIT, fontWeight: 600, textDecoration: "none" }}>hello@berkaydogan.co</a>
-          <Link href={dil === "en" ? "/en/hereby" : "/hereby"} style={{ display: "inline-block", padding: "0.85rem 1.5rem", borderRadius: 999, border: "1px solid rgba(242,236,228,.3)", color: KAGIT, fontWeight: 600, textDecoration: "none" }}>{m.nedir}</Link>
+          <a href="mailto:hello@berkaydogan.co" style={{ display: "inline-block", padding: "0.85rem 1.5rem", borderRadius: 999, border: "1px solid rgba(234,242,249,.3)", color: KAGIT, fontWeight: 600, textDecoration: "none" }}>hello@berkaydogan.co</a>
+          <Link href={dil === "en" ? "/en/hereby" : "/hereby"} style={{ display: "inline-block", padding: "0.85rem 1.5rem", borderRadius: 999, border: "1px solid rgba(234,242,249,.3)", color: KAGIT, fontWeight: 600, textDecoration: "none" }}>{m.nedir}</Link>
         </p>
       </section>
 

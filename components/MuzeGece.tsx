@@ -24,7 +24,7 @@ const DIZELER: Dize[] = [
 ];
 
 const KIZIL = "#E5382C";
-const KAGIT = "#F2ECE4";
+const KAGIT = "#EAF2F9";
 
 type Dil = "tr" | "en";
 
@@ -112,7 +112,7 @@ export function MuzeGece({ dil }: { dil: Dil }) {
   if (durum?.sabah) {
     const d = DIZELER[3];
     return (
-      <section aria-label={m.sabahUst} style={{ background: KAGIT, color: "#111", borderBottom: "1px solid rgba(0,0,0,.08)" }}>
+      <section aria-label={m.sabahUst} style={{ background: KAGIT, color: "#0B1F3A", borderBottom: "1px solid rgba(11,31,58,.12)" }}>
         <div style={{ maxWidth: 760, margin: "0 auto", padding: "max(72px, 7vh) max(16px, env(safe-area-inset-left, 0px)) 2.2rem" }}>
           <p style={{ fontFamily: "var(--font-grotesk), system-ui, sans-serif", fontSize: "0.7rem", fontWeight: 700, letterSpacing: "0.16em", textTransform: "uppercase", color: KIZIL }}>{m.sabahUst}</p>
           <blockquote lang="tr" style={{ fontFamily: "ui-serif, 'New York', var(--font-serif, Georgia), Georgia, serif", fontSize: "clamp(1.6rem, 4.6vw, 2.4rem)", lineHeight: 1.25, margin: "0.9rem 0 0.6rem" }}>{d.s}</blockquote>
@@ -140,7 +140,7 @@ export function MuzeGece({ dil }: { dil: Dil }) {
         position: "relative",
         overflow: "hidden",
         minHeight: "min(92vh, 760px)",
-        background: "radial-gradient(ellipse at 50% 120%, #1a2347 0%, #0d1330 38%, #070912 78%, #0a0a0a 100%)",
+        background: "radial-gradient(ellipse at 50% 120%, #1C4E80 0%, #12243D 38%, #0B1A2E 78%, #0B1A2E 100%)",
         color: KAGIT,
         display: "flex",
         alignItems: "flex-end",
@@ -170,7 +170,7 @@ export function MuzeGece({ dil }: { dil: Dil }) {
           />
         ))}
         <svg viewBox="0 0 100 100" preserveAspectRatio="none" style={{ position: "absolute", inset: 0, width: "100%", height: "100%" }}>
-          <path d="M6 86 Q50 -38 94 86" fill="none" stroke="rgba(242,236,228,.12)" strokeWidth="0.25" strokeDasharray="0.8 1.2" vectorEffect="non-scaling-stroke" />
+          <path d="M6 86 Q50 -38 94 86" fill="none" stroke="rgba(234,242,249,.12)" strokeWidth="0.25" strokeDasharray="0.8 1.2" vectorEffect="non-scaling-stroke" />
         </svg>
         <span
           style={{
@@ -183,7 +183,7 @@ export function MuzeGece({ dil }: { dil: Dil }) {
             marginTop: -11,
             borderRadius: "50%",
             background: KAGIT,
-            boxShadow: "0 0 28px 6px rgba(242,236,228,.25)",
+            boxShadow: "0 0 28px 6px rgba(234,242,249,.25)",
           }}
         />
       </div>
@@ -195,7 +195,7 @@ export function MuzeGece({ dil }: { dil: Dil }) {
         </h2>
         <p style={{ fontFamily: "ui-serif, 'New York', Georgia, serif", fontStyle: "italic", fontSize: "clamp(1.08rem, 2.4vw, 1.3rem)", lineHeight: 1.55, opacity: 0.85, maxWidth: 600 }}>{m.alt}</p>
 
-        <div style={{ marginTop: "1.8rem", position: "relative", height: 2, background: "rgba(242,236,228,.15)", borderRadius: 2 }}>
+        <div style={{ marginTop: "1.8rem", position: "relative", height: 2, background: "rgba(234,242,249,.15)", borderRadius: 2 }}>
           <span style={{ position: "absolute", left: 0, top: 0, bottom: 0, width: `${ilerleme * 100}%`, background: KAGIT, borderRadius: 2 }} />
           <span title={m.donum} style={{ position: "absolute", left: `${donumIlerleme * 100}%`, top: -4, width: 2, height: 10, background: KIZIL }} />
         </div>
@@ -211,7 +211,7 @@ export function MuzeGece({ dil }: { dil: Dil }) {
         </p>
         <p style={{ marginTop: "0.3rem", fontSize: "0.78rem", opacity: 0.5 }}>{m.sure} · {m.yer}</p>
 
-        <div style={{ marginTop: "2.2rem", borderTop: "1px solid rgba(242,236,228,.15)", paddingTop: "1.2rem" }}>
+        <div style={{ marginTop: "2.2rem", borderTop: "1px solid rgba(234,242,249,.15)", paddingTop: "1.2rem" }}>
           <p style={{ fontFamily: "var(--font-grotesk), system-ui, sans-serif", fontSize: "0.68rem", fontWeight: 700, letterSpacing: "0.14em", textTransform: "uppercase", opacity: 0.6 }}>{m.dizeBaslik}</p>
           <ol style={{ listStyle: "none", padding: 0, margin: "0.8rem 0 0", display: "grid", gap: "1rem" }}>
             {DIZELER.slice(0, 3).map((d) => {
