@@ -3,6 +3,7 @@ import Link from "next/link";
 import { NOTLAR } from "@/lib/notlar";
 import { BreadcrumbSchema } from "@/components/Schema";
 import { Reveal } from "@/components/Kabuk";
+import { VARSAYILAN_OG } from "@/lib/ogVarsayilan";
 
 export const metadata: Metadata = {
   title: { absolute: "Gece Vardiyası Notları — Berkay Doğan" },
@@ -13,6 +14,7 @@ export const metadata: Metadata = {
     description: "Gece vardiyasında, molada yazılmış kısa notlar.",
     url: "https://www.berkaydogan.co/notlar",
     type: "website",
+    images: [VARSAYILAN_OG]
   },
 };
 

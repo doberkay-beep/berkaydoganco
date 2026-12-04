@@ -4,6 +4,7 @@ import { KAVRAMLAR, kavramSlug } from "@/lib/sozluk";
 import { KITAP_ADI } from "@/lib/sozler";
 import { RastgeleKavram } from "@/components/RastgeleKavram";
 import { Reveal } from "@/components/Kabuk";
+import { VARSAYILAN_OG } from "@/lib/ogVarsayilan";
 
 export const metadata: Metadata = {
   title: { absolute: "Kavramlar Sözlüğü — Berkay Doğan" },
@@ -14,6 +15,7 @@ export const metadata: Metadata = {
     description: "Kitaplardaki anahtar kavramlar, yazarın kendi cümleleriyle.",
     url: "https://www.berkaydogan.co/sozluk",
     type: "website",
+    images: [VARSAYILAN_OG]
   },
 };
 

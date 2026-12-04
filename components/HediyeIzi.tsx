@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { HEREBY_APP_STORE } from "@/lib/site";
+import { HEREBY_APP_STORE, HEREBY_PLAY } from "@/lib/site";
+import { MagazaRozetleri } from "@/components/MagazaRozetleri";
 import { SUNUCU, ANAHTAR } from "@/components/WrittenbySanatci";
 
 /* HEDİYE İZİ — hereby 1.1 "Sana bir satır bıraktım" bağlantısının açıldığı sayfa.
@@ -107,8 +108,8 @@ export function HediyeIzi({ dil }: { dil: "tr" | "en" }) {
           </p>
         )}
 
-        <div style={{ display: "flex", gap: "1rem", justifyContent: "center", flexWrap: "wrap", position: "relative" }}>
-          <a href={HEREBY_APP_STORE} className="hz-dugme" style={{ background: CIVIT, color: "#fff", boxShadow: `0 12px 34px ${CIVIT}55` }}>{m.indir}</a>
+        <div style={{ display: "flex", gap: "1rem", justifyContent: "center", alignItems: "center", flexWrap: "wrap", position: "relative" }}>
+          <MagazaRozetleri dil={dil} rozetler={[{ magaza: "app-store", href: HEREBY_APP_STORE }, { magaza: "google-play", href: HEREBY_PLAY }]} />
           {durum.tur === "var" && (
             <a href={uygulamaHref} className="hz-dugme" style={{ border: "1px solid var(--line)", color: "var(--fg, inherit)" }}>{m.ac}</a>
           )}

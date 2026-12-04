@@ -1,4 +1,6 @@
 import Link from "next/link";
+import { MagazaRozetleri } from "@/components/MagazaRozetleri";
+import { HEREBY_APP_STORE as HB_AS, HEREBY_PLAY as HB_GP } from "@/lib/site";
 
 /* hereby. · Writers' traces — İngilizce örnek sayfa (20 Kasım 2026).
    Müzelere ve edebiyat kurumlarına giden mektuplar bu sayfayı gösterir: İstanbul'da canlı olan
@@ -133,11 +135,11 @@ export function WritersTracesEn() {
         <p style={govde}>
           We would like every city’s writers to wait in their own streets, and we would like to do it with the people who keep their memory. If you look after a writer’s house, an archive or a literary museum, write to us. You choose the words and the places; we do the rest, free of charge.
         </p>
-        <p style={{ marginTop: "1.6rem", display: "flex", gap: "0.8rem", flexWrap: "wrap" }}>
+        <div style={{ marginTop: "1.6rem", display: "flex", gap: "0.8rem", flexWrap: "wrap" }}>
           <a href="mailto:hello@berkaydogan.co?subject=Writers%E2%80%99%20traces" style={{ display: "inline-block", padding: "0.85rem 1.5rem", borderRadius: 999, background: KAGIT, color: MUREKKEP, fontWeight: 700, textDecoration: "none" }}>hello@berkaydogan.co</a>
-          <a href="https://apps.apple.com/app/id6825787016" target="_blank" rel="noopener noreferrer" style={{ display: "inline-block", padding: "0.85rem 1.5rem", borderRadius: 999, border: "1px solid rgba(242,236,228,.3)", color: KAGIT, fontWeight: 600, textDecoration: "none" }}>hereby. on the App Store</a>
+          <MagazaRozetleri dil="en" rozetler={[{ magaza: "app-store", href: HB_AS }, { magaza: "google-play", href: HB_GP }]} />
           <Link href="/en/hereby" style={{ display: "inline-block", padding: "0.85rem 1.5rem", borderRadius: 999, border: "1px solid rgba(242,236,228,.3)", color: KAGIT, fontWeight: 600, textDecoration: "none" }}>What is hereby?</Link>
-        </p>
+        </div>
       </section>
 
       <footer style={{ maxWidth: 760, margin: "0 auto", padding: `3.5rem ${kenar} 4rem`, textAlign: "center", opacity: 0.6, fontSize: "0.9rem", lineHeight: 1.6 }}>

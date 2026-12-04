@@ -1,4 +1,6 @@
 import Link from "next/link";
+import { MagazaRozetleri } from "@/components/MagazaRozetleri";
+import { HEREBY_APP_STORE as HB_AS, HEREBY_PLAY as HB_GP } from "@/lib/site";
 
 /* Sait Faik 120 — hereby.'de altı edebiyat izi + Burgaz'daki müze izi (15–18 Kasım 2026).
    Gidiş zinciri sayfasıyla aynı ilke: cümleler sitede yazmaz, yalnız oraya gidene açılır.
@@ -121,10 +123,10 @@ export function SaitFaikSayfa() {
             </div>
           ))}
         </div>
-        <p style={{ marginTop: "2rem", textAlign: "center", display: "flex", gap: "0.8rem", justifyContent: "center", flexWrap: "wrap" }}>
-          <a href="https://apps.apple.com/app/id6825787016" target="_blank" rel="noopener noreferrer" style={{ display: "inline-block", padding: "0.85rem 1.5rem", borderRadius: 999, background: KAGIT, color: MUREKKEP, fontWeight: 700, textDecoration: "none" }}>hereby. · App Store</a>
+        <div style={{ marginTop: "2rem", textAlign: "center", display: "flex", gap: "0.8rem", justifyContent: "center", flexWrap: "wrap" }}>
+          <MagazaRozetleri dil="tr" rozetler={[{ magaza: "app-store", href: HB_AS }, { magaza: "google-play", href: HB_GP }]} />
           <Link href="/hereby" style={{ display: "inline-block", padding: "0.85rem 1.5rem", borderRadius: 999, border: "1px solid rgba(242,236,228,.3)", color: KAGIT, fontWeight: 600, textDecoration: "none" }}>hereby. nedir?</Link>
-        </p>
+        </div>
       </section>
 
       <section style={{ maxWidth: 760, margin: "0 auto", padding: `2.8rem ${kenar} 0` }}>

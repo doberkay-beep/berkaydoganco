@@ -201,8 +201,9 @@ export default function EnglishPage() {
             </div>
             <div id="hereby">
               <h2 className={s.etiket}>The apps · <Link href="/en/by/">by. workshop</Link></h2>
-              <p><Link href="/en/hereby/">hereby.</Link> Leave a thought in a place. Leave the line on your mind in the place you pass; only someone who comes there can read it. No likes, no followers. Free on the App Store.</p>
-              <p><Link href="/en/nowby/">nowby.</Link> Shows, on one screen, the songs playing right now on stations that have given permission for their broadcasts to be shared. On iPhone, iPad, Mac, Apple TV and Apple Watch.</p>
+              <p><Link href="/en/hereby/">hereby.</Link> Leave a thought in a place. Leave the line on your mind in the place you pass; only someone who comes there can read it. No likes, no followers. Free on the App Store and Google Play.</p>
+              <p><Link href="/en/nowby/">nowby.</Link> Shows, on one screen, the songs playing right now on stations that have given permission for their broadcasts to be shared. On iPhone, iPad, Mac, Apple TV, Apple Watch and Windows.</p>
+              <p><Link href="/en/frameby/">frameby.</Link> A frame of a city, the radio of that moment: real places in Istanbul, real hours, with a radio station playing live behind it. On iPhone and iPad.</p>
               <p className={s.baglar}><Link href="/en/studio/">Work with the studio</Link></p>
             </div>
           </div>

@@ -1,16 +1,18 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import KozTakvimi from "@/components/KozTakvimi";
+import { VARSAYILAN_OG } from "@/lib/ogVarsayilan";
 
 export const metadata: Metadata = {
   title: { absolute: "Köz Takvimi — Her Güne Bir Söz" },
-  description: "Berkay Doğan'dan her güne bir söz — 200 sözlük döngü. Bugünün sözünü gör, kartını indir, paylaş.",
+  description: "Berkay Doğan'dan her güne bir söz — 202 sözlük döngü. Bugünün sözünü gör, kartını indir, paylaş.",
   alternates: { canonical: "/takvim" },
   openGraph: {
     title: "Köz Takvimi — Her Güne Bir Söz",
-    description: "Her güne bir söz — 200 sözlük döngü.",
+    description: "Her güne bir söz — 202 sözlük döngü.",
     url: "https://www.berkaydogan.co/takvim",
     type: "website",
+    images: [VARSAYILAN_OG]
   },
 };
 

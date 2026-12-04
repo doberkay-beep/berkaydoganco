@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { POSTERLER } from "@/lib/posterler";
 import { Muhur } from "@/components/Muhur";
+import { VARSAYILAN_OG } from "@/lib/ogVarsayilan";
 
 export const metadata: Metadata = {
   title: { absolute: "Posterler — Berkay Doğan" },
@@ -12,6 +13,7 @@ export const metadata: Metadata = {
     description: "12 basılabilir söz posteri — ücretsiz PDF.",
     url: "https://www.berkaydogan.co/posterler",
     type: "website",
+    images: [VARSAYILAN_OG]
   },
 };
 

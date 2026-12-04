@@ -4,6 +4,7 @@ import { KITAPLAR } from "@/lib/kitaplar";
 import { BreadcrumbSchema } from "@/components/Schema";
 import { Reveal } from "@/components/Kabuk";
 import { Masada } from "@/components/Masada";
+import { VARSAYILAN_OG } from "@/lib/ogVarsayilan";
 
 export const metadata: Metadata = {
   title: { absolute: "Kitaplar — Berkay Doğan" },
@@ -14,6 +15,7 @@ export const metadata: Metadata = {
     description: "Tasfiye (deneme) ve Mürekkep ve Köz (şiir).",
     url: "https://www.berkaydogan.co/kitaplar",
     type: "website",
+    images: [VARSAYILAN_OG]
   },
 };
 

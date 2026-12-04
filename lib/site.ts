@@ -29,7 +29,7 @@ export const HEREBY_APP_STORE = "https://apps.apple.com/app/id6825787016";
 export const HEREBY_PLAY = "https://play.google.com/store/apps/details?id=co.berkaydogan.hereby";
 export const NOWBY_APP_STORE = "https://apps.apple.com/app/id6825787056";
 export const NOWBY_MS_STORE = "https://apps.microsoft.com/detail/9PFGNB14G620";
-// frameby. App Store'da (iPhone; Apple TV incelemede).
+// frameby. App Store'da (iPhone, iPad; Apple TV incelemede).
 export const FRAMEBY_APP_STORE = "https://apps.apple.com/app/frameby/id6839284183";
 export const GOODREADS_URL = "https://www.goodreads.com/book/show/252900764-m-rekkep-ve-k-z";
 export const VALSANAT_URL = "https://online.fliphtml5.com/jqzww/ezec/#p=1";
@@ -147,6 +147,8 @@ export const site: Record<Lang, Copy> = {
         { year: "Sep 2026", title: "TASFİYE: Film", kind: "Short film · 8 min", href: "/film" },
         { year: "Oct 2026", title: "hereby.", kind: "App · App Store", href: "/en/hereby" },
         { year: "Nov 2026", title: "nowby.", kind: "App · App Store", href: "/en/nowby" },
+        { year: "Nov 2026", title: "frameby.", kind: "App · App Store", href: "/en/frameby" },
+        { year: "Dec 2026", title: "hereby.", kind: "App · Google Play", href: "/en/hereby" },
       ],
     },
     books: {
@@ -212,6 +214,8 @@ export const site: Record<Lang, Copy> = {
         { year: "Eyl 2026", title: "TASFİYE: Film", kind: "Kısa film · 8 dk", href: "/film" },
         { year: "Eki 2026", title: "hereby.", kind: "Uygulama · App Store", href: "/hereby" },
         { year: "Kas 2026", title: "nowby.", kind: "Uygulama · App Store", href: "/nowby" },
+        { year: "Kas 2026", title: "frameby.", kind: "Uygulama · App Store", href: "/frameby" },
+        { year: "Ara 2026", title: "hereby.", kind: "Uygulama · Google Play", href: "/hereby" },
       ],
     },
     books: {

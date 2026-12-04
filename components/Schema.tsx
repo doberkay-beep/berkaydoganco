@@ -145,7 +145,6 @@ export function PersonSchema() {
           "https://1000kitap.com/yazarberkaydogan",
           "https://open.spotify.com/show/033qeXeBwqI0ZArYivqfaL",
           "https://nowby.co",
-          "https://necaliyor.co",
         ],
         mainEntityOfPage: `${SITE}/hakkimda/`,
         subjectOf: [

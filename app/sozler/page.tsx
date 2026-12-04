@@ -4,6 +4,7 @@ import { SOZLER, sozSlug, KITAP_ADI, TEMA_ADI, TEMALAR } from "@/lib/sozler";
 import { BreadcrumbSchema } from "@/components/Schema";
 import { Reveal } from "@/components/Kabuk";
 import { PERSON_ID } from "@/lib/site";
+import { VARSAYILAN_OG } from "@/lib/ogVarsayilan";
 
 const SAYI = SOZLER.length;
 const SITE = "https://www.berkaydogan.co";
@@ -18,6 +19,7 @@ export const metadata: Metadata = {
     description: `İki kitaptan ${SAYI} söz — her birinin kendi sayfası ve paylaşım kartı.`,
     url: `${SITE}/sozler/`,
     type: "website",
+    images: [VARSAYILAN_OG]
   },
 };
 

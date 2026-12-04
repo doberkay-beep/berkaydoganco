@@ -1,4 +1,6 @@
 import Link from "next/link";
+import { MagazaRozetleri } from "@/components/MagazaRozetleri";
+import { HEREBY_APP_STORE as HB_AS, HEREBY_PLAY as HB_GP } from "@/lib/site";
 
 /* Üç katmanlı yürüyüş · Galata'dan Taksim'e (26 Kas 2026 taslağı).
    hereby.'de iki rota uç uca: "Galata'dan Tünel'e" (rota 9) + "İstiklal, yalnız" (rota 6).
@@ -178,10 +180,10 @@ export function YuruyusSayfa({ lang = "tr" }: { lang?: "tr" | "en" }) {
             </div>
           ))}
         </div>
-        <p style={{ marginTop: "2rem", textAlign: "center", display: "flex", gap: "0.8rem", justifyContent: "center", flexWrap: "wrap" }}>
-          <a href="https://apps.apple.com/app/id6825787016" target="_blank" rel="noopener noreferrer" style={{ display: "inline-block", padding: "0.85rem 1.5rem", borderRadius: 999, background: KAGIT, color: GECE, fontWeight: 700, textDecoration: "none" }}>hereby. · App Store</a>
+        <div style={{ marginTop: "2rem", textAlign: "center", display: "flex", gap: "0.8rem", justifyContent: "center", flexWrap: "wrap" }}>
+          <MagazaRozetleri dil={en ? "en" : "tr"} rozetler={[{ magaza: "app-store", href: HB_AS }, { magaza: "google-play", href: HB_GP }]} />
           <Link href={en ? "/en/hereby/" : "/hereby/"} style={{ display: "inline-block", padding: "0.85rem 1.5rem", borderRadius: 999, border: "1px solid rgba(242,236,228,.3)", color: KAGIT, fontWeight: 600, textDecoration: "none" }}>{m.hereby}</Link>
-        </p>
+        </div>
       </section>
 
       <footer style={{ maxWidth: 760, margin: "0 auto", padding: `3.5rem ${kenar} 4rem`, textAlign: "center", opacity: 0.6, fontSize: "0.9rem", lineHeight: 1.6 }}>

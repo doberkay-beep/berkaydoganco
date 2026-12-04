@@ -11,6 +11,7 @@ import { CanliSimdiKutu } from "@/components/CanliSimdi";
 import { OkurSesi } from "@/components/OkurSesi";
 import { Muhur } from "@/components/Muhur";
 import { BreadcrumbSchema } from "@/components/Schema";
+import { VARSAYILAN_OG } from "@/lib/ogVarsayilan";
 
 export const metadata: Metadata = {
   title: { absolute: "Basın Odası — Berkay Doğan" },
@@ -21,6 +22,7 @@ export const metadata: Metadata = {
     description: "Basın için her şey: künye, biyografiler, görseller, söyleşi konuları.",
     url: "https://www.berkaydogan.co/press",
     type: "profile",
+    images: [VARSAYILAN_OG]
   },
 };
 

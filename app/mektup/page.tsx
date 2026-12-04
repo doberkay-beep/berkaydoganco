@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { MektupSayfa } from "@/components/BolumSayfalari";
+import { VARSAYILAN_OG } from "@/lib/ogVarsayilan";
 
 export const metadata: Metadata = {
   title: { absolute: "Okur Mektupları — Berkay Doğan" },
@@ -10,6 +11,7 @@ export const metadata: Metadata = {
     description: "Bir cümle bırak: kitaptan sana kalan bir iz, bir itiraz, bir merhaba.",
     url: "https://www.berkaydogan.co/mektup",
     type: "website",
+    images: [VARSAYILAN_OG]
   },
 };
 

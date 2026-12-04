@@ -5,7 +5,7 @@ import Link from "next/link";
 import { SOZLER, sozSlug, KITAP_ADI } from "@/lib/sozler";
 import { SozAksiyon } from "./SozAksiyon";
 
-/* Köz Takvimi — her güne bir söz. Yılın günü → 200 sözlük korpusta
+/* Köz Takvimi — her güne bir söz. Yılın günü → 202 sözlük korpusta
    deterministik sıra; ay ızgarasından başka günlere bakılabilir. */
 
 function gunIndeksi(d: Date): number {

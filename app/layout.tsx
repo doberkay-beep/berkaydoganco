@@ -28,7 +28,7 @@ export const metadata: Metadata = {
     default: "Berkay Doğan | Şair & Yazar",
     template: "%s — Berkay Doğan",
   },
-  description: "Berkay Doğan — İstanbul'da yaşayan şair ve yazar; Mürekkep ve Köz (şiir, 2025) ve Tasfiye (deneme, 2026) kitaplarının yazarı, nowby radyosunun kurucusu.",
+  description: "Berkay Doğan — İstanbul'da yaşayan şair ve yazar; Mürekkep ve Köz (şiir, 2025) ve Tasfiye (deneme, 2026) kitaplarının yazarı; hereby., nowby. ve frameby. uygulamalarının geliştiricisi.",
   keywords: ["Berkay Doğan", "şair", "yazar", "İstanbul", "Tasfiye", "Mürekkep ve Köz", "Türk şiiri", "Türk edebiyatı"],
   authors: [{ name: "Berkay Doğan" }],
   creator: "Berkay Doğan",
@@ -39,7 +39,7 @@ export const metadata: Metadata = {
   },
   openGraph: {
     title: "Berkay Doğan — Şair & Yazar",
-    description: "İstanbul'da yaşayan şair ve yazar; Mürekkep ve Köz (şiir, 2025) ve Tasfiye (deneme, 2026) kitaplarının yazarı, nowby radyosunun kurucusu.",
+    description: "İstanbul'da yaşayan şair ve yazar; Mürekkep ve Köz (şiir, 2025) ve Tasfiye (deneme, 2026) kitaplarının yazarı; hereby., nowby. ve frameby. uygulamalarının geliştiricisi.",
     url: "https://www.berkaydogan.co",
     siteName: "berkaydogan.co",
     locale: "tr_TR",
@@ -67,6 +67,8 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       <head>
         {/* Tema ilk boyamadan önce: kayıtlı seçim > sistem tercihi > aydınlık */}
         <script dangerouslySetInnerHTML={{ __html: TEMA_BETIGI }} />
+        {/* Statik dışa aktarımda kök düzen tek; /en/ sayfalarının dili ilk boyamadan önce düzeltilir. */}
+        <script dangerouslySetInnerHTML={{ __html: 'if(location.pathname.indexOf("/en/")===0||location.pathname==="/en")document.documentElement.lang="en"' }} />
       </head>
       <body>
         <a href="#main" className="skip-link">İçeriğe geç</a>

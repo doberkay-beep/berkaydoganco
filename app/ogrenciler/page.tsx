@@ -5,6 +5,7 @@ import { KITAP_ADI } from "@/lib/sozler";
 import { CUMLELER, KONULAR_OGRENCI } from "@/lib/ogrenciler";
 import { Muhur } from "@/components/Muhur";
 import { BreadcrumbSchema } from "@/components/Schema";
+import { VARSAYILAN_OG } from "@/lib/ogVarsayilan";
 
 export const metadata: Metadata = {
   title: { absolute: "Öğrenciler ve Öğretmenler İçin — Berkay Doğan" },
@@ -15,6 +16,7 @@ export const metadata: Metadata = {
     description: "Röportaj, okul söyleşisi ve derste tartışmak için cümleler.",
     url: "https://www.berkaydogan.co/ogrenciler",
     type: "website",
+    images: [VARSAYILAN_OG]
   },
 };
 

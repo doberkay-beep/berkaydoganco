@@ -3,6 +3,7 @@ import { ETKINLIKLER, ayrilmis, etkinlikLd } from "@/lib/etkinlikler";
 import { EMAIL, PERSON_ID } from "@/lib/site";
 import { SahneListesi } from "@/components/Sahne";
 import s from "@/components/anasayfa/noir.module.css";
+import { VARSAYILAN_OG } from "@/lib/ogVarsayilan";
 
 export const metadata: Metadata = {
   title: { absolute: "Sahne — Berkay Doğan" },
@@ -13,6 +14,7 @@ export const metadata: Metadata = {
     description: "İmza günleri, okumalar, söyleşiler.",
     url: "https://www.berkaydogan.co/sahne",
     type: "website",
+    images: [VARSAYILAN_OG]
   },
 };
 

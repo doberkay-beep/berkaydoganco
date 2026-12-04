@@ -60,7 +60,7 @@ export const EN_FACTS: { k: string; v: string }[] = [
   { k: "Publisher", v: "İskenderiye Yayınları (Istanbul)" },
   { k: "Books", v: "Mürekkep ve Köz (poetry, 2025) · Tasfiye (essays, 2026)" },
   { k: "Film", v: "TASFİYE: Film — short film, 8 min, narrated in Turkish by the author (YouTube, September 2026)" },
-  { k: "Apps", v: "hereby. (lines left at a place) · nowby. (songs playing right now on radio stations, nowby.co)" },
+  { k: "Apps", v: "hereby. (lines left at a place; iPhone, Apple Watch, Android) · nowby. (songs playing right now on radio stations, nowby.co) · frameby. (a frame of a city, the radio of that moment; iPhone, iPad)" },
   { k: "Podcast", v: "Şairin Hesabı (“The Poet’s Reckoning”), on Spotify" },
   { k: "Pronunciation", v: "Ber-kai Doh-ahn (the ğ is silent; it lengthens the vowel before it)" },
 ];

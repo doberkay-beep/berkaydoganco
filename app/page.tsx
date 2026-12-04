@@ -189,9 +189,10 @@ export default function Page() {
                 <a href={sonBasin.url} {...(sonBasin.url.startsWith("http") ? dis : {})}>{sonBasin.yayin}: {sonBasin.baslik.tr}</a>
                 {" · "}<Link href="/press/">Basın odası</Link>
               </p>
-              {/* İki cümle de Hakkımda metninden (lib/site about.paras[4]). */}
+              {/* Cümleler Hakkımda metninden (lib/site about.paras[4]) ve frameby. sayfasından. */}
               <p><b>by. atölyesi</b><Link href="/hereby/">hereby.</Link> Bir yerde aklından geçen satırı oraya bırakmanı sağlıyor; o satırı yalnızca oraya gelen okuyabiliyor.</p>
               <p><b>&nbsp;</b><Link href="/nowby/">nowby.</Link> Yayınlarının paylaşılmasına izin veren radyolarda o an çalan şarkıları tek ekranda gösteriyor.</p>
+              <p><b>&nbsp;</b><Link href="/frameby/">frameby.</Link> Bir şehrin karesi, o anın radyosu: İstanbul'dan gerçek yerler, gerçek saatler; arkada bir radyo canlı çalar.</p>
             </div>
           </section>
         </main>

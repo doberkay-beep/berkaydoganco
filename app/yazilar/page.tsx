@@ -4,6 +4,7 @@ import { site, SUBSTACK_URL } from "@/lib/site";
 import { YAYINDA, okumaSuresi } from "@/lib/yazilar";
 import { BreadcrumbSchema } from "@/components/Schema";
 import { Reveal } from "@/components/Kabuk";
+import { VARSAYILAN_OG } from "@/lib/ogVarsayilan";
 
 export const dynamic = "force-static";
 
@@ -16,6 +17,7 @@ export const metadata: Metadata = {
     description: "Şiir, edebiyat ve düşünceler üzerine yazılar.",
     url: "https://www.berkaydogan.co/yazilar",
     type: "website",
+    images: [VARSAYILAN_OG]
   },
 };
 

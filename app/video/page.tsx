@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { VideoArsivi } from "@/components/VideoArsivi";
 import { sonVideolar, videoUrl, kapakUrl, KANAL_URL } from "@/lib/youtube";
+import { VARSAYILAN_OG } from "@/lib/ogVarsayilan";
 
 export const metadata: Metadata = {
   title: { absolute: "İzle & Dinle — Berkay Doğan" },
@@ -11,6 +12,7 @@ export const metadata: Metadata = {
     description: "Fragmanlar, kısa filmler ve yazarlık günlüğü.",
     url: "https://www.berkaydogan.co/video",
     type: "website",
+    images: [VARSAYILAN_OG]
   },
 };
 
