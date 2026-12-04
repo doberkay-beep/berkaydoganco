@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { VideoArsivi } from "@/components/VideoArsivi";
 import { sonVideolar, videoUrl, kapakUrl, KANAL_URL } from "@/lib/youtube";
 import { VARSAYILAN_OG } from "@/lib/ogVarsayilan";
+import { GoruntuSekmeleri } from "@/components/GoruntuSekmeleri";
 
 export const metadata: Metadata = {
   title: { absolute: "İzle & Dinle — Berkay Doğan" },
@@ -40,6 +41,7 @@ export default async function Sayfa() {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <GoruntuSekmeleri aktif="/video/" ayri />
       <VideoArsivi videolar={videolar} />
       {/* Kanal köprüsü — crawlanabilir düz bağlantı */}
       <link rel="me" href={KANAL_URL} />

@@ -6,7 +6,7 @@ import Link from "next/link";
 import { site, LANGS, type Lang, type Copy } from "@/lib/site";
 import { Muhur } from "./Muhur";
 import { GrupluMenu } from "./SiteMenu";
-import { menuGruplari } from "@/lib/menu";
+import { ustMenu } from "@/lib/menu";
 import { TemaDugmesi } from "./TemaDugmesi";
 import { ETKINLIKLER } from "@/lib/etkinlikler";
 
@@ -128,7 +128,7 @@ export function Kabuk({ children }: { children: (lang: Lang, t: Copy) => React.R
   }, []);
 
   // Üst bağlantılar sitenin ortak menüsünden (lib/menu) — gazete başlığıyla aynı altı bağlantı.
-  const navLinks = menuGruplari(lang).slice(0, 1).flatMap((g) => g.linkler).map(([href, ad]) => [href, ad] as [string, string]);
+  const navLinks = ustMenu(lang);
   // Tam menü (her şey, dört başlık) components/SiteMenu.tsx'te; tüm sayfalarda aynı.
   const kapatMenu = useCallback(() => setMenuOpen(false), []);
 

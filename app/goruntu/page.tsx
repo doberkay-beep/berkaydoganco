@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { KARELER } from "@/lib/goruntu";
+import { GoruntuSekmeleri } from "@/components/GoruntuSekmeleri";
 
 export const metadata: Metadata = {
   title: { absolute: "Görüntü ve Dize — Berkay Doğan" },
@@ -21,6 +22,7 @@ export default function Sayfa() {
         .gd-kare{break-inside:avoid;margin:0 0 clamp(2rem,5vw,3rem)}
         .gd-kare img{display:block;width:100%;height:auto;border-radius:4px}
       `}</style>
+      <GoruntuSekmeleri aktif="/goruntu/" />
       <header style={{ maxWidth: "640px", marginBottom: "clamp(3rem, 8vh, 5rem)" }}>
         <p style={mono}>Fotoğraf</p>
         <h1 className="ed-display" style={{ fontSize: "clamp(2.8rem, 8vw, 5rem)", marginTop: "0.8rem" }}>Görüntü ve Dize</h1>

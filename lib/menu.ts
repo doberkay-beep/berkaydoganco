@@ -40,14 +40,16 @@ export function menuGruplari(lang: "tr" | "en"): Grup[] {
   const tr = lang === "tr";
   return [
     {
+      // Yön B (4 Ara 2026): üst menü beş başlık. Alt satırlar (↳) yalnız tam menüde görünür.
       baslik: tr ? "Başlangıç" : "Start here",
       ana: true,
       linkler: [
         [tr ? "/kitaplar/" : "/en/#books", tr ? "Kitaplar" : "Books"],
         ["/yazilar/", tr ? "Yazılar" : "Writing"],
-        [tr ? "/press/" : "/en/#press-kit", tr ? "Basında" : "Press"],
-        [tr ? "/hakkimda/" : "/en/#about", tr ? "Hakkımda" : "About"],
         [tr ? "/by/" : "/en/by/", tr ? "Uygulamalar" : "Apps"],
+        [tr ? "/hakkimda/" : "/en/#about", tr ? "Hakkımda" : "About"],
+        [tr ? "/press/" : "/en/#press-kit", tr ? "Basın odası" : "Press", true],
+        ...(ETKINLIKLER.length > 0 ? [["/sahne/", tr ? "Sahne" : "On Stage", true] as Baglanti] : []),
         [tr ? "/#contact" : "/en/#contact", tr ? "İletişim" : "Contact"],
       ],
     },
@@ -64,17 +66,18 @@ export function menuGruplari(lang: "tr" | "en"): Grup[] {
       ],
     },
     {
-      baslik: tr ? "Diğer çalışmalar" : "Other work",
+      baslik: tr ? "Görüntü" : "Image",
       linkler: [
-        ["", tr ? "Filmler ve videolar" : "Films and videos", "ara"],
         ["/film/", tr ? "Tasfiye: film" : "Tasfiye: the film"],
         ["/video/", tr ? "İzle & Dinle" : "Watch & Listen"],
         ...(tr ? [["/tek-soz/", "Tek Söz"] as Baglanti] : []),
-        ...(ETKINLIKLER.length > 0 ? [["/sahne/", tr ? "Sahne" : "On Stage"] as Baglanti] : []),
-        ["", tr ? "Posterler ve görsel çalışmalar" : "Posters and visual work", "ara"],
         ["/posterler/", tr ? "Posterler" : "Posters"],
         [tr ? "/goruntu/" : "/en/photographs/", tr ? "Görüntü ve Dize" : "Image and Line"] as Baglanti,
-        ["", tr ? "Uygulamalar" : "Apps", "ara"],
+      ],
+    },
+    {
+      baslik: tr ? "Uygulamalar" : "Apps",
+      linkler: [
         [tr ? "/hereby/" : "/en/hereby/", "hereby."],
         [tr ? "/gidis/" : "/en/departures/", tr ? "Gidiş zinciri" : "Departure chain", true],
         [tr ? "/yuruyus/galata-taksim/" : "/en/walk/galata-taksim/", tr ? "Galata'dan Taksim'e" : "Galata to Taksim", true],
@@ -82,10 +85,15 @@ export function menuGruplari(lang: "tr" | "en"): Grup[] {
         [tr ? "/frameby/" : "/en/frameby/", "frameby."],
         [tr ? "/writtenby/" : "/en/writtenby/", "writtenby."],
         [tr ? "/writtenby/sanatcilar/" : "/en/writtenby/artists/", tr ? "Sanatçılar" : "Artists", true],
-        [tr ? "/studio/" : "/en/studio/", tr ? "by. stüdyo" : "by. studio"],
+        [tr ? "/studio/" : "/en/studio/", tr ? "Birlikte çalışmak" : "Work together"],
       ],
     },
   ];
+}
+
+/** Üst çubuktaki beş başlık: ilk grubun alt satırları hariç. */
+export function ustMenu(lang: "tr" | "en"): [string, string][] {
+  return menuGruplari(lang)[0].linkler.filter(([, , tur]) => !tur).map(([h, a]) => [h, a]);
 }
 
 

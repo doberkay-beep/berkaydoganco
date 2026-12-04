@@ -5,7 +5,7 @@ import { EMAIL, INSTAGRAM_URL, YOUTUBE_URL, SUBSTACK_URL, SITE_URL, PERSON_ID } 
 import { BIO_KISA_EN, BIO_ORTA_EN } from "@/lib/basinKiti";
 import { EN_BOOKS, EN_FACTS, EN_RECOGNITION, EN_TOPICS, EN_IMAGES } from "@/lib/en";
 import { KITAPLAR } from "@/lib/kitaplar";
-import { menuGruplari, arsivBaglantilari } from "@/lib/menu";
+import { ustMenu, arsivBaglantilari } from "@/lib/menu";
 import { KopyalaMetin } from "@/components/KopyalaMetin";
 import { MASADA } from "@/lib/masada";
 import { TemaDugmesi } from "@/components/TemaDugmesi";
@@ -77,7 +77,7 @@ export default function EnglishPage() {
       <header className={s.ust}>
         <Link href="/en/" className={s.marka}>Berkay Doğan</Link>
         <nav className={s.menu} aria-label="Main menu">
-          {menuGruplari("en")[0].linkler.map(([href, ad]) => <a key={href} href={href}>{ad}</a>)}
+          {ustMenu("en").map(([href, ad]) => <a key={href} href={href}>{ad}</a>)}
         </nav>
         <span className={s.sag}>
           <Link href="/" hrefLang="tr" lang="tr">Türkçe</Link>
@@ -94,7 +94,7 @@ export default function EnglishPage() {
 
       {/* Dize çevrilmez: Türkçe aslı, altında Berkay'ın onayladığı birebir anlam notu (lib/en).
           Fotoğraf, aynı dizeyle eşleşmiş kendi karesi (lib/goruntu); onaylı notu olan dize az olduğu için sabit. */}
-      <h1 className="sr-only">Berkay Doğan, poet and writer</h1>
+      <h1 className="sr-only">Berkay Doğan: poet, writer, app developer</h1>
       <section className={s.acilis} aria-label="A photograph and a line from the books">
         <div className={`${s.kare} ${kare.h > kare.w ? s.dikey : s.yatay}`}>
           <figure className={s.kareFoto}>
@@ -108,11 +108,29 @@ export default function EnglishPage() {
             </figure>
             <p className={s.imza}>
               <b>Berkay Doğan<span className={s.nokta} aria-hidden /></b>
-              Turkish poet and writer, Istanbul. His books are published in Turkish; this page is for international readers, editors and press.
+              Turkish poet, writer and app developer, Istanbul. His books are published in Turkish; this page is for international readers, editors and press.
             </p>
           </div>
         </div>
       </section>
+
+      <nav className={s.kapilar} aria-label="Three doors into the site">
+        <a href="#books" className={s.kapi}>
+          <span className={s.kapiNo}>01</span><span className={s.kapiOk} aria-hidden>→</span>
+          <span><span className={s.kapiAd}>Books</span>
+            <span className={s.kapiAlt} style={{ display: "block" }} lang="tr">{tasfiye.title} · {murekkep.title}</span></span>
+        </a>
+        <Link href="/yazilar/" className={s.kapi}>
+          <span className={s.kapiNo}>02 · in Turkish</span><span className={s.kapiOk} aria-hidden>→</span>
+          <span><span className={s.kapiAd}>Writing</span>
+            <span className={s.kapiAlt} style={{ display: "block" }}>Quotes · Night Notes · Lexicon · Ember Calendar</span></span>
+        </Link>
+        <Link href="/en/by/" className={`${s.kapi} ${s.kapiGece}`} aria-label="by. — apps: hereby., nowby., frameby., writtenby.">
+          <span className={s.kapiNo}>03 · Apps</span><span className={s.kapiOk} aria-hidden>→</span>
+          <span><span className={s.kapiAd}>by<span className={s.kapiNabiz} aria-hidden /></span>
+            <span className={s.kapiAlt} style={{ display: "block" }}>hereby. · nowby. · frameby. · writtenby.</span></span>
+        </Link>
+      </nav>
 
       <main>
         <section className={s.bolum} id="books" aria-labelledby="books-heading">

@@ -6,7 +6,7 @@ import { KITAPLAR } from "@/lib/kitaplar";
 import { site, EMAIL, YOUTUBE_URL, INSTAGRAM_URL, SUBSTACK_URL } from "@/lib/site";
 import { BASIN } from "@/lib/basinda";
 import { YAYINDA } from "@/lib/yazilar";
-import { menuGruplari } from "@/lib/menu";
+import { ustMenu } from "@/lib/menu";
 import { KARELER, OZEL_GUNLER } from "@/lib/goruntu";
 import { TemaDugmesi } from "@/components/TemaDugmesi";
 import { MenuDugmesi } from "@/components/anasayfa/MenuDugmesi";
@@ -63,7 +63,7 @@ export default function Page() {
   const [tasfiye, murekkep] = KITAPLAR;
   const yazilar = [...YAYINDA].sort((a, b) => b.dateISO.localeCompare(a.dateISO)).slice(0, 3);
   const sonBasin = [...BASIN].sort((a, b) => b.tarihISO.localeCompare(a.tarihISO))[0];
-  const menu = menuGruplari("tr")[0].linkler;
+  const menu = ustMenu("tr");
   const buAy = yakinda();
 
   return (
@@ -94,15 +94,34 @@ export default function Page() {
           </p>
         )}
 
-        <h1 className="sr-only">Berkay Doğan, şair ve yazar</h1>
+        <h1 className="sr-only">Berkay Doğan: şair, yazar, uygulama geliştiricisi</h1>
         <section className={s.acilis} aria-label="Günün fotoğrafı ve dizesi">
           <GununKaresi
             kareler={KARELER_GUN}
             ilk={ILK}
             ozel={OZEL}
-            imza={<p className={s.imza}><b>Berkay Doğan<span className={s.nokta} aria-hidden /></b>Şair ve yazar. İstanbul.</p>}
+            imza={<p className={s.imza}><b>Berkay Doğan<span className={s.nokta} aria-hidden /></b>Şair, yazar, uygulama geliştiricisi. İstanbul.</p>}
           />
         </section>
+
+        {/* Yön B: üç kapı. Alt satırlar yalnız mevcut adlardan (kitap, bölüm ve uygulama adları). */}
+        <nav className={s.kapilar} aria-label="Siteye üç kapı">
+          <Link href="/kitaplar/" className={s.kapi}>
+            <span className={s.kapiNo}>01</span><span className={s.kapiOk} aria-hidden>→</span>
+            <span><span className={s.kapiAd}>Kitaplar</span>
+              <span className={s.kapiAlt} style={{ display: "block" }}>{tasfiye.ad} · {murekkep.ad}</span></span>
+          </Link>
+          <Link href="/yazilar/" className={s.kapi}>
+            <span className={s.kapiNo}>02</span><span className={s.kapiOk} aria-hidden>→</span>
+            <span><span className={s.kapiAd}>Yazılar</span>
+              <span className={s.kapiAlt} style={{ display: "block" }}>Sözler · Gece Notları · Kavramlar Sözlüğü · Köz Takvimi</span></span>
+          </Link>
+          <Link href="/by/" className={`${s.kapi} ${s.kapiGece}`} aria-label="by. — uygulamalar: hereby., nowby., frameby., writtenby.">
+            <span className={s.kapiNo}>03 · Uygulamalar</span><span className={s.kapiOk} aria-hidden>→</span>
+            <span><span className={s.kapiAd}>by<span className={s.kapiNabiz} aria-hidden /></span>
+              <span className={s.kapiAlt} style={{ display: "block" }}>hereby. · nowby. · frameby. · writtenby.</span></span>
+          </Link>
+        </nav>
 
         <main>
           <section className={s.bolum} aria-labelledby="kitaplar-baslik">
