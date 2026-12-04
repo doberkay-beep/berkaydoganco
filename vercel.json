@@ -1,6 +1,78 @@
 {
   "redirects": [
     {
+      "source": "/nowby/indir",
+      "has": [
+        {
+          "type": "header",
+          "key": "user-agent",
+          "value": "(?i).*(iphone|ipad|ipod|macintosh).*"
+        }
+      ],
+      "destination": "https://apps.apple.com/app/id6825787056",
+      "permanent": false
+    },
+    {
+      "source": "/nowby/indir",
+      "has": [
+        {
+          "type": "header",
+          "key": "user-agent",
+          "value": "(?i).*windows.*"
+        }
+      ],
+      "destination": "https://apps.microsoft.com/detail/9PFGNB14G620",
+      "permanent": false
+    },
+    {
+      "source": "/nowby/indir/",
+      "has": [
+        {
+          "type": "header",
+          "key": "user-agent",
+          "value": "(?i).*(iphone|ipad|ipod|macintosh).*"
+        }
+      ],
+      "destination": "https://apps.apple.com/app/id6825787056",
+      "permanent": false
+    },
+    {
+      "source": "/nowby/indir/",
+      "has": [
+        {
+          "type": "header",
+          "key": "user-agent",
+          "value": "(?i).*windows.*"
+        }
+      ],
+      "destination": "https://apps.microsoft.com/detail/9PFGNB14G620",
+      "permanent": false
+    },
+    {
+      "source": "/frameby/indir",
+      "has": [
+        {
+          "type": "header",
+          "key": "user-agent",
+          "value": "(?i).*(iphone|ipad|ipod).*"
+        }
+      ],
+      "destination": "https://apps.apple.com/app/frameby/id6839284183",
+      "permanent": false
+    },
+    {
+      "source": "/frameby/indir/",
+      "has": [
+        {
+          "type": "header",
+          "key": "user-agent",
+          "value": "(?i).*(iphone|ipad|ipod).*"
+        }
+      ],
+      "destination": "https://apps.apple.com/app/frameby/id6839284183",
+      "permanent": false
+    },
+    {
       "source": "/hereby/indir",
       "has": [
         {
