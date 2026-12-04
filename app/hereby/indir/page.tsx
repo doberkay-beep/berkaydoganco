@@ -15,8 +15,8 @@ export default function Indir() {
     <IndirSayfa ad="hereby" platformlar="iPhone · Apple Watch · Android"
       yonlendir={{ ios: HEREBY_APP_STORE, android: HEREBY_PLAY }}
       rozetler={[
-        { href: HEREBY_APP_STORE, ust: "İndir", ad: "App Store" },
-        { href: HEREBY_PLAY, ust: "İndir", ad: "Google Play" },
+        { magaza: "app-store", href: HEREBY_APP_STORE },
+        { magaza: "google-play", href: HEREBY_PLAY },
       ]} />
   );
 }

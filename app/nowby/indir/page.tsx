@@ -16,8 +16,8 @@ export default function Indir() {
     <IndirSayfa ad="nowby" platformlar="iPhone · iPad · Mac · Apple TV · Apple Watch · Windows"
       yonlendir={{ ios: NOWBY_APP_STORE, mac: NOWBY_APP_STORE, windows: NOWBY_MS_STORE }}
       rozetler={[
-        { href: NOWBY_APP_STORE, ust: "İndir", ad: "App Store" },
-        { href: NOWBY_MS_STORE, ust: "İndir", ad: "Microsoft Store" },
+        { magaza: "app-store", href: NOWBY_APP_STORE },
+        { magaza: "microsoft-store", href: NOWBY_MS_STORE },
       ]}
       not="Android: yakında Google Play'de." />
   );

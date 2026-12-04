@@ -18,7 +18,7 @@ const WEBRAZZI = "https://webrazzi.com/2026/11/12/konuma-bagli-dijital-izler-bir
 
 type Metin = {
   ust: string; baslik: [string, string, string]; alt: string; imza: string;
-  beta: string; play: string; rozetUst: [string, string]; bant: { alt: string; dugme: string; kapat: string };
+  beta: string; play: string; bant: { alt: string; dugme: string; kapat: string };
   ekranEtiket: string; ekranlar: string[];
   betaKonu: string; yakinda: string; basin: string;
   manifestoEtiket: string; manifesto: string[];
@@ -36,7 +36,7 @@ export const HEREBY_TR: Metin = {
   baslik: ["Düşünceni", "bir yere", "bırak."],
   alt: "Aklından geçen satırı geçtiğin yere bırak. Onu yalnızca oraya gelen biri okuyabilir. Beğeni yok, takipçi yok; sadece yerler ve cümleler.",
   imza: "iPhone · Apple Watch · Android",
-  beta: "App Store'dan indir", play: "Google Play'den indir", rozetUst: ["İndir", "İndir"],
+  beta: "App Store'dan indir", play: "Google Play'den indir",
   bant: { alt: "Ücretsiz · Google Play", dugme: "Yükle", kapat: "Kapat" },
   ekranEtiket: "Ekran görüntüleri",
   ekranlar: ["Harita: yakınındaki izler", "Açık Hava Edebiyat Müzesi", "Yazarın izi", "Şarkı ve fotoğraf", "Satır kartı"],
@@ -89,7 +89,7 @@ export const HEREBY_EN: Metin = {
   baslik: ["Leave", "a thought", "in a place."],
   alt: "Leave the line on your mind in the place you pass. Only someone who comes there can read it. No likes, no followers; just places and sentences.",
   imza: "iPhone · Apple Watch · Android",
-  beta: "Download on the App Store", play: "Get it on Google Play", rozetUst: ["Download on the", "Get it on"],
+  beta: "Download on the App Store", play: "Get it on Google Play",
   bant: { alt: "Free · Google Play", dugme: "Install", kapat: "Close" },
   ekranEtiket: "Screenshots",
   ekranlar: ["Map: traces near you", "Open-Air Museum of Literature", "A writer's trace", "Song and photo", "Line card"],
@@ -181,9 +181,9 @@ export function HerebyTanitim({ m }: { m: Metin }) {
           {m.baslik[0]} <span style={{ color: CIVIT, fontStyle: "italic" }}>{m.baslik[1]}</span><br />{m.baslik[2]}
         </h1>
         <p style={{ fontSize: "clamp(1.05rem, 2.2vw, 1.3rem)", lineHeight: 1.65, color: "var(--muted)", maxWidth: "40rem", margin: "0 auto 2.4rem", position: "relative" }}>{m.alt}</p>
-        <MagazaRozetleri rozetler={[
-            { href: betaHref, ust: m.rozetUst[0], ad: "App Store" },
-            { href: HEREBY_PLAY, ust: m.rozetUst[1], ad: "Google Play" },
+        <MagazaRozetleri dil={en ? "en" : "tr"} rozetler={[
+            { magaza: "app-store", href: betaHref },
+            { magaza: "google-play", href: HEREBY_PLAY },
           ]} />
         <div style={{ ...mono, color: "var(--muted)", marginTop: "1.2rem", fontSize: "0.72rem", position: "relative" }}>{m.imza}</div>
         <p style={{ ...mono, color: "var(--muted)", marginTop: "1.4rem", fontSize: "0.66rem", position: "relative" }}>{m.yakinda}</p>
@@ -310,9 +310,9 @@ export function HerebyTanitim({ m }: { m: Metin }) {
         <p style={{ ...serif, fontSize: "clamp(2.2rem, 6vw, 3.8rem)", margin: "0 0 1.8rem", lineHeight: 1.05 }}>
           hereby<span style={{ color: CIVIT }}>.</span>
         </p>
-        <MagazaRozetleri rozetler={[
-            { href: betaHref, ust: m.rozetUst[0], ad: "App Store" },
-            { href: HEREBY_PLAY, ust: m.rozetUst[1], ad: "Google Play" },
+        <MagazaRozetleri dil={en ? "en" : "tr"} rozetler={[
+            { magaza: "app-store", href: betaHref },
+            { magaza: "google-play", href: HEREBY_PLAY },
           ]} />
         <nav style={{ display: "flex", gap: "1.4rem", justifyContent: "center", flexWrap: "wrap", marginTop: "2.6rem", ...mono, color: "var(--muted)" }}>
           <Link href={m.kosulHref}>{m.kosullar}</Link>

@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { DESTEK_EMAIL } from "@/lib/site";
+import { DESTEK_EMAIL, FRAMEBY_APP_STORE } from "@/lib/site";
+import { MagazaRozetleri } from "@/components/MagazaRozetleri";
 
 /* frameby. — by. atölyesinin üçüncü işi: ekranda yavaşça akan zaman kareleri, arkada o anın canlı radyosu.
    Galeri sitede DEĞİL, uygulamada (Apple TV, iPad, iPhone, Mac). Bu sayfa yalnız tanıtır (25 Kas 2026, Berkay).
@@ -165,9 +166,9 @@ export function FramebySayfa({ m }: { m: FramebyMetin }) {
         <h1 style={{ ...serif, fontStyle: "italic", fontWeight: 400, fontSize: "clamp(1.6rem, 4.4vw, 2.7rem)", lineHeight: 1.2, marginTop: "1rem" }}>{m.alt}</h1>
         <p style={{ ...serif, fontSize: "clamp(1.1rem, 2.4vw, 1.4rem)", lineHeight: 1.55, margin: "1.3rem auto 0", maxWidth: "660px", opacity: 0.85 }}>{m.giris}</p>
         <p style={{ ...mono, color: KIZIL, marginTop: "1.6rem" }}>{m.durum}</p>
-        <p style={{ marginTop: "1.4rem" }}>
-          <a href="https://apps.apple.com/app/frameby/id6839284183" target="_blank" rel="noopener noreferrer" style={{ display: "inline-block", padding: "0.8rem 1.4rem", borderRadius: "999px", border: `1px solid ${KIZIL}`, color: KIZIL, fontWeight: 700, textDecoration: "none" }}>{m.magaza}</a>
-        </p>
+        <div style={{ marginTop: "1.4rem" }}>
+          <MagazaRozetleri dil={m.dil === "en" ? "en" : "tr"} rozetler={[{ magaza: "app-store", href: FRAMEBY_APP_STORE }]} />
+        </div>
       </section>
 
       {/* SAHNE: televizyonda bir kare */}

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { DESTEK_EMAIL, NOWBY_APP_STORE, NOWBY_MS_STORE } from "@/lib/site";
 import { IzinliRadyolar } from "@/components/IzinliRadyolar";
+import { MagazaRozetleri } from "@/components/MagazaRozetleri";
 import { NowbyIlkeler } from "@/components/NowbyIlkeler";
 
 /* nowby. — by. atölyesinin ikinci işi. Radyoda şu an ne çalıyor?
@@ -175,10 +176,12 @@ export function NowbySayfa({ m }: { m: NowbyMetin }) {
         <p style={{ ...serif, fontSize: "clamp(1.1rem, 2.4vw, 1.4rem)", lineHeight: 1.55, margin: "1.3rem auto 0", maxWidth: "640px", opacity: 0.85 }}>{m.giris}</p>
         <p style={{ ...mono, color: TURUNCU, marginTop: "1.6rem" }}>{m.durum}</p>
         <p style={{ ...mono, opacity: 0.6, marginTop: "0.6rem" }}>{m.yakinda}</p>
-        <p style={{ marginTop: "1.4rem", display: "flex", gap: "0.7rem", justifyContent: "center", flexWrap: "wrap" }}>
-          <a href={NOWBY_APP_STORE} style={{ display: "inline-block", padding: "0.8rem 1.4rem", borderRadius: "999px", background: TURUNCU, color: "#160806", fontWeight: 700, textDecoration: "none" }}>{m.indir}</a>
-          <a href={NOWBY_MS_STORE} style={{ display: "inline-block", padding: "0.8rem 1.4rem", borderRadius: "999px", border: `1px solid ${TURUNCU}`, color: TURUNCU, fontWeight: 700, textDecoration: "none" }}>{m.indirMs}</a>
-        </p>
+        <div style={{ marginTop: "1.4rem" }}>
+          <MagazaRozetleri dil={m.dil === "en" ? "en" : "tr"} rozetler={[
+            { magaza: "app-store", href: NOWBY_APP_STORE },
+            { magaza: "microsoft-store", href: NOWBY_MS_STORE },
+          ]} />
+        </div>
         <p style={{ marginTop: "1rem" }}>
           <a href="https://nowby.co" style={{ ...mono, color: TURUNCU, textDecoration: "none" }}>{m.dinle} →</a>
         </p>

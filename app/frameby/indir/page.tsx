@@ -14,6 +14,6 @@ export default function Indir() {
   return (
     <IndirSayfa ad="frameby" platformlar="iPhone"
       yonlendir={{ ios: FRAMEBY_APP_STORE }}
-      rozetler={[{ href: FRAMEBY_APP_STORE, ust: "İndir", ad: "App Store" }]} />
+      rozetler={[{ magaza: "app-store", href: FRAMEBY_APP_STORE }]} />
   );
 }

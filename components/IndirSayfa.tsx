@@ -1,11 +1,11 @@
-import { MagazaRozetleri } from "@/components/MagazaRozetleri";
+import { MagazaRozetleri, type Magaza } from "@/components/MagazaRozetleri";
 import { CihazaGore } from "@/components/CihazaGore";
 
 /* berkaydogan.co/<uygulama>/indir: tek bağlantı. vercel.json cihaza göre mağazaya yönlendirir;
    bu sayfa yedek (bilgisayar vb.): uygulamanın adı ve mağaza düğmeleri. */
 export function IndirSayfa({ ad, platformlar, rozetler, yonlendir, not }: {
   ad: string; platformlar: string;
-  rozetler: { href: string; ust: string; ad: string }[];
+  rozetler: { magaza: Magaza; href: string }[];
   yonlendir: { ios?: string; mac?: string; android?: string; windows?: string };
   not?: string;
 }) {
