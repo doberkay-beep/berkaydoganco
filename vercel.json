@@ -1,6 +1,54 @@
 {
   "redirects": [
     {
+      "source": "/hereby/indir",
+      "has": [
+        {
+          "type": "header",
+          "key": "user-agent",
+          "value": "(?i).*android.*"
+        }
+      ],
+      "destination": "https://play.google.com/store/apps/details?id=co.berkaydogan.hereby",
+      "permanent": false
+    },
+    {
+      "source": "/hereby/indir",
+      "has": [
+        {
+          "type": "header",
+          "key": "user-agent",
+          "value": "(?i).*(iphone|ipad|ipod).*"
+        }
+      ],
+      "destination": "https://apps.apple.com/app/id6825787016",
+      "permanent": false
+    },
+    {
+      "source": "/hereby/indir/",
+      "has": [
+        {
+          "type": "header",
+          "key": "user-agent",
+          "value": "(?i).*android.*"
+        }
+      ],
+      "destination": "https://play.google.com/store/apps/details?id=co.berkaydogan.hereby",
+      "permanent": false
+    },
+    {
+      "source": "/hereby/indir/",
+      "has": [
+        {
+          "type": "header",
+          "key": "user-agent",
+          "value": "(?i).*(iphone|ipad|ipod).*"
+        }
+      ],
+      "destination": "https://apps.apple.com/app/id6825787016",
+      "permanent": false
+    },
+    {
       "source": "/tasfiye/",
       "destination": "/kitaplar/tasfiye/",
       "permanent": true

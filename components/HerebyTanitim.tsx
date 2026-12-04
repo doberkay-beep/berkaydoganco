@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { HEREBY_APP_STORE, HEREBY_PLAY } from "@/lib/site";
 import HerebyHarita from "@/components/HerebyHarita";
+import { MagazaRozetleri } from "@/components/MagazaRozetleri";
+import { AndroidBandi } from "@/components/AndroidBandi";
 
 /* HEREBY — uygulamanın tanıtım sayfası (TR / EN).
    Kendi çivit vurgusunu taşır; zemin ve yazı renkleri sitenin temasından gelir. */
@@ -16,7 +18,9 @@ const WEBRAZZI = "https://webrazzi.com/2026/11/12/konuma-bagli-dijital-izler-bir
 
 type Metin = {
   ust: string; baslik: [string, string, string]; alt: string; imza: string;
-  beta: string; play: string; betaKonu: string; yakinda: string; basin: string;
+  beta: string; play: string; rozetUst: [string, string]; bant: { alt: string; dugme: string; kapat: string };
+  ekranEtiket: string; ekranlar: string[];
+  betaKonu: string; yakinda: string; basin: string;
   manifestoEtiket: string; manifesto: string[];
   adimEtiket: string; adimlar: { b: string; m: string; g: string; alt: string }[];
   ozellikEtiket: string; ozellikBaslik: string; ozellikler: { s: string; b: string; m: string }[];
@@ -32,7 +36,11 @@ export const HEREBY_TR: Metin = {
   baslik: ["Düşünceni", "bir yere", "bırak."],
   alt: "Aklından geçen satırı geçtiğin yere bırak. Onu yalnızca oraya gelen biri okuyabilir. Beğeni yok, takipçi yok; sadece yerler ve cümleler.",
   imza: "iPhone · Apple Watch · Android",
-  beta: "App Store'dan indir", play: "Google Play'den indir", betaKonu: "Hereby beta", yakinda: "Ücretsiz · Reklamsız · Üyelik yok", basin: "Webrazzi'de yer aldı",
+  beta: "App Store'dan indir", play: "Google Play'den indir", rozetUst: ["İndir", "İndir"],
+  bant: { alt: "Ücretsiz · Google Play", dugme: "Yükle", kapat: "Kapat" },
+  ekranEtiket: "Ekran görüntüleri",
+  ekranlar: ["Harita: yakınındaki izler", "Açık Hava Edebiyat Müzesi", "Yazarın izi", "Şarkı ve fotoğraf", "Satır kartı"],
+  betaKonu: "Hereby beta", yakinda: "Ücretsiz · Reklamsız · Üyelik yok", basin: "Webrazzi'de yer aldı",
   manifestoEtiket: "Manifesto",
   manifesto: ["İnsanlar düşünmeyi unuttu.", "Bazen düşünürken içinden geçirirsin ve o düşünceni ancak o yere yeniden gittiğinde hatırlarsın.", "Değerli olanı hatırlamak önemlidir.", "Hereby bir ayna olsun."],
   adimEtiket: "Nasıl çalışır",
@@ -81,7 +89,11 @@ export const HEREBY_EN: Metin = {
   baslik: ["Leave", "a thought", "in a place."],
   alt: "Leave the line on your mind in the place you pass. Only someone who comes there can read it. No likes, no followers; just places and sentences.",
   imza: "iPhone · Apple Watch · Android",
-  beta: "Download on the App Store", play: "Get it on Google Play", betaKonu: "Hereby beta", yakinda: "Free · No ads · No sign-up", basin: "Featured on Webrazzi",
+  beta: "Download on the App Store", play: "Get it on Google Play", rozetUst: ["Download on the", "Get it on"],
+  bant: { alt: "Free · Google Play", dugme: "Install", kapat: "Close" },
+  ekranEtiket: "Screenshots",
+  ekranlar: ["Map: traces near you", "Open-Air Museum of Literature", "A writer's trace", "Song and photo", "Line card"],
+  betaKonu: "Hereby beta", yakinda: "Free · No ads · No sign-up", basin: "Featured on Webrazzi",
   manifestoEtiket: "Manifesto",
   manifesto: ["People have forgotten how to think.", "Sometimes a thought passes through you, and you only remember it when you return to that place.", "Remembering what is precious matters.", "Let Hereby be a mirror."],
   adimEtiket: "How it works",
@@ -169,16 +181,37 @@ export function HerebyTanitim({ m }: { m: Metin }) {
           {m.baslik[0]} <span style={{ color: CIVIT, fontStyle: "italic" }}>{m.baslik[1]}</span><br />{m.baslik[2]}
         </h1>
         <p style={{ fontSize: "clamp(1.05rem, 2.2vw, 1.3rem)", lineHeight: 1.65, color: "var(--muted)", maxWidth: "40rem", margin: "0 auto 2.4rem", position: "relative" }}>{m.alt}</p>
-        <div style={{ display: "flex", gap: "1rem", justifyContent: "center", flexWrap: "wrap", position: "relative" }}>
-          <a href={betaHref} className="hb-dugme" style={{ background: CIVIT, color: "#fff", boxShadow: `0 12px 34px ${CIVIT}55` }}>{m.beta}</a>
-          <a href={HEREBY_PLAY} className="hb-dugme" style={{ border: `1px solid ${CIVIT}`, color: "var(--ink)" }}>{m.play}</a>
-        </div>
+        <MagazaRozetleri rozetler={[
+            { href: betaHref, ust: m.rozetUst[0], ad: "App Store" },
+            { href: HEREBY_PLAY, ust: m.rozetUst[1], ad: "Google Play" },
+          ]} />
         <div style={{ ...mono, color: "var(--muted)", marginTop: "1.2rem", fontSize: "0.72rem", position: "relative" }}>{m.imza}</div>
         <p style={{ ...mono, color: "var(--muted)", marginTop: "1.4rem", fontSize: "0.66rem", position: "relative" }}>{m.yakinda}</p>
         {/* Basın: 12 Kas 2026 Webrazzi girişim incelemesi (lib/basinda.ts ile aynı bağlantı) */}
         <p style={{ marginTop: "1.1rem", fontSize: "0.92rem", position: "relative" }}>
           <a href={WEBRAZZI} target="_blank" rel="noopener noreferrer" style={{ color: CIVIT, textDecoration: "underline", textUnderlineOffset: "4px" }}>{m.basin}</a>
         </p>
+      </section>
+
+      {/* EKRAN GÖRÜNTÜLERİ — mağaza sayfası gibi yatay şerit (Android ekranları, Play'deki görsellerle aynı) */}
+      <section aria-label={m.ekranEtiket} style={{ padding: "0 0 clamp(3rem, 8vh, 5rem)", position: "relative" }}>
+        <style>{`
+          .hb-serit { display:flex; gap:1rem; overflow-x:auto; scroll-snap-type:x mandatory; padding:0 max(1.25rem, calc((100vw - 1100px)/2)) 1rem; scrollbar-width:none }
+          .hb-serit::-webkit-scrollbar { display:none }
+          .hb-serit figure { flex:none; width:min(62vw, 230px); margin:0; scroll-snap-align:center }
+          .hb-serit img { width:100%; height:auto; aspect-ratio:420/832; display:block; border-radius:26px; border:1px solid var(--line); background:#000 }
+          .hb-serit figcaption { margin-top:.7rem; font-size:.82rem; color:var(--muted); text-align:center }
+        `}</style>
+        <div style={{ ...mono, color: CIVIT, textAlign: "center", marginBottom: "1.4rem" }}>{m.ekranEtiket}</div>
+        <div className="hb-serit">
+          {m.ekranlar.map((e, i) => (
+            <figure key={e}>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={`/hereby/android-${i + 1}.jpg`} alt={e} loading="lazy" width={420} height={832} />
+              <figcaption>{e}</figcaption>
+            </figure>
+          ))}
+        </div>
       </section>
 
       {/* MANİFESTO */}
@@ -277,10 +310,10 @@ export function HerebyTanitim({ m }: { m: Metin }) {
         <p style={{ ...serif, fontSize: "clamp(2.2rem, 6vw, 3.8rem)", margin: "0 0 1.8rem", lineHeight: 1.05 }}>
           hereby<span style={{ color: CIVIT }}>.</span>
         </p>
-        <div style={{ display: "flex", gap: "1rem", justifyContent: "center", flexWrap: "wrap" }}>
-          <a href={betaHref} className="hb-dugme" style={{ background: CIVIT, color: "#fff", boxShadow: `0 12px 34px ${CIVIT}55` }}>{m.beta}</a>
-          <a href={HEREBY_PLAY} className="hb-dugme" style={{ border: `1px solid ${CIVIT}`, color: "var(--ink)" }}>{m.play}</a>
-        </div>
+        <MagazaRozetleri rozetler={[
+            { href: betaHref, ust: m.rozetUst[0], ad: "App Store" },
+            { href: HEREBY_PLAY, ust: m.rozetUst[1], ad: "Google Play" },
+          ]} />
         <nav style={{ display: "flex", gap: "1.4rem", justifyContent: "center", flexWrap: "wrap", marginTop: "2.6rem", ...mono, color: "var(--muted)" }}>
           <Link href={m.kosulHref}>{m.kosullar}</Link>
           <Link href={m.gizlilikHref}>{m.gizlilik}</Link>
@@ -290,6 +323,7 @@ export function HerebyTanitim({ m }: { m: Metin }) {
           {m.soru}: <a href="mailto:hello@berkaydogan.co" style={{ color: "var(--ink)", textDecoration: "underline" }}>hello@berkaydogan.co</a>
         </p>
       </section>
+      <AndroidBandi href={HEREBY_PLAY} ikon="/hereby/ikon-192.png" ad="hereby." alt={m.bant.alt} dugme={m.bant.dugme} kapat={m.bant.kapat} />
     </main>
   );
 }

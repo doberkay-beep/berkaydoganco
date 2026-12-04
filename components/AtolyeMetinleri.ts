@@ -24,7 +24,7 @@ export const ATOLYE_TR: AtolyeMetin = {
       ilke: "Hiçbir iz sayılmaz, sıralanmaz.",
       durum: [
         { c: "iPhone · Apple Watch", d: "App Store'da", href: "https://apps.apple.com/app/id6825787016" },
-        { c: "Android", d: "Testte" },
+        { c: "Android", d: "Google Play'de", href: "https://play.google.com/store/apps/details?id=co.berkaydogan.hereby" },
         { c: "Web", d: "Işık haritası", href: "/hereby" },
       ],
       video: "/by/hereby-koyu.mp4", poster: "/by/hereby-koyu.jpg", telefon: "hereby. uygulamasının ekranı",
@@ -110,7 +110,7 @@ export const ATOLYE_EN: AtolyeMetin = {
       ilke: "No trace is counted or ranked.",
       durum: [
         { c: "iPhone · Apple Watch", d: "On the App Store", href: "https://apps.apple.com/app/id6825787016" },
-        { c: "Android", d: "In testing" },
+        { c: "Android", d: "On Google Play", href: "https://play.google.com/store/apps/details?id=co.berkaydogan.hereby" },
         { c: "Web", d: "Map of lights", href: "/en/hereby" },
       ],
       video: "/by/hereby-koyu-en.mp4", poster: "/by/hereby-koyu-en.jpg", telefon: "The hereby. app screen",
