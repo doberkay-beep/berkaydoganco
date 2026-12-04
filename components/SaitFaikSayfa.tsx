@@ -33,7 +33,7 @@ const G = 800, Y = 560;
 const ACANLAR: string[] = [];
 
 const NASIL = [
-  { b: "hereby.'yi indir", a: "iPhone'da, ücretsiz." },
+  { b: "hereby.'yi indir", a: "iPhone'da ve Android'de, ücretsiz." },
   { b: "Durağa git", a: "Her cümle haritada kilitli durur, yaklaşık 300 metre kala açılır. Uzaktan okumak yok." },
   { b: "Aç ve paylaş", a: "Cümleyi açtığın ekranı ve bulunduğun yeri paylaş: #SaitFaik120, @made.by.berkay." },
   { b: "Altısını tamamla", a: "Altı durağın hepsini açıp paylaşanların adı, izin verirlerse, bu sayfada anılır." },

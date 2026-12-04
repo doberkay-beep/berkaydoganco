@@ -20,7 +20,7 @@ export function MagazaRozetleri({ rozetler, dil = "tr", ortala = true, boy = 48 
         .mz-rozetler { display:flex; flex-wrap:wrap; gap:.75rem; align-items:center; position:relative }
         .mz-rozet { display:inline-block; line-height:0; border:0 !important; padding:0 !important; background:none !important; transition:transform .2s ease }
         .mz-rozet:hover { transform:translateY(-2px) }
-        .mz-rozet img { display:block; width:auto }
+        .mz-rozet img { display:block; width:auto; filter:none !important; mix-blend-mode:normal !important; opacity:1 !important }  /* resmî rozetler renklendirilmez (yazar-noir/gazete fotoğraf süzgecinden muaf) */
       `}</style>
       {rozetler.map((r) => {
         const d = DOSYA[r.magaza];

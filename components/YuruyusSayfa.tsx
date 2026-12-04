@@ -59,7 +59,7 @@ const M = {
     bugun: "bugün",
     nasil: "Nasıl yürünür",
     adimlar: [
-      { b: "hereby.'yi indir", a: "iPhone'da, ücretsiz. Rotalar: \"Galata'dan Tünel'e\" ve \"İstiklal, yalnız\"." },
+      { b: "hereby.'yi indir", a: "iPhone'da ve Android'de, ücretsiz. Rotalar: \"Galata'dan Tünel'e\" ve \"İstiklal, yalnız\"." },
       { b: "Köprüden başla", a: "Her satır yaklaşık 300 metre kala açılır. Uzaktan okumak yok." },
       { b: "Radyoyu aç", a: "Her durağın radyosu nowby.'da canlı çalar. Kulaklıkla yürümek iyi gelir." },
       { b: "Kareye bak", a: "Kareler frameby.'dan: aynı köşe, başka bir saatte." },
@@ -83,7 +83,7 @@ const M = {
     bugun: "now",
     nasil: "How to walk it",
     adimlar: [
-      { b: "Get hereby.", a: "On iPhone, free. Routes: \"From Galata to Tünel\" and \"İstiklal, alone\"." },
+      { b: "Get hereby.", a: "On iPhone and Android, free. Routes: \"From Galata to Tünel\" and \"İstiklal, alone\"." },
       { b: "Start at the bridge", a: "Each line opens about 300 metres away. No reading from afar." },
       { b: "Turn on the radio", a: "Each stop's radio plays live on nowby. Headphones help." },
       { b: "Look at the frame", a: "The frames come from frameby.: the same corner, at another hour." },
