@@ -1,12 +1,11 @@
 import Link from "next/link";
-import { Isaret } from "./AtolyeSayfa";
 import { DESTEK_EMAIL } from "@/lib/site";
 
-/* by. stüdyo · radyolar için — nowby.'yu yapan atölyenin radyolara hizmet sayfası.
+/* Birlikte çalışmak · radyolar için — nowby.'yu yapan atölyenin radyolara hizmet sayfası.
    Kural: müşteri adı, sahte yorum, uydurma rakam yok. Sayılar nowby.'nun kendi verisinden (24 Kas 2026).
    İzin isterken iş teklif edilmez; bu sayfa yalnız izin süreci bittikten sonra ya da radyo kendisi sorarsa paylaşılır. */
 
-const KIZIL = "#c9241a";
+const KIZIL = "#E5382C";
 const mono: React.CSSProperties = { fontFamily: "var(--font-grotesk)", fontSize: "0.72rem", fontWeight: 600, letterSpacing: "0.18em", textTransform: "uppercase" };
 const serif: React.CSSProperties = { fontFamily: "var(--font-serif, Georgia), Georgia, serif" };
 const appYazi: React.CSSProperties = { fontFamily: "ui-serif, 'New York', Georgia, serif", fontWeight: 700, lineHeight: 1 };
@@ -29,7 +28,7 @@ export type RadyoMetin = {
 
 export const RADYO_TR: RadyoMetin = {
   dil: "tr",
-  alt: "radyolar için",
+  alt: "Radyolar için",
   baslik: "Radyonuz için uygulama ve site.",
   giris: "Ben Berkay Doğan; nowby'ı ben yaptım. Her radyoda o an çalan şarkıyı tek ekranda gösteren, ücretsiz ve reklamsız bir radyo uygulaması. Aynı özeni radyonuzun kendi uygulamasına ve sitesine taşıyorum: sizin adınızla, sizin logonuzla, sizin yayınınızla.",
   kanitEtiket: "nowby. bugün",
@@ -84,12 +83,12 @@ export const RADYO_TR: RadyoMetin = {
   iletisimBaslik: "Radyonuz için konuşalım",
   iletisimMetin: "Radyonuzun adını ve ne istediğinizi birkaç satırla yazın. Kendim cevap veriyorum.",
   konu: "Radyo uygulaması / sitesi",
-  studio: "by. stüdyonun bütün işleri", studioHref: "/studio", anaSayfa: "/",
+  studio: "Birlikte çalışmak: bütün işler", studioHref: "/studio", anaSayfa: "/",
 };
 
 export const RADYO_EN: RadyoMetin = {
   dil: "en",
-  alt: "for radio",
+  alt: "For radio",
   baslik: "An app and a website for your station.",
   giris: "I'm Berkay Doğan, and I made nowby, a free, ad-free radio app that shows the song playing right now on every station, on one screen. I bring the same care to your station's own app and website: your name, your logo, your stream.",
   kanitEtiket: "nowby. today",
@@ -144,7 +143,7 @@ export const RADYO_EN: RadyoMetin = {
   iletisimBaslik: "Let's talk about your station",
   iletisimMetin: "Write a few lines with your station's name and what you'd like. I reply personally.",
   konu: "Station app / website",
-  studio: "All by. studio work", studioHref: "/en/studio", anaSayfa: "/en",
+  studio: "Work together: everything I build", studioHref: "/en/studio", anaSayfa: "/en",
 };
 
 export function RadyoStudyoSayfa({ m }: { m: RadyoMetin }) {
@@ -164,10 +163,8 @@ export function RadyoStudyoSayfa({ m }: { m: RadyoMetin }) {
 
       {/* AÇILIŞ */}
       <section style={{ ...bolum, paddingTop: "max(84px, 9vh)", textAlign: "center" }}>
-        <div style={{ display: "inline-flex", alignItems: "flex-end", gap: "0.35em" }}>
-          <Isaret boy="clamp(4.5rem, 16vw, 8rem)" />
-          <span style={{ ...serif, fontStyle: "italic", fontSize: "clamp(2rem, 6vw, 3.4rem)", marginBottom: "0.18em", opacity: 0.85 }}>{m.alt}</span>
-        </div>
+        {/* Yön B: hizmet sayfasında "by." adı tekrarlanmaz; işaret yalnız atölye sayfasında. */}
+        <p style={{ fontFamily: "'Bodoni 72', 'Bodoni Moda', Didot, 'Libre Caslon Display', serif", fontStyle: "italic", fontSize: "clamp(2.6rem, 8vw, 4.6rem)", lineHeight: 1, margin: 0 }}>{m.alt}<span style={{ color: "#E5382C", fontStyle: "normal" }}>.</span></p>
         <h1 style={{ ...serif, fontWeight: 400, fontSize: "clamp(1.9rem, 5vw, 3.2rem)", lineHeight: 1.15, maxWidth: "760px", margin: "1.6rem auto 0" }}>{m.baslik}</h1>
         <p style={{ fontSize: "clamp(1.05rem, 2.2vw, 1.25rem)", lineHeight: 1.6, maxWidth: "660px", margin: "1.4rem auto 0", opacity: 0.85 }}>{m.giris}</p>
         <a href={posta} className="rs-dugme" style={{ ...mono, marginTop: "1.8rem" }}>{m.iletisimBaslik}</a>

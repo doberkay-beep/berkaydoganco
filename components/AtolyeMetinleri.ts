@@ -4,8 +4,8 @@ import { HEREBY_APP_STORE, HEREBY_PLAY, NOWBY_APP_STORE, NOWBY_MS_STORE, FRAMEBY
 /* by. sayfasının metinleri. Uygulama metinleri onaylı kaynaklardan:
    adımlar HerebyTanitim / WrittenbySayfa'dan, cihaz satırları NowbySayfa'dan, ilkeler "Dört soru"dan ve writtenby sayfasından. */
 
-const MOR = "#c9241a";
-const TURUNCU = "#c9241a";
+const MOR = "#E5382C";
+const TURUNCU = "#E5382C";
 
 export const ATOLYE_TR: AtolyeMetin = {
   dil: "tr",

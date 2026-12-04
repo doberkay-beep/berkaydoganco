@@ -3,7 +3,7 @@ import Link from "next/link";
 /* writtenby. — by. atölyesinin üçüncü işi, hereby.'nin içinde yaşar.
    Bir şehrin yazdığı kitap: günde tek soru, bulunduğun yerden tek satır, yıl sonunda basılı kitap. */
 
-const MOR = "#c9241a";
+const MOR = "#E5382C";
 const appYazi: React.CSSProperties = { fontFamily: "ui-serif, 'New York', Georgia, serif", fontWeight: 700, lineHeight: 1 };
 const mono: React.CSSProperties = { fontFamily: "var(--font-grotesk)", fontSize: "0.72rem", fontWeight: 600, letterSpacing: "0.18em", textTransform: "uppercase" };
 const serif: React.CSSProperties = { fontFamily: "var(--font-serif, Georgia), Georgia, serif" };

@@ -16,7 +16,7 @@ async function radyolar(): Promise<Radyo[]> {
     const r = await fetch("https://nowby.co/api/now?uygulama=1", { cache: "force-cache", signal: AbortSignal.timeout(8000) });
     if (!r.ok) throw new Error(String(r.status));
     const y = (await r.json()) as { stations?: { name: string; slug: string; accentColor: string | null; country?: string | null; logoUrl?: string | null }[] };
-    const l = (y.stations ?? []).map((s) => ({ ad: s.name, slug: s.slug, renk: s.accentColor || "#c9241a", ulke: s.country || "www", logo: s.logoUrl ?? yedekLogo.get(s.slug) ?? null }));
+    const l = (y.stations ?? []).map((s) => ({ ad: s.name, slug: s.slug, renk: s.accentColor || "#E5382C", ulke: s.country || "www", logo: s.logoUrl ?? yedekLogo.get(s.slug) ?? null }));
     if (l.length > 10) return l;
   } catch {}
   return yedek as Radyo[];

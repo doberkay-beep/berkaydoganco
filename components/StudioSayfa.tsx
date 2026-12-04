@@ -1,12 +1,11 @@
 import Link from "next/link";
-import { Isaret } from "./AtolyeSayfa";
 import { EMAIL } from "@/lib/site";
 
-/* by. studio — atölyenin hizmet yüzü: uygulama, web ve canlı veri işleri.
+/* Birlikte çalışmak (eski adı by. studio) — atölyenin hizmet yüzü: uygulama, web ve canlı veri işleri.
    Örnek işler atölyenin kendi ürünleri; müşteri adı yok. TR sayfada yazarlara yönelik iki sabit fiyatlı paket var (Kasım 2026). */
 
-const MOR = "#c9241a";
-const TURUNCU = "#c9241a";
+const MOR = "#E5382C";
+const TURUNCU = "#E5382C";
 const mono: React.CSSProperties = { fontFamily: "var(--font-grotesk)", fontSize: "0.72rem", fontWeight: 600, letterSpacing: "0.18em", textTransform: "uppercase" };
 const serif: React.CSSProperties = { fontFamily: "var(--font-serif, Georgia), Georgia, serif" };
 const appYazi: React.CSSProperties = { fontFamily: "ui-serif, 'New York', Georgia, serif", fontWeight: 700, lineHeight: 1 };
@@ -33,7 +32,7 @@ export type StudioMetin = {
 
 export const STUDIO_EN: StudioMetin = {
   dil: "en",
-  alt: "studio",
+  alt: "Work together",
   baslik: "Apps and websites, made with a writer's care.",
   giris: "I'm Berkay Doğan, a published writer and developer. I design and build iOS apps, websites and live data products, from the first sketch to the App Store, and I write every word on the screen as carefully as a line in a book.",
   uzaktan: "Available for remote projects in the Netherlands, the UK and across Europe.",
@@ -72,7 +71,7 @@ export const STUDIO_EN: StudioMetin = {
 
 export const STUDIO_TR: StudioMetin = {
   dil: "tr",
-  alt: "stüdyo",
+  alt: "Birlikte çalışmak",
   baslik: "Uygulama ve web siteleri, bir yazarın özeniyle.",
   giris: "Ben Berkay Doğan; kitapları yayımlanmış bir yazar ve geliştiriciyim. iOS uygulamaları, web siteleri ve canlı veri ürünleri tasarlıyor ve geliştiriyorum: ilk çizimden App Store'a kadar. Ekrandaki her kelimeyi bir kitaptaki satır kadar özenle yazıyorum.",
   uzaktan: "Türkiye'den ve uzaktan projelere açığım.",
@@ -129,10 +128,8 @@ export function StudioSayfa({ m }: { m: StudioMetin }) {
 
       {/* AÇILIŞ */}
       <section style={{ ...bolum, paddingTop: "max(84px, 9vh)", textAlign: "center" }}>
-        <div style={{ display: "inline-flex", alignItems: "flex-end", gap: "0.35em" }}>
-          <Isaret boy="clamp(4.5rem, 16vw, 8rem)" />
-          <span style={{ ...serif, fontStyle: "italic", fontSize: "clamp(2rem, 6vw, 3.4rem)", marginBottom: "0.18em", opacity: 0.85 }}>{m.alt}</span>
-        </div>
+        {/* Yön B: hizmet sayfasında "by." adı tekrarlanmaz; işaret yalnız atölye sayfasında. */}
+        <p style={{ fontFamily: "'Bodoni 72', 'Bodoni Moda', Didot, 'Libre Caslon Display', serif", fontStyle: "italic", fontSize: "clamp(2.6rem, 8vw, 4.6rem)", lineHeight: 1, margin: 0 }}>{m.alt}<span style={{ color: "#E5382C", fontStyle: "normal" }}>.</span></p>
         <h1 style={{ ...serif, fontWeight: 400, fontSize: "clamp(1.9rem, 5vw, 3.2rem)", lineHeight: 1.15, maxWidth: "760px", margin: "1.6rem auto 0" }}>{m.baslik}</h1>
         <p style={{ fontSize: "clamp(1.05rem, 2.2vw, 1.25rem)", lineHeight: 1.6, maxWidth: "640px", margin: "1.4rem auto 0", opacity: 0.85 }}>{m.giris}</p>
         <p style={{ ...mono, color: MOR, marginTop: "1.6rem" }}>{m.uzaktan}</p>

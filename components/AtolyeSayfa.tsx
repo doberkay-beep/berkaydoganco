@@ -6,10 +6,10 @@ import { MagazaRozetleri, type Magaza } from "./MagazaRozetleri";
    İşaret: New York Bold "by" (maske görseli) + mordan (hereby) turuncuya (nowby) akan nokta.
    Her iş kendi bölümünde: nowby beş cihazlık sahneyle, hereby ve writtenby gerçek ekran videosu + adımlarla. */
 
-const MOR = "#c9241a";
-const TURUNCU = "#c9241a";
+const MOR = "#E5382C";
+const TURUNCU = "#E5382C";
 const GECIS = MOR;
-const appYazi: React.CSSProperties = { fontFamily: "ui-serif, 'New York', Georgia, serif", fontWeight: 700, lineHeight: 1 };
+const appYazi: React.CSSProperties = { fontFamily: "'Bodoni 72', 'Bodoni Moda', Didot, 'Libre Caslon Display', 'Times New Roman', serif", fontWeight: 400, lineHeight: 1 }; // Yön B: by. sayfası baştan sona Bodoni
 const mono: React.CSSProperties = { fontFamily: "var(--font-grotesk)", fontSize: "0.72rem", fontWeight: 600, letterSpacing: "0.18em", textTransform: "uppercase" };
 const serif: React.CSSProperties = { fontFamily: "var(--font-serif, Georgia), Georgia, serif" };
 const bolum: React.CSSProperties = { maxWidth: "1180px", margin: "0 auto", padding: "clamp(3rem, 8vh, 5.5rem) clamp(1.25rem, 5vw, 3rem)" };

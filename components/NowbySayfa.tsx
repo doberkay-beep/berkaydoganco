@@ -8,7 +8,7 @@ import { NowbyIlkeler } from "@/components/NowbyIlkeler";
    Canlı site nowby.co'da; bu sayfa uygulamaları tanıtır. 4 Ara 2026: nowby.co vitriniyle (simdi-radyo components/Vitrin.tsx)
    aynı cümleler, aynı cihaz anlatımları ve aynı özellik listesi; biri değişince öteki de değişir. */
 
-const TURUNCU = "#c9241a";
+const TURUNCU = "#E5382C";
 const appYazi: React.CSSProperties = { fontFamily: "ui-serif, 'New York', Georgia, serif", fontWeight: 700, lineHeight: 1 };
 const mono: React.CSSProperties = { fontFamily: "var(--font-grotesk)", fontSize: "0.72rem", fontWeight: 600, letterSpacing: "0.18em", textTransform: "uppercase" };
 const serif: React.CSSProperties = { fontFamily: "var(--font-serif, Georgia), Georgia, serif" };

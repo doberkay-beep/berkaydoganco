@@ -7,7 +7,7 @@ import { AndroidBandi } from "@/components/AndroidBandi";
 /* HEREBY — uygulamanın tanıtım sayfası (TR / EN).
    Kendi çivit vurgusunu taşır; zemin ve yazı renkleri sitenin temasından gelir. */
 
-const CIVIT = "#c9241a";
+const CIVIT = "#E5382C";
 
 const mono: React.CSSProperties = { fontFamily: "var(--font-grotesk)", fontSize: "0.72rem", fontWeight: 600, letterSpacing: "0.18em", textTransform: "uppercase" };
 const serif: React.CSSProperties = { fontFamily: "var(--font-serif, Georgia), Georgia, serif" };

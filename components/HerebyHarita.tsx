@@ -9,7 +9,7 @@ import { useEffect, useRef, useState } from "react";
 import "maplibre-gl/dist/maplibre-gl.css";
 import { SUNUCU, ANAHTAR } from "@/components/WrittenbySanatci";
 
-const KIZIL = "#c9241a";
+const KIZIL = "#E5382C";
 type Isik = { enlem: number; boylam: number; sayi: number };
 
 function stilAdresi(): string {
