@@ -26,6 +26,7 @@ export const DESTEK_EMAIL = "hello@berkaydogan.co";
 export const HEREBY_APP_STORE = "https://apps.apple.com/app/id6825787016";
 // nowby. App Store'da (iPhone, iPad, Apple TV) — 3 Kas 2026.
 export const NOWBY_APP_STORE = "https://apps.apple.com/app/id6825787056";
+export const NOWBY_MS_STORE = "https://apps.microsoft.com/detail/9PFGNB14G620";
 export const GOODREADS_URL = "https://www.goodreads.com/book/show/252900764-m-rekkep-ve-k-z";
 export const VALSANAT_URL = "https://online.fliphtml5.com/jqzww/ezec/#p=1";
 

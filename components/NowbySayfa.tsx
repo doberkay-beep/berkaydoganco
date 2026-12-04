@@ -1,10 +1,11 @@
 import Link from "next/link";
-import { DESTEK_EMAIL, NOWBY_APP_STORE } from "@/lib/site";
+import { DESTEK_EMAIL, NOWBY_APP_STORE, NOWBY_MS_STORE } from "@/lib/site";
 import { IzinliRadyolar } from "@/components/IzinliRadyolar";
 import { NowbyIlkeler } from "@/components/NowbyIlkeler";
 
-/* nowby. — by. atölyesinin ikinci işi. Türkiye'nin radyolarında şu an ne çalıyor?
-   Canlı radyo sitesi nowby.co'da; bu sayfa uygulamaları (iPhone, iPad, Mac, Apple TV, Apple Watch; Windows; Android yolda) tanıtır. */
+/* nowby. — by. atölyesinin ikinci işi. Radyoda şu an ne çalıyor?
+   Canlı site nowby.co'da; bu sayfa uygulamaları tanıtır. 4 Ara 2026: nowby.co vitriniyle (simdi-radyo components/Vitrin.tsx)
+   aynı cümleler, aynı cihaz anlatımları ve aynı özellik listesi; biri değişince öteki de değişir. */
 
 const TURUNCU = "#c9241a";
 const appYazi: React.CSSProperties = { fontFamily: "ui-serif, 'New York', Georgia, serif", fontWeight: 700, lineHeight: 1 };
@@ -13,14 +14,14 @@ const serif: React.CSSProperties = { fontFamily: "var(--font-serif, Georgia), Ge
 const bolum: React.CSSProperties = { maxWidth: "1080px", margin: "0 auto", padding: "clamp(3rem, 8vh, 5.5rem) clamp(1.25rem, 5vw, 3rem)" };
 const kart: React.CSSProperties = { background: "var(--glass-bg)", border: "1px solid var(--glass-border)", borderRadius: "24px", backdropFilter: "blur(12px)" };
 
-type Madde = { b: string; s: string };
+type Madde = { b: string; s: string; yer?: string };
 export type NowbyMetin = {
   dil: "tr" | "en";
-  alt: string; giris: string; durum: string; yakinda: string; dinle: string; indir: string;
-  cihazlarAlt: string; ekranEtiket: string; ekranBaslik: string; ekranlar: (Madde & { c: string; d?: string })[];
+  alt: string; giris: string; durum: string; yakinda: string; dinle: string; indir: string; indirMs: string;
+  cihazlarAlt: string; ekranEtiket: string; ekranBaslik: string; ekranGiris: string; ekranlar: (Madde & { c: string; d?: string })[];
   radyoEtiket: string; radyoBaslik: string; radyoMetin: string; radyoIzin: string; radyoRozet: string;
   arabaEtiket: string; arabaBaslik: string; arabaMetin: string; arabaAlt1: string; arabaAlt2: string; arabaNot: string;
-  icerikEtiket: string; icerik: Madde[];
+  icerikEtiket: string; icerikBaslik: string; icerikGiris: string; icerik: Madde[];
   soruEtiket: string; sorular: string[];
   ilkeler: string; kapanis: string;
   atolye: string; atolyeHref: string; anaSayfa: string;
@@ -30,28 +31,30 @@ export type NowbyMetin = {
 export const NOWBY_TR: NowbyMetin = {
   dil: "tr",
   alt: "Radyoda şu an ne çalıyor?",
-  giris: "Radyolarda tam bu dakika ne çaldığını gösterir, tek dokunuşla dinletir. Gerçek sayıma dayanan listeler, dünyanın radyoları, kitaplardan dizelerle Frekans Falı.",
+  giris: "nowby. radyolarda tam bu dakika ne çaldığını gösterir, tek dokunuşla dinletir. iPhone, iPad, Mac, Apple TV, Apple Watch ve Windows'ta; ücretsiz, reklamsız, hesapsız.",
   durum: "App Store'da: iPhone, iPad, Mac, Apple TV, Apple Watch, CarPlay",
-  yakinda: "Windows için Microsoft Store'da · Android yakında",
+  yakinda: "Windows için Microsoft Store'da · Yakında Android'de de",
   dinle: "nowby.co: radyoda şu an ne çalıyor",
   indir: "App Store'dan indir",
+  indirMs: "Microsoft Store'dan indir",
   cihazlarAlt: "nowby. beş cihazda aynı anda: Apple TV, MacBook, iPad, iPhone ve Apple Watch. Hepsinde aynı radyo, aynı şarkı.",
   ekranEtiket: "Her ekranda",
-  ekranBaslik: "Aynı frekans, her ekranda.",
+  ekranBaslik: "Her ekranda aynı frekans.",
+  ekranGiris: "nowby. artık cebinde, masanda, bileğinde ve salonunda. Uygulamalar ücretsiz, reklamsız ve hesap istemez; favorilerin iCloud ile bütün Apple cihazlarında seninle gelir.",
   ekranlar: [
-    { c: "iPhone", b: "Cebinde, canlı.", s: "Radyolar, şu an çalan şarkılarıyla; widget, Sürüş modu, alarm." },
-    { c: "iPad", b: "Kucağında, üç sütun.", s: "Kenar çubuğu, şarkı kartları ve büyük çalar aynı ekranda." },
-    { c: "Mac", b: "Masanda, yan panelde.", s: "Kenar çubuğu, şarkı kartları, altta boydan boya çalar." },
-    { c: "Apple TV", b: "Salonda, kocaman.", s: "Kanepeden okunan şarkı adları." },
-    { c: "Apple Watch", b: "Bileğinde, tek dokunuş.", s: "Telefondaki çaların kumandası; şarkıyı oradan yakala." },
-    { c: "Web", b: "Tarayıcında, kurmadan.", s: "nowby.co'da radyolarda şu an ne çaldığını gör; dinlemek uygulamada." },
-    { c: "Windows", b: "Bilgisayarında, Store'dan.", s: "Microsoft Store'dan kurulan nowby." },
-    { c: "Android", d: "Testte", b: "Telefonunda, Play'den.", s: "Google Play'de kapalı testte; yakında herkese." },
-    { c: "CarPlay", b: "Arabada, gözün yolda.", s: "Şimdi çalanlar ve favorilerin araba ekranında; dokun, dinle." },
+    { c: "iPhone", d: "App Store'da", b: "Cebinde, canlı.", s: "Canlı liste, widget, Sürüş modu, alarm." },
+    { c: "iPad", d: "App Store'da", b: "Kucağında, üç sütun.", s: "Kenar çubuğu ve şarkı kartlarıyla geniş düzen." },
+    { c: "Mac", d: "App Store'da", b: "Masanda, yan panelde.", s: "Çalışırken yanında; altta boydan boya çalar." },
+    { c: "Apple TV", d: "App Store'da", b: "Salonda, kocaman.", s: "Salonun radyosu; şarkı kartları büyük ekranda." },
+    { c: "Apple Watch", d: "iPhone ile gelir", b: "Bileğinde, tek dokunuş.", s: "Bileğinde radyo; kadranda günün 1 numarası." },
+    { c: "Windows", d: "Microsoft Store'da", b: "Bilgisayarında, Store'dan.", s: "Microsoft Store'dan, bilgisayarına kurulan nowby." },
+    { c: "Android", d: "Testte", b: "Telefonunda, Play'den.", s: "Google Play'de testte; yakında herkese açık." },
+    { c: "CarPlay", d: "App Store'da", b: "Arabada, gözün yolda.", s: "Arabada: şimdi çalanlar ve favorilerin; dokun, dinle." },
+    { c: "Web", d: "nowby.co", b: "Tarayıcında, kurmadan.", s: "nowby.co'da radyolarda şu an ne çaldığını gör; dinlemek uygulamada." },
   ],
   arabaEtiket: "Arabada",
   arabaBaslik: "Yol boyunca, aynı frekans.",
-  arabaMetin: "nowby. artık CarPlay'de. Araba ekranında iki sekme var: radyolarda şu an çalanlar ve favorilerin. Bir radyoya dokunursun, çalar; gerisi direksiyondaki tuşlarda. Yazı yok, kaydırma yok, göz yolda kalır.",
+  arabaMetin: "nowby. artık CarPlay'de: radyolarda şu an çalanlar ve favorilerin araba ekranında. Bir radyoya dokunursun, çalar. Yazı yok, göz yolda kalır.",
   arabaAlt1: "nowby. CarPlay'de: radyolarda şu an çalanlar",
   arabaAlt2: "nowby. CarPlay'de: favori radyolar ve çalan şarkılar",
   arabaNot: "",
@@ -60,20 +63,20 @@ export const NOWBY_TR: NowbyMetin = {
   radyoMetin: "nowby. yayınları kaydetmez ve aktarmaz; dinleyiciyi radyonun kendi resmî yayınına götürür. Uygulamalarda yalnız yazılı izin veren radyolar yer alır; izin veren radyo aynı gün eklenir, istemeyen aynı gün çıkar.",
   radyoIzin: "Radyonuz için yazın",
   radyoRozet: "Rozet ve şu an çalan kutusu",
-  icerikEtiket: "İçinde neler var",
+  icerikEtiket: "Uygulamada daha fazlası",
+  icerikBaslik: "Sitede olmayan şeyler.",
+  icerikGiris: "Bunlar yalnız uygulamalarda var; çünkü telefon, saat ya da araba istiyorlar.",
   icerik: [
-    { b: "Şarkı adı, sesle aynı anda.", s: "Dinlediğin radyoda şarkının adı yayının kendisinden okunur; kulağına gelenle ekrandaki hep aynı." },
-    { b: "Şarkıyı yakala.", s: "Beğendiğin şarkıyı tek dokunuşla Av Defteri'ne ekle: hangi radyoda, ne zaman çaldığıyla." },
-    { b: "nowby. Listesi.", s: "Gerçek sayıma dayanan listeler: bugün radyolarda en çok ne çaldı, hangi şarkı kaç radyoda." },
-    { b: "Şairin Frekansı.", s: "Yazarken açık bıraktıklarım — klasik, akustik, biraz da gürültü." },
-    { b: "Frekans Falı.", s: "Bir frekans seç, kitaplardan bir dize çıksın." },
-    { b: "Dünya Atlası.", s: "Haritada bir ışığa dokun; o ülkenin radyosu şu an ne çalıyor, dinle." },
-    { b: "Widget'lar.", s: "Favori radyolarında şu an ne çalıyor; dokun ve uygulamayı açmadan dinle. Kilit ekranı mührü ve Denetim Merkezi düğmesi de var." },
-    { b: "Canlı Etkinlik.", s: "Çalan radyo ve şarkı kilit ekranında ve Dinamik Ada'da." },
-    { b: "Bugün nasılsın?", s: "Sakin, enerjik, hüzünlü, odak ya da neşeli: ruh haline uyan, şu an çalan radyolar." },
-    { b: "Siri ile.", s: "\"nowby'da Radyo Eksen'i aç\", \"nowby'da ne çalıyor?\", \"nowby'da şarkıyı yakala\"." },
-    { b: "Sevdiğin şarkı çalınca.", s: "Av Defteri'ndeki bir şarkı ya da izlediğin bir sanatçı bir radyoda başlayınca haber verir; istersen." },
-    { b: "Yumuşak uyku.", s: "Uyku zamanlayıcısı süre dolarken sesi yavaşça kısar; Mac ve Apple TV'de de." },
+    { b: "Sürüş modu", s: "Arabada dev düğmeler; ekran kapanmaz, tek dokunuşla radyo değişir.", yer: "iPhone" },
+    { b: "Radyo alarmı", s: "Sabah sevdiğin radyoyla uyan; ses yavaş yavaş açılır.", yer: "iPhone · iPad" },
+    { b: "Av Defteri", s: "Radyoda yakaladığın şarkıları topla, sanatçıları izle.", yer: "iPhone · iPad · Mac" },
+    { b: "Frekansım", s: "Bu ay ne dinledin? Ay sonunda sana özel bir karne.", yer: "iPhone · iPad · Mac" },
+    { b: "Birlikte dinle", s: "Bir oda aç, arkadaşına gönder; aynı radyoyu aynı anda dinleyin.", yer: "iPhone · iPad · Mac" },
+    { b: "Bileğinde, kadranında", s: "Apple Watch'ta radyo, kadranda günün 1 numarası; ana ekranda widget.", yer: "Apple Watch · widget" },
+    { b: "Widget ve Canlı Etkinlik", s: "Favori radyolarında ne çalıyor, uygulamayı açmadan gör ve dinle; çalan şarkı kilit ekranında ve Dinamik Ada'da.", yer: "iPhone" },
+    { b: "Bugün nasılsın?", s: "Sakin, enerjik, hüzünlü, odak ya da neşeli: ruh haline uyan, şu an çalan radyolar.", yer: "iPhone" },
+    { b: "Siri ile", s: "\"nowby'da Radyo Eksen'i aç\", \"nowby'da ne çalıyor?\", \"nowby'da şarkıyı yakala\".", yer: "iPhone · Siri" },
+    { b: "Frekans Falı", s: "Bir frekans seç, kitaplardan bir dize çıksın.", yer: "iPhone · iPad" },
   ],
   soruEtiket: "Atölyenin dört sorusu",
   sorular: ["“Şu an radyoda ne çalıyor?”", "Gözünü ekrandan alır, kulağını şehre verir.", "Şarkıları sayar, insanları değil.", "Frekans Falı'nda kitaplardan bir dize."],
@@ -86,28 +89,30 @@ export const NOWBY_TR: NowbyMetin = {
 export const NOWBY_EN: NowbyMetin = {
   dil: "en",
   alt: "What is playing on the radio right now?",
-  giris: "It shows what stations are playing this very minute and lets you listen with one tap. Charts built on real airplay counts, the world's radio, and a Frequency Fortune with lines from the books.",
+  giris: "nowby. shows what stations are playing this very minute and lets you listen with one tap. On iPhone, iPad, Mac, Apple TV, Apple Watch and Windows; free, no ads, no account.",
   durum: "On the App Store: iPhone, iPad, Mac, Apple TV, Apple Watch, CarPlay",
-  yakinda: "Windows on the Microsoft Store · Android coming soon",
+  yakinda: "Windows on the Microsoft Store · Coming soon to Android",
   dinle: "nowby.co: what's playing right now",
   indir: "Download on the App Store",
+  indirMs: "Get it on the Microsoft Store",
   cihazlarAlt: "nowby. on five devices: Apple TV, MacBook, iPad, iPhone and Apple Watch, each showing what a station is playing right now.",
   ekranEtiket: "On every screen",
   ekranBaslik: "The same frequency, on every screen.",
+  ekranGiris: "nowby. is in your pocket, on your desk, on your wrist and in your living room. The apps are free, have no ads and need no account; your favorites follow you across Apple devices through iCloud.",
   ekranlar: [
-    { c: "iPhone", b: "In your pocket, live.", s: "Stations with the song playing right now; widget, driving mode, alarm." },
-    { c: "iPad", b: "On your lap, three columns.", s: "Sidebar, song cards and the big player on one screen." },
-    { c: "Mac", b: "On your desk, in a side panel.", s: "A sidebar, song cards and a full-width player along the bottom." },
-    { c: "Apple TV", b: "In the living room, huge.", s: "Song titles you can read from the couch." },
-    { c: "Apple Watch", b: "On your wrist, one tap.", s: "A remote for the player on your phone; catch the song from there." },
-    { c: "Web", b: "In your browser, nothing to install.", s: "See what stations are playing right now on nowby.co; listening is in the app." },
-    { c: "Windows", b: "On your PC, from the Store.", s: "nowby. installed from the Microsoft Store." },
-    { c: "Android", d: "In testing", b: "On your phone, from Play.", s: "In closed testing on Google Play; open to everyone soon." },
-    { c: "CarPlay", b: "In the car, eyes on the road.", s: "What's playing now and your favorites on the car screen; tap and listen." },
+    { c: "iPhone", d: "On the App Store", b: "In your pocket, live.", s: "Live list, widget, driving mode, alarm." },
+    { c: "iPad", d: "On the App Store", b: "On your lap, three columns.", s: "A wide layout with a sidebar and song cards." },
+    { c: "Mac", d: "On the App Store", b: "On your desk, in a side panel.", s: "Beside your work, with a full-width player." },
+    { c: "Apple TV", d: "On the App Store", b: "In the living room, huge.", s: "The living-room radio, song cards on the big screen." },
+    { c: "Apple Watch", d: "Comes with iPhone", b: "On your wrist, one tap.", s: "Radio on your wrist; today's number one on the face." },
+    { c: "Windows", d: "On the Microsoft Store", b: "On your PC, from the Store.", s: "nowby. for your PC, from the Microsoft Store." },
+    { c: "Android", d: "In testing", b: "On your phone, from Play.", s: "In testing on Google Play; open to everyone soon." },
+    { c: "CarPlay", d: "On the App Store", b: "In the car, eyes on the road.", s: "In the car: what's playing now and your favorites; tap and listen." },
+    { c: "Web", d: "nowby.co", b: "In your browser, nothing to install.", s: "See what stations are playing right now on nowby.co; listening is in the app." },
   ],
   arabaEtiket: "In the car",
   arabaBaslik: "The same frequency, all the way.",
-  arabaMetin: "nowby. is now on CarPlay. The car screen has two tabs: what stations are playing right now, and your favorites. Tap a station and it plays; the rest is on the steering-wheel buttons. No typing, no scrolling, eyes stay on the road.",
+  arabaMetin: "nowby. is now on CarPlay: what stations are playing right now and your favorites, on the car screen. Tap a station and it plays. No typing, eyes stay on the road.",
   arabaAlt1: "nowby. on CarPlay: what stations are playing now",
   arabaAlt2: "nowby. on CarPlay: favorite stations and their songs",
   arabaNot: "",
@@ -116,20 +121,20 @@ export const NOWBY_EN: NowbyMetin = {
   radyoMetin: "nowby. does not record or relay broadcasts; it sends listeners to the station's own official stream. Only stations that have given written permission appear in the apps; a station that says yes is added the same day, and one that would rather not be listed is removed the same day.",
   radyoIzin: "Write to us about your station",
   radyoRozet: "Badge and now-playing box",
-  icerikEtiket: "What's inside",
+  icerikEtiket: "More in the app",
+  icerikBaslik: "What the website does not have.",
+  icerikGiris: "These live only in the apps, because they need a phone, a watch or a car.",
   icerik: [
-    { b: "The title, in sync with the sound.", s: "On the station you're listening to, the song title is read from the broadcast itself, so what you hear and what you see always match." },
-    { b: "Catch the song.", s: "Add a song you love to your Song Catches in one tap, with the station and the time it played." },
-    { b: "The nowby. Chart.", s: "Charts built on real airplay counts: what played most on the radio today, and on how many stations." },
-    { b: "The Poet's Frequency.", s: "What I leave on while I write — classical, acoustic, and a little noise." },
-    { b: "Frequency Fortune.", s: "Pick a frequency and draw a line from the books." },
-    { b: "World Atlas.", s: "Tap a light on the map and hear what that country's radio is playing right now." },
-    { b: "Widgets.", s: "See what's playing on your favourite stations and tap to listen without opening the app. A Lock Screen seal and a Control Center button too." },
-    { b: "Live Activity.", s: "The station and song on your Lock Screen and in the Dynamic Island." },
-    { b: "How are you today?", s: "Calm, energetic, melancholic, focus or cheerful: stations playing right now that fit your mood." },
-    { b: "With Siri.", s: "\"Play KEXP on nowby\", \"What's playing on nowby?\", \"Catch this song in nowby\"." },
-    { b: "When your song plays.", s: "Get a note when a song from your Song Catches, or an artist you follow, starts on a station; only if you want." },
-    { b: "A gentle sleep timer.", s: "The sleep timer fades the sound out as it ends; on Mac and Apple TV too." },
+    { b: "Driving mode", s: "Big buttons in the car; the screen stays on, one tap changes the station.", yer: "iPhone" },
+    { b: "Radio alarm", s: "Wake up to your station; the volume rises slowly.", yer: "iPhone · iPad" },
+    { b: "Catch log", s: "Collect the songs you catch on the radio and follow artists.", yer: "iPhone · iPad · Mac" },
+    { b: "My frequency", s: "What did you listen to this month? A report card just for you.", yer: "iPhone · iPad · Mac" },
+    { b: "Listen together", s: "Open a room, send it to a friend, hear the same station at the same moment.", yer: "iPhone · iPad · Mac" },
+    { b: "On your wrist", s: "Radio on Apple Watch, today's number one on the face, a widget on the home screen.", yer: "Apple Watch · widget" },
+    { b: "Widgets and Live Activity", s: "See what's playing on your favourite stations and listen without opening the app; the song on your Lock Screen and in the Dynamic Island.", yer: "iPhone" },
+    { b: "How are you today?", s: "Calm, energetic, melancholic, focus or cheerful: stations playing right now that fit your mood.", yer: "iPhone" },
+    { b: "With Siri", s: "\"Play KEXP on nowby\", \"What's playing on nowby?\", \"Catch this song in nowby\".", yer: "iPhone · Siri" },
+    { b: "Frequency Fortune", s: "Pick a frequency and draw a line from the books.", yer: "iPhone · iPad" },
   ],
   soruEtiket: "The workshop's four questions",
   sorular: ["“What's on the radio right now?”", "It takes your eyes off the screen and gives your ears to the city.", "It counts songs, not people.", "A line from the books in the Frequency Fortune."],
@@ -172,7 +177,10 @@ export function NowbySayfa({ m }: { m: NowbyMetin }) {
         <p style={{ ...mono, opacity: 0.6, marginTop: "0.6rem" }}>{m.yakinda}</p>
         <p style={{ marginTop: "1.4rem", display: "flex", gap: "0.7rem", justifyContent: "center", flexWrap: "wrap" }}>
           <a href={NOWBY_APP_STORE} style={{ display: "inline-block", padding: "0.8rem 1.4rem", borderRadius: "999px", background: TURUNCU, color: "#160806", fontWeight: 700, textDecoration: "none" }}>{m.indir}</a>
-          <a href="https://nowby.co" style={{ display: "inline-block", padding: "0.8rem 1.4rem", borderRadius: "999px", border: `1px solid ${TURUNCU}`, color: TURUNCU, fontWeight: 700, textDecoration: "none" }}>{m.dinle}</a>
+          <a href={NOWBY_MS_STORE} style={{ display: "inline-block", padding: "0.8rem 1.4rem", borderRadius: "999px", border: `1px solid ${TURUNCU}`, color: TURUNCU, fontWeight: 700, textDecoration: "none" }}>{m.indirMs}</a>
+        </p>
+        <p style={{ marginTop: "1rem" }}>
+          <a href="https://nowby.co" style={{ ...mono, color: TURUNCU, textDecoration: "none" }}>{m.dinle} →</a>
         </p>
       </section>
 
@@ -186,6 +194,7 @@ export function NowbySayfa({ m }: { m: NowbyMetin }) {
       <section style={bolum}>
         <p style={{ ...mono, opacity: 0.6, textAlign: "center" }}>{m.ekranEtiket}</p>
         <h2 style={{ ...serif, fontWeight: 400, fontSize: "clamp(2rem, 5.4vw, 3.4rem)", lineHeight: 1.1, marginTop: "0.8rem", textAlign: "center" }}>{m.ekranBaslik}</h2>
+        <p style={{ marginTop: "1rem", lineHeight: 1.65, opacity: 0.85, maxWidth: "640px", marginLeft: "auto", marginRight: "auto", textAlign: "center" }}>{m.ekranGiris}</p>
         <div className="nb-ekranlar" style={{ marginTop: "2.2rem" }}>
           {m.ekranlar.map((e) => (
             <div key={e.c} style={{ ...kart, padding: "1.3rem 1.2rem" }}>
@@ -203,12 +212,15 @@ export function NowbySayfa({ m }: { m: NowbyMetin }) {
       {/* İÇİNDE NELER VAR */}
       <section style={bolum}>
         <p style={{ ...mono, opacity: 0.6 }}>{m.icerikEtiket}</p>
+        <h2 style={{ ...serif, fontWeight: 400, fontSize: "clamp(1.8rem, 4.6vw, 2.8rem)", lineHeight: 1.15, marginTop: "0.8rem" }}>{m.icerikBaslik}</h2>
+        <p style={{ marginTop: "0.8rem", lineHeight: 1.65, opacity: 0.85, maxWidth: "680px" }}>{m.icerikGiris}</p>
         <div className="nb-icerik" style={{ marginTop: "1.6rem" }}>
           {m.icerik.map((i, n) => (
             <div key={i.b} style={{ ...kart, padding: "clamp(1.3rem, 3vw, 1.8rem)" }}>
-              <span style={{ ...appYazi, fontSize: "2.2rem", color: TURUNCU }}>{n + 1}</span>
+              <span style={{ ...appYazi, fontSize: "2.2rem", color: TURUNCU }}>{String(n + 1).padStart(2, "0")}</span>
               <h3 style={{ ...serif, fontSize: "1.35rem", marginTop: "0.7rem", fontWeight: 600 }}>{i.b}</h3>
               <p style={{ marginTop: "0.5rem", lineHeight: 1.6, opacity: 0.8 }}>{i.s}</p>
+              {i.yer && <p style={{ ...mono, opacity: 0.55, marginTop: "0.9rem", textTransform: "none", letterSpacing: "0.04em" }}>{i.yer}</p>}
             </div>
           ))}
         </div>
