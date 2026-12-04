@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { DESTEK_EMAIL, NOWBY_APP_STORE, NOWBY_MS_STORE } from "@/lib/site";
+import { DESTEK_EMAIL, NOWBY_APP_STORE, NOWBY_MS_STORE, NOWBY_PLAY } from "@/lib/site";
 import { IzinliRadyolar } from "@/components/IzinliRadyolar";
 import { MagazaRozetleri } from "@/components/MagazaRozetleri";
 import { NowbyIlkeler } from "@/components/NowbyIlkeler";
@@ -32,9 +32,9 @@ export type NowbyMetin = {
 export const NOWBY_TR: NowbyMetin = {
   dil: "tr",
   alt: "Radyoda şu an ne çalıyor?",
-  giris: "nowby. radyolarda tam bu dakika ne çaldığını gösterir, tek dokunuşla dinletir. iPhone, iPad, Mac, Apple TV, Apple Watch ve Windows'ta; ücretsiz, reklamsız, hesapsız.",
+  giris: "nowby. radyolarda tam bu dakika ne çaldığını gösterir, tek dokunuşla dinletir. iPhone, iPad, Mac, Apple TV, Apple Watch, Android ve Windows'ta; ücretsiz, reklamsız, hesapsız.",
   durum: "App Store'da: iPhone, iPad, Mac, Apple TV, Apple Watch, CarPlay",
-  yakinda: "Windows için Microsoft Store'da · Yakında Android'de de",
+  yakinda: "Windows için Microsoft Store'da · Android için Google Play'de",
   dinle: "nowby.co: radyoda şu an ne çalıyor",
   indir: "App Store'dan indir",
   indirMs: "Microsoft Store'dan indir",
@@ -49,7 +49,7 @@ export const NOWBY_TR: NowbyMetin = {
     { c: "Apple TV", d: "App Store'da", b: "Salonda, kocaman.", s: "Salonun radyosu; şarkı kartları büyük ekranda." },
     { c: "Apple Watch", d: "iPhone ile gelir", b: "Bileğinde, tek dokunuş.", s: "Bileğinde radyo; kadranda günün 1 numarası." },
     { c: "Windows", d: "Microsoft Store'da", b: "Bilgisayarında, Store'dan.", s: "Microsoft Store'dan, bilgisayarına kurulan nowby." },
-    { c: "Android", d: "Testte", b: "Telefonunda, Play'den.", s: "Google Play'de testte; yakında herkese açık." },
+    { c: "Android", d: "Google Play'de", b: "Telefonunda, Play'den.", s: "Google Play'den, telefonuna kurulan nowby." },
     { c: "CarPlay", d: "App Store'da", b: "Arabada, gözün yolda.", s: "Arabada: şimdi çalanlar ve favorilerin; dokun, dinle." },
     { c: "Web", d: "nowby.co", b: "Tarayıcında, kurmadan.", s: "nowby.co'da radyolarda şu an ne çaldığını gör; dinlemek uygulamada." },
   ],
@@ -90,9 +90,9 @@ export const NOWBY_TR: NowbyMetin = {
 export const NOWBY_EN: NowbyMetin = {
   dil: "en",
   alt: "What is playing on the radio right now?",
-  giris: "nowby. shows what stations are playing this very minute and lets you listen with one tap. On iPhone, iPad, Mac, Apple TV, Apple Watch and Windows; free, no ads, no account.",
+  giris: "nowby. shows what stations are playing this very minute and lets you listen with one tap. On iPhone, iPad, Mac, Apple TV, Apple Watch, Android and Windows; free, no ads, no account.",
   durum: "On the App Store: iPhone, iPad, Mac, Apple TV, Apple Watch, CarPlay",
-  yakinda: "Windows on the Microsoft Store · Coming soon to Android",
+  yakinda: "Windows on the Microsoft Store · Android on Google Play",
   dinle: "nowby.co: what's playing right now",
   indir: "Download on the App Store",
   indirMs: "Get it on the Microsoft Store",
@@ -107,7 +107,7 @@ export const NOWBY_EN: NowbyMetin = {
     { c: "Apple TV", d: "On the App Store", b: "In the living room, huge.", s: "The living-room radio, song cards on the big screen." },
     { c: "Apple Watch", d: "Comes with iPhone", b: "On your wrist, one tap.", s: "Radio on your wrist; today's number one on the face." },
     { c: "Windows", d: "On the Microsoft Store", b: "On your PC, from the Store.", s: "nowby. for your PC, from the Microsoft Store." },
-    { c: "Android", d: "In testing", b: "On your phone, from Play.", s: "In testing on Google Play; open to everyone soon." },
+    { c: "Android", d: "On Google Play", b: "On your phone, from Play.", s: "nowby. for your phone, from Google Play." },
     { c: "CarPlay", d: "On the App Store", b: "In the car, eyes on the road.", s: "In the car: what's playing now and your favorites; tap and listen." },
     { c: "Web", d: "nowby.co", b: "In your browser, nothing to install.", s: "See what stations are playing right now on nowby.co; listening is in the app." },
   ],
@@ -179,6 +179,7 @@ export function NowbySayfa({ m }: { m: NowbyMetin }) {
         <div style={{ marginTop: "1.4rem" }}>
           <MagazaRozetleri dil={m.dil === "en" ? "en" : "tr"} rozetler={[
             { magaza: "app-store", href: NOWBY_APP_STORE },
+            { magaza: "google-play", href: NOWBY_PLAY },
             { magaza: "microsoft-store", href: NOWBY_MS_STORE },
           ]} />
         </div>

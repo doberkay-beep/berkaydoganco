@@ -16,6 +16,30 @@
         {
           "type": "header",
           "key": "user-agent",
+          "value": "(?i).*android.*"
+        }
+      ],
+      "destination": "https://play.google.com/store/apps/details?id=co.nowby.app",
+      "permanent": false
+    },
+    {
+      "source": "/nowby/indir/",
+      "has": [
+        {
+          "type": "header",
+          "key": "user-agent",
+          "value": "(?i).*android.*"
+        }
+      ],
+      "destination": "https://play.google.com/store/apps/details?id=co.nowby.app",
+      "permanent": false
+    },
+    {
+      "source": "/nowby/indir",
+      "has": [
+        {
+          "type": "header",
+          "key": "user-agent",
           "value": "(?i).*(iphone|ipad|ipod|macintosh).*"
         }
       ],
