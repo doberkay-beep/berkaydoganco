@@ -3,37 +3,52 @@
    kâğıt grisi by. kremine, mürekkep by. siyahına döner. Tek vurgu by. kızılı (#E5382C), yalnız küçük
    işaretlerde ve bağlantı altı çizgisinde. Ana sayfanın kendi katmanı: components/anasayfa/ilkSayfa.module.css. */
 
+/* 5 Ara 2026 · mavi ton (Paslı Pusula'yla birlikte, Berkay onayı): krem → sabah mavisi, siyah → lacivert.
+   Tek kızıl aynı kalır. Kontrast: lacivert yazı sabah mavisinde 14.6:1, soluk 5.9:1. */
 :root, [data-theme="light"] {
   --kizil: #e5382c;
-  --zemin: #f2eee6;
-  --zemin-2: #ebe6dc;
-  --murekkep: #0e0d0c;
-  --soluk: #5f5a52;            /* kremde 6.4:1 */
-  --cizgi: rgba(14, 13, 12, 0.16);
-  --cizgi-ince: rgba(14, 13, 12, 0.12);
-  --line: rgba(14, 13, 12, 0.14);
-  --gece: #ebe6dc;
-  --gece-2: #e3ddd2;
-  --kagit: #0e0d0c;
-  --soluk-gece: #5f5a52;
+  --bogaz: #2e6fa7;
+  --zemin: #eaf2f9;
+  --zemin-2: #dce8f3;
+  --murekkep: #0b1f3a;
+  --soluk: #3d5f80;            /* sabah mavisinde 5.9:1 */
+  --cizgi: rgba(11, 31, 58, 0.16);
+  --cizgi-ince: rgba(11, 31, 58, 0.12);
+  --line: rgba(11, 31, 58, 0.14);
+  --izgara: rgba(11, 31, 58, 0.07);
+  --gece: #dce8f3;
+  --gece-2: #cfe0ef;
+  --kagit: #0b1f3a;
+  --soluk-gece: #3d5f80;
   --nav-bg: var(--zemin);
-  --accent: var(--murekkep);   /* metin vurgusu mürekkep; kızıl yalnız işaretlerde */
+  --bg: var(--zemin);
+  --bg-2: var(--zemin-2);
+  --ink: var(--murekkep);
+  --muted: var(--soluk);
+  --accent: var(--murekkep);   /* metin vurgusu lacivert; kızıl yalnız işaretlerde */
   --accent-2: var(--murekkep);
+  --accent-ink: var(--zemin);
 }
 [data-theme="dark"] {
-  --zemin: #0e0d0c;
-  --zemin-2: #171614;
-  --murekkep: #f2eee6;
-  --soluk: #a49e93;            /* siyahta 7.6:1 */
-  --cizgi: rgba(242, 238, 230, 0.16);
-  --cizgi-ince: rgba(242, 238, 230, 0.12);
-  --line: rgba(242, 238, 230, 0.14);
-  --gece: #171614;
-  --gece-2: #1f1e1b;
-  --kagit: #f2eee6;
-  --soluk-gece: #a49e93;
+  --zemin: #0b1a2e;            /* lacivert gece */
+  --zemin-2: #12243d;
+  --murekkep: #eaf2f9;
+  --soluk: #9db4cc;            /* lacivertte 8.2:1 */
+  --cizgi: rgba(234, 242, 249, 0.16);
+  --cizgi-ince: rgba(234, 242, 249, 0.12);
+  --line: rgba(234, 242, 249, 0.14);
+  --izgara: rgba(234, 242, 249, 0.06);
+  --gece: #12243d;
+  --gece-2: #182d4a;
+  --kagit: #eaf2f9;
+  --soluk-gece: #9db4cc;
+  --bg: var(--zemin);
+  --bg-2: var(--zemin-2);
+  --ink: var(--murekkep);
+  --muted: var(--soluk);
   --accent: var(--murekkep);
   --accent-2: var(--murekkep);
+  --accent-ink: var(--zemin);
 }
 html, body { background: var(--zemin); color: var(--murekkep); }
 

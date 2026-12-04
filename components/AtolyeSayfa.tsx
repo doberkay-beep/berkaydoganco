@@ -151,8 +151,8 @@ function Linkler({ i }: { i: Is }) {
 }
 
 const KIZIL = "#E5382C";
-const GECE = "#0E0D0C";
-const KAGIT = "#F2EEE6";
+const GECE = "#0B1A2E";   // 5 Ara: lacivert
+const KAGIT = "#EAF2F9";  // 5 Ara: sabah mavisi
 const bodoni: React.CSSProperties = { fontFamily: "'Bodoni 72', 'Bodoni Moda', Didot, 'Libre Caslon Display', 'Times New Roman', serif", fontWeight: 400, lineHeight: 1 };
 
 /** Dev "by." ve nabız gibi atan tek kızıl nokta. */
@@ -237,28 +237,28 @@ export function AtolyeSayfa({ m }: { m: AtolyeMetin }) {
         .bv-nokta{display:inline-block;width:.115em;height:.115em;border-radius:50%;background:${KIZIL};margin-left:.03em;vertical-align:baseline;position:relative;box-shadow:0 0 0 0 ${KIZIL}88;animation:bv-nabiz 2.4s ease-out infinite}
         @keyframes bv-nabiz{0%{box-shadow:0 0 0 0 rgba(229,56,44,.55)}70%{box-shadow:0 0 0 .1em rgba(229,56,44,0)}100%{box-shadow:0 0 0 0 rgba(229,56,44,0)}}
         @media (prefers-reduced-motion: reduce){.bv-nokta{animation:none}}
-        .bv-alt-baslik{font-family:var(--font-etiket, system-ui);font-size:.78rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:rgba(242,238,230,.62);margin-top:clamp(1.6rem,4.5vw,3.4rem)}
+        .bv-alt-baslik{font-family:var(--font-etiket, system-ui);font-size:.78rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:rgba(234,242,249,.62);margin-top:clamp(1.6rem,4.5vw,3.4rem)}
         .bv-izgara{display:grid;gap:clamp(.9rem,2vw,1.4rem);grid-template-columns:minmax(0,1fr);margin-top:clamp(2.5rem,7vh,4.5rem);text-align:left}
         @media (min-width:820px){.bv-izgara{grid-template-columns:repeat(2,minmax(0,1fr))}}
-        .bv-kare{display:flex;flex-direction:column;background:#161514;border:1px solid rgba(242,238,230,.09);border-radius:22px;overflow:hidden}
+        .bv-kare{display:flex;flex-direction:column;background:#12243D;border:1px solid rgba(234,242,249,.09);border-radius:22px;overflow:hidden}
         .bv-kare a{text-decoration:none!important;color:inherit;border:0!important}
         .bv-ust{display:flex;flex-direction:column;gap:.55rem;padding:clamp(1.4rem,3vw,2rem) clamp(1.4rem,3vw,2rem) 0}
         .bv-soru{font-family:var(--font-etiket, system-ui);font-size:.72rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:${KIZIL}}
-        .bv-cumle{font-family:var(--font-etiket, system-ui);font-size:1rem;line-height:1.55;color:rgba(242,238,230,.78);max-width:34em}
+        .bv-cumle{font-family:var(--font-etiket, system-ui);font-size:1rem;line-height:1.55;color:rgba(234,242,249,.78);max-width:34em}
         .bv-sahne{display:block;position:relative;height:clamp(220px,26vw,300px);margin-top:1.4rem;overflow:hidden}
         .bv-telefon{display:flex;justify-content:center;background:radial-gradient(80% 90% at 50% 100%,rgba(229,56,44,.10),transparent 70%)}
-        .bv-telefon img{width:min(52%,210px);height:auto;align-self:flex-start;margin-top:.4rem;border:7px solid #050505;border-bottom:0;border-radius:34px 34px 0 0;box-shadow:0 0 0 1px rgba(242,238,230,.10),0 30px 60px rgba(0,0,0,.5);transition:transform .5s ease}
+        .bv-telefon img{width:min(52%,210px);height:auto;align-self:flex-start;margin-top:.4rem;border:7px solid #050505;border-bottom:0;border-radius:34px 34px 0 0;box-shadow:0 0 0 1px rgba(234,242,249,.10),0 30px 60px rgba(0,0,0,.5);transition:transform .5s ease}
         .bv-kare:hover .bv-telefon img{transform:translateY(-10px)}
         .bv-kare img{display:block}
         .bv-foto img{width:100%;height:100%;object-fit:cover;transition:transform .8s ease}
         .bv-kare:hover .bv-foto img{transform:scale(1.03)}
-        .bv-alt{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.9rem 1.2rem;padding:1.1rem clamp(1.4rem,3vw,2rem) 1.4rem;border-top:1px solid rgba(242,238,230,.08)}
-        .bv-platform{font-family:var(--font-etiket, system-ui);font-size:.74rem;letter-spacing:.06em;color:rgba(242,238,230,.6)}
-        .bv-icinde{font-family:var(--font-etiket, system-ui);font-size:.78rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:${KAGIT}!important;padding:.65rem 1rem;border:1px solid rgba(242,238,230,.25)!important;border-radius:10px}
-        .bv-sorular{display:grid;grid-template-columns:minmax(0,1fr);gap:0;border-top:1px solid rgba(242,238,230,.12);border-bottom:1px solid rgba(242,238,230,.12);margin-top:1.6rem;text-align:left}
-        @media (min-width:820px){.bv-sorular{grid-template-columns:repeat(4,minmax(0,1fr))}.bv-sorular>li+li{border-left:1px solid rgba(242,238,230,.12)}}
+        .bv-alt{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.9rem 1.2rem;padding:1.1rem clamp(1.4rem,3vw,2rem) 1.4rem;border-top:1px solid rgba(234,242,249,.08)}
+        .bv-platform{font-family:var(--font-etiket, system-ui);font-size:.74rem;letter-spacing:.06em;color:rgba(234,242,249,.6)}
+        .bv-icinde{font-family:var(--font-etiket, system-ui);font-size:.78rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:${KAGIT}!important;padding:.65rem 1rem;border:1px solid rgba(234,242,249,.25)!important;border-radius:10px}
+        .bv-sorular{display:grid;grid-template-columns:minmax(0,1fr);gap:0;border-top:1px solid rgba(234,242,249,.12);border-bottom:1px solid rgba(234,242,249,.12);margin-top:1.6rem;text-align:left}
+        @media (min-width:820px){.bv-sorular{grid-template-columns:repeat(4,minmax(0,1fr))}.bv-sorular>li+li{border-left:1px solid rgba(234,242,249,.12)}}
         .bv-sorular>li{padding:1.4rem 1.2rem}
-        @media (max-width:819px){.bv-sorular>li+li{border-top:1px solid rgba(242,238,230,.12)}}
+        @media (max-width:819px){.bv-sorular>li+li{border-top:1px solid rgba(234,242,249,.12)}}
         .bv-birlikte{font-family:var(--font-etiket, system-ui);font-size:.8rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:${KAGIT}!important;text-decoration:none!important;border-bottom:1px solid ${KIZIL}!important;padding-bottom:.25rem}
       `}</style>
 
@@ -267,7 +267,7 @@ export function AtolyeSayfa({ m }: { m: AtolyeMetin }) {
         <section style={{ ...bolum, paddingTop: "max(96px, 11vh)", textAlign: "center" }}>
           <DevBy />
           <p className="bv-alt-baslik">{m.alt}</p>
-          <p style={{ fontFamily: "var(--font-etiket, system-ui)", fontSize: "clamp(1.05rem, 2.2vw, 1.3rem)", maxWidth: "620px", margin: "1.4rem auto 0", lineHeight: 1.55, color: "rgba(242,238,230,.82)" }}>{m.giris}</p>
+          <p style={{ fontFamily: "var(--font-etiket, system-ui)", fontSize: "clamp(1.05rem, 2.2vw, 1.3rem)", maxWidth: "620px", margin: "1.4rem auto 0", lineHeight: 1.55, color: "rgba(234,242,249,.82)" }}>{m.giris}</p>
           <Vitrin m={m} />
 
           {/* Dört soru: yatay şerit */}
@@ -279,7 +279,7 @@ export function AtolyeSayfa({ m }: { m: AtolyeMetin }) {
                 <li key={q.b}>
                   <span style={{ ...bodoni, fontSize: "2.4rem", color: KIZIL }}>{n + 1}</span>
                   <p style={{ ...bodoni, fontSize: "1.45rem", lineHeight: 1.2, marginTop: ".5rem" }}>{q.b}</p>
-                  <p style={{ fontFamily: "var(--font-etiket, system-ui)", fontSize: ".92rem", lineHeight: 1.5, marginTop: ".45rem", color: "rgba(242,238,230,.66)" }}>{q.s}</p>
+                  <p style={{ fontFamily: "var(--font-etiket, system-ui)", fontSize: ".92rem", lineHeight: 1.5, marginTop: ".45rem", color: "rgba(234,242,249,.66)" }}>{q.s}</p>
                 </li>
               ))}
             </ol>
