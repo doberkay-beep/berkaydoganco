@@ -9,8 +9,8 @@ import { HEREBY_APP_STORE as HB_AS, HEREBY_PLAY as HB_GP } from "@/lib/site";
    Koordinatlar hereby'deki canlı izlerle aynı. Beğeni, sayaç, sıralama yok. */
 
 const KIZIL = "#E5382C";
-const KAGIT = "#F2ECE4";
-const GECE = "#0a0a0a";
+const KAGIT = "#EAF2F9";
+const GECE = "#0B1A2E";
 
 const serif: React.CSSProperties = { fontFamily: "ui-serif, 'New York', var(--font-serif, Georgia), Georgia, serif" };
 const etiket: React.CSSProperties = { fontFamily: "var(--font-grotesk), system-ui, sans-serif", fontSize: "0.7rem", fontWeight: 700, letterSpacing: "0.16em", textTransform: "uppercase" };
@@ -141,7 +141,7 @@ export function YuruyusSayfa({ lang = "tr" }: { lang?: "tr" | "en" }) {
         <p style={{ ...etiket, color: KIZIL, marginBottom: "1rem" }}>{m.duraklar}</p>
         <ol className="yr-duraklar" style={{ listStyle: "none", padding: 0, margin: 0 }}>
           {DURAKLAR.map((d, i) => (
-            <li key={d.yer} style={{ borderRadius: 20, overflow: "hidden", border: "1px solid rgba(242,236,228,.12)", background: "#121212", display: "grid" }}>
+            <li key={d.yer} style={{ borderRadius: 20, overflow: "hidden", border: "1px solid rgba(234,242,249,.12)", background: "#12243D", display: "grid" }}>
               {d.kareler.length > 1 ? (
                 <div className="yr-ikili">
                   <KareGorseli k={d.kareler[0]} en={en} etiketi={m.dun} oran="3 / 4" />
@@ -157,7 +157,7 @@ export function YuruyusSayfa({ lang = "tr" }: { lang?: "tr" | "en" }) {
                 <span style={{ fontSize: "0.85rem", opacity: 0.75 }}>🔒 {m.satir(d.satir)}</span>
                 <span style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "0.6rem", flexWrap: "wrap", marginTop: "0.2rem" }}>
                   <a className="yr-dinle" href={nowby(d.radyo.slug)} target="_blank" rel="noopener noreferrer"
-                    style={{ display: "inline-flex", alignItems: "center", gap: "0.5rem", padding: "0.5rem 0.9rem", borderRadius: 999, border: "1px solid rgba(242,236,228,.3)", textDecoration: "none", fontSize: "0.9rem" }}>
+                    style={{ display: "inline-flex", alignItems: "center", gap: "0.5rem", padding: "0.5rem 0.9rem", borderRadius: 999, border: "1px solid rgba(234,242,249,.3)", textDecoration: "none", fontSize: "0.9rem" }}>
                     <span aria-hidden="true" style={{ width: 8, height: 8, borderRadius: 99, background: KIZIL }} />
                     {m.dinle}: {d.radyo.ad} <span style={{ opacity: 0.55 }}>· nowby.</span>
                   </a>
@@ -171,9 +171,9 @@ export function YuruyusSayfa({ lang = "tr" }: { lang?: "tr" | "en" }) {
 
       <section style={{ maxWidth: 760, margin: "0 auto", padding: `2.8rem ${kenar} 0` }}>
         <p style={{ ...etiket, color: KIZIL, marginBottom: "1rem" }}>{m.nasil}</p>
-        <div style={{ borderRadius: 22, overflow: "hidden", border: "1px solid rgba(242,236,228,.1)" }}>
+        <div style={{ borderRadius: 22, overflow: "hidden", border: "1px solid rgba(234,242,249,.1)" }}>
           {m.adimlar.map((y, k) => (
-            <div key={y.b} style={{ padding: "1.15rem 1.3rem", borderTop: k ? "1px solid rgba(242,236,228,.08)" : "none", display: "grid", gridTemplateColumns: "2rem minmax(0,1fr)", gap: "0.2rem 0.8rem" }}>
+            <div key={y.b} style={{ padding: "1.15rem 1.3rem", borderTop: k ? "1px solid rgba(234,242,249,.08)" : "none", display: "grid", gridTemplateColumns: "2rem minmax(0,1fr)", gap: "0.2rem 0.8rem" }}>
               <span style={{ gridRow: "span 2", color: KIZIL, fontWeight: 700, fontSize: "1.1rem" }}>{k + 1}</span>
               <span style={{ fontWeight: 600 }}>{y.b}</span>
               <span style={{ opacity: 0.7, fontSize: "0.95rem", lineHeight: 1.5 }}>{y.a}</span>
@@ -182,7 +182,7 @@ export function YuruyusSayfa({ lang = "tr" }: { lang?: "tr" | "en" }) {
         </div>
         <div style={{ marginTop: "2rem", textAlign: "center", display: "flex", gap: "0.8rem", justifyContent: "center", flexWrap: "wrap" }}>
           <MagazaRozetleri dil={en ? "en" : "tr"} rozetler={[{ magaza: "app-store", href: HB_AS }, { magaza: "google-play", href: HB_GP }]} />
-          <Link href={en ? "/en/hereby/" : "/hereby/"} style={{ display: "inline-block", padding: "0.85rem 1.5rem", borderRadius: 999, border: "1px solid rgba(242,236,228,.3)", color: KAGIT, fontWeight: 600, textDecoration: "none" }}>{m.hereby}</Link>
+          <Link href={en ? "/en/hereby/" : "/hereby/"} style={{ display: "inline-block", padding: "0.85rem 1.5rem", borderRadius: 999, border: "1px solid rgba(234,242,249,.3)", color: KAGIT, fontWeight: 600, textDecoration: "none" }}>{m.hereby}</Link>
         </div>
       </section>
 

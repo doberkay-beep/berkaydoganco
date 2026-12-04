@@ -9,9 +9,9 @@ import { HEREBY_APP_STORE as HB_AS, HEREBY_PLAY as HB_GP } from "@/lib/site";
    canlı izlerle aynı. Mektup gönderilen şehirler/kurumlar burada anılmaz (cevap gelmeden ilan yok). */
 
 const KIZIL = "#E5382C";
-const KAGIT = "#F2ECE4";
-const MUREKKEP = "#16141A";
-const GECE = "#0a0a0a";
+const KAGIT = "#EAF2F9";
+const MUREKKEP = "#0B1A2E";
+const GECE = "#0B1A2E";
 
 const serif: React.CSSProperties = { fontFamily: "ui-serif, 'New York', var(--font-serif, Georgia), Georgia, serif" };
 const etiket: React.CSSProperties = { fontFamily: "var(--font-grotesk), system-ui, sans-serif", fontSize: "0.7rem", fontWeight: 700, letterSpacing: "0.16em", textTransform: "uppercase" };
@@ -119,9 +119,9 @@ export function WritersTracesEn() {
 
       <section style={{ maxWidth: 760, margin: "0 auto", padding: `3rem ${kenar} 0` }}>
         <p style={{ ...etiket, color: KIZIL, marginBottom: "1rem" }}>How a trace is made</p>
-        <div style={{ borderRadius: 22, overflow: "hidden", border: "1px solid rgba(242,236,228,.1)" }}>
+        <div style={{ borderRadius: 22, overflow: "hidden", border: "1px solid rgba(234,242,249,.1)" }}>
           {ILKELER.map((y, k) => (
-            <div key={y.b} style={{ padding: "1.1rem 1.3rem", borderTop: k ? "1px solid rgba(242,236,228,.08)" : "none", display: "grid", gridTemplateColumns: "2rem minmax(0,1fr)", gap: "0.2rem 0.8rem" }}>
+            <div key={y.b} style={{ padding: "1.1rem 1.3rem", borderTop: k ? "1px solid rgba(234,242,249,.08)" : "none", display: "grid", gridTemplateColumns: "2rem minmax(0,1fr)", gap: "0.2rem 0.8rem" }}>
               <span style={{ gridRow: "span 2", color: KIZIL, fontWeight: 700, fontSize: "1.1rem" }}>{k + 1}</span>
               <span style={{ fontWeight: 600 }}>{y.b}</span>
               <span style={{ opacity: 0.7, fontSize: "0.95rem", lineHeight: 1.5 }}>{y.a}</span>
@@ -138,7 +138,7 @@ export function WritersTracesEn() {
         <div style={{ marginTop: "1.6rem", display: "flex", gap: "0.8rem", flexWrap: "wrap" }}>
           <a href="mailto:hello@berkaydogan.co?subject=Writers%E2%80%99%20traces" style={{ display: "inline-block", padding: "0.85rem 1.5rem", borderRadius: 999, background: KAGIT, color: MUREKKEP, fontWeight: 700, textDecoration: "none" }}>hello@berkaydogan.co</a>
           <MagazaRozetleri dil="en" rozetler={[{ magaza: "app-store", href: HB_AS }, { magaza: "google-play", href: HB_GP }]} />
-          <Link href="/en/hereby" style={{ display: "inline-block", padding: "0.85rem 1.5rem", borderRadius: 999, border: "1px solid rgba(242,236,228,.3)", color: KAGIT, fontWeight: 600, textDecoration: "none" }}>What is hereby?</Link>
+          <Link href="/en/hereby" style={{ display: "inline-block", padding: "0.85rem 1.5rem", borderRadius: 999, border: "1px solid rgba(234,242,249,.3)", color: KAGIT, fontWeight: 600, textDecoration: "none" }}>What is hereby?</Link>
         </div>
       </section>
 
