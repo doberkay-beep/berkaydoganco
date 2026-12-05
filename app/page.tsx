@@ -12,7 +12,9 @@ import { TemaDugmesi } from "@/components/TemaDugmesi";
 import { MenuDugmesi } from "@/components/anasayfa/MenuDugmesi";
 import { SON_HABER } from "@/lib/haber";
 import { ayrilmis, TUR_ADI } from "@/lib/etkinlikler";
-import { GununKaresi, type GunKaresi } from "@/components/anasayfa/GununKaresi";
+import { GununKaresi } from "@/components/anasayfa/GununKaresi";
+import { gununKaresi, type GunKaresi } from "@/lib/gununKaresi";
+import { Bodoni_Moda } from "next/font/google";
 import s from "@/components/anasayfa/ilkSayfa.module.css";
 
 // hreflang çifti: Türkçe ana sayfa ↔ İngilizce sayfa (/en/).
@@ -44,11 +46,13 @@ const KITAP_ADI = { mvk: "Mürekkep ve Köz", tas: "Tasfiye" } as const;
 // Açılış: Berkay'ın kendi fotoğrafları ve yanlarındaki doğrulanmış dizeler (lib/goruntu).
 const kaynak = (k: (typeof KARELER)[number]) => `${KITAP_ADI[k.k]}${k.p ? `, s. ${k.p}` : ""}`;
 const KARELER_GUN: GunKaresi[] = KARELER.map((k) => ({ no: k.no, w: k.w, h: k.h, s: k.s, kaynak: kaynak(k) }));
-const ILK = KARELER_GUN.find((k) => k.no === "0323")!;
 // Özel günlerde ("AA-GG") dönen sıra yerine sabit kare; kaynak satırı kitaba bağlanır.
 const OZEL: Record<string, GunKaresi> = Object.fromEntries(
   OZEL_GUNLER.map((o) => [o.gun, { ...KARELER_GUN.find((k) => k.no === o.no)!, git: o.git }]),
 );
+
+// by. kapısındaki "by" için: Bodoni 72 yalnız Mac'te var; her cihazda aynı görünsün diye web yazı tipi.
+const bodoni = Bodoni_Moda({ subsets: ["latin"], weight: "400", variable: "--font-bodoni", display: "swap", preload: false });
 
 // Şerit: açılıştakinden farklı, kısa dizeli üç kare (sabit; sayfa her gün aynı üçlüyü göstermesin diye açılış döner).
 const SERIT = KARELER_GUN.filter((k) => ["0219", "0734", "0254"].includes(k.no));
@@ -74,7 +78,7 @@ export default function Page() {
       <TasfiyeBookSchema />
 
       {/* gz-ana: layout'taki genel üst çubuğu gizler (gazete.css); bu sayfanın kendi satırı var. */}
-      <div className={`${s.sayfa} gz-ana`} id="top">
+      <div className={`${s.sayfa} ${bodoni.variable} gz-ana`} id="top">
         <header className={s.ust}>
           <Link href="/" className={s.marka}>Berkay Doğan</Link>
           <nav className={s.menu} aria-label="Ana menü">
@@ -98,7 +102,7 @@ export default function Page() {
         <section className={s.acilis} aria-label="Günün fotoğrafı ve dizesi">
           <GununKaresi
             kareler={KARELER_GUN}
-            ilk={ILK}
+            ilk={gununKaresi(KARELER_GUN, OZEL)}
             ozel={OZEL}
             imza={<p className={s.imza}><b>Berkay Doğan<span className={s.nokta} aria-hidden /></b>Şair, yazar, uygulama geliştiricisi. İstanbul.</p>}
           />
@@ -107,17 +111,17 @@ export default function Page() {
         {/* Yön B: üç kapı. Alt satırlar yalnız mevcut adlardan (kitap, bölüm ve uygulama adları). */}
         <nav className={s.kapilar} aria-label="Siteye üç kapı">
           <Link href="/kitaplar/" className={s.kapi}>
-            <span className={s.kapiNo}>01</span><span className={s.kapiOk} aria-hidden>→</span>
+            <span className={s.kapiOk} aria-hidden>→</span>
             <span><span className={s.kapiAd}>Kitaplar</span>
               <span className={s.kapiAlt} style={{ display: "block" }}>{tasfiye.ad} · {murekkep.ad}</span></span>
           </Link>
           <Link href="/yazilar/" className={s.kapi}>
-            <span className={s.kapiNo}>02</span><span className={s.kapiOk} aria-hidden>→</span>
+            <span className={s.kapiOk} aria-hidden>→</span>
             <span><span className={s.kapiAd}>Yazılar</span>
-              <span className={s.kapiAlt} style={{ display: "block" }}>Sözler · Gece Notları · Kavramlar Sözlüğü · Köz Takvimi</span></span>
+              <span className={s.kapiAlt} style={{ display: "block" }}>Gece Notları · Kavramlar Sözlüğü · Köz Takvimi</span></span>
           </Link>
           <Link href="/by/" className={`${s.kapi} ${s.kapiGece}`} aria-label="by. — uygulamalar: hereby., nowby., frameby., writtenby.">
-            <span className={s.kapiNo}>03 · Uygulamalar</span><span className={s.kapiOk} aria-hidden>→</span>
+            <span className={s.kapiNo}>Uygulamalar</span><span className={s.kapiOk} aria-hidden>→</span>
             <span><span className={s.kapiAd}>by<span className={s.kapiNabiz} aria-hidden /></span>
               <span className={s.kapiAlt} style={{ display: "block" }}>hereby. · nowby. · frameby. · writtenby.</span></span>
           </Link>
@@ -134,12 +138,12 @@ export default function Page() {
                     <Link href={`/kitaplar/${k.slug}/`}>
                       <img src={k.kapak} srcSet={`${k.kapak400} 400w, ${k.kapak} ${k.kapakW}w`} sizes="(max-width: 860px) 240px, 340px" alt={`${k.ad} kapağı`} loading="lazy" />
                     </Link>
-                    <h2><Link href={`/kitaplar/${k.slug}/`}>{k.ad}</Link></h2>
+                    <h3><Link href={`/kitaplar/${k.slug}/`}>{k.ad}</Link></h3>
                     <p className={s.tur}>{k.tur} · {k.altBaslik} · İskenderiye Yayınları, {k.cikis}</p>
                     <p className={s.alinti}>“{a ? a.text : t.books.murekkep.excerpt}”</p>
                     <p className={s.baglar}>
                       <Link href={`/kitaplar/${k.slug}/`}>Kitap sayfası</Link>
-                      <a href={k.slug === tasfiye.slug ? "/git/trendyol/" : "/git/mvk-trendyol/"} {...dis}>Satın al</a>
+                      <a href={k.slug === tasfiye.slug ? "/git/trendyol/" : "/git/mvk-trendyol/"} {...dis}>Satın al ↗</a>
                     </p>
                   </article>
                 );
@@ -202,16 +206,19 @@ export default function Page() {
           )}
 
           <section className={s.bolum} aria-label="Basın ve atölye">
-            <div className={s.satirlar}>
+            <div className={`${s.satirlar} ${s.ikili}`}>
               <p>
                 <b>Basında</b>
                 <a href={sonBasin.url} {...(sonBasin.url.startsWith("http") ? dis : {})}>{sonBasin.yayin}: {sonBasin.baslik.tr}</a>
                 {" · "}<Link href="/press/">Basın odası</Link>
               </p>
               {/* Cümleler Hakkımda metninden (lib/site about.paras[4]) ve frameby. sayfasından. */}
-              <p><b>by. atölyesi</b><Link href="/hereby/">hereby.</Link> Bir yerde aklından geçen satırı oraya bırakmanı sağlıyor; o satırı yalnızca oraya gelen okuyabiliyor.</p>
-              <p><b>&nbsp;</b><Link href="/nowby/">nowby.</Link> Yayınlarının paylaşılmasına izin veren radyolarda o an çalan şarkıları tek ekranda gösteriyor.</p>
-              <p><b>&nbsp;</b><Link href="/frameby/">frameby.</Link> Bir şehrin karesi, o anın radyosu: İstanbul'dan gerçek yerler, gerçek saatler; arkada bir radyo canlı çalar.</p>
+              <div className={s.atolye}>
+                <b>by. atölyesi</b>
+                <p><Link href="/hereby/">hereby.</Link> Bir yerde aklından geçen satırı oraya bırakmanı sağlıyor; o satırı yalnızca oraya gelen okuyabiliyor.</p>
+                <p><Link href="/nowby/">nowby.</Link> Yayınlarının paylaşılmasına izin veren radyolarda o an çalan şarkıları tek ekranda gösteriyor.</p>
+                <p><Link href="/frameby/">frameby.</Link> Bir şehrin karesi, o anın radyosu: İstanbul'dan gerçek yerler, gerçek saatler; arkada bir radyo canlı çalar.</p>
+              </div>
             </div>
           </section>
         </main>

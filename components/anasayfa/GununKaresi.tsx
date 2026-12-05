@@ -4,10 +4,11 @@
 import { useEffect, useState } from "react";
 import s from "./ilkSayfa.module.css";
 
-export type GunKaresi = { no: string; w: number; h: number; s: string; kaynak: string; git?: string };
+import { gununKaresi, type GunKaresi } from "@/lib/gununKaresi";
+export type { GunKaresi };
 
 /* Ana sayfanın açılışı: Berkay'ın kendi fotoğrafı ve yanında kitaplarından bir dize (lib/goruntu).
-   Her gün bir başka kare (yılın günü → sıra). Sunucu ilk kareyi basar, tarayıcı günün karesine geçer.
+   Her gün bir başka kare (yılın günü → sıra, İstanbul saati).
    Dize uydurulmaz: lib/goruntu'daki eşleşmeler lib/sozler'den, baskıya karşı doğrulanmış satırlar. */
 export function GununKaresi({ kareler, ilk, ozel = {}, imza }: {
   kareler: GunKaresi[]; ilk: GunKaresi; ozel?: Record<string, GunKaresi>; imza: React.ReactNode;
@@ -15,10 +16,8 @@ export function GununKaresi({ kareler, ilk, ozel = {}, imza }: {
   const [k, setK] = useState<GunKaresi>(ilk);
   useEffect(() => {
     const id = window.setTimeout(() => {
-      const simdi = new Date();
-      const gun = Math.floor((simdi.getTime() - new Date(simdi.getFullYear(), 0, 0).getTime()) / 86400000);
-      const aaGg = `${String(simdi.getMonth() + 1).padStart(2, "0")}-${String(simdi.getDate()).padStart(2, "0")}`;
-      setK(ozel[aaGg] ?? kareler[gun % kareler.length]);
+      const bugun = gununKaresi(kareler, ozel);
+      setK((onceki) => (onceki.no === bugun.no ? onceki : bugun));
     }, 0);
     return () => window.clearTimeout(id);
   }, [kareler, ozel]);
