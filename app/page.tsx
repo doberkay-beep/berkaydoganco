@@ -9,13 +9,12 @@ import { YAYINDA } from "@/lib/yazilar";
 import { ustMenu } from "@/lib/menu";
 import { KARELER, OZEL_GUNLER } from "@/lib/goruntu";
 import { TemaDugmesi } from "@/components/TemaDugmesi";
-import { MenuDugmesi } from "@/components/anasayfa/MenuDugmesi";
 import { SON_HABER } from "@/lib/haber";
 import { ayrilmis, TUR_ADI } from "@/lib/etkinlikler";
-import { GununKaresi } from "@/components/anasayfa/GununKaresi";
 import { gununKaresi, type GunKaresi } from "@/lib/gununKaresi";
 import { Bodoni_Moda } from "next/font/google";
-import s from "@/components/anasayfa/ilkSayfa.module.css";
+import { MobilMenu, Ok } from "@/components/modern/Parcalar";
+import s from "@/components/modern/modern.module.css";
 
 // hreflang çifti: Türkçe ana sayfa ↔ İngilizce sayfa (/en/).
 // alternates sığ birleşir — layout'taki RSS bağlantısı burada yeniden verilir.
@@ -27,12 +26,14 @@ export const metadata: Metadata = {
   },
 };
 
-/* "İlk sayfa" (taslak, 24 Kas): bir kitabın iç kapağı gibi. Önce bir dize, sonra ad, sonra kitaplar.
+/* Ana sayfa, 5 Ara 2026 "Boğaz" tasarımı (impeccable ile): açılış ve kapanış gradyanlı bir gök (aydınlık temada sabah,
+   karanlıkta alacakaranlık), arası ince çizgili sade bir yaprak. Önce günün dizesi, sonra kitaplar.
    Bütün metinler sitenin mevcut kaynaklarından: lib/sozler (yayımlanmış, doğrulanmış dizeler),
    lib/kitaplar, lib/site (Hakkımda), lib/yazilar, lib/basinda. Yeni metin yazılmaz. */
 
 // "Yakında" listesi tarihe bağlı: sayfa günde bir yenilensin, geçen etkinlik kendiliğinden düşsün.
-export const revalidate = 86400;
+// Günün dizesi sunucuda seçilir (İstanbul saati); saatte bir yenilenir ki gün dönünce en geç bir saatte değişsin.
+export const revalidate = 3600;
 
 const t = site.tr;
 const AY = ["Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran", "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık"];
@@ -63,12 +64,21 @@ function yakinda() {
   return ayrilmis().gelecek.filter((e) => new Date(e.tarihISO).getTime() <= sinir).slice(0, 4);
 }
 
+const UYGULAMALAR = [
+  { ad: "hereby", href: "/hereby/", metin: "Bir yerde aklından geçen satırı oraya bırakmanı sağlıyor; o satırı yalnızca oraya gelen okuyabiliyor." },
+  { ad: "nowby", href: "/nowby/", metin: "Yayınlarının paylaşılmasına izin veren radyolarda o an çalan şarkıları tek ekranda gösteriyor." },
+  { ad: "frameby", href: "/frameby/", metin: "Bir şehrin karesi, o anın radyosu: İstanbul'dan gerçek yerler, gerçek saatler; arkada bir radyo canlı çalar." },
+];
+
 export default function Page() {
   const [tasfiye, murekkep] = KITAPLAR;
   const yazilar = [...YAYINDA].sort((a, b) => b.dateISO.localeCompare(a.dateISO)).slice(0, 3);
   const sonBasin = [...BASIN].sort((a, b) => b.tarihISO.localeCompare(a.tarihISO))[0];
   const menu = ustMenu("tr");
   const buAy = yakinda();
+  const k = gununKaresi(KARELER_GUN, OZEL);
+  // Kapanış: "Ben yine seni seçtim İstanbul." (MvK s. 115); açılışta o gün aynı kare varsa "Yazmak, varoluşun en sessiz itirafıdır."
+  const son = KARELER_GUN.find((g) => g.no === (k.no === "0323" ? "0406" : "0323"))!;
 
   return (
     <>
@@ -78,73 +88,64 @@ export default function Page() {
       <TasfiyeBookSchema />
 
       {/* gz-ana: layout'taki genel üst çubuğu gizler (gazete.css); bu sayfanın kendi satırı var. */}
-      <div className={`${s.sayfa} ${bodoni.variable} gz-ana`} id="top">
-        <header className={s.ust}>
-          <Link href="/" className={s.marka}>Berkay Doğan</Link>
-          <nav className={s.menu} aria-label="Ana menü">
-            {menu.map(([href, ad]) => <a key={href} href={href}>{ad}</a>)}
-          </nav>
-          <span className={s.sag}>
-            <b>Türkçe</b>
-            <a href="/en/" lang="en" hrefLang="en">English</a>
-            <TemaDugmesi lang="tr" className="tema-dugme" />
-            <MenuDugmesi lang="tr" className={s.menuAc} />
-          </span>
-        </header>
-        {SON_HABER && (
-          <p className={s.haber}>
-            <span>{tarih(SON_HABER.tarihISO)}</span>
-            {SON_HABER.url ? <a href={SON_HABER.url}>{SON_HABER.metin}</a> : SON_HABER.metin}
-          </p>
-        )}
+      <div className={`${s.sayfa} ${s.tema} ${bodoni.variable} gz-ana`} id="top">
+        <section className={`${s.ufuk} ${s.acilis}`} aria-label="Günün fotoğrafı ve dizesi">
+          <div className={s.isik} aria-hidden />
+          <div className={s.gren} aria-hidden />
+          <header className={s.ust}>
+            <Link href="/" className={s.marka}>Berkay Doğan<span className={s.nokta} aria-hidden /></Link>
+            <nav className={s.menu} aria-label="Ana menü">{menu.map(([href, ad]) => <a key={href} href={href}>{ad}</a>)}</nav>
+            <span className={s.sagUst}>
+              <a href="/en/" lang="en" hrefLang="en">English</a>
+              <TemaDugmesi lang="tr" className={s.temaDugme} />
+              <MobilMenu menu={menu} lang="tr" />
+            </span>
+          </header>
 
-        <h1 className="sr-only">Berkay Doğan: şair, yazar, uygulama geliştiricisi</h1>
-        <section className={s.acilis} aria-label="Günün fotoğrafı ve dizesi">
-          <GununKaresi
-            kareler={KARELER_GUN}
-            ilk={gununKaresi(KARELER_GUN, OZEL)}
-            ozel={OZEL}
-            imza={<p className={s.imza}><b>Berkay Doğan<span className={s.nokta} aria-hidden /></b>Şair, yazar, uygulama geliştiricisi. İstanbul.</p>}
-          />
+          <h1 className="sr-only">Berkay Doğan: şair, yazar, uygulama geliştiricisi</h1>
+          <div className={s.kahraman}>
+            <div>
+              <p className={s.dize}>{k.s}</p>
+              <p className={s.kaynak}>{k.git ? <a href={`/git/${k.git}/`}>{k.kaynak}</a> : k.kaynak}</p>
+              <div className={s.dugmeler}>
+                <Link href="/kitaplar/" className={s.dugmeAna}>Kitaplar <span className={s.okDaire}><Ok /></span></Link>
+                <Link href="/by/" className={s.dugmeIkinci}>Uygulamalar</Link>
+              </div>
+            </div>
+            <figure className={s.foto}>
+              <img src={`/goruntu/${k.no}.jpg`} alt="Berkay Doğan'ın fotoğrafı" width={k.w} height={k.h} fetchPriority="high" />
+              <figcaption>Fotoğraf: Berkay Doğan</figcaption>
+            </figure>
+          </div>
+          <div className={s.kimlik}>
+            <span>Berkay Doğan, şair, yazar, uygulama geliştiricisi. İstanbul.</span>
+            {SON_HABER && (
+              <span className={s.haber}><i aria-hidden />{SON_HABER.url ? <a href={SON_HABER.url}>{SON_HABER.metin}</a> : SON_HABER.metin}</span>
+            )}
+          </div>
         </section>
 
-        {/* Yön B: üç kapı. Alt satırlar yalnız mevcut adlardan (kitap, bölüm ve uygulama adları). */}
-        <nav className={s.kapilar} aria-label="Siteye üç kapı">
-          <Link href="/kitaplar/" className={s.kapi}>
-            <span className={s.kapiOk} aria-hidden>→</span>
-            <span><span className={s.kapiAd}>Kitaplar</span>
-              <span className={s.kapiAlt} style={{ display: "block" }}>{tasfiye.ad} · {murekkep.ad}</span></span>
-          </Link>
-          <Link href="/yazilar/" className={s.kapi}>
-            <span className={s.kapiOk} aria-hidden>→</span>
-            <span><span className={s.kapiAd}>Yazılar</span>
-              <span className={s.kapiAlt} style={{ display: "block" }}>Gece Notları · Kavramlar Sözlüğü · Köz Takvimi</span></span>
-          </Link>
-          <Link href="/by/" className={`${s.kapi} ${s.kapiGece}`} aria-label="by. — uygulamalar: hereby., nowby., frameby., writtenby.">
-            <span className={s.kapiNo}>Uygulamalar</span><span className={s.kapiOk} aria-hidden>→</span>
-            <span><span className={s.kapiAd}>by<span className={s.kapiNabiz} aria-hidden /></span>
-              <span className={s.kapiAlt} style={{ display: "block" }}>hereby. · nowby. · frameby. · writtenby.</span></span>
-          </Link>
-        </nav>
-
-        <main>
+        <main className={s.yaprak}>
           <section className={s.bolum} aria-labelledby="kitaplar-baslik">
-            <h2 id="kitaplar-baslik" className={s.etiket}>Kitaplar</h2>
+            <div className={s.baslikSatir}>
+              <h2 id="kitaplar-baslik">Kitaplar</h2>
+              <Link href="/kitaplar/" className={s.bagla}>Bütün kitaplar <Ok /></Link>
+            </div>
             <div className={s.kitaplar}>
-              {[tasfiye, murekkep].map((k) => {
-                const a = k.slug === tasfiye.slug ? k.alintilar[2] : null;
+              {[tasfiye, murekkep].map((b, i) => {
+                const a = b.slug === tasfiye.slug ? b.alintilar[2] : null;
                 return (
-                  <article key={k.slug} className={s.kitap}>
-                    <Link href={`/kitaplar/${k.slug}/`}>
-                      <img src={k.kapak} srcSet={`${k.kapak400} 400w, ${k.kapak} ${k.kapakW}w`} sizes="(max-width: 860px) 240px, 340px" alt={`${k.ad} kapağı`} loading="lazy" />
+                  <article key={b.slug} className={s.kitap}>
+                    <Link href={`/kitaplar/${b.slug}/`} className={`${s.kaide} ${i ? s.kaide2 : ""}`} aria-label={`${b.ad} kitap sayfası`}>
+                      <img src={b.kapak} srcSet={`${b.kapak400} 400w, ${b.kapak} ${b.kapakW}w`} sizes="(max-width: 900px) 70vw, 420px" alt={`${b.ad} kapağı`} loading="lazy" />
                     </Link>
-                    <h3><Link href={`/kitaplar/${k.slug}/`}>{k.ad}</Link></h3>
-                    <p className={s.tur}>{k.tur} · {k.altBaslik} · İskenderiye Yayınları, {k.cikis}</p>
+                    <h3><Link href={`/kitaplar/${b.slug}/`}>{b.ad}</Link></h3>
+                    <p className={s.meta}>{b.tur}, {b.altBaslik}. İskenderiye Yayınları, {b.cikis}.</p>
                     <p className={s.alinti}>“{a ? a.text : t.books.murekkep.excerpt}”</p>
-                    <p className={s.baglar}>
-                      <Link href={`/kitaplar/${k.slug}/`}>Kitap sayfası</Link>
-                      <a href={k.slug === tasfiye.slug ? "/git/trendyol/" : "/git/mvk-trendyol/"} {...dis}>Satın al ↗</a>
-                    </p>
+                    <div className={s.dugmeler}>
+                      <Link href={`/kitaplar/${b.slug}/`} className={s.dugmeKoyu}>Kitap sayfası</Link>
+                      <a href={b.slug === tasfiye.slug ? "/git/trendyol/" : "/git/mvk-trendyol/"} {...dis} className={s.bagla}>Trendyol’da satın al <Ok dis /></a>
+                    </div>
                   </article>
                 );
               })}
@@ -152,86 +153,124 @@ export default function Page() {
           </section>
 
           <section className={s.bolum} aria-labelledby="goruntu-baslik">
-            <h2 id="goruntu-baslik" className={s.etiket}>Görüntü ve dize</h2>
-            <div className={s.serit}>
-              {SERIT.map((k) => (
-                <figure key={k.no}>
-                  <Link href="/goruntu/"><img src={`/goruntu/${k.no}.jpg`} alt="Berkay Doğan'ın fotoğrafı" width={k.w} height={k.h} loading="lazy" /></Link>
-                  <figcaption>“{k.s}”<span>{k.kaynak}</span></figcaption>
+            <div className={s.baslikSatir}>
+              <h2 id="goruntu-baslik">Görüntü ve dize</h2>
+              <Link href="/goruntu/" className={s.bagla}>Bütün fotoğraflar <Ok /></Link>
+            </div>
+            <div className={s.serit3}>
+              {SERIT.map((g) => (
+                <figure key={g.no}>
+                  <Link href="/goruntu/"><img src={`/goruntu/${g.no}.jpg`} alt="Berkay Doğan'ın fotoğrafı" width={g.w} height={g.h} loading="lazy" /></Link>
+                  <figcaption>“{g.s}”<span>{g.kaynak}</span></figcaption>
                 </figure>
               ))}
             </div>
-            <p className={s.tumu}><Link href="/goruntu/">Bütün fotoğraflar</Link></p>
           </section>
 
           <section className={s.bolum} aria-labelledby="yazar-baslik">
-            <h2 id="yazar-baslik" className={s.etiket}>Yazar</h2>
+            <div className={s.baslikSatir}>
+              <h2 id="yazar-baslik">Yazar</h2>
+              <Link href="/hakkimda/" className={s.bagla}>Hakkımda <Ok /></Link>
+            </div>
             <div className={s.yazar}>
               <div>
                 <p className={s.giris}>{t.about.paras[0]}</p>
-                <p>{t.about.paras[1]}</p>
-                <p className={s.baglar}><Link href="/hakkimda/">Hakkımda</Link><Link href="/ogrenciler/">Öğrenciler için</Link></p>
+                <p className={s.govde}>{t.about.paras[1]}</p>
+                <div className={s.dugmeler}>
+                  <Link href="/ogrenciler/" className={s.dugmeKoyu}>Öğrenciler için</Link>
+                  <Link href="/hakkimda/" className={s.bagla}>Hakkımda <Ok /></Link>
+                </div>
               </div>
-              <img src="/images/portre-dikey-600.jpg" srcSet="/images/portre-dikey-600.jpg 600w, /images/portre-dikey.jpg 827w" sizes="(max-width: 860px) 260px, 400px" alt="Berkay Doğan portresi" width={600} height={750} loading="lazy" />
+              <img className={s.portre} src="/images/portre-dikey-600.jpg" srcSet="/images/portre-dikey-600.jpg 600w, /images/portre-dikey.jpg 827w" sizes="(max-width: 900px) 80vw, 420px" alt="Berkay Doğan portresi" width={600} height={750} loading="lazy" />
             </div>
           </section>
 
-          <section className={s.bolum} aria-labelledby="yazilar-baslik">
-            <h2 id="yazilar-baslik" className={s.etiket}>Yazılar</h2>
-            <ul className={s.liste}>
-              {yazilar.map((y) => (
-                <li key={y.slug}>
-                  <Link href={`/yazilar/${y.slug}/`}>{y.title}</Link>
-                  <time dateTime={y.dateISO}>{tarih(y.dateISO)}</time>
+          <section className={s.bolum} aria-labelledby="by-baslik">
+            <div className={s.baslikSatir}>
+              <h2 id="by-baslik">by. atölyesi</h2>
+              <Link href="/by/" className={s.bagla}>Bütün uygulamalar <Ok /></Link>
+            </div>
+            <ul className={s.uygulamalar}>
+              {UYGULAMALAR.map((u, i) => (
+                <li key={u.ad}>
+                  <Link href={u.href} className={s.uygulama}>
+                    <span className={`${s.serit} ${s["serit" + i]}`} aria-hidden />
+                    <span className={s.uygAd}>{u.ad}<span className={s.nokta} aria-hidden /></span>
+                    <span className={s.uygMetin}>{u.metin}</span>
+                    <span className={s.okDaire}><Ok /></span>
+                  </Link>
                 </li>
               ))}
             </ul>
-            <p className={s.tumu}><Link href="/yazilar/">Bütün yazılar</Link></p>
+          </section>
+
+          <section className={s.bolum} aria-labelledby="yazilar-baslik">
+            <div className={s.baslikSatir}>
+              <h2 id="yazilar-baslik">Yazılar</h2>
+              <Link href="/yazilar/" className={s.bagla}>Bütün yazılar <Ok /></Link>
+            </div>
+            <ul className={s.yazilar}>
+              {yazilar.map((y) => (
+                <li key={y.slug}>
+                  <Link href={`/yazilar/${y.slug}/`}>
+                    <time dateTime={y.dateISO}>{tarih(y.dateISO)}</time>
+                    <span>{y.title}</span>
+                    <Ok />
+                  </Link>
+                </li>
+              ))}
+            </ul>
           </section>
 
           {buAy.length > 0 && (
             <section className={s.bolum} aria-labelledby="ajanda-baslik">
-              <h2 id="ajanda-baslik" className={s.etiket}>Yakında</h2>
-              <ul className={`${s.liste} ${s.ajanda}`}>
-                {buAy.map((e) => (
-                  <li key={e.tarihISO + e.baslik}>
-                    <time dateTime={e.tarihISO}>{tarih(e.tarihISO.slice(0, 10))}</time>
-                    {e.link ? <a href={e.link}>{e.baslik}</a> : <Link href="/sahne/">{e.baslik}</Link>}
-                    <span className={s.yer}>{e.tur ? `${TUR_ADI[e.tur]} · ` : ""}{e.mekan}, {e.sehir}</span>
-                  </li>
-                ))}
+              <div className={s.baslikSatir}>
+                <h2 id="ajanda-baslik">Yakında</h2>
+                <Link href="/sahne/" className={s.bagla}>Bütün etkinlikler <Ok /></Link>
+              </div>
+              <ul className={`${s.yazilar} ${s.ajanda}`}>
+                {buAy.map((e) => {
+                  const ic = <><time dateTime={e.tarihISO}>{tarih(e.tarihISO.slice(0, 10))}</time><span>{e.baslik}</span><small>{e.tur ? `${TUR_ADI[e.tur]}, ` : ""}{e.mekan}, {e.sehir}</small></>;
+                  return <li key={e.tarihISO + e.baslik}>{e.link ? <a href={e.link}>{ic}</a> : <Link href="/sahne/">{ic}</Link>}</li>;
+                })}
               </ul>
-              <p className={s.tumu}><Link href="/sahne/">Bütün etkinlikler</Link></p>
             </section>
           )}
 
-          <section className={s.bolum} aria-label="Basın ve atölye">
-            <div className={`${s.satirlar} ${s.ikili}`}>
-              <p>
-                <b>Basında</b>
-                <a href={sonBasin.url} {...(sonBasin.url.startsWith("http") ? dis : {})}>{sonBasin.yayin}: {sonBasin.baslik.tr}</a>
-                {" · "}<Link href="/press/">Basın odası</Link>
-              </p>
-              {/* Cümleler Hakkımda metninden (lib/site about.paras[4]) ve frameby. sayfasından. */}
-              <div className={s.atolye}>
-                <b>by. atölyesi</b>
-                <p><Link href="/hereby/">hereby.</Link> Bir yerde aklından geçen satırı oraya bırakmanı sağlıyor; o satırı yalnızca oraya gelen okuyabiliyor.</p>
-                <p><Link href="/nowby/">nowby.</Link> Yayınlarının paylaşılmasına izin veren radyolarda o an çalan şarkıları tek ekranda gösteriyor.</p>
-                <p><Link href="/frameby/">frameby.</Link> Bir şehrin karesi, o anın radyosu: İstanbul'dan gerçek yerler, gerçek saatler; arkada bir radyo canlı çalar.</p>
-              </div>
+          <section className={s.bolum} aria-labelledby="basin-baslik">
+            <div className={s.baslikSatir}>
+              <h2 id="basin-baslik">Basında</h2>
+              <Link href="/press/" className={s.bagla}>Basın odası <Ok /></Link>
             </div>
+            <ul className={s.yazilar}>
+              <li>
+                <a href={sonBasin.url} {...(sonBasin.url.startsWith("http") ? dis : {})}>
+                  <time dateTime={sonBasin.tarihISO}>{sonBasin.yayin}</time>
+                  <span>{sonBasin.baslik.tr}</span>
+                  <Ok dis={sonBasin.url.startsWith("http")} />
+                </a>
+              </li>
+            </ul>
           </section>
         </main>
 
-        <footer className={s.alt} id="contact">
-          <a className={s.posta} href={`mailto:${EMAIL}`}>{EMAIL}</a>
-          <span>
-            <a href={INSTAGRAM_URL} {...dis}>Instagram</a>
-            <a href={YOUTUBE_URL} {...dis}>YouTube</a>
-            <a href={SUBSTACK_URL} {...dis}>Substack</a>
-            <a href="/en/" lang="en" hrefLang="en">English</a>
-            <span>© 2026 · İstanbul</span>
-          </span>
+        <footer className={`${s.ufuk} ${s.son}`} id="contact">
+          <div className={s.gren} aria-hidden />
+          <p className={s.sonDize}>{son.s}</p>
+          <p className={s.kaynak}>{son.kaynak}</p>
+          <div className={s.dugmeler}>
+            <a href={`mailto:${EMAIL}`} className={s.dugmeAna}>Yaz <span className={s.okDaire}><Ok /></span></a>
+            <a href="/en/" lang="en" hrefLang="en" className={s.dugmeIkinci}>English</a>
+          </div>
+          <div className={s.sonAlt}>
+            <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
+            <span>
+              <a href={INSTAGRAM_URL} {...dis}>Instagram</a>
+              <a href={YOUTUBE_URL} {...dis}>YouTube</a>
+              <a href={SUBSTACK_URL} {...dis}>Substack</a>
+              <span>© 2026 · İstanbul</span>
+            </span>
+          </div>
         </footer>
       </div>
     </>
