@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState, useSyncExternalStore } from "react";
 import Link from "next/link";
 
 /* Film — Tasfiye'nin 50 saniyelik sinematik fragmanı (gerçek çekim + özgün skor).
@@ -21,28 +21,30 @@ const KISALAR: { id: string; ad: Record<Lang, string>; not: Record<Lang, string>
   { id: "manifest", ad: { tr: "Manifest", en: "Manifesto" }, not: { tr: "Söz tutuldu.", en: "The promise was kept." }, sesli: false },
 ];
 
+function dilOku(): Lang {
+  try {
+    const s = localStorage.getItem("bd-lang");
+    if (s === "tr" || s === "en") return s;
+  } catch { /* yoksay */ }
+  return (navigator.language || "").toLowerCase().startsWith("tr") ? "tr" : "en";
+}
+function dilAboneOl(bildir: () => void) {
+  window.addEventListener("storage", bildir);
+  return () => window.removeEventListener("storage", bildir);
+}
+function yonAboneOl(bildir: () => void) {
+  const mq = window.matchMedia("(orientation: portrait)");
+  mq.addEventListener("change", bildir);
+  return () => mq.removeEventListener("change", bildir);
+}
+
 export default function FilmFragman() {
-  const [lang, setLang] = useState<Lang>("tr");
-  const [dikey, setDikey] = useState(false);
+  // Dil ve ekran yönü tarayıcıdan okunur; sunucuda "tr" ve yatay varsayılır (effect içinde setState yok).
+  const lang = useSyncExternalStore(dilAboneOl, dilOku, () => "tr" as Lang);
+  const dikey = useSyncExternalStore(yonAboneOl, () => window.matchMedia("(orientation: portrait)").matches, () => false);
   const [durum, setDurum] = useState<"bekliyor" | "oynuyor" | "bitti">("bekliyor");
   const [acikKisa, setAcikKisa] = useState<string | null>(null);
   const videoRef = useRef<HTMLVideoElement | null>(null);
-
-  useEffect(() => {
-    try {
-      const s = localStorage.getItem("bd-lang");
-      if (s === "tr" || s === "en") setLang(s);
-      else {
-        const n = (navigator.language || "").toLowerCase();
-        setLang(n.startsWith("tr") ? "tr" : "en");
-      }
-    } catch { /* yoksay */ }
-    const mq = window.matchMedia("(orientation: portrait)");
-    const uygula = () => setDikey(mq.matches);
-    uygula();
-    mq.addEventListener("change", uygula);
-    return () => mq.removeEventListener("change", uygula);
-  }, []);
 
   const c = COPY[lang];
   const kaynak = dikey ? "/film/tasfiye-fragman-dikey.mp4" : "/film/tasfiye-fragman-yatay.mp4";

@@ -107,7 +107,7 @@ export default function PressPage() {
 
       {/* KÜNYE */}
       <section id="kunye" style={secStil}>
-        <p style={secBaslik}>Künye · Bir bakışta</p>
+        <p role="heading" aria-level={2} style={secBaslik}>Künye · Bir bakışta</p>
         <div style={{ display: "grid", gridTemplateColumns: "minmax(120px, 180px) 1fr" }}>
           {KUNYE.map((f) => (
             <div key={f.k} style={{ display: "contents" }}>
@@ -120,7 +120,7 @@ export default function PressPage() {
 
       {/* BİYOGRAFİ */}
       <section id="biyografi" style={secStil}>
-        <p style={secBaslik}>Biyografi — üç boy</p>
+        <p role="heading" aria-level={2} style={secBaslik}>Biyografi — üç boy</p>
         <Bio baslik="Tek cümle" metin={BIO_KISA_TR} />
         <Bio baslik="Kısa paragraf" metin={BIO_ORTA_TR} />
         <div style={{ display: "flex", alignItems: "center", gap: "0.9rem", marginBottom: "0.8rem", flexWrap: "wrap" }}>
@@ -136,7 +136,7 @@ export default function PressPage() {
 
       {/* KİTAPLAR */}
       <section id="kitaplar" style={secStil}>
-        <p style={secBaslik}>Kitaplar</p>
+        <p role="heading" aria-level={2} style={secBaslik}>Kitaplar</p>
         <div style={{ display: "grid", gap: "1.25rem", gridTemplateColumns: "repeat(auto-fit, minmax(300px, 1fr))" }}>
           {KITAPLAR.map((kitap) => (
             <article key={kitap.slug} className="pr-kart" style={{ border: "1px solid var(--line)", borderRadius: "14px", padding: "1.5rem 1.6rem", background: "var(--bg-2)" }}>
@@ -168,7 +168,7 @@ export default function PressPage() {
 
       {/* RAKAMLAR */}
       <section id="rakamlar" style={secStil}>
-        <p style={secBaslik}>Rakamlarla</p>
+        <p role="heading" aria-level={2} style={secBaslik}>Rakamlarla</p>
         <div style={{ display: "grid", gap: "1.25rem", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 240px), 1fr))" }}>
           {RAKAMLAR.map((r) => (
             <div key={r.aciklama} style={{ borderTop: "2px solid var(--accent)", paddingTop: "0.9rem" }}>
@@ -182,7 +182,7 @@ export default function PressPage() {
 
       {/* GÖRSELLER */}
       <section id="gorseller" style={secStil}>
-        <p style={secBaslik}>Görsel arşivi · İndirilebilir</p>
+        <p role="heading" aria-level={2} style={secBaslik}>Görsel arşivi · İndirilebilir</p>
         <div style={{ display: "grid", gap: "1rem", gridTemplateColumns: "repeat(auto-fit, minmax(210px, 1fr))" }}>
           {GORSELLER.map((g) => (
             <a key={g.dosya} href={g.dosya} download className="pr-kart" style={{ display: "flex", flexDirection: "column", gap: "0.35rem", padding: "1.2rem 1.3rem", border: "1px solid var(--line)", borderRadius: "10px", background: "var(--bg-2)" }}>
@@ -204,19 +204,19 @@ export default function PressPage() {
 
       {/* BASINDA — duvar */}
       <section id="basinda" style={secStil}>
-        <p style={secBaslik}>Basında</p>
+        <p role="heading" aria-level={2} style={secBaslik}>Basında</p>
         <BasinDuvari lang="tr" />
       </section>
 
       {/* OKURLARDAN */}
       <section id="okurlar" style={secStil}>
-        <p style={secBaslik}>Okurlardan</p>
+        <p role="heading" aria-level={2} style={secBaslik}>Okurlardan</p>
         <OkurSesi lang="tr" adet={99} tumuLink={false} />
       </section>
 
       {/* ALINTILAR */}
       <section id="alintilar" style={secStil}>
-        <p style={secBaslik}>Alıntılanabilir cümleler</p>
+        <p role="heading" aria-level={2} style={secBaslik}>Alıntılanabilir cümleler</p>
         <p style={{ fontSize: "0.9rem", color: "var(--muted)", marginBottom: "1.5rem", maxWidth: "62ch" }}>
           Berkay Doğan&apos;ın söyleşilerdeki kendi sözleri, harfi harfine. Kullanırken kaynağı belirtmeniz yeterli.
         </p>
@@ -239,7 +239,7 @@ export default function PressPage() {
 
       {/* SÖYLEŞİ KONULARI */}
       <section id="konular" style={secStil}>
-        <p style={secBaslik}>Söyleşi & haber konuları</p>
+        <p role="heading" aria-level={2} style={secBaslik}>Söyleşi & haber konuları</p>
         <ul style={{ listStyle: "none", display: "flex", flexDirection: "column" }}>
           {KONULAR.map((k, i) => (
             <li key={i} style={{ display: "flex", gap: "1rem", padding: "0.9rem 0", borderTop: "1px solid var(--line)", alignItems: "baseline" }}>
@@ -252,7 +252,7 @@ export default function PressPage() {
 
       {/* ENGLISH */}
       <section id="english" lang="en" style={secStil}>
-        <p style={secBaslik}>English · Press summary</p>
+        <p role="heading" aria-level={2} style={secBaslik}>English · Press summary</p>
         <p style={{ fontSize: "0.95rem", color: "var(--ink)", marginBottom: "1.75rem" }}>
           Full English page with books, images and interview topics:{" "}
           <Link href="/en/" hrefLang="en" style={{ color: "var(--accent-2)", borderBottom: "1px solid var(--accent)" }}>berkaydogan.co/en</Link>
@@ -275,7 +275,7 @@ export default function PressPage() {
 
       {/* İLETİŞİM */}
       <section id="iletisim" style={secStil}>
-        <p style={secBaslik}>Basın iletişimi</p>
+        <p role="heading" aria-level={2} style={secBaslik}>Basın iletişimi</p>
         <a href={`mailto:${EMAIL}`} style={{ fontFamily: "var(--font-grotesk)", fontWeight: 700, fontSize: "clamp(1.3rem, 3vw, 2rem)", letterSpacing: "-0.02em", color: "var(--ink)" }}>{EMAIL}</a>
         <p style={{ marginTop: "0.6rem", fontSize: "0.9rem", color: "var(--muted)" }}>Röportaj, söyleşi ve inceleme nüshası talepleri için — basılı kitap gönderimi yapılabilir.</p>
         <div style={{ display: "flex", gap: "1.75rem", marginTop: "1.5rem", ...mono, fontSize: "0.72rem", letterSpacing: "0.14em", color: "var(--muted)" }}>

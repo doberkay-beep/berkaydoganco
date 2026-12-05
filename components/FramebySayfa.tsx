@@ -181,7 +181,7 @@ export function FramebySayfa({ m }: { m: FramebyMetin }) {
 
       {/* NASIL ÇALIŞIR */}
       <section style={bolum}>
-        <p style={{ ...mono, opacity: 0.6 }}>{m.nasilEtiket}</p>
+        <p role="heading" aria-level={2} style={{ ...mono, opacity: 0.6 }}>{m.nasilEtiket}</p>
         <div className="fb-iki" style={{ marginTop: "1.6rem" }}>
           {m.nasil.map((i, n) => (
             <div key={i.b} style={{ ...kart, padding: "clamp(1.3rem, 3vw, 1.8rem)" }}>
