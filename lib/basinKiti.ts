@@ -2,7 +2,7 @@
    aynı kaynaktan beslenir. Bu dosya bilerek hiçbir şey import etmez (Node betiği
    doğrudan okuyabilsin diye). */
 
-const EMAIL = "do.berkay@icloud.com";
+const EMAIL = "hello@berkaydogan.co";
 
 export const BIO_KISA_TR = "Berkay Doğan, İstanbul'da yaşayan şair ve yazar; Mürekkep ve Köz (şiir, 2025) ile Tasfiye'nin (deneme, 2026) yazarıdır, edebi üretimini geliştirdiği hereby., nowby. ve frameby. uygulamalarıyla genişletiyor.";
 
