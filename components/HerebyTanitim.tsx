@@ -8,6 +8,7 @@ import { AndroidBandi } from "@/components/AndroidBandi";
    Kendi çivit vurgusunu taşır; zemin ve yazı renkleri sitenin temasından gelir. */
 
 const CIVIT = "#E5382C";
+const VURGU = "#3FB8C0"; // yazıdaki vurgu turkuaz; kızıl yalnız nokta ve işaretlerde (DESIGN.md, 5 Ara Berkay onayı)
 
 const mono: React.CSSProperties = { fontFamily: "var(--font-grotesk)", fontSize: "0.72rem", fontWeight: 600, letterSpacing: "0.18em", textTransform: "uppercase" };
 const serif: React.CSSProperties = { fontFamily: "var(--font-serif, Georgia), Georgia, serif" };
@@ -176,9 +177,9 @@ export function HerebyTanitim({ m }: { m: Metin }) {
           <span className="hb-halka" /><span className="hb-halka" /><span className="hb-halka" />
           <span style={{ position: "absolute", inset: "calc(50% - 15px)", width: 30, height: 30, borderRadius: "50%", background: CIVIT, boxShadow: `0 0 40px ${CIVIT}` }} />
         </div>
-        <div style={{ ...mono, color: CIVIT, marginBottom: "1.2rem", position: "relative" }}>{m.ust}</div>
+        <div style={{ ...mono, color: VURGU, marginBottom: "1.2rem", position: "relative" }}>{m.ust}</div>
         <h1 style={{ ...serif, fontSize: "clamp(3rem, 10vw, 6.4rem)", lineHeight: 0.98, margin: "0 0 1.6rem", fontWeight: 500, position: "relative" }}>
-          {m.baslik[0]} <span style={{ color: CIVIT, fontStyle: "italic" }}>{m.baslik[1]}</span><br />{m.baslik[2]}
+          {m.baslik[0]} <span style={{ color: VURGU, fontStyle: "italic" }}>{m.baslik[1]}</span><br />{m.baslik[2]}
         </h1>
         <p style={{ fontSize: "clamp(1.05rem, 2.2vw, 1.3rem)", lineHeight: 1.65, color: "var(--muted)", maxWidth: "40rem", margin: "0 auto 2.4rem", position: "relative" }}>{m.alt}</p>
         <MagazaRozetleri dil={en ? "en" : "tr"} rozetler={[
@@ -189,7 +190,7 @@ export function HerebyTanitim({ m }: { m: Metin }) {
         <p style={{ ...mono, color: "var(--muted)", marginTop: "1.4rem", fontSize: "0.66rem", position: "relative" }}>{m.yakinda}</p>
         {/* Basın: 12 Kas 2026 Webrazzi girişim incelemesi (lib/basinda.ts ile aynı bağlantı) */}
         <p style={{ marginTop: "1.1rem", fontSize: "0.92rem", position: "relative" }}>
-          <a href={WEBRAZZI} target="_blank" rel="noopener noreferrer" style={{ color: CIVIT, textDecoration: "underline", textUnderlineOffset: "4px" }}>{m.basin}</a>
+          <a href={WEBRAZZI} target="_blank" rel="noopener noreferrer" style={{ color: VURGU, textDecoration: "underline", textUnderlineOffset: "4px" }}>{m.basin}</a>
         </p>
       </section>
 
@@ -202,7 +203,7 @@ export function HerebyTanitim({ m }: { m: Metin }) {
           .hb-serit img { width:100%; height:auto; aspect-ratio:420/832; display:block; border-radius:26px; border:1px solid var(--line); background:#000 }
           .hb-serit figcaption { margin-top:.7rem; font-size:.82rem; color:var(--muted); text-align:center }
         `}</style>
-        <div style={{ ...mono, color: CIVIT, textAlign: "center", marginBottom: "1.4rem" }}>{m.ekranEtiket}</div>
+        <div style={{ ...mono, color: VURGU, textAlign: "center", marginBottom: "1.4rem" }}>{m.ekranEtiket}</div>
         <div className="hb-serit">
           {m.ekranlar.map((e, i) => (
             <figure key={e}>
@@ -216,7 +217,7 @@ export function HerebyTanitim({ m }: { m: Metin }) {
 
       {/* MANİFESTO */}
       <section style={{ ...bolum, maxWidth: "820px" }}>
-        <div style={{ ...mono, color: CIVIT, marginBottom: "1.6rem" }}>{m.manifestoEtiket}</div>
+        <div style={{ ...mono, color: VURGU, marginBottom: "1.6rem" }}>{m.manifestoEtiket}</div>
         <p style={{ ...serif, fontSize: "clamp(2rem, 5.5vw, 3.4rem)", lineHeight: 1.1, margin: "0 0 1.4rem" }}>{m.manifesto[0]}</p>
         <p style={{ ...serif, fontSize: "clamp(1.25rem, 3vw, 1.7rem)", lineHeight: 1.45, color: "var(--muted)", fontStyle: "italic", margin: "0 0 1rem" }}>{m.manifesto[1]}</p>
         <p style={{ ...serif, fontSize: "clamp(1.25rem, 3vw, 1.7rem)", lineHeight: 1.45, color: "var(--muted)", fontStyle: "italic", margin: "0 0 1.6rem" }}>{m.manifesto[2]}</p>
@@ -226,12 +227,12 @@ export function HerebyTanitim({ m }: { m: Metin }) {
 
       {/* NASIL ÇALIŞIR */}
       <section style={bolum}>
-        <div style={{ ...mono, color: CIVIT, marginBottom: "2.4rem" }}>{m.adimEtiket}</div>
+        <div style={{ ...mono, color: VURGU, marginBottom: "2.4rem" }}>{m.adimEtiket}</div>
         <div style={{ display: "flex", flexDirection: "column", gap: "clamp(3rem, 8vh, 5rem)" }}>
           {m.adimlar.map((a, i) => (
             <div key={a.b} className={`hb-adim${i % 2 ? " ters" : ""}`}>
               <div>
-                <div style={{ ...serif, fontSize: "4rem", lineHeight: 1, color: CIVIT, opacity: 0.5, marginBottom: "0.6rem" }}>{i + 1}</div>
+                <div style={{ ...serif, fontSize: "4rem", lineHeight: 1, color: VURGU, opacity: 0.5, marginBottom: "0.6rem" }}>{i + 1}</div>
                 <h2 style={{ ...serif, fontSize: "clamp(2rem, 5vw, 3rem)", margin: "0 0 1rem", fontWeight: 500 }}>{a.b}</h2>
                 <p style={{ fontSize: "1.1rem", lineHeight: 1.7, color: "var(--muted)", maxWidth: "30rem" }}>{a.m}</p>
               </div>
@@ -245,7 +246,7 @@ export function HerebyTanitim({ m }: { m: Metin }) {
 
       {/* ÖZELLİKLER */}
       <section style={bolum}>
-        <div style={{ ...mono, color: CIVIT, marginBottom: "1rem" }}>{m.ozellikEtiket}</div>
+        <div style={{ ...mono, color: VURGU, marginBottom: "1rem" }}>{m.ozellikEtiket}</div>
         <h2 style={{ ...serif, fontSize: "clamp(2rem, 5vw, 3rem)", margin: "0 0 2.4rem", fontWeight: 500 }}>{m.ozellikBaslik}</h2>
         <div className="hb-izgara">
           {m.ozellikler.map((o) => (
@@ -260,7 +261,7 @@ export function HerebyTanitim({ m }: { m: Metin }) {
 
       {/* İZ YOLLARI */}
       <section style={bolum}>
-        <div style={{ ...mono, color: CIVIT, marginBottom: "1rem" }}>{m.yolEtiket}</div>
+        <div style={{ ...mono, color: VURGU, marginBottom: "1rem" }}>{m.yolEtiket}</div>
         <h2 style={{ ...serif, fontSize: "clamp(2rem, 5vw, 3rem)", margin: "0 0 1rem", fontWeight: 500 }}>{m.yolBaslik}</h2>
         <p style={{ fontSize: "1.1rem", lineHeight: 1.7, color: "var(--muted)", maxWidth: "36rem", margin: "0 0 2.4rem" }}>{m.yolAlt}</p>
         <div className="hb-izgara">
@@ -271,7 +272,7 @@ export function HerebyTanitim({ m }: { m: Metin }) {
                 <span aria-hidden style={{ position: "absolute", left: 13, top: 14, bottom: 14, borderLeft: `2px dashed ${CIVIT}66` }} />
                 {y.duraklar.map((d, i) => (
                   <li key={d} style={{ display: "flex", alignItems: "center", gap: "0.9rem", padding: "0.45rem 0", position: "relative" }}>
-                    <span style={{ width: 28, height: 28, borderRadius: "50%", border: `2px solid ${CIVIT}`, background: "var(--bg)", display: "grid", placeItems: "center", fontWeight: 700, fontSize: "0.85rem", color: CIVIT, flexShrink: 0 }}>{i + 1}</span>
+                    <span style={{ width: 28, height: 28, borderRadius: "50%", border: `2px solid ${CIVIT}`, background: "var(--bg)", display: "grid", placeItems: "center", fontWeight: 700, fontSize: "0.85rem", color: VURGU, flexShrink: 0 }}>{i + 1}</span>
                     <span>{d}</span>
                   </li>
                 ))}
@@ -280,13 +281,13 @@ export function HerebyTanitim({ m }: { m: Metin }) {
           ))}
         </div>
         <p style={{ marginTop: "1.6rem" }}>
-          <Link href={en ? "/en/" : "/kitaplar/"} style={{ color: CIVIT, textDecoration: "underline", textUnderlineOffset: "4px" }}>{m.kitaplar}</Link>
+          <Link href={en ? "/en/" : "/kitaplar/"} style={{ color: VURGU, textDecoration: "underline", textUnderlineOffset: "4px" }}>{m.kitaplar}</Link>
         </p>
       </section>
 
       {/* HARİTA — yalnız ışıklar, metin yok (19 Kas 2026) */}
       <section style={bolum}>
-        <div style={{ ...mono, color: CIVIT, marginBottom: "1rem" }}>{m.haritaEtiket}</div>
+        <div style={{ ...mono, color: VURGU, marginBottom: "1rem" }}>{m.haritaEtiket}</div>
         <h2 style={{ ...serif, fontSize: "clamp(2rem, 5vw, 3rem)", margin: "0 0 1rem", fontWeight: 500 }}>{m.haritaBaslik}</h2>
         <p style={{ fontSize: "1.1rem", lineHeight: 1.7, color: "var(--muted)", maxWidth: "36rem", margin: "0 0 2rem" }}>{m.haritaAlt}</p>
         <HerebyHarita en={en} />
@@ -294,7 +295,7 @@ export function HerebyTanitim({ m }: { m: Metin }) {
 
       {/* İLKELER */}
       <section style={bolum}>
-        <div style={{ ...mono, color: CIVIT, marginBottom: "2rem" }}>{m.ilkeEtiket}</div>
+        <div style={{ ...mono, color: VURGU, marginBottom: "2rem" }}>{m.ilkeEtiket}</div>
         <div className="hb-izgara">
           {m.ilkeler.map((i) => (
             <div key={i.b} style={{ borderTop: "1px solid var(--line)", paddingTop: "1.2rem" }}>

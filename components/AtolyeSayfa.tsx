@@ -7,8 +7,8 @@ import { MagazaRozetleri, type Magaza } from "./MagazaRozetleri";
    Her iş kendi bölümünde: nowby beş cihazlık sahneyle, hereby ve writtenby gerçek ekran videosu + adımlarla. */
 
 const MOR = "#E5382C";
-const TURUNCU = "#E5382C";
 const GECIS = MOR;
+const VURGU = "#3FB8C0"; // yazıdaki vurgu turkuaz; kızıl yalnız nokta ve işaretlerde (DESIGN.md, 5 Ara Berkay onayı)
 const appYazi: React.CSSProperties = { fontFamily: "'Bodoni 72', 'Bodoni Moda', Didot, 'Libre Caslon Display', 'Times New Roman', serif", fontWeight: 400, lineHeight: 1 }; // Yön B: by. sayfası baştan sona Bodoni
 const mono: React.CSSProperties = { fontFamily: "var(--font-grotesk)", fontSize: "0.72rem", fontWeight: 600, letterSpacing: "0.18em", textTransform: "uppercase" };
 const serif: React.CSSProperties = { fontFamily: "var(--font-serif, Georgia), Georgia, serif" };
@@ -77,7 +77,7 @@ function CihazKarti({ d, dil }: { d: Cihaz; dil: "tr" | "en" }) {
         <div className="cz-cerceve"><img src={src} alt={d.alt} width={w} height={h} loading="lazy" decoding="async" /></div>
       </div>
       <figcaption>
-        <span style={{ ...mono, color: TURUNCU }}>{d.c}</span>
+        <span style={{ ...mono, color: VURGU }}>{d.c}</span>
         <span style={{ ...serif, display: "block", fontSize: "clamp(1.3rem, 2.6vw, 1.6rem)", marginTop: "0.45rem" }}>{d.b}</span>
         <span style={{ display: "block", marginTop: "0.35rem", lineHeight: 1.5, opacity: 0.7, fontSize: "0.95rem" }}>{d.s}</span>
       </figcaption>
@@ -88,12 +88,12 @@ function CihazKarti({ d, dil }: { d: Cihaz; dil: "tr" | "en" }) {
 function Baslik({ i }: { i: Is }) {
   return (
     <div>
-      <p style={{ ...mono, color: i.renk }}>{i.soru}</p>
+      <p style={{ ...mono, color: VURGU }}>{i.soru}</p>
       <h2 style={{ ...appYazi, fontSize: "clamp(3.2rem, 9vw, 5.4rem)", marginTop: "0.5rem" }}>
         {i.ad}<span style={{ color: i.renk }}>.</span>
       </h2>
       <p style={{ ...serif, marginTop: "1.2rem", lineHeight: 1.6, fontSize: "clamp(1.1rem, 2.2vw, 1.3rem)", opacity: 0.88, maxWidth: "560px" }}>{i.m}</p>
-      <p style={{ ...serif, fontStyle: "italic", marginTop: "1.2rem", fontSize: "clamp(1.2rem, 2.6vw, 1.5rem)", color: i.renk }}>“{i.ilke}”</p>
+      <p style={{ ...serif, fontStyle: "italic", marginTop: "1.2rem", fontSize: "clamp(1.2rem, 2.6vw, 1.5rem)", color: VURGU }}>“{i.ilke}”</p>
     </div>
   );
 }
@@ -103,7 +103,7 @@ function Adimlar({ i }: { i: Is }) {
     <ol style={{ listStyle: "none", padding: 0, margin: "2rem 0 0", display: "grid", gap: "0.9rem" }}>
       {i.adimlar!.map((a, n) => (
         <li key={a.b} style={{ ...kart, padding: "1.2rem 1.4rem", display: "flex", gap: "1.1rem", alignItems: "baseline" }}>
-          <span style={{ ...appYazi, fontSize: "2rem", color: i.renk, flexShrink: 0 }}>{n + 1}</span>
+          <span style={{ ...appYazi, fontSize: "2rem", color: VURGU, flexShrink: 0 }}>{n + 1}</span>
           <span>
             <span style={{ ...serif, fontSize: "1.3rem", fontWeight: 600 }}>{a.b}</span>
             <span style={{ display: "block", marginTop: "0.3rem", lineHeight: 1.55, opacity: 0.78 }}>{a.s}</span>
@@ -122,7 +122,7 @@ function Durum({ i }: { i: Is }) {
         const ic = (
           <>
             <span style={{ fontWeight: 600 }}>{d.c}</span>
-            <span style={{ ...mono, fontSize: "0.62rem", color: d.href ? i.renk : "inherit", opacity: d.href ? 1 : 0.6 }}>{d.d}</span>
+            <span style={{ ...mono, fontSize: "0.62rem", color: d.href ? VURGU : "inherit", opacity: d.href ? 1 : 0.6 }}>{d.d}</span>
           </>
         );
         /* Gazete teması bağlantılara alt çizgi veriyor; bağlantısız satırlar da aynı çizgide, kesik. */
@@ -143,7 +143,7 @@ function Linkler({ i }: { i: Is }) {
     <>
     <Durum i={i} />
     <p style={{ marginTop: "1.8rem", display: "flex", gap: "1.6rem", flexWrap: "wrap" }}>
-      <Link href={i.href} style={{ ...mono, color: i.renk, textDecoration: "none" }}>{i.link}</Link>
+      <Link href={i.href} style={{ ...mono, color: VURGU, textDecoration: "none" }}>{i.link}</Link>
       {i.ek && <Link href={i.ek.href} style={{ ...mono, color: "inherit", opacity: 0.75, textDecoration: "none" }}>{i.ek.etiket} · {i.ek.link}</Link>}
     </p>
     </>
@@ -277,7 +277,7 @@ export function AtolyeSayfa({ m }: { m: AtolyeMetin }) {
             <ol className="bv-sorular" style={{ listStyle: "none", padding: 0 }}>
               {m.sorular.map((q, n) => (
                 <li key={q.b}>
-                  <span style={{ ...bodoni, fontSize: "2.4rem", color: KIZIL }}>{n + 1}</span>
+                  <span style={{ ...bodoni, fontSize: "2.4rem", color: VURGU }}>{n + 1}</span>
                   <p style={{ ...bodoni, fontSize: "1.45rem", lineHeight: 1.2, marginTop: ".5rem" }}>{q.b}</p>
                   <p style={{ fontFamily: "var(--font-etiket, system-ui)", fontSize: ".92rem", lineHeight: 1.5, marginTop: ".45rem", color: "rgba(234,242,249,.66)" }}>{q.s}</p>
                 </li>
@@ -339,7 +339,7 @@ export function AtolyeSayfa({ m }: { m: AtolyeMetin }) {
         <div style={{ marginTop: "2rem" }}>
           <DurusmaVideo id={m.kanal.video} baslik={m.kanal.videoBaslik} alt={m.kanal.alt} poster={m.dil === "en" ? "/by/by-studio-fragman-en.jpg" : "/by/by-studio-fragman.jpg"} />
         </div>
-        <p style={{ marginTop: "1.2rem" }}><a href={m.kanal.href} target="_blank" rel="noopener noreferrer" style={{ ...mono, color: MOR, textDecoration: "none" }}>{m.kanal.link}</a></p>
+        <p style={{ marginTop: "1.2rem" }}><a href={m.kanal.href} target="_blank" rel="noopener noreferrer" style={{ ...mono, color: VURGU, textDecoration: "none" }}>{m.kanal.link}</a></p>
       </section>
 
       <div className="by-ayrac" />
@@ -348,7 +348,7 @@ export function AtolyeSayfa({ m }: { m: AtolyeMetin }) {
         <Isaret boy="3.2rem" />
         <p style={{ ...serif, fontSize: "clamp(1.3rem, 3vw, 1.8rem)", fontStyle: "italic", marginTop: "1.4rem" }}>{m.kapanis}</p>
         <p style={{ ...mono, opacity: 0.6, marginTop: "1rem" }}>{m.ilkeler}</p>
-        <p style={{ marginTop: "1.6rem" }}><Link href={m.studioHref} style={{ ...mono, color: MOR, textDecoration: "none" }}>{m.studio}</Link></p>
+        <p style={{ marginTop: "1.6rem" }}><Link href={m.studioHref} style={{ ...mono, color: VURGU, textDecoration: "none" }}>{m.studio}</Link></p>
       </section>
       </div>
     </main>

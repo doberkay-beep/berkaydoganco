@@ -7,6 +7,7 @@ import { MagazaRozetleri } from "@/components/MagazaRozetleri";
    Vitrindeki kareler katalogdaki gerçek kareler (public/frameby/kareler); köşe yazısı uygulamadaki galeri dili C. */
 
 const KIZIL = "#E5382C";
+const VURGU = "#3FB8C0"; // yazıdaki vurgu turkuaz; kızıl yalnız nokta ve işaretlerde (DESIGN.md, 5 Ara Berkay onayı)
 const bodoni: React.CSSProperties = { fontFamily: "'Bodoni 72', 'Bodoni Moda', Didot, 'Times New Roman', serif", fontWeight: 400, lineHeight: 1.05 };
 const mono: React.CSSProperties = { fontFamily: "var(--font-grotesk)", fontSize: "0.72rem", fontWeight: 600, letterSpacing: "0.18em", textTransform: "uppercase" };
 const serif: React.CSSProperties = { fontFamily: "var(--font-serif, Georgia), Georgia, serif" };
@@ -165,7 +166,7 @@ export function FramebySayfa({ m }: { m: FramebyMetin }) {
         <Logo boy="clamp(3.6rem, 14vw, 6.2rem)" />
         <h1 style={{ ...serif, fontStyle: "italic", fontWeight: 400, fontSize: "clamp(1.6rem, 4.4vw, 2.7rem)", lineHeight: 1.2, marginTop: "1rem" }}>{m.alt}</h1>
         <p style={{ ...serif, fontSize: "clamp(1.1rem, 2.4vw, 1.4rem)", lineHeight: 1.55, margin: "1.3rem auto 0", maxWidth: "660px", opacity: 0.85 }}>{m.giris}</p>
-        <p style={{ ...mono, color: KIZIL, marginTop: "1.6rem" }}>{m.durum}</p>
+        <p style={{ ...mono, color: VURGU, marginTop: "1.6rem" }}>{m.durum}</p>
         <div style={{ marginTop: "1.4rem" }}>
           <MagazaRozetleri dil={m.dil === "en" ? "en" : "tr"} rozetler={[{ magaza: "app-store", href: FRAMEBY_APP_STORE }]} />
         </div>
@@ -184,7 +185,7 @@ export function FramebySayfa({ m }: { m: FramebyMetin }) {
         <div className="fb-iki" style={{ marginTop: "1.6rem" }}>
           {m.nasil.map((i, n) => (
             <div key={i.b} style={{ ...kart, padding: "clamp(1.3rem, 3vw, 1.8rem)" }}>
-              <span style={{ ...bodoni, fontSize: "2.2rem", color: KIZIL }}>{n + 1}</span>
+              <span style={{ ...bodoni, fontSize: "2.2rem", color: VURGU }}>{n + 1}</span>
               <h3 style={{ ...serif, fontSize: "1.35rem", marginTop: "0.7rem", fontWeight: 600 }}>{i.b}</h3>
               <p style={{ marginTop: "0.5rem", lineHeight: 1.6, opacity: 0.8 }}>{i.s}</p>
             </div>
@@ -202,7 +203,7 @@ export function FramebySayfa({ m }: { m: FramebyMetin }) {
               <Kare v={k} alt={`${k.ad}: ${k.yer}`} />
               <p style={{ ...mono, marginTop: "0.9rem", display: "flex", justifyContent: "space-between", gap: "0.6rem" }}>
                 <span>{k.ad}</span>
-                <span style={{ color: KIZIL }}>{k.d}</span>
+                <span style={{ color: VURGU }}>{k.d}</span>
               </p>
               <p style={{ marginTop: "0.4rem", lineHeight: 1.55, opacity: 0.8 }}>{k.s}</p>
             </div>
@@ -218,7 +219,7 @@ export function FramebySayfa({ m }: { m: FramebyMetin }) {
         <div className="fb-dort" style={{ marginTop: "2.2rem" }}>
           {m.ekranlar.map((e) => (
             <div key={e.c} style={{ ...kart, padding: "1.3rem 1.2rem" }}>
-              <p style={{ ...mono, color: KIZIL, textTransform: "none", letterSpacing: "0.04em", fontSize: "0.85rem" }}>{e.c}</p>
+              <p style={{ ...mono, color: VURGU, textTransform: "none", letterSpacing: "0.04em", fontSize: "0.85rem" }}>{e.c}</p>
               <h3 style={{ ...serif, fontSize: "1.25rem", fontWeight: 600, marginTop: "0.6rem", lineHeight: 1.25 }}>{e.b}</h3>
               <p style={{ marginTop: "0.5rem", lineHeight: 1.55, opacity: 0.78, fontSize: "0.95rem" }}>{e.s}</p>
             </div>
@@ -232,7 +233,7 @@ export function FramebySayfa({ m }: { m: FramebyMetin }) {
         <h2 style={{ ...serif, fontWeight: 400, fontSize: "clamp(1.8rem, 4.6vw, 2.8rem)", lineHeight: 1.15, marginTop: "0.8rem" }}>{m.fotoBaslik}</h2>
         <p style={{ marginTop: "1rem", lineHeight: 1.65, opacity: 0.85, maxWidth: "680px" }}>{m.fotoMetin}</p>
         <p style={{ marginTop: "1.4rem" }}>
-          <a href={`mailto:${DESTEK_EMAIL}?subject=${encodeURIComponent(m.fotoKonu)}`} style={{ ...mono, color: KIZIL, textDecoration: "none" }}>{m.fotoYaz} →</a>
+          <a href={`mailto:${DESTEK_EMAIL}?subject=${encodeURIComponent(m.fotoKonu)}`} style={{ ...mono, color: VURGU, textDecoration: "none" }}>{m.fotoYaz} →</a>
         </p>
       </section>
 
@@ -247,7 +248,7 @@ export function FramebySayfa({ m }: { m: FramebyMetin }) {
       <section style={{ ...bolum, textAlign: "center", paddingBottom: "clamp(4rem, 12vh, 7rem)" }}>
         <Logo boy="3rem" />
         <p style={{ ...serif, fontStyle: "italic", fontSize: "clamp(1.2rem, 2.8vw, 1.6rem)", marginTop: "1.1rem" }}>{m.kapanis}</p>
-        <p style={{ ...mono, color: KIZIL, marginTop: "1.2rem" }}>{m.ilkeler}</p>
+        <p style={{ ...mono, color: VURGU, marginTop: "1.2rem" }}>{m.ilkeler}</p>
         <p style={{ marginTop: "2.4rem", lineHeight: 1.6, opacity: 0.85 }}>
           {m.destek}: <a href={`mailto:${DESTEK_EMAIL}`} style={{ color: "var(--ink)", textDecoration: "underline" }}>{DESTEK_EMAIL}</a>
           {" · "}<Link href={m.kosullarHref} style={{ color: "inherit" }}>{m.kosullar}</Link>
