@@ -5,6 +5,7 @@ import "./yeni-dil.css";
 import "./yazar-noir.css";
 import "./gazete.css";
 import "./ilk-sayfa.css";
+import "./bogaz.css";
 import { Analytics } from "@vercel/analytics/next";
 import { SiteMenu } from "@/components/SiteMenu";
 import { TEMA_BETIGI } from "@/lib/tema";
@@ -72,6 +73,8 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       </head>
       <body>
         <a href="#main" className="skip-link">İçeriğe geç</a>
+        {/* Boğaz gök şeridi (app/bogaz.css): iç sayfaların üstünde gradyan + gren; ana sayfada gizli. */}
+        <div className="bogaz-gok" aria-hidden />
         <SiteMenu />
         <div id="main">{children}</div>
         <Analytics />
