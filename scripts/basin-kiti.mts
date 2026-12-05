@@ -49,7 +49,7 @@ writeFileSync(join(GECICI, "basinda.txt"),
     ...EKRAN.map((e) => ({ iso: e.tarihISO, satir: `${tarihTR(e.tarihISO)} · ${e.kanal} · TV — ${e.baslik}${e.link ? `\n${e.link}` : ""}` })),
   ].sort((a, b) => b.iso.localeCompare(a.iso)).map((x) => x.satir).join("\n\n") + "\n");
 writeFileSync(join(GECICI, "OKU-BENI.txt"),
-  "Berkay Doğan basın kiti — berkaydogan.co/press\n\nTüm metin ve görseller haber ve tanıtım amaçlı serbestçe kullanılabilir.\nKredi: Berkay Doğan / berkaydogan.co\nİletişim: do.berkay@icloud.com\n");
+  "Berkay Doğan basın kiti — berkaydogan.co/press\n\nTüm metin ve görseller haber ve tanıtım amaçlı serbestçe kullanılabilir.\nKredi: Berkay Doğan / berkaydogan.co\nİletişim: hello@berkaydogan.co\n");
 
 /* 2) Görseller */
 const GORSEL: [string, string][] = [
@@ -116,7 +116,7 @@ li b{font-weight:600}
     ${ytSatiri ? `<p class="k">İzle</p><p>${esc(ytSatiri)}</p>` : ""}
   </div>
 </div>
-<div class="alt"><div><b>İletişim</b><br>do.berkay@icloud.com</div><div style="text-align:right">Biyografiler, görseller, kitap künyeleri:<br><b>berkaydogan.co/press</b></div></div>
+<div class="alt"><div><b>İletişim</b><br>hello@berkaydogan.co</div><div style="text-align:right">Biyografiler, görseller, kitap künyeleri:<br><b>berkaydogan.co/press</b></div></div>
 </body></html>`;
 
 // nowby canlı sayısı (yoksa yerine dördüncü rakam)
