@@ -10,10 +10,14 @@ import { MuzeGece } from "@/components/MuzeGece";
 const KIZIL = "#E5382C";
 const KAGIT = "#EAF2F9";
 const MUREKKEP = "#0B1A2E";
-const GECE = "#0B1A2E";
 
-const serif: React.CSSProperties = { fontFamily: "ui-serif, 'New York', var(--font-serif, Georgia), Georgia, serif" };
-const etiket: React.CSSProperties = { fontFamily: "var(--font-grotesk), system-ui, sans-serif", fontSize: "0.7rem", fontWeight: 700, letterSpacing: "0.16em", textTransform: "uppercase" };
+const TURKUAZ = "#3FB8C0";
+const SOLUK = "rgba(234,242,249,.68)";
+const CIZGI = "1px solid rgba(234,242,249,.14)";
+// Boğaz dili (DESIGN.md): başlık Libre Caslon Display, gövde Libre Caslon Text, etiket Libre Franklin; kızıl yalnız başlık noktası.
+const manset: React.CSSProperties = { fontFamily: "var(--font-manset), Georgia, serif", fontWeight: 400 };
+const serif: React.CSSProperties = { fontFamily: "var(--font-sans), Georgia, serif" };
+const etiket: React.CSSProperties = { fontFamily: "var(--font-etiket), system-ui, sans-serif", fontSize: "0.875rem", fontWeight: 600, color: SOLUK };
 
 type Dil = "tr" | "en";
 type Eser = { yer: string; yerEn?: string; eser: string; lat: number; lon: number };
@@ -120,7 +124,7 @@ const METIN = {
     giris2: "hereby., İstanbullu şair Berkay Doğan’ın küçük bir uygulaması. Bir yere bir satır bırakılır; yalnız oraya yürüyen okuyabilir. Açık Hava Edebiyat Müzesi bu uygulamanın içinde: yazarların sözleri, anlattıkları sokaklarda, kıyılarda ve evlerde bekliyor. Sözler bu sayfada yazmıyor; oraya gitmen gerek.",
     acilis: "21 Aralık 2026’da açıldı.",
     canli: "canlı",
-    kilit: "🔒 Yalnız orada açılır",
+    kilit: "Yalnız orada açılır",
     harita: "Haritada aç",
     ilkeBaslik: "Koleksiyon ilkeleri",
     ziyaretBaslik: "Nasıl gezilir",
@@ -145,7 +149,7 @@ const METIN = {
     giris2: "hereby. is a small app by the Istanbul poet Berkay Doğan. A line is left at a place, and only someone who walks there can read it. The Open-Air Museum of Literature lives inside the app: writers’ words wait in the streets, on the shores and at the houses they wrote about. The words are not on this page; you have to go there.",
     acilis: "Opened on 21 December 2026.",
     canli: "live",
-    kilit: "🔒 Opens only there",
+    kilit: "Opens only there",
     harita: "Open in Maps",
     ilkeBaslik: "Collection principles",
     ziyaretBaslik: "How to visit",
@@ -194,42 +198,42 @@ export function AcikHavaMuzesi({ dil }: { dil: Dil }) {
   const govde: React.CSSProperties = { ...serif, fontSize: "clamp(1.12rem, 2.5vw, 1.35rem)", lineHeight: 1.55, opacity: 0.88, textWrap: "pretty" };
   const toplam = KANATLAR.reduce((t, k) => t + k.salonlar.reduce((s, x) => s + x.eserler.length, 0), 0);
   return (
-    <main lang={dil} style={{ background: GECE, color: KAGIT }}>
+    <main lang={dil} style={{ color: KAGIT, position: "relative" }}>
       <style>{`
-        .ahm-eserler{display:grid;gap:0.7rem;grid-template-columns:minmax(0,1fr)}
+        .ahm-eserler{display:grid;gap:0 2rem;grid-template-columns:minmax(0,1fr)}
         @media (min-width:700px){.ahm-eserler{grid-template-columns:repeat(3,minmax(0,1fr))}}
       `}</style>
 
       <MuzeGece dil={dil} />
 
       <section style={{ maxWidth: 760, margin: "0 auto", padding: `max(84px, 9vh) ${kenar} 1.2rem` }}>
-        <p style={{ ...etiket, color: KIZIL }}>{m.ust}</p>
-        <h1 style={{ ...serif, fontSize: "clamp(2.5rem, 8.5vw, 4.4rem)", fontWeight: 700, lineHeight: 1.02, margin: "0.7rem 0 1.4rem", letterSpacing: "-0.01em" }}>
+        <p style={etiket}>{m.ust}</p>
+        <h1 style={{ ...manset, fontSize: "clamp(2.75rem, 8.5vw, 5rem)", lineHeight: 1.02, margin: "0.7rem 0 1.4rem", letterSpacing: "-0.03em" }}>
           {m.baslik}<span style={{ color: KIZIL }}>.</span>
         </h1>
         <p style={{ ...govde, fontStyle: "italic" }}>{m.giris1}</p>
         <p style={{ ...govde, marginTop: "0.8rem" }}>{m.giris2}</p>
-        <p style={{ ...etiket, opacity: 0.6, marginTop: "1.2rem" }}>{m.acilis} · {toplam} {m.eser}</p>
+        <p style={{ ...etiket, marginTop: "1.2rem" }}>{m.acilis} · {toplam} {m.eser}</p>
       </section>
 
       {KANATLAR.map((k) => (
         <section key={k.ad.tr} style={{ maxWidth: 980, margin: "0 auto", padding: `2.6rem ${kenar} 0` }}>
-          <h2 style={{ ...serif, fontSize: "clamp(1.9rem, 5.5vw, 2.7rem)", fontWeight: 700, lineHeight: 1.05, margin: 0 }}>{k.ad[dil]}</h2>
+          <h2 style={{ ...manset, fontSize: "clamp(2.2rem, 5.5vw, 3.4rem)", lineHeight: 1.02, margin: 0, letterSpacing: "-0.03em" }}>{k.ad[dil]}</h2>
           <p style={{ ...serif, fontStyle: "italic", opacity: 0.7, margin: "0.35rem 0 0" }}>{k.alt[dil]}</p>
           {k.salonlar.map((s) => (
             <div key={s.yazar} style={{ marginTop: "1.8rem" }}>
-              <p style={{ ...etiket, color: KIZIL, marginBottom: "0.4rem" }}>{s.yillar} · {m.canli}</p>
-              <h3 style={{ ...serif, fontSize: "clamp(1.4rem, 4vw, 1.9rem)", fontWeight: 700, lineHeight: 1.1, margin: 0 }}>{s.yazar}</h3>
+              <p style={{ ...etiket, marginBottom: "0.4rem" }}>{s.yillar} · {m.canli}</p>
+              <h3 style={{ ...manset, fontSize: "clamp(1.6rem, 4vw, 2.2rem)", lineHeight: 1.1, margin: 0, letterSpacing: "-0.02em" }}>{s.yazar}</h3>
               <p style={{ maxWidth: 680, opacity: 0.75, lineHeight: 1.55, margin: "0.5rem 0 0.4rem" }}>{s.aciklama[dil]}</p>
-              {s.ortak ? <p style={{ ...serif, fontStyle: "italic", color: KIZIL, margin: "0 0 0.9rem" }}>{s.ortak[dil]}</p> : <div style={{ height: "0.5rem" }} />}
+              {s.ortak ? <p style={{ ...serif, fontStyle: "italic", color: TURKUAZ, margin: "0 0 0.9rem" }}>{s.ortak[dil]}</p> : <div style={{ height: "0.5rem" }} />}
               <ol className="ahm-eserler" style={{ listStyle: "none", padding: 0, margin: 0 }}>
                 {s.eserler.map((e) => (
-                  <li key={e.yer + e.eser} style={{ background: KAGIT, color: MUREKKEP, borderRadius: 18, padding: "0.95rem 1.05rem", display: "grid", gap: "0.25rem" }}>
-                    <span style={{ ...serif, fontSize: "1.2rem", fontWeight: 700, lineHeight: 1.15 }}>{dil === "en" && e.yerEn ? e.yerEn : e.yer}</span>
+                  <li key={e.yer + e.eser} style={{ borderTop: CIZGI, padding: "1rem 0 0.4rem", display: "grid", gap: "0.25rem" }}>
+                    <span style={{ ...manset, fontSize: "1.45rem", lineHeight: 1.15, letterSpacing: "-0.01em" }}>{dil === "en" && e.yerEn ? e.yerEn : e.yer}</span>
                     <span style={{ ...serif, fontStyle: "italic", fontSize: "0.92rem", opacity: 0.75 }}>{e.eser}</span>
-                    <span style={{ fontSize: "0.82rem", opacity: 0.75, display: "flex", justifyContent: "space-between", gap: "0.6rem", flexWrap: "wrap", marginTop: "0.2rem" }}>
+                    <span style={{ fontFamily: "var(--font-etiket), system-ui, sans-serif", fontSize: "0.82rem", color: SOLUK, display: "flex", justifyContent: "space-between", gap: "0.6rem", flexWrap: "wrap", marginTop: "0.2rem" }}>
                       <span>{m.kilit}</span>
-                      <a href={haritaLink(e)} target="_blank" rel="noopener noreferrer" style={{ color: "inherit" }}>{m.harita}</a>
+                      <a href={haritaLink(e)} target="_blank" rel="noopener noreferrer" style={{ color: KAGIT, textDecoration: "underline", textUnderlineOffset: 3 }}>{m.harita}</a>
                     </span>
                   </li>
                 ))}
@@ -240,18 +244,17 @@ export function AcikHavaMuzesi({ dil }: { dil: Dil }) {
       ))}
 
       <section style={{ maxWidth: 760, margin: "0 auto", padding: `3rem ${kenar} 0` }}>
-        <p style={{ ...etiket, color: KIZIL, marginBottom: "1rem" }}>{m.ziyaretBaslik}</p>
+        <p style={{ ...etiket, marginBottom: "1rem" }}>{m.ziyaretBaslik}</p>
         <ol style={{ ...govde, paddingLeft: "1.3rem", margin: 0, display: "grid", gap: "0.5rem" }}>
           {m.ziyaret.map((z) => <li key={z}>{z}</li>)}
         </ol>
       </section>
 
       <section style={{ maxWidth: 760, margin: "0 auto", padding: `3rem ${kenar} 0` }}>
-        <p style={{ ...etiket, color: KIZIL, marginBottom: "1rem" }}>{m.ilkeBaslik}</p>
-        <div style={{ borderRadius: 22, overflow: "hidden", border: "1px solid rgba(234,242,249,.1)" }}>
-          {ILKELER[dil].map((y, i) => (
-            <div key={y.b} style={{ padding: "1.1rem 1.3rem", borderTop: i ? "1px solid rgba(234,242,249,.08)" : "none", display: "grid", gridTemplateColumns: "2rem minmax(0,1fr)", gap: "0.2rem 0.8rem" }}>
-              <span style={{ gridRow: "span 2", color: KIZIL, fontWeight: 700, fontSize: "1.1rem" }}>{i + 1}</span>
+        <p style={{ ...etiket, marginBottom: "1rem" }}>{m.ilkeBaslik}</p>
+        <div style={{ borderBottom: CIZGI }}>
+          {ILKELER[dil].map((y) => (
+            <div key={y.b} style={{ padding: "1.1rem 0", borderTop: CIZGI, display: "grid", gap: "0.25rem" }}>
               <span style={{ fontWeight: 600 }}>{y.b}</span>
               <span style={{ opacity: 0.7, fontSize: "0.95rem", lineHeight: 1.5 }}>{y.a}</span>
             </div>
@@ -260,12 +263,17 @@ export function AcikHavaMuzesi({ dil }: { dil: Dil }) {
       </section>
 
       <section style={{ maxWidth: 760, margin: "0 auto", padding: `3rem ${kenar} 0` }}>
-        <p style={{ ...etiket, color: KIZIL, marginBottom: "0.8rem" }}>{m.kurumBaslik}</p>
+        <p style={{ ...etiket, marginBottom: "0.8rem" }}>{m.kurumBaslik}</p>
         <p style={govde}>{m.kurum}</p>
-        <p style={{ marginTop: "1.6rem", display: "flex", gap: "0.8rem", flexWrap: "wrap" }}>
-          <a href="https://apps.apple.com/app/id6825787016" target="_blank" rel="noopener noreferrer" style={{ display: "inline-block", padding: "0.85rem 1.5rem", borderRadius: 999, background: KAGIT, color: MUREKKEP, fontWeight: 700, textDecoration: "none" }}>{m.magaza}</a>
-          <a href="mailto:hello@berkaydogan.co" style={{ display: "inline-block", padding: "0.85rem 1.5rem", borderRadius: 999, border: "1px solid rgba(234,242,249,.3)", color: KAGIT, fontWeight: 600, textDecoration: "none" }}>hello@berkaydogan.co</a>
-          <Link href={dil === "en" ? "/en/hereby" : "/hereby"} style={{ display: "inline-block", padding: "0.85rem 1.5rem", borderRadius: 999, border: "1px solid rgba(234,242,249,.3)", color: KAGIT, fontWeight: 600, textDecoration: "none" }}>{m.nedir}</Link>
+        <p style={{ marginTop: "1.6rem", display: "flex", gap: "0.8rem", flexWrap: "wrap", alignItems: "center" }}>
+          <a href="https://apps.apple.com/app/id6825787016" target="_blank" rel="noopener noreferrer" style={{ display: "inline-flex", alignItems: "center", gap: 14, height: 56, padding: "0 8px 0 28px", borderRadius: 999, background: KAGIT, color: MUREKKEP, fontFamily: "var(--font-etiket), system-ui, sans-serif", fontSize: 15, fontWeight: 600, textDecoration: "none" }}>
+            {m.magaza}
+            <span aria-hidden style={{ display: "grid", placeItems: "center", width: 40, height: 40, borderRadius: "50%", background: `linear-gradient(135deg, #2E6FA7, ${TURKUAZ})`, color: "#fff" }}>
+              <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M1 7h12M8 2l5 5-5 5" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" /></svg>
+            </span>
+          </a>
+          <a href="mailto:hello@berkaydogan.co" style={{ display: "inline-flex", alignItems: "center", height: 56, padding: "0 24px", borderRadius: 999, border: "1px solid rgba(234,242,249,.3)", color: KAGIT, fontFamily: "var(--font-etiket), system-ui, sans-serif", fontSize: 15, fontWeight: 600, textDecoration: "none" }}>hello@berkaydogan.co</a>
+          <Link href={dil === "en" ? "/en/hereby" : "/hereby"} style={{ display: "inline-flex", alignItems: "center", height: 56, padding: "0 24px", borderRadius: 999, border: "1px solid rgba(234,242,249,.3)", color: KAGIT, fontFamily: "var(--font-etiket), system-ui, sans-serif", fontSize: 15, fontWeight: 600, textDecoration: "none" }}>{m.nedir}</Link>
         </p>
       </section>
 

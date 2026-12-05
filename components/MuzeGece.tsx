@@ -114,10 +114,10 @@ export function MuzeGece({ dil }: { dil: Dil }) {
     return (
       <section aria-label={m.sabahUst} style={{ background: KAGIT, color: "#0B1F3A", borderBottom: "1px solid rgba(11,31,58,.12)" }}>
         <div style={{ maxWidth: 760, margin: "0 auto", padding: "max(72px, 7vh) max(16px, env(safe-area-inset-left, 0px)) 2.2rem" }}>
-          <p style={{ fontFamily: "var(--font-grotesk), system-ui, sans-serif", fontSize: "0.7rem", fontWeight: 700, letterSpacing: "0.16em", textTransform: "uppercase", color: KIZIL }}>{m.sabahUst}</p>
-          <blockquote lang="tr" style={{ fontFamily: "ui-serif, 'New York', var(--font-serif, Georgia), Georgia, serif", fontSize: "clamp(1.6rem, 4.6vw, 2.4rem)", lineHeight: 1.25, margin: "0.9rem 0 0.6rem" }}>{d.s}</blockquote>
+          <p style={{ fontFamily: "var(--font-etiket), system-ui, sans-serif", fontSize: "0.875rem", fontWeight: 600, opacity: 0.68 }}>{m.sabahUst}</p>
+          <blockquote lang="tr" style={{ fontFamily: "var(--font-manset), Georgia, serif", fontSize: "clamp(1.6rem, 4.6vw, 2.4rem)", lineHeight: 1.25, margin: "0.9rem 0 0.6rem" }}>{d.s}</blockquote>
           <p style={{ fontSize: "0.85rem", opacity: 0.65 }}>{d.kitap}, {m.sayfa} {d.sayfa} · {d.saat}</p>
-          <p style={{ marginTop: "0.9rem", fontStyle: "italic", fontFamily: "ui-serif, Georgia, serif", opacity: 0.75 }}>{m.sabahAlt}</p>
+          <p style={{ marginTop: "0.9rem", fontStyle: "italic", fontFamily: "var(--font-sans), Georgia, serif", opacity: 0.75 }}>{m.sabahAlt}</p>
         </div>
       </section>
     );
@@ -150,6 +150,8 @@ export function MuzeGece({ dil }: { dil: Dil }) {
         @keyframes ahm-pirilti{0%,100%{opacity:var(--o)}50%{opacity:calc(var(--o) * .35)}}
         @media (prefers-reduced-motion: reduce){.ahm-yildiz{animation:none!important}}
       `}</style>
+      {/* Boğaz film greni (DESIGN.md: gradyan yüzeyin üstünde hep gren) */}
+      <div aria-hidden style={{ position: "absolute", inset: 0, opacity: 0.22, mixBlendMode: "overlay", pointerEvents: "none", backgroundImage: "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E\")" }} />
       <div aria-hidden style={{ position: "absolute", inset: 0 }}>
         {YILDIZLAR.map((y, i) => (
           <span
@@ -189,19 +191,19 @@ export function MuzeGece({ dil }: { dil: Dil }) {
       </div>
 
       <div style={{ position: "relative", width: "100%", maxWidth: 760, margin: "0 auto", padding: "max(84px, 9vh) max(16px, env(safe-area-inset-left, 0px)) 2.6rem" }}>
-        <p style={{ fontFamily: "var(--font-grotesk), system-ui, sans-serif", fontSize: "0.7rem", fontWeight: 700, letterSpacing: "0.16em", textTransform: "uppercase", color: KIZIL }}>{m.ust}</p>
-        <h2 style={{ fontFamily: "ui-serif, 'New York', var(--font-serif, Georgia), Georgia, serif", fontSize: "clamp(2.3rem, 7.5vw, 4rem)", fontWeight: 700, lineHeight: 1.04, margin: "0.7rem 0 1rem", letterSpacing: "-0.01em" }}>
+        <p style={{ fontFamily: "var(--font-etiket), system-ui, sans-serif", fontSize: "0.875rem", fontWeight: 600, opacity: 0.68 }}>{m.ust}</p>
+        <h2 style={{ fontFamily: "var(--font-manset), Georgia, serif", fontSize: "clamp(2.6rem, 7.5vw, 4.6rem)", fontWeight: 400, lineHeight: 1.02, margin: "0.7rem 0 1rem", letterSpacing: "-0.03em" }}>
           {m.baslik}<span style={{ color: KIZIL }}>.</span>
         </h2>
-        <p style={{ fontFamily: "ui-serif, 'New York', Georgia, serif", fontStyle: "italic", fontSize: "clamp(1.08rem, 2.4vw, 1.3rem)", lineHeight: 1.55, opacity: 0.85, maxWidth: 600 }}>{m.alt}</p>
+        <p style={{ fontFamily: "var(--font-sans), Georgia, serif", fontStyle: "italic", fontSize: "clamp(1.08rem, 2.4vw, 1.3rem)", lineHeight: 1.55, opacity: 0.85, maxWidth: 600 }}>{m.alt}</p>
 
         <div style={{ marginTop: "1.8rem", position: "relative", height: 2, background: "rgba(234,242,249,.15)", borderRadius: 2 }}>
           <span style={{ position: "absolute", left: 0, top: 0, bottom: 0, width: `${ilerleme * 100}%`, background: KAGIT, borderRadius: 2 }} />
-          <span title={m.donum} style={{ position: "absolute", left: `${donumIlerleme * 100}%`, top: -4, width: 2, height: 10, background: KIZIL }} />
+          <span title={m.donum} style={{ position: "absolute", left: `${donumIlerleme * 100}%`, top: -4, width: 2, height: 10, background: "#3FB8C0" }} />
         </div>
         <div style={{ display: "grid", gridTemplateColumns: "repeat(3, minmax(0,1fr))", gap: "0.6rem", marginTop: "0.6rem", fontSize: "0.8rem", lineHeight: 1.3, opacity: 0.8 }}>
           <span>{m.batim}<br />17:39</span>
-          <span style={{ color: KIZIL, textAlign: "center" }}>{m.donum}<br />23:50</span>
+          <span style={{ color: "#3FB8C0", textAlign: "center" }}>{m.donum}<br />23:50</span>
           <span style={{ textAlign: "right" }}>{m.dogum}<br />08:26</span>
         </div>
         <p style={{ marginTop: "1.1rem", fontSize: "0.95rem", opacity: 0.85 }}>
@@ -212,16 +214,16 @@ export function MuzeGece({ dil }: { dil: Dil }) {
         <p style={{ marginTop: "0.3rem", fontSize: "0.78rem", opacity: 0.5 }}>{m.sure} · {m.yer}</p>
 
         <div style={{ marginTop: "2.2rem", borderTop: "1px solid rgba(234,242,249,.15)", paddingTop: "1.2rem" }}>
-          <p style={{ fontFamily: "var(--font-grotesk), system-ui, sans-serif", fontSize: "0.68rem", fontWeight: 700, letterSpacing: "0.14em", textTransform: "uppercase", opacity: 0.6 }}>{m.dizeBaslik}</p>
+          <p style={{ fontFamily: "var(--font-etiket), system-ui, sans-serif", fontSize: "0.875rem", fontWeight: 600, opacity: 0.68 }}>{m.dizeBaslik}</p>
           <ol style={{ listStyle: "none", padding: 0, margin: "0.8rem 0 0", display: "grid", gap: "1rem" }}>
             {DIZELER.slice(0, 3).map((d) => {
               const acik = durum.an >= d.an;
               return (
                 <li key={d.saat} style={{ display: "grid", gridTemplateColumns: "3.4rem 1fr", gap: "0.8rem", alignItems: "baseline", opacity: acik ? 1 : 0.4 }}>
-                  <span style={{ fontSize: "0.8rem", color: d.an === DONUM ? KIZIL : KAGIT, opacity: 0.85 }}>{d.saat}</span>
+                  <span style={{ fontSize: "0.8rem", color: d.an === DONUM ? "#3FB8C0" : KAGIT, opacity: 0.85 }}>{d.saat}</span>
                   {acik ? (
                     <span>
-                      <span lang="tr" style={{ fontFamily: "ui-serif, 'New York', Georgia, serif", fontSize: "clamp(1.1rem, 2.6vw, 1.35rem)", lineHeight: 1.4 }}>{d.s}</span>
+                      <span lang="tr" style={{ fontFamily: "var(--font-sans), Georgia, serif", fontSize: "clamp(1.1rem, 2.6vw, 1.35rem)", lineHeight: 1.4 }}>{d.s}</span>
                       <span style={{ display: "block", fontSize: "0.75rem", opacity: 0.55, marginTop: "0.2rem" }}>{d.kitap}, {m.sayfa} {d.sayfa}</span>
                     </span>
                   ) : (
