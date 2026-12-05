@@ -243,7 +243,7 @@ export function AtolyeSayfa({ m }: { m: AtolyeMetin }) {
         .bv-kare{display:flex;flex-direction:column;background:#12243D;border:1px solid rgba(234,242,249,.09);border-radius:22px;overflow:hidden}
         .bv-kare a{text-decoration:none!important;color:inherit;border:0!important}
         .bv-ust{display:flex;flex-direction:column;gap:.55rem;padding:clamp(1.4rem,3vw,2rem) clamp(1.4rem,3vw,2rem) 0}
-        .bv-soru{font-family:var(--font-etiket, system-ui);font-size:.72rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:${KIZIL}}
+        .bv-soru{font-family:var(--font-etiket, system-ui);font-size:.72rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:#93acc6}
         .bv-cumle{font-family:var(--font-etiket, system-ui);font-size:1rem;line-height:1.55;color:rgba(234,242,249,.78);max-width:34em}
         .bv-sahne{display:block;position:relative;height:clamp(220px,26vw,300px);margin-top:1.4rem;overflow:hidden}
         .bv-telefon{display:flex;justify-content:center;background:radial-gradient(80% 90% at 50% 100%,rgba(229,56,44,.10),transparent 70%)}

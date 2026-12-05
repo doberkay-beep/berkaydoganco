@@ -77,13 +77,13 @@ export default function FilmFragman() {
         .flm-oynat svg { margin-left: 5px; }
         .flm-ortu span { font-size: 14px; letter-spacing: .18em; text-transform: uppercase; color: #FAFAFA; }
         .flm-ust { text-align: center; }
-        .flm-ust h1 { font-family: var(--font-serif), serif; font-weight: 420; font-size: clamp(30px, 5vw, 44px); letter-spacing: .02em; }
+        .flm-ust h1, .flm-ust h2 { font-family: var(--font-serif), serif; font-weight: 420; font-size: clamp(30px, 5vw, 44px); letter-spacing: .02em; }
         .flm-ust p { margin-top: 6px; font-size: 13px; letter-spacing: .3em; text-transform: uppercase; color: #8a8a8a; }
         .flm-alt { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; justify-content: center; }
         .flm-alt a { color: #8a8a8a; font-size: 13px; letter-spacing: .08em; text-decoration: none; transition: color .2s ease; }
         .flm-alt a:hover { color: #FAFAFA; }
         .flm-alt a.koz { color: #E5382C; }
-        .flm-ipucu { font-size: 12px; letter-spacing: .12em; color: #6a6a6a; }
+        .flm-ipucu { font-size: 12px; letter-spacing: .12em; color: #8f8f8f; }
       `}</style>
 
       <div className="flm-ust">
@@ -104,7 +104,7 @@ export default function FilmFragman() {
       <p className="flm-ipucu">{c.filmNot}</p>
 
       <div className="flm-ust" style={{ marginTop: 26 }}>
-        <h1 style={{ fontSize: "clamp(22px, 3.4vw, 30px)" }}>{c.fragman}</h1>
+        <h2 style={{ fontSize: "clamp(22px, 3.4vw, 30px)" }}>{c.fragman}</h2>
       </div>
 
       <div className={`flm-cerceve${dikey ? " dikey" : ""}`}>
