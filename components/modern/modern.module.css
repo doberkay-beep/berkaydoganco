@@ -193,6 +193,21 @@
 .sonAlt a { transition: color .3s var(--kolay); padding: 6px 0; }
 .sonAlt a:hover { color: var(--ufukYazi); }
 .sayfa .dize { margin: 0; }
+/* İngilizce sayfa: basın sütunları */
+.sutunlar { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 48px; }
+.kucukBaslik { font-family: var(--font-etiket), system-ui, sans-serif !important; font-size: 14px !important; font-weight: 600 !important; letter-spacing: 0 !important; text-transform: none !important; margin-bottom: 16px !important; color: var(--yazi); }
+.kisaListe { list-style: none; margin: 0 0 16px; padding: 0; }
+.kisaListe li, .kisaListe > div { padding: 14px 0; border-bottom: 1px solid var(--cizgi); font-size: 15px; line-height: 1.5; }
+.kisaListe li:first-child, .kisaListe > div:first-child { border-top: 1px solid var(--cizgi); }
+.kisaListe b, .kisaListe dt { display: block; font-size: 12px; font-weight: 600; color: var(--soluk); margin-bottom: 2px; }
+.kisaListe dd { margin: 0; }
+.kisaListe a { border-bottom: 1px solid currentColor; }
+.not { display: block; margin: 10px 0 0 !important; font-size: 13px; line-height: 1.55; color: var(--soluk); font-style: normal; }
+.alinti .not { font-family: var(--font-etiket), system-ui, sans-serif; }
+.son .kaynak a, .kaynak a { border-bottom: 1px solid currentColor; }
+button.dugmeKoyu { all: unset; box-sizing: border-box; display: inline-flex; align-items: center; height: 48px; padding: 0 24px; border-radius: 999px; font-size: 14px; font-weight: 600; border: 1px solid var(--cizgi); cursor: pointer; font-family: var(--font-etiket), system-ui, sans-serif; color: var(--yazi); }
+button.dugmeKoyu:hover { border-color: var(--yazi); }
+button.dugmeKoyu:focus-visible { outline: 2px solid var(--turkuaz); outline-offset: 3px; }
 .temaDugmePerde { all: unset; cursor: pointer; padding: 10px 0; font-size: 14px !important; font-family: var(--font-etiket), system-ui, sans-serif !important;
   color: rgba(234, 242, 249, .7) !important; letter-spacing: 0 !important; text-transform: none !important; }
 
@@ -202,6 +217,7 @@
   .serit3 figure:nth-child(3) { display: none; }
   .serit3 figcaption { font-size: 17px; }
   .yazar { grid-template-columns: 1fr; gap: 40px; }
+  .sutunlar { grid-template-columns: 1fr; gap: 40px; }
   .portre { max-width: 300px; }
   .ajanda a { grid-template-columns: 1fr auto; }
   .ajanda small { grid-column: 1 / -1; text-align: left; }

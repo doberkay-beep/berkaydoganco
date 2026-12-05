@@ -3,7 +3,8 @@
 import { useState } from "react";
 
 /* Basın kiti — metni tek tıkla panoya kopyalayan küçük düğme. */
-export function KopyalaMetin({ metin, etiket = "Kopyala", tamam = "Kopyalandı ✓" }: { metin: string; etiket?: string; tamam?: string }) {
+/* className verilirse satır içi stil yerine o kullanılır (yeni ana sayfa düğmesi). */
+export function KopyalaMetin({ metin, etiket = "Kopyala", tamam = "Kopyalandı ✓", className }: { metin: string; etiket?: string; tamam?: string; className?: string }) {
   const [ok, setOk] = useState(false);
   const kopyala = async () => {
     try {
@@ -12,6 +13,7 @@ export function KopyalaMetin({ metin, etiket = "Kopyala", tamam = "Kopyalandı �
       window.setTimeout(() => setOk(false), 1800);
     } catch { /* yoksay */ }
   };
+  if (className) return <button type="button" onClick={kopyala} className={className}>{ok ? tamam : etiket}</button>;
   return (
     <button onClick={kopyala} style={{
       display: "inline-flex", alignItems: "center", gap: "0.4rem", cursor: "pointer",

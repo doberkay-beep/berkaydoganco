@@ -10,11 +10,14 @@ import { KopyalaMetin } from "@/components/KopyalaMetin";
 import { MASADA } from "@/lib/masada";
 import { TemaDugmesi } from "@/components/TemaDugmesi";
 import { KARELER } from "@/lib/goruntu";
-import { MenuDugmesi } from "@/components/anasayfa/MenuDugmesi";
 import { SON_HABER } from "@/lib/haber";
-import s from "@/components/anasayfa/ilkSayfa.module.css";
+import { Bodoni_Moda } from "next/font/google";
+import { MobilMenu, Ok } from "@/components/modern/Parcalar";
+import s from "@/components/modern/modern.module.css";
 
-/* /en/ — tek sayfalık İngilizce tanıtım + basın kiti, ana sayfayla aynı "İlk sayfa" düzeni (taslak, 24 Kas).
+const bodoni = Bodoni_Moda({ subsets: ["latin"], weight: "400", variable: "--font-bodoni", display: "swap", preload: false });
+
+/* /en/ — tek sayfalık İngilizce tanıtım + basın kiti, ana sayfayla aynı "Boğaz" düzeni (5 Ara 2026).
    Sunucuda İngilizce render edilir: Google bu sayfayı İngilizce olarak dizinler,
    ana sayfayla hreflang çifti kurar (app/page.tsx). Dize ÇEVRİLMEZ — kitaptan
    gösterilen satırlar Türkçe aslıyla, lang="tr". Metinler lib/en + lib/basinKiti'den. */
@@ -70,89 +73,79 @@ export default function EnglishPage() {
   const arsiv = arsivBaglantilari("en");
   const kare = KARELER.find((k) => k.s === murekkep.original) ?? KARELER.find((k) => k.no === "0406")!;
 
-  return (
-    <div className={`${s.sayfa} gz-ana`} lang="en" id="top">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(profileLd) }} />
+  const menu = ustMenu("en");
+  const APPS = [
+    { ad: "hereby", href: "/en/hereby/", metin: "Leave a thought in a place. Leave the line on your mind in the place you pass; only someone who comes there can read it. No likes, no followers. Free on the App Store and Google Play." },
+    { ad: "nowby", href: "/en/nowby/", metin: "Shows, on one screen, the songs playing right now on stations that have given permission for their broadcasts to be shared. On iPhone, iPad, Mac, Apple TV, Apple Watch and Windows." },
+    { ad: "frameby", href: "/en/frameby/", metin: "A frame of a city, the radio of that moment: real places in Istanbul, real hours, with a radio station playing live behind it. On iPhone and iPad." },
+  ];
 
-      <header className={s.ust}>
-        <Link href="/en/" className={s.marka}>Berkay Doğan</Link>
-        <nav className={s.menu} aria-label="Main menu">
-          {ustMenu("en").map(([href, ad]) => <a key={href} href={href}>{ad}</a>)}
-        </nav>
-        <span className={s.sag}>
-          <Link href="/" hrefLang="tr" lang="tr">Türkçe</Link>
-          <b>English</b>
-          <TemaDugmesi lang="en" className="tema-dugme" />
-          <MenuDugmesi lang="en" className={s.menuAc} />
-        </span>
-      </header>
-      {SON_HABER?.metinEn && (
-        <p className={s.haber}>
-          {SON_HABER.url ? <a href={SON_HABER.url}>{SON_HABER.metinEn}</a> : SON_HABER.metinEn}
-        </p>
-      )}
+  return (
+    <div className={`${s.sayfa} ${s.tema} ${bodoni.variable} gz-ana`} lang="en" id="top">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(profileLd) }} />
 
       {/* Dize çevrilmez: Türkçe aslı, altında Berkay'ın onayladığı birebir anlam notu (lib/en).
           Fotoğraf, aynı dizeyle eşleşmiş kendi karesi (lib/goruntu); onaylı notu olan dize az olduğu için sabit. */}
-      <h1 className="sr-only">Berkay Doğan: poet, writer, app developer</h1>
-      <section className={s.acilis} aria-label="A photograph and a line from the books">
-        <div className={`${s.kare} ${kare.h > kare.w ? s.dikey : s.yatay}`}>
-          <figure className={s.kareFoto}>
+      <section className={`${s.ufuk} ${s.acilis}`} aria-label="A photograph and a line from the books">
+        <div className={s.isik} aria-hidden />
+        <div className={s.gren} aria-hidden />
+        <header className={s.ust}>
+          <Link href="/en/" className={s.marka}>Berkay Doğan<span className={s.nokta} aria-hidden /></Link>
+          <nav className={s.menu} aria-label="Main menu">{menu.map(([href, ad]) => <a key={href} href={href}>{ad}</a>)}</nav>
+          <span className={s.sagUst}>
+            <Link href="/" hrefLang="tr" lang="tr">Türkçe</Link>
+            <TemaDugmesi lang="en" className={s.temaDugme} />
+            <MobilMenu menu={menu} lang="en" />
+          </span>
+        </header>
+
+        <h1 className="sr-only">Berkay Doğan: poet, writer, app developer</h1>
+        <div className={s.kahraman}>
+          <div>
+            <p className={s.dize} lang="tr">{murekkep.original}</p>
+            <p className={s.kaynak}>literally: “{murekkep.literally}” · <span lang="tr">{murekkep.title}</span></p>
+            <div className={s.dugmeler}>
+              <a href="#books" className={s.dugmeAna}>Books <span className={s.okDaire}><Ok /></span></a>
+              <a href="#press-kit" className={s.dugmeIkinci}>Press kit</a>
+            </div>
+          </div>
+          <figure className={s.foto}>
             <img src={`/goruntu/${kare.no}.jpg`} alt="Photograph by Berkay Doğan" width={kare.w} height={kare.h} fetchPriority="high" />
             <figcaption>Photograph: Berkay Doğan</figcaption>
           </figure>
-          <div className={s.kareYazi}>
-            <figure className={s.dize}>
-              <blockquote lang="tr">{murekkep.original}</blockquote>
-              <figcaption>literally: “{murekkep.literally}” · <span lang="tr">{murekkep.title}</span></figcaption>
-            </figure>
-            <p className={s.imza}>
-              <b>Berkay Doğan<span className={s.nokta} aria-hidden /></b>
-              Turkish poet, writer and app developer, Istanbul. His books are published in Turkish; this page is for international readers, editors and press.
-            </p>
-          </div>
+        </div>
+        <div className={s.kimlik}>
+          <span>Turkish poet, writer and app developer, Istanbul. His books are published in Turkish; this page is for international readers, editors and press.</span>
+          {SON_HABER?.metinEn && (
+            <span className={s.haber}><i aria-hidden />{SON_HABER.url ? <a href={SON_HABER.url}>{SON_HABER.metinEn}</a> : SON_HABER.metinEn}</span>
+          )}
         </div>
       </section>
 
-      <nav className={s.kapilar} aria-label="Three doors into the site">
-        <a href="#books" className={s.kapi}>
-          <span className={s.kapiNo}>01</span><span className={s.kapiOk} aria-hidden>→</span>
-          <span><span className={s.kapiAd}>Books</span>
-            <span className={s.kapiAlt} style={{ display: "block" }} lang="tr">{tasfiye.title} · {murekkep.title}</span></span>
-        </a>
-        <Link href="/yazilar/" className={s.kapi}>
-          <span className={s.kapiNo}>02 · in Turkish</span><span className={s.kapiOk} aria-hidden>→</span>
-          <span><span className={s.kapiAd}>Writing</span>
-            <span className={s.kapiAlt} style={{ display: "block" }}>Quotes · Night Notes · Lexicon · Ember Calendar</span></span>
-        </Link>
-        <Link href="/en/by/" className={`${s.kapi} ${s.kapiGece}`} aria-label="by. — apps: hereby., nowby., frameby., writtenby.">
-          <span className={s.kapiNo}>03 · Apps</span><span className={s.kapiOk} aria-hidden>→</span>
-          <span><span className={s.kapiAd}>by<span className={s.kapiNabiz} aria-hidden /></span>
-            <span className={s.kapiAlt} style={{ display: "block" }}>hereby. · nowby. · frameby. · writtenby.</span></span>
-        </Link>
-      </nav>
-
-      <main>
+      <main className={s.yaprak}>
         <section className={s.bolum} id="books" aria-labelledby="books-heading">
           <span id="tasfiye" />
-          <h2 id="books-heading" className={s.etiket}>Books · published in Turkish</h2>
+          <div className={s.baslikSatir}>
+            <h2 id="books-heading">Books</h2>
+            <span className={s.bagla}>published in Turkish</span>
+          </div>
           <div className={s.kitaplar}>
-            {[tasfiye, murekkep].map((b) => {
+            {[tasfiye, murekkep].map((b, i) => {
               const k = kitap(b.slug);
               return (
                 <article key={b.slug} id={b.slug === murekkep.slug ? murekkep.slug : undefined} className={s.kitap}>
-                  <Link href={`/kitaplar/${b.slug}/`} hrefLang="tr">
-                    <img src={k.kapak} srcSet={`${k.kapak400} 400w, ${k.kapak} ${k.kapakW}w`} sizes="(max-width: 860px) 240px, 340px" alt={`${b.title} — cover`} loading="lazy" />
+                  <Link href={`/kitaplar/${b.slug}/`} hrefLang="tr" className={`${s.kaide} ${i ? s.kaide2 : ""}`} aria-label={`${b.title} — book page in Turkish`}>
+                    <img src={k.kapak} srcSet={`${k.kapak400} 400w, ${k.kapak} ${k.kapakW}w`} sizes="(max-width: 900px) 70vw, 420px" alt={`${b.title} — cover`} loading="lazy" />
                   </Link>
-                  <h2 lang="tr"><Link href={`/kitaplar/${b.slug}/`} hrefLang="tr">{b.title}</Link></h2>
-                  <p className={s.tur}>{b.genre} · {b.published} · <span lang="tr">{b.subtitle}</span>. {b.gloss}.</p>
-                  {b.blurb.map((p, j) => <p key={j} className={s.metin}>{p}</p>)}
+                  <h3 lang="tr"><Link href={`/kitaplar/${b.slug}/`} hrefLang="tr">{b.title}</Link></h3>
+                  <p className={s.meta}>{b.genre} · {b.published} · <span lang="tr">{b.subtitle}</span>. {b.gloss}.</p>
+                  {b.blurb.map((p, j) => <p key={j} className={s.govde}>{p}</p>)}
                   {b.original && <p className={s.alinti}><span lang="tr">“{b.original}”</span><span className={s.not}>literally: “{b.literally}”</span></p>}
                   <p className={s.not}>İskenderiye Yayınları · {b.pages} pages · ISBN {b.isbn}</p>
-                  <p className={s.baglar}>
-                    <Link href={`/kitaplar/${b.slug}/`} hrefLang="tr">Book page (Turkish)</Link>
-                    {b.slug === tasfiye.slug && <Link href="/film/">Watch the short film</Link>}
-                  </p>
+                  <div className={s.dugmeler}>
+                    <Link href={`/kitaplar/${b.slug}/`} hrefLang="tr" className={s.dugmeKoyu}>Book page (Turkish)</Link>
+                    {b.slug === tasfiye.slug && <Link href="/film/" className={s.bagla}>Watch the short film <Ok /></Link>}
+                  </div>
                 </article>
               );
             })}
@@ -160,40 +153,61 @@ export default function EnglishPage() {
         </section>
 
         <section className={s.bolum} id="about" aria-labelledby="about-heading">
-          <h2 id="about-heading" className={s.etiket}>About</h2>
+          <div className={s.baslikSatir}><h2 id="about-heading">About</h2></div>
           <div className={s.yazar}>
             <div>
               <p className={s.giris}>{BIO_KISA_EN}</p>
-              <p>{BIO_ORTA_EN}</p>
-              <p className={s.baglar}>
-                <KopyalaMetin metin={BIO_KISA_EN} etiket="Copy one-line bio" tamam="Copied ✓" />
-                <KopyalaMetin metin={BIO_ORTA_EN} etiket="Copy short paragraph" tamam="Copied ✓" />
-              </p>
+              <p className={s.govde}>{BIO_ORTA_EN}</p>
+              <div className={s.dugmeler}>
+                <KopyalaMetin metin={BIO_KISA_EN} etiket="Copy one-line bio" tamam="Copied ✓" className={s.dugmeKoyu} />
+                <KopyalaMetin metin={BIO_ORTA_EN} etiket="Copy short paragraph" tamam="Copied ✓" className={s.dugmeKoyu} />
+              </div>
             </div>
             <figure style={{ margin: 0 }}>
-              <img src="/images/portre-dikey-600.jpg" srcSet="/images/portre-dikey-600.jpg 600w, /images/portre-dikey.jpg 827w" sizes="(max-width: 860px) 260px, 400px" alt="Portrait of Berkay Doğan" width={600} height={750} loading="lazy" />
+              <img className={s.portre} src="/images/portre-dikey-600.jpg" srcSet="/images/portre-dikey-600.jpg 600w, /images/portre-dikey.jpg 827w" sizes="(max-width: 900px) 80vw, 420px" alt="Portrait of Berkay Doğan" width={600} height={750} loading="lazy" />
               <figcaption className={s.not}>Portrait · free to use with credit</figcaption>
             </figure>
           </div>
         </section>
 
-        <section className={s.bolum} aria-label="Recognition, story ideas and facts">
-          <div className={s.satirlar}>
+        <section className={s.bolum} id="hereby" aria-labelledby="apps-heading">
+          <div className={s.baslikSatir}>
+            <h2 id="apps-heading">by. workshop</h2>
+            <Link href="/en/by/" className={s.bagla}>All apps <Ok /></Link>
+          </div>
+          <ul className={s.uygulamalar}>
+            {APPS.map((u, i) => (
+              <li key={u.ad}>
+                <Link href={u.href} className={s.uygulama}>
+                  <span className={`${s.serit} ${s["serit" + i]}`} aria-hidden />
+                  <span className={s.uygAd}>{u.ad}<span className={s.nokta} aria-hidden /></span>
+                  <span className={s.uygMetin}>{u.metin}</span>
+                  <span className={s.okDaire}><Ok /></span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+          <div className={s.dugmeler}><Link href="/en/studio/" className={s.dugmeKoyu}>Work with the studio</Link></div>
+        </section>
+
+        <section className={s.bolum} aria-labelledby="facts-heading">
+          <div className={s.baslikSatir}><h2 id="facts-heading">For the press</h2></div>
+          <div className={s.sutunlar}>
             <div id="recognition">
-              <h2 className={s.etiket}>Recognition</h2>
+              <h3 className={s.kucukBaslik}>Recognition</h3>
               <ul className={s.kisaListe}>
                 {EN_RECOGNITION.map((r) => <li key={r.label}><b>{r.value}</b>{r.label}</li>)}
               </ul>
               <p className={s.not}>Coverage in the Turkish press is collected in the <Link href="/press/#basinda" hrefLang="tr">Press Room (Turkish)</Link>.</p>
             </div>
             <div id="topics">
-              <h2 className={s.etiket}>Interview &amp; story ideas</h2>
+              <h3 className={s.kucukBaslik}>Interview &amp; story ideas</h3>
               <ul className={s.kisaListe}>
                 {EN_TOPICS.map((k) => <li key={k}>{k}</li>)}
               </ul>
             </div>
             <div>
-              <h2 className={s.etiket}>Fact sheet</h2>
+              <h3 className={s.kucukBaslik}>Fact sheet</h3>
               <dl className={s.kisaListe}>
                 {EN_FACTS.map((f) => <div key={f.k}><dt>{f.k}</dt><dd>{f.v}</dd></div>)}
               </dl>
@@ -202,45 +216,49 @@ export default function EnglishPage() {
         </section>
 
         <section className={s.bolum} id="press-kit" aria-labelledby="press-heading">
-          <div className={s.satirlar}>
+          <div className={s.baslikSatir}><h2 id="press-heading">Press kit</h2></div>
+          <div className={s.sutunlar}>
             <div>
-              <h2 id="press-heading" className={s.etiket}>Press kit</h2>
+              <div className={s.dugmeler} style={{ marginTop: 0 }}>
+                <a href="/basin/berkay-dogan-basin-kiti.zip" download className={s.dugmeKoyu}>Download press kit (ZIP)</a>
+              </div>
+              <p className={s.not}>Free to use with credit. Includes biographies in Turkish and English, the author portrait, covers and logo. The fact sheet, quotes and one-page press release inside are in Turkish.</p>
+            </div>
+            <div>
+              <h3 className={s.kucukBaslik}>Images</h3>
               <ul className={s.kisaListe}>
-                <li><b>ZIP · free to use with credit</b><a href="/basin/berkay-dogan-basin-kiti.zip" download>Download press kit</a><span className={s.not}>Includes biographies in Turkish and English, the author portrait, covers and logo. The fact sheet, quotes and one-page press release inside are in Turkish.</span></li>
                 {EN_IMAGES.map((g) => <li key={g.file}><b>{g.note}</b><a href={g.file} download>{g.name}</a></li>)}
               </ul>
               <p className={s.not}>All images may be used for news and promotional purposes. Credit: Berkay Doğan / berkaydogan.co</p>
             </div>
             <div>
-              <h2 className={s.etiket}>On the desk</h2>
+              <h3 className={s.kucukBaslik}>On the desk</h3>
               <ul className={s.kisaListe}>
                 {MASADA.map((m) => <li key={m.ad}><b>{m.durum.en}</b><span lang="tr">{m.ad}</span> · {m.tur.en}</li>)}
               </ul>
-            </div>
-            <div id="hereby">
-              <h2 className={s.etiket}>The apps · <Link href="/en/by/">by. workshop</Link></h2>
-              <p><Link href="/en/hereby/">hereby.</Link> Leave a thought in a place. Leave the line on your mind in the place you pass; only someone who comes there can read it. No likes, no followers. Free on the App Store and Google Play.</p>
-              <p><Link href="/en/nowby/">nowby.</Link> Shows, on one screen, the songs playing right now on stations that have given permission for their broadcasts to be shared. On iPhone, iPad, Mac, Apple TV, Apple Watch and Windows.</p>
-              <p><Link href="/en/frameby/">frameby.</Link> A frame of a city, the radio of that moment: real places in Istanbul, real hours, with a radio station playing live behind it. On iPhone and iPad.</p>
-              <p className={s.baglar}><Link href="/en/studio/">Work with the studio</Link></p>
             </div>
           </div>
         </section>
       </main>
 
-      <footer className={s.alt} id="contact">
-        <div>
-          <a className={s.posta} href={`mailto:${EMAIL}`}>{EMAIL}</a>
-          <p className={s.not} style={{ maxWidth: 620 }}>Available for interviews in English. Translation and publishing rights: İskenderiye Yayınları — enquiries are welcome at the address above and will be forwarded. For review copies, please write to the same address.</p>
-          <p className={s.not}>Archive: {arsiv.map(([href, ad], i) => <span key={href}>{i ? " · " : ""}<a href={href}>{ad}</a></span>)}</p>
+      <footer className={`${s.ufuk} ${s.son}`} id="contact">
+        <div className={s.gren} aria-hidden />
+        <p className={s.sonDize}>Available for interviews in English.</p>
+        <p className={s.kaynak} style={{ maxWidth: 620 }}>Translation and publishing rights: İskenderiye Yayınları — enquiries are welcome at the address below and will be forwarded. For review copies, please write to the same address.</p>
+        <div className={s.dugmeler}>
+          <a href={`mailto:${EMAIL}`} className={s.dugmeAna}>Write <span className={s.okDaire}><Ok /></span></a>
+          <Link href="/" hrefLang="tr" lang="tr" className={s.dugmeIkinci}>Türkçe</Link>
         </div>
-        <span>
-          <a href={INSTAGRAM_URL} {...dis}>Instagram</a>
-          <a href={YOUTUBE_URL} {...dis}>YouTube</a>
-          <a href={SUBSTACK_URL} {...dis}>Substack (Turkish)</a>
-          <Link href="/" hrefLang="tr" lang="tr">Türkçe</Link>
-          <span>© 2026 · Istanbul</span>
-        </span>
+        <p className={s.kaynak}>Archive: {arsiv.map(([href, ad], i) => <span key={href}>{i ? " · " : ""}<a href={href}>{ad}</a></span>)}</p>
+        <div className={s.sonAlt}>
+          <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
+          <span>
+            <a href={INSTAGRAM_URL} {...dis}>Instagram</a>
+            <a href={YOUTUBE_URL} {...dis}>YouTube</a>
+            <a href={SUBSTACK_URL} {...dis}>Substack (Turkish)</a>
+            <span>© 2026 · Istanbul</span>
+          </span>
+        </div>
       </footer>
     </div>
   );

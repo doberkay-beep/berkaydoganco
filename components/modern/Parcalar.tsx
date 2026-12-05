@@ -1,4 +1,5 @@
 /* Modern ana sayfaların ortak parçaları: çizili ok ve betiksiz mobil menü (<details>). */
+import Link from "next/link";
 import { TemaDugmesi } from "@/components/TemaDugmesi";
 import s from "./modern.module.css";
 
@@ -23,7 +24,7 @@ export function MobilMenu({ menu, lang }: { menu: [string, string][]; lang: "tr"
           {menu.map(([href, ad], i) => <a key={href} href={href} style={{ "--i": i } as React.CSSProperties}>{ad}</a>)}
         </nav>
         <div className={s.perdeAlt}>
-          {tr ? <a href="/en/" lang="en" hrefLang="en">English</a> : <a href="/" lang="tr" hrefLang="tr">Türkçe</a>}
+          {tr ? <a href="/en/" lang="en" hrefLang="en">English</a> : <Link href="/" lang="tr" hrefLang="tr">Türkçe</Link>}
           <TemaDugmesi lang={lang} className={s.temaDugmePerde} />
         </div>
       </div>
