@@ -26,7 +26,7 @@
   --ufukYazi: #0b1a2e; --ufukSoluk: #3d5f80; }
 
 /* ---------- ufuk: gradyan yüzey + gren ---------- */
-.ufuk { position: relative; isolation: isolate; background: var(--ufuk); color: var(--ufukYazi); overflow: hidden; }
+.ufuk { position: relative; isolation: isolate; background: var(--ufuk); color: var(--ufukYazi); overflow: clip; }
 .gren { position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: .22; mix-blend-mode: overlay;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
 .sabah .gren { opacity: .35; mix-blend-mode: soft-light; }
@@ -110,10 +110,44 @@
 .sonDize { font-family: var(--font-manset), Georgia, serif; font-size: clamp(38px, 5vw, 76px); line-height: 1.05; letter-spacing: -0.03em; max-width: 13em; text-wrap: balance; }
 .son small { margin-top: 120px; font-size: 12px; color: var(--ufukSoluk); }
 
-@media (prefers-reduced-motion: reduce) { .sayfa *, .sayfa *::before { transition: none !important; } }
+/* ---------- yaşayan ışık: göğün üstünde yavaşça kayan iki ışık (tek hareket anı) ---------- */
+.isik { position: absolute; inset: -20%; z-index: -2; pointer-events: none;
+  background: radial-gradient(40% 35% at 70% 75%, rgba(63, 184, 192, .35), transparent 70%), radial-gradient(35% 30% at 25% 85%, rgba(46, 111, 167, .45), transparent 70%);
+  animation: isik 22s ease-in-out infinite alternate; }
+@keyframes isik { from { transform: translate3d(-4%, 2%, 0) scale(1); } to { transform: translate3d(5%, -3%, 0) scale(1.08); } }
+
+/* açılış: dize bulanıktan netleşir, fotoğraf aşağıdan açılır */
+.acilis .dize { animation: netles 1.4s var(--kolay) both; }
+.acilis .kaynak, .acilis .dugmeler { animation: netles 1.4s var(--kolay) .25s both; }
+.acilis .foto img { animation: perdeAc 1.6s var(--kolay) .15s both; }
+@keyframes netles { from { opacity: 0; filter: blur(14px); transform: translateY(18px); } }
+@keyframes perdeAc { from { clip-path: inset(100% 0 0 0 round 6px); transform: scale(1.06); } to { clip-path: inset(0 0 0 0 round 6px); transform: none; } }
+
+/* ---------- mobil menü ---------- */
+.mobilMenu { display: none; justify-self: end; }
+.mobilMenu summary { list-style: none; display: inline-flex; align-items: center; gap: 12px; height: 44px; padding: 0 6px 0 18px; border-radius: 999px; cursor: pointer;
+  font-size: 14px; font-weight: 600; border: 1px solid color-mix(in srgb, var(--ufukYazi) 22%, transparent); position: relative; z-index: 21; }
+.mobilMenu summary::-webkit-details-marker { display: none; }
+.cizgiler { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px; width: 32px; height: 32px; border-radius: 50%; background: linear-gradient(135deg, var(--bogaz), var(--turkuaz)); }
+.cizgiler i { display: block; width: 12px; height: 1.5px; background: #fff; border-radius: 2px; transition: transform .5s var(--kolay); }
+.mobilMenu[open] .cizgiler i:first-child { transform: translateY(3.25px) rotate(45deg); }
+.mobilMenu[open] .cizgiler i:last-child { transform: translateY(-3.25px) rotate(-45deg); }
+.mobilMenu[open] summary { color: #eaf2f9; border-color: rgba(234, 242, 249, .25); }
+.perde { position: fixed; inset: 0; z-index: 20; isolation: isolate; display: flex; flex-direction: column; justify-content: flex-end; padding: 96px 24px 32px;
+  color: #eaf2f9; background: radial-gradient(90% 60% at 80% 100%, rgba(63, 184, 192, .55), transparent 60%), radial-gradient(80% 60% at 0% 90%, rgba(46, 111, 167, .7), transparent 60%), linear-gradient(180deg, #06101c, #0b1a2e 50%, #123a63);
+  animation: perdeIn .7s var(--kolay) both; }
+.perde nav { display: flex; flex-direction: column; }
+.perde nav a { font-family: var(--font-manset), Georgia, serif; font-size: 52px; line-height: 1.1; letter-spacing: -0.03em; padding: 6px 0; border-bottom: 1px solid rgba(234, 242, 249, .12);
+  animation: netles .9s var(--kolay) both; animation-delay: calc(.08s * var(--i) + .15s); }
+.perdeAlt { display: flex; justify-content: space-between; margin-top: 40px; font-size: 14px; color: rgba(234, 242, 249, .7); }
+.perdeAlt a { padding: 10px 0; }
+@keyframes perdeIn { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0 0 0 0); } }
+
+@media (prefers-reduced-motion: reduce) { .sayfa *, .sayfa *::before { transition: none !important; animation: none !important; } }
 @media (max-width: 900px) {
   .ust { grid-template-columns: 1fr auto; padding: 20px; }
-  .menu { display: none; }
+  .menu, .dil { display: none; }
+  .mobilMenu { display: block; }
   .kahraman { grid-template-columns: 1fr; gap: 40px; padding: 40px 20px 32px; min-height: 0; }
   .kimlik { padding: 20px 20px 56px; }
   .bolum { padding: 80px 20px 0; }

@@ -45,12 +45,27 @@ export function ModernAna({ yon }: { yon: "a" | "b" }) {
 
   return (
     <div className={`${s.sayfa} ${bodoni.variable} ${yon === "a" ? s.gece : s.sabah} gz-ana`}>
-      <section className={s.ufuk}>
+      <section className={`${s.ufuk} ${s.acilis}`}>
+        <div className={s.isik} aria-hidden />
         <div className={s.gren} aria-hidden />
         <header className={s.ust}>
           <Link href="/" className={s.marka}>Berkay Doğan<span className={s.nokta} aria-hidden /></Link>
           <nav className={s.menu} aria-label="Ana menü">{menu.map(([href, ad]) => <a key={href} href={href}>{ad}</a>)}</nav>
           <a href="/en/" lang="en" className={s.dil}>English</a>
+          {/* Mobil menü: <details>, betiksiz de çalışır. */}
+          <details className={s.mobilMenu}>
+            <summary aria-label="Menüyü aç">Menü<span className={s.cizgiler} aria-hidden><i /><i /></span></summary>
+            <div className={s.perde}>
+              <div className={s.gren} aria-hidden />
+              <nav aria-label="Mobil menü">
+                {menu.map(([href, ad], i) => <a key={href} href={href} style={{ "--i": i } as React.CSSProperties}>{ad}</a>)}
+              </nav>
+              <div className={s.perdeAlt}>
+                <a href="/en/" lang="en">English</a>
+                <span>İstanbul</span>
+              </div>
+            </div>
+          </details>
         </header>
 
         <div className={s.kahraman}>
