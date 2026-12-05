@@ -1,14 +1,13 @@
 import { ImageResponse } from "next/og";
-import { AnaKart, OG_BOYUT, gorsel, ogYazilar } from "@/lib/og/kart";
+import { OG_BOYUT, gorsel } from "@/lib/og/kart";
 
+// Görsel scripts/og/bogaz-og.py ile sitenin yazı tipleriyle çizilir (Boğaz tasarımı).
 export const size = OG_BOYUT;
 export const contentType = "image/png";
 export const alt = "Berkay Doğan — Şair & Yazar";
 export const dynamic = "force-static";
 
 export default async function OG() {
-  return new ImageResponse(
-    <AnaKart foto={await gorsel("goruntu/0334.jpg")} ust="[00] Şair & yazar — İstanbul" solAlt="Mürekkep ve Köz — 2025" sagAlt="Tasfiye — 2026" />,
-    { ...size, fonts: await ogYazilar() },
-  );
+  // eslint-disable-next-line @next/next/no-img-element
+  return new ImageResponse(<img src={await gorsel("og/bogaz-tr.png")} width={size.width} height={size.height} alt="" />, size);
 }
