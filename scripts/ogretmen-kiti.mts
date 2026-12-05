@@ -46,38 +46,39 @@ const html = `<!doctype html><html lang="tr"><head><meta charset="utf-8">
 <link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Display&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Libre+Franklin:wght@400;600&display=block" rel="stylesheet">
 <style>
 @page{size:A4;margin:0}*{margin:0;padding:0;box-sizing:border-box}
-html,body{background:#f2eee6}
-body{font-family:"Libre Caslon Text",Georgia,serif;color:#0e0d0c;font-size:8.8pt;line-height:1.55}
+html,body{background:#f5f9fc;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{background:radial-gradient(70% 55mm at 88% 0,rgba(63,184,192,.38),rgba(63,184,192,0) 70%),radial-gradient(60% 50mm at 0 0,rgba(46,111,167,.28),rgba(46,111,167,0) 70%),linear-gradient(180deg,#d6e6f4 0,#eaf2f9 40mm,#f5f9fc 85mm) no-repeat,#f5f9fc}
+body{font-family:"Libre Caslon Text",Georgia,serif;color:#0b1a2e;font-size:8.8pt;line-height:1.55}
 .ust,.alt,.k,.no,.kaynak,.soru span,.etk b,li,.alt-baslik,.iletisim{font-family:"Libre Franklin",Arial,sans-serif}
 .sayfa{width:210mm;height:297mm;padding:16mm 17mm 12mm;display:flex;flex-direction:column;page-break-after:always;position:relative}
 .sayfa:last-child{page-break-after:auto}
-.ust{display:flex;justify-content:space-between;font-size:7.6pt;color:#5f5a52;border-bottom:.5px solid rgba(14,13,12,.16);padding-bottom:3mm}
-.ust b{color:#0e0d0c;font-weight:600}
-.alt{margin-top:auto;display:flex;justify-content:space-between;border-top:.5px solid rgba(14,13,12,.16);padding-top:2.5mm;font-size:7.4pt;color:#5f5a52}
+.ust{display:flex;justify-content:space-between;font-size:7.6pt;color:#4a6886;border-bottom:.5px solid rgba(11,26,46,.16);padding-bottom:3mm}
+.ust b{color:#0b1a2e;font-weight:600}
+.alt{margin-top:auto;display:flex;justify-content:space-between;border-top:.5px solid rgba(11,26,46,.16);padding-top:2.5mm;font-size:7.4pt;color:#4a6886}
 h1{font-family:"Libre Caslon Display",Georgia,serif;font-weight:400;font-size:44pt;letter-spacing:-.01em;line-height:1;margin-top:11mm}
-.alt-baslik{font-size:10.5pt;color:#5f5a52;margin-top:4mm;max-width:130mm;line-height:1.45}
+.alt-baslik{font-size:10.5pt;color:#4a6886;margin-top:4mm;max-width:130mm;line-height:1.45}
 .kapaklar{display:flex;gap:8mm;margin-top:9mm}
-.kapaklar img{height:78mm;display:block;outline:.5px solid rgba(14,13,12,.2)}
+.kapaklar img{height:78mm;display:block;outline:.5px solid rgba(11,26,46,.2)}
 .bio{font-size:9.3pt;line-height:1.65;margin-top:8mm}
-.kutu{margin-top:7mm;border-top:.5px solid rgba(14,13,12,.16);border-bottom:.5px solid rgba(14,13,12,.16);padding:4mm 0;font-size:8.9pt;line-height:1.6}
+.kutu{margin-top:7mm;border-top:.5px solid rgba(11,26,46,.16);border-bottom:.5px solid rgba(11,26,46,.16);padding:4mm 0;font-size:8.9pt;line-height:1.6}
 .kutu b{font-weight:700}
-.k{font-size:7.6pt;color:#5f5a52;font-weight:600;margin:7mm 0 2.5mm}
-.k::before{content:"";display:inline-block;width:1.5mm;height:1.5mm;border-radius:50%;background:#e5382c;margin-right:2.2mm;vertical-align:.1em}
+.k{font-size:7.6pt;color:#4a6886;font-weight:600;margin:7mm 0 2.5mm}
+.k::before{content:"";display:inline-block;width:1.5mm;height:1.5mm;border-radius:50%;background:#2e6fa7;margin-right:2.2mm;vertical-align:.1em}
 .kartlar{display:grid;grid-template-columns:1fr 1fr;gap:6mm 9mm;margin-top:8mm}
-.kart{border-top:.5px solid rgba(14,13,12,.16);padding-top:3mm;min-height:72mm;display:flex;flex-direction:column}
-.no{font-size:7.6pt;font-weight:600;color:#5f5a52}
-.no::before{content:"";display:inline-block;width:1.5mm;height:1.5mm;border-radius:50%;background:#e5382c;margin-right:2mm;vertical-align:.1em}
+.kart{border-top:.5px solid rgba(11,26,46,.16);padding-top:3mm;min-height:72mm;display:flex;flex-direction:column}
+.no{font-size:7.6pt;font-weight:600;color:#4a6886}
+.no::before{content:"";display:inline-block;width:1.5mm;height:1.5mm;border-radius:50%;background:#2e6fa7;margin-right:2mm;vertical-align:.1em}
 .cumle{font-family:"Libre Caslon Display",Georgia,serif;font-size:15.5pt;font-weight:400;letter-spacing:-.005em;line-height:1.28;margin-top:2.5mm}
-.kaynak{font-size:7.2pt;color:#5f5a52;margin-top:2.5mm}
+.kaynak{font-size:7.2pt;color:#4a6886;margin-top:2.5mm}
 .soru{margin-top:auto;padding-top:4mm;font-size:9pt;line-height:1.5;font-style:italic}
-.soru span{display:block;font-size:7.2pt;color:#5f5a52;font-weight:600;margin-bottom:1mm;font-style:normal}
+.soru span{display:block;font-size:7.2pt;color:#4a6886;font-weight:600;margin-bottom:1mm;font-style:normal}
 .etk{display:grid;grid-template-columns:repeat(3,1fr);gap:6mm}
-.etk div{border-top:.5px solid rgba(14,13,12,.16);padding-top:2.5mm}
+.etk div{border-top:.5px solid rgba(11,26,46,.16);padding-top:2.5mm}
 .etk b{display:block;font-weight:600;font-size:8.6pt;margin-bottom:1.5mm}
-ul{list-style:none}li{font-size:8.2pt;padding:1.4mm 0;border-top:.5px solid rgba(14,13,12,.12)}
+ul{list-style:none}li{font-size:8.2pt;padding:1.4mm 0;border-top:.5px solid rgba(11,26,46,.12)}
 li b{font-weight:600}
 .iki{display:grid;grid-template-columns:1fr 1fr;gap:8mm}
-.cagri{margin-top:7mm;border-top:.5px solid rgba(14,13,12,.16);border-bottom:.5px solid rgba(14,13,12,.16);padding:4mm 0}
+.cagri{margin-top:7mm;border-top:.5px solid rgba(11,26,46,.16);border-bottom:.5px solid rgba(11,26,46,.16);padding:4mm 0}
 .cagri b{font-family:"Libre Caslon Display",Georgia,serif;font-weight:400;font-size:13pt;display:block;margin-bottom:1.5mm}
 .iletisim{margin-top:6mm;font-size:9pt}
 .iletisim b{font-weight:600}
