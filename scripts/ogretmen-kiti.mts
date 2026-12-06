@@ -130,7 +130,7 @@ li b{font-weight:600}
       </ul>
     </div>
   </div>
-  <div class="cagri"><b>Öğrencileriniz için yazma çağrısı: Sesin Duyulsun</b><br>Lise ve üniversite öğrencilerinden kısa şiir (en fazla 30 dize) ya da deneme (en fazla 500 kelime); tema serbest. Son gün 21 Aralık 2026. Seçilen 5 metin sitede yayımlanır, ilk üçüne imzalı kitap seti gönderilir. Ayrıntılar: berkaydogan.co/ogrenciler</div>
+  <div class="cagri"><b>Öğrencileriniz için yazma çağrısı: Sesin Duyulsun</b><br>Lise ve üniversite öğrencilerinden kısa şiir (en fazla 30 dize) ya da deneme (en fazla 500 kelime); tema serbest. Son gün 31 Ocak 2027. Seçilen 5 metin sitede yayımlanır, ilk üçüne imzalı kitap seti gönderilir. Ayrıntılar: berkaydogan.co/ogrenciler</div>
   <p class="iletisim"><b>Söyleşi daveti, öğrenci röportajı, soru:</b><br>berkaydogan.co/ogrenciler · hello@berkaydogan.co</p>
   ${alt(4)}
 </section>
