@@ -72,7 +72,7 @@ h1{font-family:"Libre Caslon Display",Georgia,serif;font-weight:400;font-size:44
 .kaynak{font-size:7.2pt;color:#4a6886;margin-top:2.5mm}
 .soru{margin-top:auto;padding-top:4mm;font-size:9pt;line-height:1.5;font-style:italic}
 .soru span{display:block;font-size:7.2pt;color:#4a6886;font-weight:600;margin-bottom:1mm;font-style:normal}
-.etk{display:grid;grid-template-columns:repeat(3,1fr);gap:6mm}
+.etk{display:grid;grid-template-columns:repeat(2,1fr);gap:5mm 8mm}
 .etk div{border-top:.5px solid rgba(11,26,46,.16);padding-top:2.5mm}
 .etk b{display:block;font-weight:600;font-size:8.6pt;margin-bottom:1.5mm}
 ul{list-style:none}li{font-size:8.2pt;padding:1.4mm 0;border-top:.5px solid rgba(11,26,46,.12)}
@@ -87,7 +87,7 @@ li b{font-weight:600}
 <section class="sayfa">
   ${ust("Ücretsiz", 1)}
   <h1>Derste<br>tartışmak için</h1>
-  <p class="alt-baslik">Berkay Doğan'ın kitaplarından 12 cümle, her birine bir tartışma sorusu ve sınıfta kullanılabilecek üç etkinlik.</p>
+  <p class="alt-baslik">Berkay Doğan'ın kitaplarından 12 cümle, her birine bir tartışma sorusu ve sınıfta kullanılabilecek dört etkinlik.</p>
   <div class="kapaklar">
     <img src="${resim("murekkep-ve-koz-on-kapak.jpg")}" alt="">
     <img src="${resim("tasfiye-on-kapak.jpg")}" alt="">
@@ -111,11 +111,12 @@ li b{font-weight:600}
 
 <section class="sayfa">
   ${ust("Sınıfta nasıl kullanılır?", 4)}
-  <p class="k" style="margin-top:8mm">Üç etkinlik</p>
+  <p class="k" style="margin-top:8mm">Dört etkinlik</p>
   <div class="etk">
     <div><b>1 · On dakikalık tartışma</b>Bir cümleyi tahtaya yazın, altındaki soruyu sorun. Sınıfı ikiye bölün: bir grup cümleye katılsın, diğeri itiraz etsin. Her grup iki gerekçe sunsun.</div>
     <div><b>2 · Bir paragraflık yazı</b>Öğrenciler bir cümle seçip ona tek paragrafla katılsın ya da karşı çıksın. Kendi hayatından bir örnek vermesi istenebilir.</div>
     <div><b>3 · Yazara soru</b>Sınıf olarak yazara sormak istediğiniz üç soruyu seçin ve berkaydogan.co/ogrenciler üzerinden e-postayla gönderin. Yazılı olarak yanıtlanır.</div>
+    <div><b>4 · Dizeyi yerine bırak</b>Her öğrenci derste okunan bir şiirden bir dize seçip ücretsiz hereby. uygulamasıyla (iPhone ve Android) okulda dizeye yakışan bir yere bıraksın. Bir sonraki derste herkes neden orayı seçtiğini anlatsın. Lisede öğretmen eşliğinde ve “Yalnız bana” seçeneğiyle yapılması önerilir; o zaman satırı yalnızca yazan görür.</div>
   </div>
   <div class="iki">
     <div>

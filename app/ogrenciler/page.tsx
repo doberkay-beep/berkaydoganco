@@ -123,6 +123,10 @@ export default function OgrencilerPage() {
             </div>
           ))}
         </div>
+        <p style={{ ...govde, marginTop: "1.6rem" }}>
+          Söyleşinin sonunda isteyenlerle <Link href="/hereby/" style={{ borderBottom: "1px solid var(--accent)" }}>hereby.</Link> ile
+          okula ya da kampüse birer satır bırakıyoruz. O satırları, bir sonraki yıl aynı koridordan geçen öğrenciler buluyor.
+        </p>
         <div style={{ marginTop: "1.6rem" }}>
           <a href={mailto("Okul / kulüp söyleşisi daveti", "Merhaba Berkay Bey,\n\nOkul / kulüp: ...\nŞehir: ...\nÇevrim içi mi, yüz yüze mi: ...\nDüşündüğümüz tarih: ...\nKatılımcılar (yaklaşık sayı, sınıf): ...\n\n")} style={buton}>
             Söyleşiye davet et
@@ -152,6 +156,19 @@ export default function OgrencilerPage() {
               </p>
             </figure>
           ))}
+        </div>
+        <div style={{ marginTop: "2.4rem", border: "1px solid var(--line)", borderRadius: "14px", padding: "1.3rem 1.4rem" }}>
+          <div style={{ ...mono, fontSize: "0.62rem", color: "var(--accent-2)" }}>Sınıf etkinliği · hereby. ile</div>
+          <div className="cg-serif" style={{ fontSize: "1.35rem", fontWeight: 600, marginTop: "0.4rem" }}>Dizeyi yerine bırak</div>
+          <p style={{ fontSize: "0.98rem", lineHeight: 1.65, marginTop: "0.6rem", maxWidth: "68ch" }}>
+            <Link href="/hereby/" style={{ borderBottom: "1px solid var(--accent)" }}>hereby.</Link>, aklından geçen satırı bulunduğun yere bırakmanı sağlayan ücretsiz bir uygulama
+            (iPhone ve Android); o satırı yalnızca oraya gelen okuyabiliyor. Derste okuduğunuz bir şiirden her öğrenci bir dize seçsin ve onu
+            okulda dizeye yakışan bir yere bıraksın: bir pencere önü, bir merdiven, bahçedeki bir bank. Bir sonraki derste herkes neden orayı seçtiğini anlatsın.
+          </p>
+          <p style={{ fontSize: "0.92rem", lineHeight: 1.6, color: "var(--muted)", marginTop: "0.7rem", maxWidth: "68ch" }}>
+            Lisede bu etkinliği öğretmen eşliğinde yapmanızı öneririm. Satırların herkese açık olması gerekmiyor: “Yalnız bana” seçeneğiyle bırakılan
+            satırı yalnızca yazan görür, paylaşımı sınıfta yaparsınız.
+          </p>
         </div>
         <p style={{ fontSize: "0.9rem", color: "var(--muted)", marginTop: "1.6rem" }}>
           Daha fazlası: <Link href="/sozluk/" style={{ borderBottom: "1px solid var(--accent)" }}>Kavramlar Sözlüğü</Link>.
