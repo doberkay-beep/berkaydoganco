@@ -19,6 +19,7 @@ export const TRENDYOL_URL =
 export const SUBSTACK_URL = "https://yazarberkaydogan.substack.com";
 export const YOUTUBE_URL = "https://youtube.com/@yazarberkaydogan";
 export const INSTAGRAM_URL = "https://instagram.com/berkaydgn__";
+export const X_URL = "https://x.com/yazarberkaydgn";
 export const EMAIL = "hello@berkaydogan.co";
 // by. uygulamalarının destek ve veri sorumlusu adresi (iCloud+ özel alan adı, 27 Eki 2026).
 export const DESTEK_EMAIL = "hello@berkaydogan.co";

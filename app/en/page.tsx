@@ -1,7 +1,7 @@
 /* eslint-disable @next/next/no-img-element */
 import type { Metadata } from "next";
 import Link from "next/link";
-import { EMAIL, INSTAGRAM_URL, YOUTUBE_URL, SUBSTACK_URL, SITE_URL, PERSON_ID } from "@/lib/site";
+import { EMAIL, INSTAGRAM_URL, YOUTUBE_URL, SUBSTACK_URL, X_URL, SITE_URL, PERSON_ID } from "@/lib/site";
 import { BIO_KISA_EN, BIO_ORTA_EN } from "@/lib/basinKiti";
 import { EN_BOOKS, EN_FACTS, EN_RECOGNITION, EN_TOPICS, EN_IMAGES } from "@/lib/en";
 import { KITAPLAR } from "@/lib/kitaplar";
@@ -256,6 +256,7 @@ export default function EnglishPage() {
             <a href={INSTAGRAM_URL} {...dis}>Instagram</a>
             <a href={YOUTUBE_URL} {...dis}>YouTube</a>
             <a href={SUBSTACK_URL} {...dis}>Substack (Turkish)</a>
+            <a href={X_URL} {...dis}>X</a>
             <span>© 2026 · Istanbul</span>
           </span>
         </div>
