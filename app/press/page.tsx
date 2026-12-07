@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { site, EMAIL, INSTAGRAM_URL, YOUTUBE_URL, SUBSTACK_URL } from "@/lib/site";
+import { site, EMAIL, INSTAGRAM_URL, YOUTUBE_URL, SUBSTACK_URL, X_URL } from "@/lib/site";
 import { KITAPLAR } from "@/lib/kitaplar";
 import { KITAP_ADI } from "@/lib/sozler";
 import { KopyalaMetin } from "@/components/KopyalaMetin";
@@ -282,6 +282,7 @@ export default function PressPage() {
           <a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer">Instagram</a>
           <a href={YOUTUBE_URL} target="_blank" rel="noopener noreferrer">YouTube</a>
           <a href={SUBSTACK_URL} target="_blank" rel="noopener noreferrer">Substack</a>
+          <a href={X_URL} target="_blank" rel="noopener noreferrer">X</a>
         </div>
       </section>
     </main>
