@@ -3,7 +3,7 @@ import { MuzeGece } from "@/components/MuzeGece";
 
 /* hereby. · Açık Hava Edebiyat Müzesi / Open-Air Museum of Literature (21 Aralık 2026 açılışı için, 2 Ara 2026 taslak).
    Koleksiyon hereby'deki CANLI yazar izlerinden (2 Ara'da veritabanından okundu): Orhan Veli 10, Sait Faik 7, Tevfik Fikret 2
-   (İstanbul), Evaristo Carriego 1 + Alfonsina Storni 1 (Buenos Aires, Biblioteca Evaristo Carriego ile), Lee Keun Ho 1 (konuk,
+   (İstanbul), Evaristo Carriego 1 + Alfonsina Storni 1 (Buenos Aires, Biblioteca Evaristo Carriego ile), Victor Hugo 1 (Paris, Maison de Victor Hugo ile; 9 Ara eklendi, iz 21 Ara 16:56 Paris'te açılır), Lee Keun Ho 1 (konuk,
    kendi izniyle). Gizli izler (Montréal/Nelligan vb.) ve mektup gönderilip cevap bekleyen kurumlar anılmaz.
    Sözler sayfada yazmaz: yalnız oraya gidene açılır. Koordinatlar canlı izlerle aynı. */
 
@@ -95,6 +95,18 @@ const KANATLAR: Kanat[] = [
         eserler: [
           { yer: "Casa de Carriego · Palermo", eser: "El camino de nuestra casa (1913)", lat: -34.594216, lon: -58.416043 },
           { yer: "Calle Florida", eser: "Encuentro (1925)", lat: -34.607571, lon: -58.374453 },
+        ],
+      },
+      {
+        yazar: "Victor Hugo",
+        yillar: "Paris",
+        aciklama: {
+          tr: "Notre-Dame de Paris’in katedrale ayrılmış bölümünden bir cümle, tam karşısında, ön meydanda. Fransızca aslıyla; Paris’te gün batarken açılır.",
+          en: "A sentence from the part of Notre-Dame de Paris devoted to the cathedral itself, right in front of it, on the parvis. In the original French; it opens at sunset in Paris.",
+        },
+        ortak: { tr: "Maison de Victor Hugo ile birlikte", en: "Together with the Maison de Victor Hugo" },
+        eserler: [
+          { yer: "Notre-Dame · ön meydan", yerEn: "Notre-Dame, the parvis", eser: "Notre-Dame de Paris (1831)", lat: 48.85345, lon: 2.3485 },
         ],
       },
     ],

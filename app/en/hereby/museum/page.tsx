@@ -4,7 +4,7 @@ import { AcikHavaMuzesi } from "@/components/AcikHavaMuzesi";
 export const metadata: Metadata = {
   itunes: { appId: "6825787016" },
   title: { absolute: "Open-Air Museum of Literature — hereby." },
-  description: "A museum without walls: words by Orhan Veli, Sait Faik, Tevfik Fikret, Carriego and Storni, where they were written. No ticket, no opening hours; one rule, you have to go to the work.",
+  description: "A museum without walls: words by Orhan Veli, Sait Faik, Tevfik Fikret, Carriego, Storni and Victor Hugo, where they were written. No ticket, no opening hours; one rule, you have to go to the work.",
   alternates: { canonical: "/en/hereby/museum", languages: { tr: "/hereby/muze" } },
   openGraph: {
     title: "Open-Air Museum of Literature — hereby.",
