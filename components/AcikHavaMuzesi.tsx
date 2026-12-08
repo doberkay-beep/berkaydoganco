@@ -19,15 +19,15 @@ const manset: React.CSSProperties = { fontFamily: "var(--font-manset), Georgia, 
 const serif: React.CSSProperties = { fontFamily: "var(--font-sans), Georgia, serif" };
 const etiket: React.CSSProperties = { fontFamily: "var(--font-etiket), system-ui, sans-serif", fontSize: "0.875rem", fontWeight: 600, color: SOLUK };
 
-type Dil = "tr" | "en";
-type Eser = { yer: string; yerEn?: string; eser: string; lat: number; lon: number };
+type Dil = "tr" | "en" | "fr";
+type Eser = { yer: string; yerEn?: string; yerFr?: string; eser: string; lat: number; lon: number };
 type Salon = { yazar: string; yillar: string; aciklama: Record<Dil, string>; eserler: Eser[]; ortak?: Record<Dil, string> };
 type Kanat = { ad: Record<Dil, string>; alt: Record<Dil, string>; salonlar: Salon[] };
 
 const KANATLAR: Kanat[] = [
   {
-    ad: { tr: "İstanbul Kanadı", en: "Istanbul Wing" },
-    alt: { tr: "Şehrin yazarları, anlattıkları sokaklarda.", en: "The city’s writers, in the streets they wrote about." },
+    ad: { tr: "İstanbul Kanadı", en: "Istanbul Wing", fr: "Aile d’Istanbul" },
+    alt: { tr: "Şehrin yazarları, anlattıkları sokaklarda.", en: "The city’s writers, in the streets they wrote about.", fr: "Les écrivains de la ville, dans les rues qu’ils ont racontées." },
     salonlar: [
       {
         yazar: "Orhan Veli",
@@ -35,16 +35,17 @@ const KANATLAR: Kanat[] = [
         aciklama: {
           tr: "“İstanbul’u Dinliyorum”un altı kıtası şiirin andığı yerlerde, Gülhane’den Aşiyan’a. Yanında Galata Köprüsü, Kapalıçarşı, Yüksekkaldırım ve Rumelihisarı’nda dört şiir daha.",
           en: "The six stanzas of “I Am Listening to Istanbul” at the places the poem names, from Gülhane to Aşiyan. Beside them, four more poems at the Galata Bridge, the Grand Bazaar, Yüksekkaldırım and Rumelihisarı.",
+          fr: "Les six strophes de « J’écoute Istanbul » aux lieux que nomme le poème, de Gülhane à Aşiyan. À côté, quatre autres poèmes : au pont de Galata, au Grand Bazar, à Yüksekkaldırım et à Rumelihisarı.",
         },
         eserler: [
-          { yer: "Gülhane Parkı", yerEn: "Gülhane Park", eser: "İstanbul’u Dinliyorum · 1", lat: 41.01303, lon: 28.9809 },
-          { yer: "Rumelihisarı İskelesi", yerEn: "Rumelihisarı pier", eser: "İstanbul’u Dinliyorum · 2", lat: 41.08812, lon: 29.05692 },
+          { yer: "Gülhane Parkı", yerEn: "Gülhane Park", yerFr: "Parc de Gülhane", eser: "İstanbul’u Dinliyorum · 1", lat: 41.01303, lon: 28.9809 },
+          { yer: "Rumelihisarı İskelesi", yerEn: "Rumelihisarı pier", yerFr: "Embarcadère de Rumelihisarı", eser: "İstanbul’u Dinliyorum · 2", lat: 41.08812, lon: 29.05692 },
           { yer: "Mahmutpaşa", eser: "İstanbul’u Dinliyorum · 3", lat: 41.0112, lon: 28.97138 },
-          { yer: "Anadoluhisarı · yalılar", yerEn: "Anadoluhisarı waterside houses", eser: "İstanbul’u Dinliyorum · 4", lat: 41.08209, lon: 29.06705 },
+          { yer: "Anadoluhisarı · yalılar", yerEn: "Anadoluhisarı waterside houses", yerFr: "Yalı d’Anadoluhisarı", eser: "İstanbul’u Dinliyorum · 4", lat: 41.08209, lon: 29.06705 },
           { yer: "Tünel · Asmalımescit", eser: "İstanbul’u Dinliyorum · 5", lat: 41.02834, lon: 28.97399 },
-          { yer: "Aşiyan Mezarlığı", yerEn: "Aşiyan Cemetery", eser: "İstanbul’u Dinliyorum · 6", lat: 41.08279, lon: 29.05545 },
-          { yer: "Galata Köprüsü", yerEn: "Galata Bridge", eser: "Galata Köprüsü", lat: 41.02, lon: 28.9733 },
-          { yer: "Kapalıçarşı", yerEn: "Grand Bazaar", eser: "Kapalı Çarşı", lat: 41.0106, lon: 28.968 },
+          { yer: "Aşiyan Mezarlığı", yerEn: "Aşiyan Cemetery", yerFr: "Cimetière d’Aşiyan", eser: "İstanbul’u Dinliyorum · 6", lat: 41.08279, lon: 29.05545 },
+          { yer: "Galata Köprüsü", yerEn: "Galata Bridge", yerFr: "Pont de Galata", eser: "Galata Köprüsü", lat: 41.02, lon: 28.9733 },
+          { yer: "Kapalıçarşı", yerEn: "Grand Bazaar", yerFr: "Grand Bazar", eser: "Kapalı Çarşı", lat: 41.0106, lon: 28.968 },
           { yer: "Yüksekkaldırım", eser: "Dedikodu", lat: 41.024585, lon: 28.974917 },
           { yer: "Rumelihisarı", eser: "İstanbul Türküsü", lat: 41.084917, lon: 29.056713 },
         ],
@@ -55,15 +56,16 @@ const KANATLAR: Kanat[] = [
         aciklama: {
           tr: "120. doğum gününde öykülerinden altı cümle, öykülerin geçtiği yerlerde. Yedincisi Burgazada’da, Sait Faik Müzesi’nin kapısında.",
           en: "For his 120th birthday, six sentences from his stories, where the stories happen. A seventh waits at the door of the Sait Faik Museum on Burgazada.",
+          fr: "Pour son 120e anniversaire, six phrases de ses nouvelles, là où elles se passent. Une septième attend à la porte du musée Sait Faik, à Burgazada.",
         },
         eserler: [
-          { yer: "Galata Rıhtımı", yerEn: "Galata quay", eser: "Bir Vapur", lat: 41.025776, lon: 28.982866 },
+          { yer: "Galata Rıhtımı", yerEn: "Galata quay", yerFr: "Quai de Galata", eser: "Bir Vapur", lat: 41.025776, lon: 28.982866 },
           { yer: "Süleymaniye", eser: "Bir Karpuz Sergisi", lat: 41.016229, lon: 28.963955 },
           { yer: "Tünel · Karaköy", eser: "Tüneldeki Çocuk", lat: 41.022865, lon: 28.974039 },
-          { yer: "Burgazada · Kalpazankaya yolu", yerEn: "Burgazada, Kalpazankaya road", eser: "Hişt Hişt!..", lat: 40.878179, lon: 29.052923 },
+          { yer: "Burgazada · Kalpazankaya yolu", yerEn: "Burgazada, Kalpazankaya road", yerFr: "Burgazada, chemin de Kalpazankaya", eser: "Hişt Hişt!..", lat: 40.878179, lon: 29.052923 },
           { yer: "Alemdağı", eser: "Alemdağ’da Var Bir Yılan", lat: 41.044712, lon: 29.220063 },
-          { yer: "Kumkapı sahili", yerEn: "Kumkapı shore", eser: "Bir Karpuz Sergisi", lat: 41.003365, lon: 28.9629 },
-          { yer: "Sait Faik Müzesi · Burgazada", yerEn: "Sait Faik Museum, Burgazada", eser: "Haritada Bir Nokta", lat: 40.8815, lon: 29.066 },
+          { yer: "Kumkapı sahili", yerEn: "Kumkapı shore", yerFr: "Rivage de Kumkapı", eser: "Bir Karpuz Sergisi", lat: 41.003365, lon: 28.9629 },
+          { yer: "Sait Faik Müzesi · Burgazada", yerEn: "Sait Faik Museum, Burgazada", yerFr: "Musée Sait Faik, Burgazada", eser: "Haritada Bir Nokta", lat: 40.8815, lon: 29.066 },
         ],
       },
       {
@@ -72,17 +74,18 @@ const KANATLAR: Kanat[] = [
         aciklama: {
           tr: "“Sis”, şehre en sert bakan şiirlerden biri: bir dizesi Sarayburnu’nda, bir dizesi Aşiyan’da, şairin kendi evinin önünde.",
           en: "“Sis” (Fog), one of the harshest poems ever written about the city: one passage at Sarayburnu, one at Aşiyan, in front of the poet’s own house.",
+          fr: "« Sis » (Brouillard), l’un des poèmes les plus durs jamais écrits sur la ville : un passage à Sarayburnu, un autre à Aşiyan, devant la maison du poète.",
         },
         eserler: [
           { yer: "Sarayburnu", eser: "Sis", lat: 41.015542, lon: 28.986768 },
-          { yer: "Aşiyan · Tevfik Fikret’in evi", yerEn: "Aşiyan, Tevfik Fikret’s house", eser: "Sis", lat: 41.082658, lon: 29.053452 },
+          { yer: "Aşiyan · Tevfik Fikret’in evi", yerEn: "Aşiyan, Tevfik Fikret’s house", yerFr: "Aşiyan, maison de Tevfik Fikret", eser: "Sis", lat: 41.082658, lon: 29.053452 },
         ],
       },
     ],
   },
   {
-    ad: { tr: "Dünya Kanadı", en: "World Wing" },
-    alt: { tr: "Başka şehirlerin yazarları, kendi dillerinde, kendi sokaklarında.", en: "Other cities’ writers, in their own language, in their own streets." },
+    ad: { tr: "Dünya Kanadı", en: "World Wing", fr: "Aile du monde" },
+    alt: { tr: "Başka şehirlerin yazarları, kendi dillerinde, kendi sokaklarında.", en: "Other cities’ writers, in their own language, in their own streets.", fr: "Les écrivains d’autres villes, dans leur langue, dans leurs rues." },
     salonlar: [
       {
         yazar: "Evaristo Carriego · Alfonsina Storni",
@@ -90,8 +93,9 @@ const KANATLAR: Kanat[] = [
         aciklama: {
           tr: "Carriego’nun evinin, bugün onun adını taşıyan şiir kütüphanesinin kapısında kendi dizeleri; Calle Florida’da Storni’nin bir köşede başlayan şiiri. İspanyolca aslıyla.",
           en: "At the door of Carriego’s house, today a poetry library bearing his name, his own lines; on Calle Florida, Storni’s poem that begins on a street corner. In the original Spanish.",
+          fr: "À la porte de la maison de Carriego, aujourd’hui une bibliothèque de poésie qui porte son nom, ses propres vers ; dans la Calle Florida, le poème de Storni qui commence à un coin de rue. En espagnol original.",
         },
-        ortak: { tr: "Biblioteca Evaristo Carriego ile birlikte", en: "Together with the Biblioteca Evaristo Carriego" },
+        ortak: { tr: "Biblioteca Evaristo Carriego ile birlikte", en: "Together with the Biblioteca Evaristo Carriego", fr: "Avec la Biblioteca Evaristo Carriego" },
         eserler: [
           { yer: "Casa de Carriego · Palermo", eser: "El camino de nuestra casa (1913)", lat: -34.594216, lon: -58.416043 },
           { yer: "Calle Florida", eser: "Encuentro (1925)", lat: -34.607571, lon: -58.374453 },
@@ -103,17 +107,18 @@ const KANATLAR: Kanat[] = [
         aciklama: {
           tr: "Notre-Dame de Paris’in katedrale ayrılmış bölümünden bir cümle, tam karşısında, ön meydanda. Fransızca aslıyla; Paris’te gün batarken açılır.",
           en: "A sentence from the part of Notre-Dame de Paris devoted to the cathedral itself, right in front of it, on the parvis. In the original French; it opens at sunset in Paris.",
+          fr: "Une phrase de la partie de Notre-Dame de Paris consacrée à la cathédrale elle-même, juste en face, sur le parvis. En français original ; elle s’ouvre au coucher du soleil à Paris.",
         },
-        ortak: { tr: "Maison de Victor Hugo ile birlikte", en: "Together with the Maison de Victor Hugo" },
+        ortak: { tr: "Maison de Victor Hugo ile birlikte", en: "Together with the Maison de Victor Hugo", fr: "Avec la Maison de Victor Hugo" },
         eserler: [
-          { yer: "Notre-Dame · ön meydan", yerEn: "Notre-Dame, the parvis", eser: "Notre-Dame de Paris (1831)", lat: 48.85345, lon: 2.3485 },
+          { yer: "Notre-Dame · ön meydan", yerEn: "Notre-Dame, the parvis", yerFr: "Parvis de Notre-Dame", eser: "Notre-Dame de Paris (1831)", lat: 48.85345, lon: 2.3485 },
         ],
       },
     ],
   },
   {
-    ad: { tr: "Konuk Kanadı", en: "Guest Wing" },
-    alt: { tr: "Yaşayan şairler, kendi izinleriyle.", en: "Living poets, with their own permission." },
+    ad: { tr: "Konuk Kanadı", en: "Guest Wing", fr: "Aile des invités" },
+    alt: { tr: "Yaşayan şairler, kendi izinleriyle.", en: "Living poets, with their own permission.", fr: "Des poètes vivants, avec leur propre accord." },
     salonlar: [
       {
         yazar: "Lee Keun Ho",
@@ -121,8 +126,9 @@ const KANATLAR: Kanat[] = [
         aciklama: {
           tr: "Koreli şair Lee Keun Ho’nun bir dizesi Bakırköy’de bir peronda, Korece aslı ve Türkçesiyle. Karşılığında İstanbul’dan bir dize Seul’de, Dosan Parkı’nda bekliyor.",
           en: "A line by the Korean poet Lee Keun Ho waits on a platform in Bakırköy, in Korean and Turkish. In return, a line from Istanbul waits in Seoul, in Dosan Park.",
+          fr: "Un vers du poète coréen Lee Keun Ho attend sur un quai de Bakırköy, en coréen et en turc. En retour, un vers d’Istanbul attend à Séoul, au parc Dosan.",
         },
-        eserler: [{ yer: "Bakırköy · istasyon", yerEn: "Bakırköy station", eser: "첫차는 젖은 사람부터 태운다", lat: 40.98036, lon: 28.87243 }],
+        eserler: [{ yer: "Bakırköy · istasyon", yerEn: "Bakırköy station", yerFr: "Gare de Bakırköy", eser: "첫차는 젖은 사람부터 태운다", lat: 40.98036, lon: 28.87243 }],
       },
     ],
   },
@@ -179,6 +185,31 @@ const METIN = {
     alt2: "No ads · No likes · No rankings",
     eser: "works",
   },
+  fr: {
+    ust: "hereby. · Musée de littérature en plein air",
+    baslik: "Un musée sans murs",
+    giris1: "Les œuvres sont accrochées là où elles ont été écrites. Pas de billet, pas d’horaires, pas de file d’attente. Une seule règle : il faut aller jusqu’à l’œuvre.",
+    giris2: "hereby. est une petite application du poète stambouliote Berkay Doğan. Une phrase est laissée dans un lieu, et seule la personne qui s’y rend peut la lire. Le Musée de littérature en plein air vit dans l’application : les mots des écrivains attendent dans les rues, sur les rivages et devant les maisons dont ils ont parlé. Les mots ne sont pas sur cette page ; il faut y aller.",
+    acilis: "Ouvert le 21 décembre 2026.",
+    canli: "en place",
+    kilit: "Ne s’ouvre que sur place",
+    harita: "Ouvrir dans Plans",
+    ilkeBaslik: "Principes de la collection",
+    ziyaretBaslik: "Comment visiter",
+    ziyaret: [
+      "Téléchargez hereby. et choisissez une salle sur la carte ; la distance et la durée s’affichent.",
+      "Si le réseau est faible, téléchargez la promenade à l’avance ; les œuvres s’ouvrent aussi hors ligne.",
+      "En arrivant devant une œuvre, les mots s’ouvrent avec leur référence.",
+      "Si vous le souhaitez, laissez votre propre phrase à côté : le livre d’or du musée.",
+    ],
+    kurumBaslik: "Pour les maisons d’écrivains, les archives et les musées littéraires",
+    kurum: "Nous aimerions que les écrivains de chaque ville attendent dans leurs propres rues, et le faire avec celles et ceux qui gardent leur mémoire. Vous choisissez les mots et les lieux, chaque œuvre porte votre nom ; nous faisons le reste, gratuitement.",
+    magaza: "hereby. sur l’App Store",
+    nedir: "Qu’est-ce que hereby. ?",
+    alt1: "Textes : recopiés lettre pour lettre d’éditions du domaine public ; le vers du poète invité avec son accord. Sélection et mise en place : Berkay Doğan.",
+    alt2: "Pas de publicité · Pas de likes · Pas de classement",
+    eser: "œuvres",
+  },
 } as const;
 
 const ILKELER: Record<Dil, { b: string; a: string }[]> = {
@@ -198,7 +229,18 @@ const ILKELER: Record<Dil, { b: string; a: string }[]> = {
     { b: "The partner decides", a: "When we work with a writer’s house or a museum, they approve every text and place, and the work carries their name." },
     { b: "Nothing to sell", a: "Free to read; no ads, likes or rankings. Any work is removed the day a partner asks." },
   ],
+  fr: [
+    { b: "Seulement des mots publiés", a: "Chaque œuvre est recopiée lettre pour lettre d’une édition publiée et vérifiée avec une seconde source. Pas de paraphrase, pas de citation « attribuée »." },
+    { b: "Dans la langue d’origine", a: "Carriego reste en espagnol, Hugo en français, Orhan Veli en turc. Une traduction seulement si elle est la nôtre ou autorisée, avec le nom du traducteur." },
+    { b: "Là où les mots ont leur place", a: "Une phrase va à la rue, au rivage ou à la maison dont elle parle, ou là où elle a été écrite. Si le lien relève de notre lecture, nous le disons." },
+    { b: "Droits d’auteur", a: "Des textes du domaine public ; les auteurs vivants ou protégés seulement avec leur accord ou celui de leurs ayants droit." },
+    { b: "Le partenaire décide", a: "Quand nous travaillons avec une maison d’écrivain ou un musée, il approuve chaque texte et chaque lieu, et l’œuvre porte son nom." },
+    { b: "Rien à vendre", a: "Lecture gratuite ; ni publicité, ni likes, ni classement. Une œuvre est retirée le jour où un partenaire le demande." },
+  ],
 };
+
+const DIL_YOL: Record<Dil, string> = { tr: "/hereby/muze", en: "/en/hereby/museum", fr: "/fr/hereby/musee" };
+const DIL_AD: Record<Dil, string> = { tr: "Türkçe", en: "English", fr: "Français" };
 
 function haritaLink(e: Eser) {
   return `https://maps.apple.com/?ll=${e.lat},${e.lon}&q=${encodeURIComponent(e.yer)}`;
@@ -241,7 +283,7 @@ export function AcikHavaMuzesi({ dil }: { dil: Dil }) {
               <ol className="ahm-eserler" style={{ listStyle: "none", padding: 0, margin: 0 }}>
                 {s.eserler.map((e) => (
                   <li key={e.yer + e.eser} style={{ borderTop: CIZGI, padding: "1rem 0 0.4rem", display: "grid", gap: "0.25rem" }}>
-                    <span style={{ ...manset, fontSize: "1.45rem", lineHeight: 1.15, letterSpacing: "-0.01em" }}>{dil === "en" && e.yerEn ? e.yerEn : e.yer}</span>
+                    <span style={{ ...manset, fontSize: "1.45rem", lineHeight: 1.15, letterSpacing: "-0.01em" }}>{(dil === "fr" && e.yerFr) || (dil !== "tr" && e.yerEn) || e.yer}</span>
                     <span style={{ ...serif, fontStyle: "italic", fontSize: "0.92rem", opacity: 0.75 }}>{e.eser}</span>
                     <span style={{ fontFamily: "var(--font-etiket), system-ui, sans-serif", fontSize: "0.82rem", color: SOLUK, display: "flex", justifyContent: "space-between", gap: "0.6rem", flexWrap: "wrap", marginTop: "0.2rem" }}>
                       <span>{m.kilit}</span>
@@ -285,7 +327,7 @@ export function AcikHavaMuzesi({ dil }: { dil: Dil }) {
             </span>
           </a>
           <a href="mailto:hello@berkaydogan.co" style={{ display: "inline-flex", alignItems: "center", height: 56, padding: "0 24px", borderRadius: 999, border: "1px solid rgba(234,242,249,.3)", color: KAGIT, fontFamily: "var(--font-etiket), system-ui, sans-serif", fontSize: 15, fontWeight: 600, textDecoration: "none" }}>hello@berkaydogan.co</a>
-          <Link href={dil === "en" ? "/en/hereby" : "/hereby"} style={{ display: "inline-flex", alignItems: "center", height: 56, padding: "0 24px", borderRadius: 999, border: "1px solid rgba(234,242,249,.3)", color: KAGIT, fontFamily: "var(--font-etiket), system-ui, sans-serif", fontSize: 15, fontWeight: 600, textDecoration: "none" }}>{m.nedir}</Link>
+          <Link href={dil === "tr" ? "/hereby" : "/en/hereby"} style={{ display: "inline-flex", alignItems: "center", height: 56, padding: "0 24px", borderRadius: 999, border: "1px solid rgba(234,242,249,.3)", color: KAGIT, fontFamily: "var(--font-etiket), system-ui, sans-serif", fontSize: 15, fontWeight: 600, textDecoration: "none" }}>{m.nedir}</Link>
         </p>
       </section>
 
@@ -293,7 +335,9 @@ export function AcikHavaMuzesi({ dil }: { dil: Dil }) {
         <p>{m.alt1}</p>
         <p style={{ marginTop: "0.4rem" }}>{m.alt2}</p>
         <p style={{ marginTop: "0.5rem" }}>
-          <Link href={dil === "en" ? "/hereby/muze" : "/en/hereby/museum"} style={{ color: "inherit" }}>{dil === "en" ? "Türkçe" : "English"}</Link>
+          {(["tr", "en", "fr"] as const).filter((d) => d !== dil).map((d, i) => (
+            <span key={d}>{i ? " · " : ""}<Link href={DIL_YOL[d]} lang={d} style={{ color: "inherit" }}>{DIL_AD[d]}</Link></span>
+          ))}
         </p>
       </footer>
     </main>

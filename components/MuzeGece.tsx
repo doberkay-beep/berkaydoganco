@@ -26,7 +26,7 @@ const DIZELER: Dize[] = [
 const KIZIL = "#E5382C";
 const KAGIT = "#EAF2F9";
 
-type Dil = "tr" | "en";
+type Dil = "tr" | "en" | "fr";
 
 const METIN = {
   tr: {
@@ -66,6 +66,25 @@ const METIN = {
     sayfa: "p.",
     sabahUst: "The longest night is over · 22 December",
     sabahAlt: "The sun is up. The night's last line stays in the museum.",
+  },
+  fr: {
+    ust: "La nuit la plus longue · 21–22 décembre",
+    baslik: "Le musée est ouvert dans le noir",
+    alt: "La nuit la plus longue de l’année. Les œuvres sont en place ; les rues sont calmes. Jusqu’au lever du soleil, le musée se visite dans le noir.",
+    batim: "Coucher du soleil",
+    donum: "Solstice",
+    dogum: "Lever du soleil",
+    kalan: (s: number, d: number) => `${s ? `${s} h ` : ""}${d} min avant le lever du soleil`,
+    gecti: "L’année a tourné. Désormais, chaque nuit un peu plus courte.",
+    once: "Solstice dans",
+    sureYaz: (s: number, d: number) => (s ? `${s} h ${d} min` : `${d} min`),
+    sure: "une nuit de 14 heures 47 minutes",
+    yer: "heure d’Istanbul",
+    dizeBaslik: "Vers ouverts cette nuit (en turc original)",
+    acilir: (saat: string) => `s’ouvre à ${saat}`,
+    sayfa: "p.",
+    sabahUst: "La nuit la plus longue est finie · 22 décembre",
+    sabahAlt: "Le soleil est levé. Le dernier vers de la nuit reste au musée.",
   },
 } as const;
 

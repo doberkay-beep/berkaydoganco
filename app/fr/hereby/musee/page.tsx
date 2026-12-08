@@ -1,0 +1,19 @@
+import type { Metadata } from "next";
+import { AcikHavaMuzesi } from "@/components/AcikHavaMuzesi";
+
+export const metadata: Metadata = {
+  itunes: { appId: "6825787016" },
+  title: { absolute: "Musée de littérature en plein air — hereby." },
+  description: "Un musée sans murs : les mots d’Orhan Veli, Sait Faik, Tevfik Fikret, Carriego, Storni et Victor Hugo, là où ils ont été écrits. Pas de billet, pas d’horaires ; une seule règle, aller jusqu’à l’œuvre.",
+  alternates: { canonical: "/fr/hereby/musee", languages: { tr: "/hereby/muze", en: "/en/hereby/museum" } },
+  openGraph: {
+    title: "Musée de littérature en plein air — hereby.",
+    description: "Les œuvres sont accrochées là où elles ont été écrites. Pour les lire, il faut y aller.",
+    images: [{ url: "/sait-faik-120/og.jpg", width: 1200, height: 630 }],
+    locale: "fr_FR",
+  },
+};
+
+export default function MuseePage() {
+  return <AcikHavaMuzesi dil="fr" />;
+}
