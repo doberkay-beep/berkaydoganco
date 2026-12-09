@@ -19,6 +19,8 @@ export default function GizlilikPage() {
       <p>Sık bulunduğun yerlere (evin, okulun gibi) iz bırakmadan önce seni uyarmak için, hangi bölgede kaç farklı gün bulunduğun yalnızca telefonunda tutulur; hiçbir sunucuya gönderilmez.</p>
       <h2 style={h2}>Yakınlık bildirimi (isteğe bağlı, iPhone)</h2>
       <p>Bu ayar şimdilik yalnız iPhone'da var; Android sürümü konumunu arka planda kullanmaz. "Yakınında bir iz olunca haber ver" ayarı kapalı gelir. Açarsan, konumun arka planda ve yalnızca önemli yer değişikliklerinde (yaklaşık 500 metrede bir) kullanılır: uygulama sunucuya yakınında açılabilir bir iz olup olmadığını sorar ve varsa sana bildirim gönderir. Bu sorgularda konumun saklanmaz. Ayarı istediğin zaman kapatabilirsin.</p>
+      <h2 style={h2}>İz yolu yürüyüşü (isteğe bağlı, iPhone)</h2>
+      <p>Bir iz yolunda "Yürüyüşe başla"ya dokunursan, yürüyüş boyunca konumun kesin olarak ve uygulama kapalıyken de kullanılır: kilit ekranında ve Dynamic Island'da sıradaki durağın uzaklığını göstermek için. Bu hesap telefonunda yapılır ve bu konum saklanmaz. Yürüyüş sürerken ekranın üstünde konum göstergesi görünür. Yürüyüş, "Yürüyüşü bitir"e dokunduğunda, yolun bütün durakları okununca ya da en geç 4 saat sonra kendiliğinden durur.</p>
       <h2 style={h2}>Mahlas (isteğe bağlı)</h2>
       <p>İstersen bir mahlas seçip izlerini onunla imzalayabilirsin; her izde ayrıca sorulur. Mahlas yalnızca imzaladığın izlerde, o izi okuyan kişilere görünür; mahlastan bir kişinin bütün izlerine ulaşılamaz. Mahlası kaldırdığında geçmiş imzaların da adsız olur.</p>
       <h2 style={h2}>Kendine izler ve zaman kapsülleri</h2>
