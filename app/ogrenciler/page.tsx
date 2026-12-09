@@ -141,7 +141,10 @@ export default function OgrencilerPage() {
           Kitaplarımdan birebir alınmış cümleler ve her birinin altında sınıfta açılabilecek bir soru.
           Öğretmenler derste, öğrenciler ödevlerinde kaynak göstererek kullanabilir.
         </p>
-        <div style={{ marginTop: "1.2rem" }}>
+        <div style={{ marginTop: "1.2rem", display: "flex", flexWrap: "wrap", gap: "0.7rem" }}>
+          <a href="https://claude.ai/artifact/WNDDTLTrysY9VBfFvegDEt" target="_blank" rel="noopener noreferrer" style={buton}>
+            Sınıfta yansıt: cümle kartları ve sayaç
+          </a>
           <a href="/ogretmen-kiti.pdf" download style={{ ...buton, background: "transparent", color: "var(--ink)", border: "1px solid var(--accent)" }}>
             Öğretmen kitini indir (PDF, 4 sayfa)
           </a>
