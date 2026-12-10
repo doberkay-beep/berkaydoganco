@@ -114,6 +114,19 @@ const KANATLAR: Kanat[] = [
           { yer: "Notre-Dame · ön meydan", yerEn: "Notre-Dame, the parvis", yerFr: "Parvis de Notre-Dame", eser: "Notre-Dame de Paris (1831)", lat: 48.85345, lon: 2.3485 },
         ],
       },
+      {
+        yazar: "James Joyce",
+        yillar: "Dublin",
+        aciklama: {
+          tr: "Ulysses’in ilk satırları, romanın açıldığı kulenin önünde, Sandycove’da. İngilizce aslıyla; Buck Mulligan merdivenin başından çıkıp gelir.",
+          en: "The opening lines of Ulysses, in front of the tower where the novel begins, at Sandycove. In the original English; Buck Mulligan comes from the stairhead.",
+          fr: "Les premières lignes d’Ulysse, devant la tour où le roman commence, à Sandycove. En anglais original ; Buck Mulligan surgit en haut de l’escalier.",
+        },
+        ortak: { tr: "James Joyce Kulesi ile birlikte", en: "Together with the James Joyce Tower", fr: "Avec la James Joyce Tower" },
+        eserler: [
+          { yer: "Sandycove · James Joyce Kulesi", yerEn: "Sandycove, the James Joyce Tower", yerFr: "Sandycove, la tour James Joyce", eser: "Ulysses (1922)", lat: 53.2886714, lon: -6.1136084 },
+        ],
+      },
     ],
   },
   {
