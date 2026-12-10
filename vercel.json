@@ -236,6 +236,16 @@
       "permanent": true
     },
     {
+      "source": "/en/yazilar/:slug(dark-oxygen|i-am-not-a-god|modern-dunyanin-enkazi|bir-yazarin-hesabi|karanlik-oksijen|bir-tanri-degilim|a-writers-reckoning)",
+      "destination": "/kitaplar/tasfiye/",
+      "permanent": true
+    },
+    {
+      "source": "/en/yazilar/:slug(dark-oxygen|i-am-not-a-god|modern-dunyanin-enkazi|bir-yazarin-hesabi|karanlik-oksijen|bir-tanri-degilim|a-writers-reckoning)/",
+      "destination": "/kitaplar/tasfiye/",
+      "permanent": true
+    },
+    {
       "source": "/en/:yol((?!hereby|writtenby|nowby|studio|frameby|walk|departures|photographs|opengraph-image|twitter-image|by(?:/|$)).+)",
       "destination": "/",
       "permanent": true
