@@ -493,6 +493,10 @@
   ],
   "headers": [
     {
+      "source": "/hereby/how-it-works.pdf",
+      "headers": [{ "key": "X-Robots-Tag", "value": "noindex" }]
+    },
+    {
       "source": "/en/(opengraph-image|twitter-image)",
       "headers": [
         {
