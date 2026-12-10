@@ -72,7 +72,7 @@ const KANATLAR: Kanat[] = [
         yazar: "Tevfik Fikret",
         yillar: "1867–1915",
         aciklama: {
-          tr: "“Sis”, şehre en sert bakan şiirlerden biri: bir dizesi Sarayburnu’nda, bir dizesi Aşiyan’da, şairin kendi evinin önünde.",
+          tr: "“Sis”, şehre en sert bakan şiirlerden biri: bir kıtası Sarayburnu’nda, bir kıtası Aşiyan’da, şairin kendi evinin önünde.",
           en: "“Sis” (Fog), one of the harshest poems ever written about the city: one passage at Sarayburnu, one at Aşiyan, in front of the poet’s own house.",
           fr: "« Sis » (Brouillard), l’un des poèmes les plus durs jamais écrits sur la ville : un passage à Sarayburnu, un autre à Aşiyan, devant la maison du poète.",
         },
