@@ -146,7 +146,7 @@ export default function OgrencilerPage() {
             Sınıfta yansıt: cümle kartları ve sayaç
           </a>
           <a href="/ogretmen-kiti.pdf" download style={{ ...buton, background: "transparent", color: "var(--ink)", border: "1px solid var(--accent)" }}>
-            Öğretmen kitini indir (PDF, 4 sayfa)
+            Öğretmen kitini indir (PDF, 6 sayfa)
           </a>
         </div>
         <div style={{ display: "grid", gap: "1.1rem", marginTop: "1.8rem" }}>
