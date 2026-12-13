@@ -105,6 +105,10 @@ export default function OgrencilerPage() {
           <a href={mailto("Sesin Duyulsun — [şiir / deneme]", "Ad soyad: \nOkul ve sınıf: \nÜlke ve şehir: \nYaş: \nYayında görünmesini istediğim ad (ad, ilk ad ya da takma ad): \n\nMetnim (şiir ya da deneme):\n\n")} style={buton}>
             Metnimi gönder
           </a>
+          <p style={{ ...govde, fontSize: "0.95rem", marginTop: "1rem" }}>
+            Düğme açılmıyorsa metnini <strong>{EMAIL}</strong> adresine yaz ya da{" "}
+            <a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer" style={{ borderBottom: "1px solid var(--accent)" }}>Instagram&apos;dan gönder</a>.
+          </p>
         </div>
       </section>
 
