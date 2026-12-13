@@ -129,8 +129,8 @@ export function KitapSayfasi({ kitap, diger }: { kitap: Kitap; diger: Kitap }) {
         <p style={{ ...mono, color: "var(--muted)", marginBottom: "0.35rem" }}>Nereden alınır</p>
         <p style={{ fontFamily: "var(--font-serif)", fontStyle: "italic", fontSize: "0.95rem", color: "var(--muted)", marginBottom: "0.9rem" }}>
           {kitap.slug === "murekkep-ve-koz"
-            ? "Trendyol şiir listesinde 1 numaraya çıktı · 1000Kitap'ta 10/10"
-            : "Trendyol şiirde 1 numaraya çıkan şairin yeni kitabı · 151 sayfa"}
+            ? "1000Kitap'ta 10/10 okur puanı"
+            : "Mürekkep ve Köz'ün şairinin yeni kitabı · 151 sayfa"}
         </p>
         <div>
           {kitap.kanallar.map((k) => (

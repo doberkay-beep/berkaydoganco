@@ -45,7 +45,7 @@ export const EN_BOOKS: EnBook[] = [
     isbn: "978-625-9620-32-9",
     blurb: [
       "Berkay Doğan’s debut collection gathers more than 200 poems written out of a suffocating solitude, national chaos and existential crisis.",
-      "It became the most visited title in the poetry category of the Turkish e-commerce platform Trendyol and holds a 10/10 reader rating on the Turkish reading platform 1000Kitap.",
+      "It holds a 10/10 reader rating on the Turkish reading platform 1000Kitap.",
     ],
     original: "Yazmak, varoluşun en sessiz itirafıdır.",
     literally: "Writing is the quietest confession of existence.",
@@ -66,7 +66,6 @@ export const EN_FACTS: { k: string; v: string }[] = [
 ];
 
 export const EN_RECOGNITION: { value: string; label: string }[] = [
-  { value: "#1", label: "Most visited poetry title on Trendyol (Mürekkep ve Köz)" },
   { value: "10/10", label: "Reader rating on 1000Kitap, a Turkish reading community" },
   { value: "No. 51", label: "Poem published in Valsanat magazine, issue 51" },
 ];
