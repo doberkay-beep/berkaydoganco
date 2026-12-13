@@ -9,7 +9,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Open-Air Museum of Literature — hereby.",
     description: "The works hang where they were written. You have to go there to read them.",
-    images: [{ url: "/sait-faik-120/og.jpg", width: 1200, height: 630 }],
+    images: [{ url: "/hereby/muze-og-en.jpg", width: 1200, height: 630 }],
   },
 };
 

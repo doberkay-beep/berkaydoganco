@@ -9,7 +9,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Musée de littérature en plein air — hereby.",
     description: "Les œuvres sont accrochées là où elles ont été écrites. Pour les lire, il faut y aller.",
-    images: [{ url: "/sait-faik-120/og.jpg", width: 1200, height: 630 }],
+    images: [{ url: "/hereby/muze-og-fr.jpg", width: 1200, height: 630 }],
     locale: "fr_FR",
   },
 };
