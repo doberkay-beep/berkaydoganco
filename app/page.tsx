@@ -126,6 +126,22 @@ export default function Page() {
         </section>
 
         <main className={s.yaprak}>
+          {/* 13 Ara 2026: iki kapı — kime ne sunulduğu ilk ekranda belli olsun (Gemini incelemesi, Berkay onayı) */}
+          <section className={s.bolum} aria-label="Kimin için">
+            <div className={s.kapilar}>
+              <Link href="/ogrenciler/" className={s.kapi}>
+                <span className={s.kapiSoru}>Öğrenci ya da öğretmen misin?</span>
+                <span className={s.kapiMetin}>Ödevin için röportaj, okulun için söyleşi, derste tartışmak için kitaplardan cümleler ve bir yazma çağrısı.</span>
+                <span className={s.okDaire}><Ok /></span>
+              </Link>
+              <Link href="/press/" className={s.kapi}>
+                <span className={s.kapiSoru}>Basından ya da bir kurumdan mısın?</span>
+                <span className={s.kapiMetin}>Basın kiti, fotoğraflar ve söyleşi konuları; müzeler, radyolar ve okullarla birlikte yapılan işler.</span>
+                <span className={s.okDaire}><Ok /></span>
+              </Link>
+            </div>
+          </section>
+
           <section className={s.bolum} aria-labelledby="kitaplar-baslik">
             <div className={s.baslikSatir}>
               <h2 id="kitaplar-baslik">Kitaplar</h2>

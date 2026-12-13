@@ -48,6 +48,7 @@ export function menuGruplari(lang: "tr" | "en"): Grup[] {
         ["/yazilar/", tr ? "Yazılar" : "Writing"],
         [tr ? "/by/" : "/en/by/", tr ? "Uygulamalar" : "Apps"],
         [tr ? "/hakkimda/" : "/en/#about", tr ? "Hakkımda" : "About"],
+        ...(tr ? [["/ogrenciler/", "Öğrenciler"] as Baglanti] : []),
         [tr ? "/press/" : "/en/#press-kit", tr ? "Basın odası" : "Press", true],
         ...(ETKINLIKLER.length > 0 ? [["/sahne/", tr ? "Sahne" : "On Stage", true] as Baglanti] : []),
         [tr ? "/#contact" : "/en/#contact", tr ? "İletişim" : "Contact"],
@@ -60,7 +61,7 @@ export function menuGruplari(lang: "tr" | "en"): Grup[] {
         ["/sozluk/", tr ? "Kavramlar Sözlüğü" : "Lexicon"],
         ["/takvim/", tr ? "Köz Takvimi" : "Ember Calendar"],
         ...(tr
-          ? [["/mektup/", "Okur Mektupları"] as Baglanti, ["/ogrenciler/", "Öğrenciler için"] as Baglanti, ["/gom/", "Sitene Göm", true] as Baglanti]
+          ? [["/mektup/", "Okur Mektupları"] as Baglanti, ["/gom/", "Sitene Göm", true] as Baglanti]
           : []),
       ],
     },

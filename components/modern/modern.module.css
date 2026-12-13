@@ -85,6 +85,16 @@
 .baslikSatir { display: flex; justify-content: space-between; align-items: baseline; gap: 24px; padding-bottom: 28px; margin-bottom: 48px; border-bottom: 1px solid var(--cizgi); }
 .baslikSatir h2 { font-family: var(--font-manset), Georgia, serif; font-weight: 400; font-size: clamp(40px, 5vw, 72px); line-height: 1; letter-spacing: -0.03em; }
 
+/* iki kapı (13 Ara): öğrenci/öğretmen ve basın/kurum */
+.kapilar { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+.kapi { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: auto auto; column-gap: 24px; row-gap: 10px; align-items: end; padding: 32px; border: 1px solid var(--cizgi); border-radius: 16px; transition: border-color .4s var(--kolay); }
+.kapi:hover { border-color: var(--yazi); }
+.kapi:hover .okDaire { transform: translateX(4px); }
+.kapiSoru { grid-column: 1; font-family: var(--font-manset), Georgia, serif; font-size: clamp(24px, 2.4vw, 32px); line-height: 1.15; letter-spacing: -0.02em; }
+.kapiMetin { grid-column: 1; font-size: 15px; line-height: 1.55; color: var(--soluk); max-width: 46ch; }
+.kapi .okDaire { grid-column: 2; grid-row: 1 / span 2; }
+@media (max-width: 900px) { .kapilar { grid-template-columns: 1fr; } .kapi { padding: 24px; } }
+
 /* kitaplar: kapak, gradyanlı bir kaidede */
 .kitaplar { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px; }
 .kaide { display: grid; place-items: center; aspect-ratio: 5 / 4; border-radius: 8px; margin-bottom: 28px; overflow: hidden;
