@@ -149,6 +149,18 @@ export default function OgrencilerPage() {
             Öğretmen kitini indir (PDF, 6 sayfa)
           </a>
         </div>
+        <div style={{ marginTop: "1.4rem", border: "1px solid var(--line)", borderRadius: "14px", padding: "1.1rem 1.3rem", maxWidth: "36rem" }}>
+          <div style={{ ...mono, fontSize: "0.62rem", color: "var(--accent-2)" }}>Yolda dinlemek için · 2 dakika</div>
+          <p style={{ fontSize: "0.98rem", lineHeight: 1.6, marginTop: "0.5rem" }}>
+            Kitin 5. ve 6. sayfasındaki dört şiir ve iki deneme bölümünün kısa sesli özeti; derse girmeden önce dinlemek için.
+          </p>
+          <audio controls preload="none" src="/ogretmen-sesli-ozet.m4a" style={{ width: "100%", marginTop: "0.7rem" }}>
+            <a href="/ogretmen-sesli-ozet.m4a">Sesli özeti indir</a>
+          </audio>
+          <p style={{ ...mono, fontSize: "0.58rem", color: "var(--muted)", marginTop: "0.5rem" }}>
+            Ses yapay zekâyla üretildi (Google NotebookLM), kitaplardaki metinlerden. Dinleyip onayladım.
+          </p>
+        </div>
         <div style={{ display: "grid", gap: "1.1rem", marginTop: "1.8rem" }}>
           {CUMLELER.map((c) => (
             <figure key={c.s} style={{ margin: 0, borderLeft: "3px solid var(--accent)", padding: "0.4rem 0 0.4rem 1.2rem" }}>
