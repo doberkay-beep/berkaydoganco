@@ -24,10 +24,10 @@
 }
 html { background: #fff; color: #0a0a0a; }
 body { font-size: 18px; line-height: 1.55; }
-body::before, body::after, .aurora, .cg-cursor-glow, .cg-theme, body > canvas { display: none !important; }
+body::before, body::after, .cg-cursor-glow, body > canvas { display: none !important; }
 
 /* Yüzeyler: kart değil, sayfa */
-.glass, .glass-card, .cg-review-card, .cg-embed, .cg-playlist, .bd-kart, .kl-card, .og-bant {
+.glass-card, .cg-review-card, .cg-embed, .cg-playlist, .bd-kart, .kl-card, .og-bant {
   background: transparent !important;
   -webkit-backdrop-filter: none !important;
   backdrop-filter: none !important;
@@ -37,11 +37,11 @@ body::before, body::after, .aurora, .cg-cursor-glow, .cg-theme, body > canvas { 
   border-top: 1px solid var(--line) !important;
   transform: none !important;
 }
-.glass::before, .glass-card::before, .glass-card::after, .cg-portrait-wrap::before { display: none !important; }
+.glass-card::before, .glass-card::after, .cg-portrait-wrap::before { display: none !important; }
 .cg-nav, .cg-nav[data-solid="1"] { background: #fff !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; box-shadow: none !important; }
 
 /* Düğme ve haplar: altı çizili bağlantı */
-.cg-btn, .cg-pill, .og-link, .cg-burger, .sm-ac {
+.cg-btn, .cg-pill, .og-link, .cg-burger {
   background: none !important;
   -webkit-backdrop-filter: none !important;
   backdrop-filter: none !important;
@@ -57,7 +57,7 @@ body::before, body::after, .aurora, .cg-cursor-glow, .cg-theme, body > canvas { 
   text-transform: none !important;
 }
 .cg-btn::before, .cg-btn::after { display: none !important; }
-.cg-btn:hover, .cg-pill:hover, .og-link:hover, .cg-burger:hover, .sm-ac:hover { color: var(--accent) !important; }
+.cg-btn:hover, .cg-pill:hover, .og-link:hover, .cg-burger:hover { color: var(--accent) !important; }
 
 /* Minik aralıklı etiketler: künye gibi eğik */
 .ed-folio-label, .ed-footer-head, .sm-grup-baslik, .cg-playlist-meta, .cg-lang,
@@ -76,7 +76,6 @@ body::before, body::after, .aurora, .cg-cursor-glow, .cg-theme, body > canvas { 
 h1, h2, .ed-display, .cg-serif { font-family: var(--font-baslik), Georgia, serif; }
 .ed-display, .cg-serif { font-weight: 400 !important; letter-spacing: -0.02em !important; }
 .bd-nabiz { animation: none !important; box-shadow: none !important; }
-.cg-ghost { display: none !important; }
 
 /* Satır içi stille yazılmış haplar ve dolu düğmeler de bağlantıya döner */
 a[style*="border-radius:100px"], button[style*="border-radius:100px"],
@@ -101,7 +100,7 @@ a[style*="border-radius"]:hover, button[style*="border-radius"]:hover { color: v
 
 /* Üst çubuk her zeminde okunur: beyazda siyah, siyahta beyaz */
 .sm-bar { background: none !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; box-shadow: none !important; mix-blend-mode: difference; }
-.sm-marka, .sm-ac { color: #fff !important; }
+.sm-marka { color: #fff !important; }
 /* Açık menü beyaz zeminde: içindeki ad koyu kalsın. */
 .sm-menu .sm-marka { color: var(--ink, #0a0a0a) !important; }
 

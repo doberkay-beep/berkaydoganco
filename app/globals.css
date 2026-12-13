@@ -1,4 +1,4 @@
-/* ============ TEMA — KİNETİK MANŞET: mürekkep gecesi + KIZIL şok; kâğıt seçenek ============ */
+
 /* MÜREKKEP GECESİ (varsayılan) — sıcak siyah zemin, kâğıt beyazı metin, kızıl vurgu */
 :root, [data-theme="dark"] {
   --bg:      #0A0908;   /* mürekkep siyahı — sıcak */
@@ -40,23 +40,10 @@
   --shadow-card-hover: 0 20px 46px rgba(25, 24, 19, 0.13);
   color-scheme: light;
 }
-/* Not: --font-grotesk / --font-serif next/font tarafından :root'a tanımlanır. */
 
 /* Liquid glass yardımcı sınıfı */
-.glass {
-  background: var(--glass-bg);
-  -webkit-backdrop-filter: blur(18px) saturate(150%);
-  backdrop-filter: blur(18px) saturate(150%);
-  border: 1px solid var(--glass-border);
-  position: relative;
-}
-.glass::before {
-  content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1px;
-  background: linear-gradient(140deg, var(--glass-hi), transparent 45%);
-  pointer-events: none;
-}
-html { transition: background 0.5s ease, color 0.5s ease; }
 
+html { transition: background 0.5s ease, color 0.5s ease; }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -137,8 +124,7 @@ button { font-family: inherit; }
 
 .cg-nav { position: fixed; top: 0; left: 0; right: 0; z-index: 50; display: flex; align-items: center; justify-content: space-between; padding: 1.1rem clamp(1.25rem, 4vw, 3.25rem); transition: background 0.4s ease, box-shadow 0.4s ease, backdrop-filter 0.4s ease; }
 .cg-nav[data-solid="1"] { background: var(--nav-bg); backdrop-filter: blur(16px) saturate(150%); -webkit-backdrop-filter: blur(16px) saturate(150%); box-shadow: 0 1px 0 var(--line); }
-.cg-theme { background: none; border: none; cursor: pointer; color: var(--ink); font-size: 1rem; line-height: 1; padding: 0.2rem; transition: color 0.25s ease, transform 0.4s ease; }
-.cg-theme:hover { color: var(--accent-2); transform: rotate(20deg); }
+
 .cg-nav-links { display: flex; gap: clamp(1.1rem, 2vw, 2.2rem); font-size: 0.76rem; letter-spacing: 0.04em; }
 .cg-lang { display: flex; gap: 0.5rem; font-size: 0.68rem; letter-spacing: 0.1em; text-transform: uppercase; }
 .cg-lang button { background: none; border: none; cursor: pointer; color: var(--muted); padding: 0.2rem; transition: color 0.25s ease; }
@@ -172,8 +158,6 @@ button { font-family: inherit; }
 /* Tanınırlık tile'ları */
 .cg-tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(1.5rem, 4vw, 3rem); margin-top: clamp(2.5rem, 6vh, 4rem); }
 @media (max-width: 720px) { .cg-tiles { grid-template-columns: 1fr; gap: 2rem; } }
-.cg-press-row { transition: color 0.3s ease; }
-.cg-press-row:hover { color: var(--accent-2); }
 
 /* Okur yorumları */
 .cg-reviews { columns: 3; column-gap: 1.5rem; }
@@ -202,8 +186,7 @@ button { font-family: inherit; }
 .sm-bar > * { pointer-events: auto; }
 body:has(.cg-nav) .sm-bar { display: none; }
 .sm-marka { display: inline-flex; align-items: center; gap: 0.55rem; font-family: var(--font-grotesk); font-weight: 700; font-size: 0.92rem; letter-spacing: 0.02em; color: var(--ink); text-decoration: none; }
-.sm-ac { background: color-mix(in srgb, var(--bg) 70%, transparent); backdrop-filter: blur(10px); border: 1px solid var(--line); border-radius: 100px; padding: 0.45rem 0.95rem; cursor: pointer; font-family: var(--font-grotesk); font-size: 0.72rem; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink); transition: border-color .25s ease, color .25s ease; }
-.sm-ac:hover { border-color: var(--accent-2); color: var(--accent-2); }
+
 .sm-menu { position: fixed; inset: 0; z-index: 70; background: var(--bg); overflow-y: auto; animation: cgMenuIn 0.3s ease both; padding: 0 clamp(1.25rem, 4vw, 3.25rem) 3rem; }
 .sm-menu-ust { display: flex; align-items: center; justify-content: space-between; padding: 0.9rem 0; position: sticky; top: 0; background: var(--bg); }
 .sm-kapat { background: none; border: none; cursor: pointer; font-size: 1.35rem; color: var(--ink); line-height: 1; padding: 0.4rem; }
@@ -224,11 +207,8 @@ body:has(.cg-nav) .sm-bar { display: none; }
 .sm-dil a { display: inline-block; padding: 0.45rem 0; color: var(--muted); text-decoration: none; }
 .sm-grup a.sm-alt { padding: 0.3rem 0; }
 .sm-dil a:hover { color: var(--accent-2); }
-.cg-menu { position: fixed; inset: 0; z-index: 60; background: var(--bg); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2.25rem; animation: cgMenuIn 0.3s ease both; }
+
 @keyframes cgMenuIn { from { opacity: 0; } to { opacity: 1; } }
-.cg-menu a { font-family: var(--font-grotesk); font-weight: 500; font-size: clamp(1.7rem, 7vw, 2.4rem); letter-spacing: -0.01em; color: var(--ink); }
-.cg-menu a:hover { color: var(--accent-2); }
-.cg-menu-close { position: absolute; top: 1.4rem; right: clamp(1.25rem, 4vw, 3.25rem); background: none; border: none; cursor: pointer; font-size: 1.4rem; color: var(--ink); line-height: 1; }
 
 /* Kinetik hero — harfler közden tutuşup mürekkebe döner */
 .cg-ign { display: inline-block; opacity: 0; transform: translateY(0.35em) scale(0.96); filter: blur(10px);
@@ -243,15 +223,9 @@ body:has(.cg-nav) .sm-bar { display: none; }
 @supports (animation-timeline: view()) {
   .cg-book-media img { animation: cgDrift linear both; animation-timeline: view(); animation-range: entry 0% exit 100%; }
   @keyframes cgDrift { from { transform: translateY(26px); } to { transform: translateY(-26px); } }
-  .cg-ghost { animation: cgGhostDrift linear both; animation-timeline: view(); }
-  @keyframes cgGhostDrift { from { transform: translate(-50%, calc(-50% + 70px)); } to { transform: translate(-50%, calc(-50% - 70px)); } }
-  @media (prefers-reduced-motion: reduce) { .cg-book-media img, .cg-ghost { animation: none; } }
+  
+  @media (prefers-reduced-motion: reduce) { .cg-book-media img { animation: none; } }
 }
-
-/* Hayalet kelime — teaser arkasında dev kontur */
-.cg-ghost { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); z-index: 0;
-  font-family: var(--font-grotesk); font-weight: 700; font-size: clamp(9rem, 28vw, 24rem); letter-spacing: -0.05em;
-  color: transparent; -webkit-text-stroke: 1px var(--line); pointer-events: none; user-select: none; white-space: nowrap; }
 
 /* Işık takibi — cam kartlarda imleci izleyen parlama */
 @media (pointer: fine) {
@@ -284,26 +258,6 @@ g[tabindex]:focus-visible { outline: 3px solid var(--accent-2); outline-offset: 
 /* Anchor hedeflerinin üstünde nefes payı (odaklanınca gizlenmesin) */
 :where(h1, h2, h3, [id]) { scroll-margin-top: 2rem; }
 
-/* ============ Kor bulutu — gecede nefes alan kızıl köz ışığı; kâğıtta hafif buğu ============ */
-.aurora {
-  position: fixed; inset: -25%; z-index: 0; pointer-events: none; will-change: transform;
-  background:
-    radial-gradient(38% 38% at 22% 28%, rgba(229, 56, 44, 0.16), transparent 70%),
-    radial-gradient(34% 34% at 82% 18%, rgba(255, 122, 60, 0.10), transparent 70%),
-    radial-gradient(42% 42% at 64% 82%, rgba(180, 30, 40, 0.13), transparent 70%);
-  filter: blur(36px); animation: auroraDrift 18s ease-in-out infinite alternate;
-}
-[data-theme="light"] .aurora {
-  background:
-    radial-gradient(38% 38% at 22% 28%, rgba(194, 42, 31, 0.06), transparent 70%),
-    radial-gradient(34% 34% at 82% 18%, rgba(230, 110, 60, 0.05), transparent 70%),
-    radial-gradient(42% 42% at 64% 82%, rgba(160, 30, 40, 0.05), transparent 70%);
-}
-@keyframes auroraDrift {
-  from { transform: translate3d(-2.5%, -1.5%, 0) rotate(0deg) scale(1.05); }
-  to   { transform: translate3d(2.5%, 1.5%, 0) rotate(7deg) scale(1.16); }
-}
-@media (prefers-reduced-motion: reduce) { .aurora { animation: none; } }
 /* İçerik aurorayı örtsün (metin aurora üstünde) */
 #main { position: relative; z-index: 1; }
 
@@ -328,7 +282,6 @@ g[tabindex]:focus-visible { outline: 3px solid var(--accent-2); outline-offset: 
 .glass-card:hover::after { opacity: 1; }
 @media (prefers-reduced-motion: reduce) { .glass-card, .glass-card:hover { transform: none; } }
 
-/* ============ EDEBİ DERGİ katmanı — Fraunces öncülüğünde dergi mizanpajı ============ */
 /* Manşet: serif display. Grotesk artık etiket/naviasyon dili; başlıklar Fraunces'ın. */
 .ed-display { font-family: var(--font-serif); font-weight: 500; font-style: normal; letter-spacing: -0.015em; line-height: 1.05; }
 .ed-display em, .ed-display i { font-style: italic; font-weight: 400; }
@@ -375,32 +328,6 @@ g[tabindex]:focus-visible { outline: 3px solid var(--accent-2); outline-offset: 
 .ed-dropcap::first-letter { font-family: var(--font-serif); font-weight: 500; font-style: normal;
   float: left; font-size: 3.4em; line-height: 0.82; padding: 0.06em 0.12em 0 0; color: var(--accent-2); }
 
-/* İçindekiler satırı — dergi fihristi: numara · ad ······ açıklama → */
-.ed-toc { border-top: 1px solid var(--line); }
-.ed-toc-row { display: grid; grid-template-columns: 3ch minmax(200px, 0.9fr) 1.4fr auto;
-  gap: 1.25rem; align-items: baseline; padding: 1.15rem 0.4rem; border-bottom: 1px solid var(--line);
-  transition: background 0.25s ease, padding-left 0.25s ease; }
-.ed-toc-row:hover { background: var(--bg-2); padding-left: 0.9rem; }
-.ed-toc-no { font-family: var(--font-serif); font-style: italic; font-size: 0.9rem; color: var(--accent-2); }
-.ed-toc-name { font-family: var(--font-serif); font-weight: 500; font-size: clamp(1.2rem, 2.4vw, 1.55rem); letter-spacing: -0.01em; line-height: 1.15; color: var(--ink); }
-.ed-toc-name .glyph { color: var(--accent-2); font-size: 0.8em; margin-right: 0.45rem; }
-.ed-toc-desc { font-family: var(--font-grotesk); font-size: 0.85rem; line-height: 1.55; color: var(--muted); }
-.ed-toc-arrow { font-family: var(--font-grotesk); color: var(--muted); transition: color 0.25s ease, transform 0.25s ease; }
-.ed-toc-row:hover .ed-toc-arrow { color: var(--accent-2); transform: translateX(4px); }
-.ed-toc-row:hover .ed-toc-name { color: var(--accent-2); }
-@media (max-width: 720px) {
-  .ed-toc-row { grid-template-columns: 3ch 1fr auto; }
-  .ed-toc-desc { grid-column: 2 / 3; grid-row: 2; }
-}
-
-/* Kapak hikâyesi — öne çıkan deneyim */
-.ed-cover { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: clamp(1.5rem, 4vw, 3.5rem);
-  border: 1px solid var(--line); border-top: 2px solid var(--ink); padding: clamp(1.5rem, 4vw, 3rem);
-  background: radial-gradient(120% 150% at 90% -10%, color-mix(in srgb, var(--accent) 8%, transparent), transparent 55%), var(--bg-2);
-  transition: border-color 0.3s ease; }
-.ed-cover:hover { border-color: var(--accent-2); }
-@media (max-width: 780px) { .ed-cover { grid-template-columns: 1fr; } }
-
 /* Site altbilgisi — künye + keşfet */
 .ed-footer { border-top: 2px solid var(--ink); margin-top: clamp(4rem, 9vh, 7rem);
   padding: clamp(2.5rem, 6vh, 4rem) clamp(1.25rem, 4vw, 3.25rem) 2.5rem; }
@@ -414,21 +341,6 @@ g[tabindex]:focus-visible { outline: 3px solid var(--accent-2); outline-offset: 
 .ed-footer-bottom { max-width: 1200px; margin: 2.5rem auto 0; padding-top: 1.25rem; border-top: 1px solid var(--line);
   display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap;
   font-family: var(--font-grotesk); font-size: 0.64rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted); }
-
-/* ============ KİNETİK MANŞET katmanı — marquee + dev tipografi ============ */
-/* Kayan manşet şeridi — kızıl zemin, kesintisiz akış */
-.ed-marquee { overflow: hidden; white-space: nowrap; background: var(--accent); color: var(--accent-ink);
-  border-block: 1px solid color-mix(in srgb, var(--accent-ink) 20%, transparent); user-select: none; }
-.ed-marquee-track { display: inline-flex; padding: 0.62rem 0; animation: edMarquee 22s linear infinite; will-change: transform; }
-.ed-marquee-track > span { font-family: var(--font-grotesk); font-size: 0.72rem; font-weight: 600;
-  letter-spacing: 0.26em; text-transform: uppercase; padding-right: 2.4rem; }
-.ed-marquee-track > span::after { content: "✦"; margin-left: 2.4rem; opacity: 0.7; }
-@keyframes edMarquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
-.ed-marquee:hover .ed-marquee-track { animation-play-state: paused; }
-@media (prefers-reduced-motion: reduce) { .ed-marquee-track { animation: none; } }
-
-/* Hayalet manşet gecede kor konturuyla */
-[data-theme="dark"] .cg-ghost { -webkit-text-stroke: 1px color-mix(in srgb, var(--accent) 34%, transparent); }
 
 /* Dev çekme alıntı — manşet dozunda */
 .ed-pull { font-size: 1.12em; }

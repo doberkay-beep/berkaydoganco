@@ -121,17 +121,10 @@ main img:not([src$=".svg"]):not([src*="kapak"]):not([src*="poster"]):not([src*="
   font-size: 15px !important; letter-spacing: -0.04em !important; text-transform: lowercase; gap: 0 !important;
 }
 .sm-marka svg { display: none; }
-.sm-sag { display: flex; align-items: baseline; gap: clamp(14px, 2vw, 28px); }
-.sm-kisa { display: flex; gap: clamp(14px, 2vw, 28px); }
-.sm-kisa a, .sm-ac {
-  font-family: var(--font-sans), Arial, sans-serif !important;
-  font-size: 11px !important; line-height: 1.4; letter-spacing: 0.02em !important; text-transform: uppercase !important;
-  color: #fff !important; text-decoration: none;
-}
-.sm-kisa a span { opacity: 0.6; margin-right: 0.35em; }
+
 /* Çubuk sayfanın başında kalır (metnin üstüne binmesin); yalnız Menü sabit, her zeminde okunur. */
 .sm-bar { position: absolute !important; }
-.sm-ac { position: fixed; z-index: 56; top: 16px; right: var(--kenar); mix-blend-mode: difference; border: 0 !important; padding: 0 !important; cursor: pointer; background: none !important; }
+
 /* Tema düğmesi: Menü'nün solunda; etiket gideceği temayı söyler. */
 .tema-dugme {
   background: none !important; border: 0 !important; padding: 0 !important; cursor: pointer;
@@ -144,8 +137,7 @@ main img:not([src$=".svg"]):not([src*="kapak"]):not([src*="poster"]):not([src*="
 [data-theme="dark"] .tema-aydinlik { display: inline; }
 [data-theme="dark"] .tema-karanlik { display: none; }
 .cg-tema { display: inline-block !important; transform: none !important; }
-.sm-ac:hover, .sm-kisa a:hover { text-decoration: underline; text-underline-offset: 0.25em; }
-@media (max-width: 760px) { .sm-kisa { display: none; } }
+
 /* Kabuk'lu sayfalarda kendi üst çubuğu var; ikisi aynı anda görünmez. */
 body:has(.cg-nav) .sm-bar { display: none !important; }
 
@@ -176,21 +168,14 @@ body:has(.cg-nav) .sm-bar { display: none !important; }
 .ed-footer-head, .ed-footer-bottom { color: var(--soluk-gece) !important; border-color: var(--izgara-gece) !important; }
 .ed-footer-grid, .ed-footer-bottom { max-width: none !important; }
 
-/* Kabuk'un ortaya çıkış animasyonu (Reveal) kısa ve sade: components/Kabuk.tsx */
-
 /* İç sayfa yüzeyleri: kart değil, ızgara üstünde düz satır */
-.glass, .glass-card, .cg-review-card, .cg-embed, .cg-playlist, .bd-kart, .kl-card, .og-bant, .cz-kart, .ed-cover {
+.glass-card, .cg-review-card, .cg-embed, .cg-playlist, .bd-kart, .kl-card, .og-bant, .cz-kart {
   background: transparent !important; border-radius: 0 !important; box-shadow: none !important;
 }
-.ed-toc-row:hover { background: transparent !important; padding-left: 0.4rem; }
-.ed-toc-no { font-style: normal; color: var(--soluk); font-size: 11px; }
+
 .ed-masthead { display: none !important; }
 
 /* İç sayfaların içeriği ızgaranın üstünde dursun */
 #main { position: relative; z-index: 1; }
 
 .sr-only { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
-
-/* Ana sayfa: üst çubuk fotoğrafın üstünde düz kırık beyaz (fark kipi gri bırakıyordu). */
-body:has(.ana-acilis) .sm-bar { mix-blend-mode: normal; }
-body:has(.ana-acilis) .sm-marka, body:has(.ana-acilis) .sm-kisa a, body:has(.ana-acilis) .sm-bar .tema-dugme { color: var(--kagit) !important; }

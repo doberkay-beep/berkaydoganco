@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { WebSiteSchema, PersonSchema, MurekkepBookSchema, TasfiyeBookSchema } from "@/components/Schema";
 import { KITAPLAR } from "@/lib/kitaplar";
-import { site, EMAIL, YOUTUBE_URL, INSTAGRAM_URL, SUBSTACK_URL } from "@/lib/site";
+import { site, EMAIL, YOUTUBE_URL, INSTAGRAM_URL, SUBSTACK_URL, X_URL } from "@/lib/site";
 import { BASIN } from "@/lib/basinda";
 import { YAYINDA } from "@/lib/yazilar";
 import { ustMenu } from "@/lib/menu";
@@ -268,6 +268,7 @@ export default function Page() {
               <a href={INSTAGRAM_URL} {...dis}>Instagram</a>
               <a href={YOUTUBE_URL} {...dis}>YouTube</a>
               <a href={SUBSTACK_URL} {...dis}>Substack</a>
+              <a href={X_URL} {...dis}>X</a>
               <span>© 2026 · İstanbul</span>
             </span>
           </div>

@@ -9,8 +9,10 @@ export const metadata: Metadata = {
 
 export default function TermsPage() {
   return (
-    <HerebySayfa en ust="Hereby" baslik="Terms of use" guncelleme="December 4, 2026">
+    <HerebySayfa en ust="Hereby" baslik="Terms of use" guncelleme="December 7, 2026">
       <p>To write somewhere is to call someone to that place. By using Hereby, you agree to the rules below.</p>
+      <h2 style={h2}>Age</h2>
+      <p>You must be at least 13 years old to use Hereby. If you're under 18, use it with the knowledge of a parent or teacher. We recommend that Hereby activities at school be done with a teacher present.</p>
       <h2 style={h2}>Thoughts are left here</h2>
       <p>Hereby is for leaving what a place makes you think. A line, a verse, a confession. A trace is at most 280 characters.</p>
       <h2 style={h2}>Don't expose anyone</h2>

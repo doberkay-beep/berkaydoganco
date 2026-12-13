@@ -57,3 +57,11 @@ html .cg-btn.cg-btn.cg-btn { border-radius: 999px !important; padding: 0 26px !i
 .sayfa a:focus-visible, main a:focus-visible, .cg-btn:focus-visible { outline: 2px solid var(--turkuaz); outline-offset: 3px; }
 
 @media (prefers-reduced-motion: reduce) { .cg-btn { transition: none !important; } }
+
+/* Kızıl yalnız nokta (DESIGN.md). Eski iç sayfalarda kızıl yazılmış etiket ve bağlantılar soluk maviye çekilir:
+   koyu zeminde kızıl yazı 4.4:1 ile okunurluk sınırının (4.5) altında kalıyordu. Noktalar <span> olduğu için etkilenmez. */
+:root, [data-theme="light"] { --bogaz-soluk: #4a6886; }
+[data-theme="dark"] { --bogaz-soluk: #93acc6; }
+html :is(p, a, li, div, small, dd, dt, h2, h3, h4)[style^="color:#e5382c" i],
+html :is(p, a, li, div, small, dd, dt, h2, h3, h4)[style*=";color:#e5382c" i],
+html :is(p, a, li, div, small, dd, dt, h2, h3, h4)[style*=";color:var(--kizil)" i] { color: var(--bogaz-soluk) !important; }

@@ -84,7 +84,7 @@ export default function OgrencilerPage() {
           {[
             ["Kimler", "Türkçe yazan lise ve üniversite öğrencileri; Türkiye'de ya da dünyanın herhangi bir yerinde"],
             ["Ne", "Türkçe kısa bir şiir (en fazla 30 dize) ya da kısa bir deneme (en fazla 500 kelime). Tema serbest."],
-            ["Son gün", "22 Aralık 2026 sabahı, gün doğana kadar (08:26, İstanbul saati). Yılın en uzun gecesi, son gecemiz."],
+            ["Son gün", "31 Ocak 2027, gece yarısına kadar (İstanbul saati). Süreyi yarıyıl tatiline uzattım; sınavlar bitsin, yazmaya vakit kalsın."],
             ["Sonra", "Seçilen 5 metin bu sitede yayımlanır; ilk üç metnin yazarına imzalı kitap seti gönderilir."],
             ["Sonuç", "21 Mart 2027, Dünya Şiir Günü. Seçilenlere 1 Mart'a kadar e-postayla haber veririm."],
           ].map(([b, a]) => (
@@ -105,6 +105,10 @@ export default function OgrencilerPage() {
           <a href={mailto("Sesin Duyulsun — [şiir / deneme]", "Ad soyad: \nOkul ve sınıf: \nÜlke ve şehir: \nYaş: \nYayında görünmesini istediğim ad (ad, ilk ad ya da takma ad): \n\nMetnim (şiir ya da deneme):\n\n")} style={buton}>
             Metnimi gönder
           </a>
+          <p style={{ ...govde, fontSize: "0.95rem", marginTop: "1rem" }}>
+            Düğme açılmıyorsa metnini <strong>{EMAIL}</strong> adresine yaz ya da{" "}
+            <a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer" style={{ borderBottom: "1px solid var(--accent)" }}>Instagram&apos;dan gönder</a>.
+          </p>
         </div>
       </section>
 
@@ -123,6 +127,10 @@ export default function OgrencilerPage() {
             </div>
           ))}
         </div>
+        <p style={{ ...govde, marginTop: "1.6rem" }}>
+          Söyleşinin sonunda isteyenlerle <Link href="/hereby/" style={{ borderBottom: "1px solid var(--accent)" }}>hereby.</Link> ile
+          okula ya da kampüse birer satır bırakıyoruz. O satırları, bir sonraki yıl aynı koridordan geçen öğrenciler buluyor.
+        </p>
         <div style={{ marginTop: "1.6rem" }}>
           <a href={mailto("Okul / kulüp söyleşisi daveti", "Merhaba Berkay Bey,\n\nOkul / kulüp: ...\nŞehir: ...\nÇevrim içi mi, yüz yüze mi: ...\nDüşündüğümüz tarih: ...\nKatılımcılar (yaklaşık sayı, sınıf): ...\n\n")} style={buton}>
             Söyleşiye davet et
@@ -137,10 +145,25 @@ export default function OgrencilerPage() {
           Kitaplarımdan birebir alınmış cümleler ve her birinin altında sınıfta açılabilecek bir soru.
           Öğretmenler derste, öğrenciler ödevlerinde kaynak göstererek kullanabilir.
         </p>
-        <div style={{ marginTop: "1.2rem" }}>
-          <a href="/ogretmen-kiti.pdf" download style={{ ...buton, background: "transparent", color: "var(--ink)", border: "1px solid var(--accent)" }}>
-            Öğretmen kitini indir (PDF, 4 sayfa)
+        <div style={{ marginTop: "1.2rem", display: "flex", flexWrap: "wrap", gap: "0.7rem" }}>
+          <a href="https://claude.ai/artifact/WNDDTLTrysY9VBfFvegDEt" target="_blank" rel="noopener noreferrer" style={buton}>
+            Sınıfta yansıt: cümle kartları ve sayaç
           </a>
+          <a href="/ogretmen-kiti.pdf" download style={{ ...buton, background: "transparent", color: "var(--ink)", border: "1px solid var(--accent)" }}>
+            Öğretmen kitini indir (PDF, 6 sayfa)
+          </a>
+        </div>
+        <div style={{ marginTop: "1.4rem", border: "1px solid var(--line)", borderRadius: "14px", padding: "1.1rem 1.3rem", maxWidth: "36rem" }}>
+          <div style={{ ...mono, fontSize: "0.62rem", color: "var(--accent-2)" }}>Yolda dinlemek için · 2 dakika</div>
+          <p style={{ fontSize: "0.98rem", lineHeight: 1.6, marginTop: "0.5rem" }}>
+            Kitin 5. ve 6. sayfasındaki dört şiir ve iki deneme bölümünün kısa sesli özeti; derse girmeden önce dinlemek için.
+          </p>
+          <audio controls preload="none" src="/ogretmen-sesli-ozet.m4a" style={{ width: "100%", marginTop: "0.7rem" }}>
+            <a href="/ogretmen-sesli-ozet.m4a">Sesli özeti indir</a>
+          </audio>
+          <p style={{ ...mono, fontSize: "0.58rem", color: "var(--muted)", marginTop: "0.5rem" }}>
+            Ses yapay zekâyla üretildi (Google NotebookLM), kitaplardaki metinlerden. Dinleyip onayladım.
+          </p>
         </div>
         <div style={{ display: "grid", gap: "1.1rem", marginTop: "1.8rem" }}>
           {CUMLELER.map((c) => (
@@ -152,6 +175,19 @@ export default function OgrencilerPage() {
               </p>
             </figure>
           ))}
+        </div>
+        <div style={{ marginTop: "2.4rem", border: "1px solid var(--line)", borderRadius: "14px", padding: "1.3rem 1.4rem" }}>
+          <div style={{ ...mono, fontSize: "0.62rem", color: "var(--accent-2)" }}>Sınıf etkinliği · hereby. ile</div>
+          <div className="cg-serif" style={{ fontSize: "1.35rem", fontWeight: 600, marginTop: "0.4rem" }}>Dizeyi yerine bırak</div>
+          <p style={{ fontSize: "0.98rem", lineHeight: 1.65, marginTop: "0.6rem", maxWidth: "68ch" }}>
+            <Link href="/hereby/" style={{ borderBottom: "1px solid var(--accent)" }}>hereby.</Link>, aklından geçen satırı bulunduğun yere bırakmanı sağlayan ücretsiz bir uygulama
+            (iPhone ve Android); o satırı yalnızca oraya gelen okuyabiliyor. Derste okuduğunuz bir şiirden her öğrenci bir dize seçsin ve onu
+            okulda dizeye yakışan bir yere bıraksın: bir pencere önü, bir merdiven, bahçedeki bir bank. Bir sonraki derste herkes neden orayı seçtiğini anlatsın.
+          </p>
+          <p style={{ fontSize: "0.92rem", lineHeight: 1.6, color: "var(--muted)", marginTop: "0.7rem", maxWidth: "68ch" }}>
+            Lisede bu etkinliği öğretmen eşliğinde yapmanızı öneririm. Satırların herkese açık olması gerekmiyor: “Yalnız bana” seçeneğiyle bırakılan
+            satırı yalnızca yazan görür, paylaşımı sınıfta yaparsınız.
+          </p>
         </div>
         <p style={{ fontSize: "0.9rem", color: "var(--muted)", marginTop: "1.6rem" }}>
           Daha fazlası: <Link href="/sozluk/" style={{ borderBottom: "1px solid var(--accent)" }}>Kavramlar Sözlüğü</Link>.

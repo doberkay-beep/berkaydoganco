@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState, useSyncExternalStore } from "react";
 import Link from "next/link";
 
 /* Film — Tasfiye'nin 50 saniyelik sinematik fragmanı (gerçek çekim + özgün skor).
@@ -21,28 +21,30 @@ const KISALAR: { id: string; ad: Record<Lang, string>; not: Record<Lang, string>
   { id: "manifest", ad: { tr: "Manifest", en: "Manifesto" }, not: { tr: "Söz tutuldu.", en: "The promise was kept." }, sesli: false },
 ];
 
+function dilOku(): Lang {
+  try {
+    const s = localStorage.getItem("bd-lang");
+    if (s === "tr" || s === "en") return s;
+  } catch { /* yoksay */ }
+  return (navigator.language || "").toLowerCase().startsWith("tr") ? "tr" : "en";
+}
+function dilAboneOl(bildir: () => void) {
+  window.addEventListener("storage", bildir);
+  return () => window.removeEventListener("storage", bildir);
+}
+function yonAboneOl(bildir: () => void) {
+  const mq = window.matchMedia("(orientation: portrait)");
+  mq.addEventListener("change", bildir);
+  return () => mq.removeEventListener("change", bildir);
+}
+
 export default function FilmFragman() {
-  const [lang, setLang] = useState<Lang>("tr");
-  const [dikey, setDikey] = useState(false);
+  // Dil ve ekran yönü tarayıcıdan okunur; sunucuda "tr" ve yatay varsayılır (effect içinde setState yok).
+  const lang = useSyncExternalStore(dilAboneOl, dilOku, () => "tr" as Lang);
+  const dikey = useSyncExternalStore(yonAboneOl, () => window.matchMedia("(orientation: portrait)").matches, () => false);
   const [durum, setDurum] = useState<"bekliyor" | "oynuyor" | "bitti">("bekliyor");
   const [acikKisa, setAcikKisa] = useState<string | null>(null);
   const videoRef = useRef<HTMLVideoElement | null>(null);
-
-  useEffect(() => {
-    try {
-      const s = localStorage.getItem("bd-lang");
-      if (s === "tr" || s === "en") setLang(s);
-      else {
-        const n = (navigator.language || "").toLowerCase();
-        setLang(n.startsWith("tr") ? "tr" : "en");
-      }
-    } catch { /* yoksay */ }
-    const mq = window.matchMedia("(orientation: portrait)");
-    const uygula = () => setDikey(mq.matches);
-    uygula();
-    mq.addEventListener("change", uygula);
-    return () => mq.removeEventListener("change", uygula);
-  }, []);
 
   const c = COPY[lang];
   const kaynak = dikey ? "/film/tasfiye-fragman-dikey.mp4" : "/film/tasfiye-fragman-yatay.mp4";
@@ -77,13 +79,13 @@ export default function FilmFragman() {
         .flm-oynat svg { margin-left: 5px; }
         .flm-ortu span { font-size: 14px; letter-spacing: .18em; text-transform: uppercase; color: #FAFAFA; }
         .flm-ust { text-align: center; }
-        .flm-ust h1 { font-family: var(--font-serif), serif; font-weight: 420; font-size: clamp(30px, 5vw, 44px); letter-spacing: .02em; }
+        .flm-ust h1, .flm-ust h2 { font-family: var(--font-serif), serif; font-weight: 420; font-size: clamp(30px, 5vw, 44px); letter-spacing: .02em; }
         .flm-ust p { margin-top: 6px; font-size: 13px; letter-spacing: .3em; text-transform: uppercase; color: #8a8a8a; }
         .flm-alt { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; justify-content: center; }
         .flm-alt a { color: #8a8a8a; font-size: 13px; letter-spacing: .08em; text-decoration: none; transition: color .2s ease; }
         .flm-alt a:hover { color: #FAFAFA; }
         .flm-alt a.koz { color: #E5382C; }
-        .flm-ipucu { font-size: 12px; letter-spacing: .12em; color: #6a6a6a; }
+        .flm-ipucu { font-size: 12px; letter-spacing: .12em; color: #8f8f8f; }
       `}</style>
 
       <div className="flm-ust">
@@ -104,7 +106,7 @@ export default function FilmFragman() {
       <p className="flm-ipucu">{c.filmNot}</p>
 
       <div className="flm-ust" style={{ marginTop: 26 }}>
-        <h1 style={{ fontSize: "clamp(22px, 3.4vw, 30px)" }}>{c.fragman}</h1>
+        <h2 style={{ fontSize: "clamp(22px, 3.4vw, 30px)" }}>{c.fragman}</h2>
       </div>
 
       <div className={`flm-cerceve${dikey ? " dikey" : ""}`}>

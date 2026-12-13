@@ -1,6 +1,6 @@
 import { TRENDYOL_URL } from "@/lib/content";
 import { BASIN, EKRAN } from "@/lib/basinda";
-import { TASFIYE_URL, PERSON_ID, AUTHOR_REF, SUBSTACK_URL, YOUTUBE_URL, INSTAGRAM_URL, GOODREADS_URL } from "@/lib/site";
+import { TASFIYE_URL, PERSON_ID, AUTHOR_REF, SUBSTACK_URL, YOUTUBE_URL, INSTAGRAM_URL, X_URL, GOODREADS_URL } from "@/lib/site";
 
 const SITE = "https://www.berkaydogan.co";
 
@@ -137,7 +137,7 @@ export function PersonSchema() {
         homeLocation: { "@type": "Place", name: "İstanbul, Türkiye" },
         sameAs: [
           "https://www.wikidata.org/wiki/Q141592752",
-          "https://x.com/yazarberkaydgn",
+          X_URL,
           INSTAGRAM_URL,
           YOUTUBE_URL,
           SUBSTACK_URL,
