@@ -1,9 +1,10 @@
 import Link from "next/link";
 import { MuzeGece } from "@/components/MuzeGece";
+import { HEREBY_APP_STORE, HEREBY_PLAY } from "@/lib/site";
 
 /* hereby. · Açık Hava Edebiyat Müzesi / Open-Air Museum of Literature (21 Aralık 2026 açılışı için, 2 Ara 2026 taslak).
    Koleksiyon hereby'deki CANLI yazar izlerinden (2 Ara'da veritabanından okundu): Orhan Veli 10, Sait Faik 7, Tevfik Fikret 2
-   (İstanbul), Evaristo Carriego 1 + Alfonsina Storni 1 (Buenos Aires, Biblioteca Evaristo Carriego ile), Victor Hugo 1 (Paris, Maison de Victor Hugo ile; 9 Ara eklendi, iz 21 Ara 16:56 Paris'te açılır), Lee Keun Ho 1 (konuk,
+   (İstanbul), Evaristo Carriego 1 + Alfonsina Storni 1 (Buenos Aires, Biblioteca Evaristo Carriego ile), Victor Hugo 1 (Paris, Maison de Victor Hugo ile; 9 Ara eklendi, iz 21 Ara 16:56 Paris'te açılır), James Joyce 1 (Dublin, James Joyce Tower ile; Alice Ryan 10 Ara onayladı, iz açık), Lee Keun Ho 1 (konuk,
    kendi izniyle). Gizli izler (Montréal/Nelligan vb.) ve mektup gönderilip cevap bekleyen kurumlar anılmaz.
    Sözler sayfada yazmaz: yalnız oraya gidene açılır. Koordinatlar canlı izlerle aynı. */
 
@@ -168,6 +169,7 @@ const METIN = {
     kurumBaslik: "Yazar evleri, arşivler ve edebiyat müzeleri için",
     kurum: "Her şehrin yazarlarının kendi sokaklarında beklemesini istiyoruz; bunu da onların hatırasını yaşatanlarla birlikte yapmak istiyoruz. Sözleri ve yerleri siz seçersiniz, her eser sizin adınızı taşır; gerisini biz ücretsiz yaparız.",
     magaza: "App Store’da hereby.",
+    play: "Google Play’de hereby.",
     nedir: "hereby. nedir?",
     alt1: "Metinler: kamu malı baskılardan harfi harfine; konuk şairin dizesi kendi izniyle. Seçki ve yerleştirme: Berkay Doğan.",
     alt2: "Reklam yok · Beğeni yok · Sıralama yok",
@@ -193,6 +195,7 @@ const METIN = {
     kurumBaslik: "For writers’ houses, archives and literary museums",
     kurum: "We would like every city’s writers to wait in their own streets, and we would like to do it with the people who keep their memory. You choose the words and the places, and each work carries your name; we do the rest, free of charge.",
     magaza: "hereby. on the App Store",
+    play: "hereby. on Google Play",
     nedir: "What is hereby.?",
     alt1: "Texts: copied letter for letter from public-domain editions; the guest poet’s line with his own permission. Selection and placement: Berkay Doğan.",
     alt2: "No ads · No likes · No rankings",
@@ -218,6 +221,7 @@ const METIN = {
     kurumBaslik: "Pour les maisons d’écrivains, les archives et les musées littéraires",
     kurum: "Nous aimerions que les écrivains de chaque ville attendent dans leurs propres rues, et le faire avec celles et ceux qui gardent leur mémoire. Vous choisissez les mots et les lieux, chaque œuvre porte votre nom ; nous faisons le reste, gratuitement.",
     magaza: "hereby. sur l’App Store",
+    play: "hereby. sur Google Play",
     nedir: "Qu’est-ce que hereby. ?",
     alt1: "Textes : recopiés lettre pour lettre d’éditions du domaine public ; le vers du poète invité avec son accord. Sélection et mise en place : Berkay Doğan.",
     alt2: "Pas de publicité · Pas de likes · Pas de classement",
@@ -333,12 +337,13 @@ export function AcikHavaMuzesi({ dil }: { dil: Dil }) {
         <p style={{ ...etiket, marginBottom: "0.8rem" }}>{m.kurumBaslik}</p>
         <p style={govde}>{m.kurum}</p>
         <p style={{ marginTop: "1.6rem", display: "flex", gap: "0.8rem", flexWrap: "wrap", alignItems: "center" }}>
-          <a href="https://apps.apple.com/app/id6825787016" target="_blank" rel="noopener noreferrer" style={{ display: "inline-flex", alignItems: "center", gap: 14, height: 56, padding: "0 8px 0 28px", borderRadius: 999, background: KAGIT, color: MUREKKEP, fontFamily: "var(--font-etiket), system-ui, sans-serif", fontSize: 15, fontWeight: 600, textDecoration: "none" }}>
+          <a href={HEREBY_APP_STORE} target="_blank" rel="noopener noreferrer" style={{ display: "inline-flex", alignItems: "center", gap: 14, height: 56, padding: "0 8px 0 28px", borderRadius: 999, background: KAGIT, color: MUREKKEP, fontFamily: "var(--font-etiket), system-ui, sans-serif", fontSize: 15, fontWeight: 600, textDecoration: "none" }}>
             {m.magaza}
             <span aria-hidden style={{ display: "grid", placeItems: "center", width: 40, height: 40, borderRadius: "50%", background: `linear-gradient(135deg, #2E6FA7, ${TURKUAZ})`, color: "#fff" }}>
               <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M1 7h12M8 2l5 5-5 5" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" /></svg>
             </span>
           </a>
+          <a href={HEREBY_PLAY} target="_blank" rel="noopener noreferrer" style={{ display: "inline-flex", alignItems: "center", height: 56, padding: "0 24px", borderRadius: 999, border: "1px solid rgba(234,242,249,.3)", color: KAGIT, fontFamily: "var(--font-etiket), system-ui, sans-serif", fontSize: 15, fontWeight: 600, textDecoration: "none" }}>{m.play}</a>
           <a href="mailto:hello@berkaydogan.co" style={{ display: "inline-flex", alignItems: "center", height: 56, padding: "0 24px", borderRadius: 999, border: "1px solid rgba(234,242,249,.3)", color: KAGIT, fontFamily: "var(--font-etiket), system-ui, sans-serif", fontSize: 15, fontWeight: 600, textDecoration: "none" }}>hello@berkaydogan.co</a>
           <Link href={dil === "tr" ? "/hereby" : "/en/hereby"} style={{ display: "inline-flex", alignItems: "center", height: 56, padding: "0 24px", borderRadius: 999, border: "1px solid rgba(234,242,249,.3)", color: KAGIT, fontFamily: "var(--font-etiket), system-ui, sans-serif", fontSize: 15, fontWeight: 600, textDecoration: "none" }}>{m.nedir}</Link>
         </p>

@@ -4,7 +4,7 @@ import { AcikHavaMuzesi } from "@/components/AcikHavaMuzesi";
 export const metadata: Metadata = {
   itunes: { appId: "6825787016" },
   title: { absolute: "Açık Hava Edebiyat Müzesi — hereby." },
-  description: "Duvarı olmayan bir müze: Orhan Veli, Sait Faik, Tevfik Fikret, Carriego, Storni ve Victor Hugo'nun sözleri, yazıldıkları yerde. Bilet yok, saat yok; tek kural esere gitmek.",
+  description: "Duvarı olmayan bir müze: Orhan Veli, Sait Faik, Tevfik Fikret, Carriego, Storni, Victor Hugo ve James Joyce'un sözleri, yazıldıkları yerde. Bilet yok, saat yok; tek kural esere gitmek.",
   alternates: { canonical: "/hereby/muze", languages: { en: "/en/hereby/museum", fr: "/fr/hereby/musee" } },
   openGraph: {
     title: "Açık Hava Edebiyat Müzesi — hereby.",

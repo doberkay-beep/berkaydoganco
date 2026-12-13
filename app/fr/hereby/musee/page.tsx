@@ -4,7 +4,7 @@ import { AcikHavaMuzesi } from "@/components/AcikHavaMuzesi";
 export const metadata: Metadata = {
   itunes: { appId: "6825787016" },
   title: { absolute: "Musée de littérature en plein air — hereby." },
-  description: "Un musée sans murs : les mots d’Orhan Veli, Sait Faik, Tevfik Fikret, Carriego, Storni et Victor Hugo, là où ils ont été écrits. Pas de billet, pas d’horaires ; une seule règle, aller jusqu’à l’œuvre.",
+  description: "Un musée sans murs : les mots d’Orhan Veli, Sait Faik, Tevfik Fikret, Carriego, Storni, Victor Hugo et James Joyce, là où ils ont été écrits. Pas de billet, pas d’horaires ; une seule règle, aller jusqu’à l’œuvre.",
   alternates: { canonical: "/fr/hereby/musee", languages: { tr: "/hereby/muze", en: "/en/hereby/museum" } },
   openGraph: {
     title: "Musée de littérature en plein air — hereby.",
