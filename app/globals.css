@@ -156,7 +156,7 @@ button { font-family: inherit; }
 .cg-serif { font-family: var(--font-serif); font-weight: 300; font-style: italic; }
 
 /* Tanınırlık tile'ları */
-.cg-tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(1.5rem, 4vw, 3rem); margin-top: clamp(2.5rem, 6vh, 4rem); }
+.cg-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: clamp(1.5rem, 4vw, 3rem); margin-top: clamp(2.5rem, 6vh, 4rem); }
 @media (max-width: 720px) { .cg-tiles { grid-template-columns: 1fr; gap: 2rem; } }
 
 /* Okur yorumları */

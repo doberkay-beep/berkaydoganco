@@ -141,7 +141,7 @@ export const site: Record<Lang, Copy> = {
       worksLabel: "The journey",
       works: [
         { year: "2017", title: "Began writing", kind: "At seventeen" },
-        { year: "Dec 2025", title: "Mürekkep ve Köz (Ink and Ember)", kind: "Poetry · #1 most visited on Trendyol", href: "/en/#murekkep-ve-koz" },
+        { year: "Dec 2025", title: "Mürekkep ve Köz (Ink and Ember)", kind: "Poetry", href: "/en/#murekkep-ve-koz" },
         { year: "Jun 2026", title: "Şairin Hesabı (The Poet’s Reckoning)", kind: "Podcast", href: "/video#dinle" },
         { year: "Aug 2026", title: "Tasfiye", kind: "Essays", href: "/en/#tasfiye" },
         { year: "Aug 2026", title: "nowby.", kind: "Live radio · nowby.co (formerly ŞİMDİ)", href: "https://nowby.co" },
@@ -154,7 +154,7 @@ export const site: Record<Lang, Copy> = {
     },
     books: {
       label: "Books",
-      murekkep: { title: "Mürekkep ve Köz", meta: "Poetry · İskenderiye Yayınları · 2025 · in Turkish", badge: "#1 Poetry on Trendyol", desc: "Literally “Ink and Ember: A Poet’s Reckoning”. More than 200 poems written out of a suffocating solitude, national chaos and existential crisis.", cta: "Buy on Trendyol", excerpt: "Yıkılamadım, yıktım.", excerptNote: "literally: “I could not be torn down; I tore down.”" },
+      murekkep: { title: "Mürekkep ve Köz", meta: "Poetry · İskenderiye Yayınları · 2025 · in Turkish", badge: "First book", desc: "Literally “Ink and Ember: A Poet’s Reckoning”. More than 200 poems written out of a suffocating solitude, national chaos and existential crisis.", cta: "Buy on Trendyol", excerpt: "Yıkılamadım, yıktım.", excerptNote: "literally: “I could not be torn down; I tore down.”" },
       tasfiye: { title: "Tasfiye", meta: "Essays · İskenderiye Yayınları · August 2026 · in Turkish", badge: "Out now", desc: "The curtain rises: on stage, a courtroom; in the dock, the writer himself. Not an accusation — a reckoning. From the wreckage of the modern world, a confrontation reaching toward the person who carries their own guillotine.", cta: "Buy on Trendyol", excerpt: "“görmezden gelmeyi seçtiğimiz her şeye verilmiş bir isim.”", excerptNote: "literally: “a name given to everything we choose to ignore.”" },
       countdown: ["DAYS", "HRS", "MIN"], epigraph: "görmezden gelmeyi seçtiğimiz her şeye verilmiş bir isim.", coverSoon: "Cover soon",
       buyMore: "Also available at",
@@ -162,7 +162,6 @@ export const site: Record<Lang, Copy> = {
     recognition: {
       label: "Recognition", heading: "The reckoning, in numbers",
       tiles: [
-        { value: "#1", label: "Most visited poetry title on Trendyol" },
         { value: "10/10", label: "Reader rating on 1000Kitap" },
         { value: "51", label: "Poem published in Valsanat magazine, issue 51" },
       ],
@@ -208,7 +207,7 @@ export const site: Record<Lang, Copy> = {
       worksLabel: "Yolculuk",
       works: [
         { year: "2017", title: "Yazmaya başladı", kind: "On yedi yaşında" },
-        { year: "Ara 2025", title: "Mürekkep ve Köz: Bir Şairin Hesabı", kind: "Şiir · Trendyol Şiir'de #1", href: "/kitaplar/murekkep-ve-koz" },
+        { year: "Ara 2025", title: "Mürekkep ve Köz: Bir Şairin Hesabı", kind: "Şiir", href: "/kitaplar/murekkep-ve-koz" },
         { year: "Haz 2026", title: "Şairin Hesabı", kind: "Podcast", href: "/video#dinle" },
         { year: "Ağu 2026", title: "Tasfiye", kind: "Deneme", href: "/kitaplar/tasfiye" },
         { year: "Ağu 2026", title: "nowby.", kind: "Canlı radyo · nowby.co (eski adıyla ŞİMDİ)", href: "https://nowby.co" },
@@ -221,7 +220,7 @@ export const site: Record<Lang, Copy> = {
     },
     books: {
       label: "Kitaplar",
-      murekkep: { title: "Mürekkep ve Köz", meta: "Şiir · İskenderiye · 2025", badge: "#1 Trendyol Şiir", desc: "Bir Şairin Hesabı. Boğucu bir yalnızlığın, ulusal kaosun ve varoluşsal krizin içinden sökülerek yazılan 200'den fazla şiir.", cta: "Kitaba git", excerpt: "Yıkılamadım, yıktım." },
+      murekkep: { title: "Mürekkep ve Köz", meta: "Şiir · İskenderiye · 2025", badge: "İlk kitap", desc: "Bir Şairin Hesabı. Boğucu bir yalnızlığın, ulusal kaosun ve varoluşsal krizin içinden sökülerek yazılan 200'den fazla şiir.", cta: "Kitaba git", excerpt: "Yıkılamadım, yıktım." },
       tasfiye: { title: "Tasfiye", meta: "Deneme · İskenderiye · Ağustos 2026", badge: "Çıktı", desc: "Perde açılıyor: Sahnede bir mahkeme, sanık koltuğunda yazarın kendisi. Bu bir suçlama değil, bir hesap. Modern dünyanın enkazından, giyotinini kendi taşıyan insana uzanan bir yüzleşme. Tasfiye, yıkmak değil; temizlemektir.", cta: "Trendyol'da satın al", excerpt: "“görmezden gelmeyi seçtiğimiz her şeye verilmiş bir isim.”" },
       countdown: ["GÜN", "SAAT", "DK"], epigraph: "görmezden gelmeyi seçtiğimiz her şeye verilmiş bir isim.", coverSoon: "Kapak yakında",
       buyMore: "Ayrıca şuralarda",
@@ -229,7 +228,6 @@ export const site: Record<Lang, Copy> = {
     recognition: {
       label: "Tanınırlık", heading: "Hesaplaşma, rakamlarla",
       tiles: [
-        { value: "#1", label: "Trendyol Şiir — En Çok Ziyaret" },
         { value: "10/10", label: "1000Kitap okur puanı" },
         { value: "51", label: "Valsanat Dergisi — 51. sayı, şiir yayınlandı" },
       ],
