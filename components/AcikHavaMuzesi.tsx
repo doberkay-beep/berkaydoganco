@@ -22,7 +22,7 @@ const etiket: React.CSSProperties = { fontFamily: "var(--font-etiket), system-ui
 
 type Dil = "tr" | "en" | "fr";
 type Eser = { yer: string; yerEn?: string; yerFr?: string; eser: string; lat: number; lon: number };
-type Salon = { yazar: string; yillar: string; aciklama: Record<Dil, string>; eserler: Eser[]; ortak?: Record<Dil, string> };
+type Salon = { yazar: string; yillar: string; aciklama: Record<Dil, string>; eserler: Eser[]; ortak?: Record<Dil, string>; sayfa?: { href: string; ad: Record<Dil, string> } };
 type Kanat = { ad: Record<Dil, string>; alt: Record<Dil, string>; salonlar: Salon[] };
 
 const KANATLAR: Kanat[] = [
@@ -97,6 +97,7 @@ const KANATLAR: Kanat[] = [
           fr: "À la porte de la maison de Carriego, aujourd’hui une bibliothèque de poésie qui porte son nom, ses propres vers ; dans la Calle Florida, le poème de Storni qui commence à un coin de rue. En espagnol original.",
         },
         ortak: { tr: "Biblioteca Evaristo Carriego ile birlikte", en: "Together with the Biblioteca Evaristo Carriego", fr: "Avec la Biblioteca Evaristo Carriego" },
+        sayfa: { href: "/hereby/buenos-aires", ad: { tr: "İspanyolca salon sayfası · ilk ortağımız", en: "Spanish page of the room · our first partner", fr: "Page de la salle en espagnol · notre premier partenaire" } },
         eserler: [
           { yer: "Casa de Carriego · Palermo", eser: "El camino de nuestra casa (1913)", lat: -34.594216, lon: -58.416043 },
           { yer: "Calle Florida", eser: "Encuentro (1925)", lat: -34.607571, lon: -58.374453 },
@@ -300,6 +301,7 @@ export function AcikHavaMuzesi({ dil }: { dil: Dil }) {
               <h3 style={{ ...manset, fontSize: "clamp(1.6rem, 4vw, 2.2rem)", lineHeight: 1.1, margin: 0, letterSpacing: "-0.02em" }}>{s.yazar}</h3>
               <p style={{ maxWidth: 680, opacity: 0.75, lineHeight: 1.55, margin: "0.5rem 0 0.4rem" }}>{s.aciklama[dil]}</p>
               {s.ortak ? <p style={{ ...serif, fontStyle: "italic", color: TURKUAZ, margin: "0 0 0.9rem" }}>{s.ortak[dil]}</p> : <div style={{ height: "0.5rem" }} />}
+              {s.sayfa && <p style={{ margin: "-0.4rem 0 0.9rem" }}><Link href={s.sayfa.href} lang="es" style={{ fontFamily: "var(--font-etiket), system-ui, sans-serif", fontSize: "0.88rem", fontWeight: 600, color: KAGIT, textDecoration: "underline", textUnderlineOffset: 3 }}>{s.sayfa.ad[dil]} →</Link></p>}
               <ol className="ahm-eserler" style={{ listStyle: "none", padding: 0, margin: 0 }}>
                 {s.eserler.map((e) => (
                   <li key={e.yer + e.eser} style={{ borderTop: CIZGI, padding: "1rem 0 0.4rem", display: "grid", gap: "0.25rem" }}>

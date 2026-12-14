@@ -60,6 +60,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${SITE}/hereby/muze/`, changeFrequency: "weekly" as const, priority: 0.7, alternates: { languages: { tr: `${SITE}/hereby/muze/`, en: `${SITE}/en/hereby/museum/`, fr: `${SITE}/fr/hereby/musee/` } } },
     { url: `${SITE}/en/hereby/museum/`, changeFrequency: "weekly" as const, priority: 0.5, alternates: { languages: { tr: `${SITE}/hereby/muze/`, en: `${SITE}/en/hereby/museum/`, fr: `${SITE}/fr/hereby/musee/` } } },
     { url: `${SITE}/fr/hereby/musee/`, changeFrequency: "weekly" as const, priority: 0.4, alternates: { languages: { tr: `${SITE}/hereby/muze/`, en: `${SITE}/en/hereby/museum/`, fr: `${SITE}/fr/hereby/musee/` } } },
+    { url: `${SITE}/hereby/buenos-aires/`, changeFrequency: "monthly" as const, priority: 0.4 },
     {
       url: `${SITE}/writtenby/`,
       changeFrequency: "monthly" as const,
