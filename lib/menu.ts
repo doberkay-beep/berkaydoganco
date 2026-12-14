@@ -80,7 +80,6 @@ export function menuGruplari(lang: "tr" | "en"): Grup[] {
       baslik: tr ? "Uygulamalar" : "Apps",
       linkler: [
         [tr ? "/hereby/" : "/en/hereby/", "hereby."],
-        [tr ? "/hereby/muze/" : "/en/hereby/museum/", tr ? "Açık Hava Edebiyat Müzesi" : "Open-Air Museum of Literature", true],
         [tr ? "/gidis/" : "/en/departures/", tr ? "Gidiş zinciri" : "Departure chain", true],
         [tr ? "/yuruyus/galata-taksim/" : "/en/walk/galata-taksim/", tr ? "Galata'dan Taksim'e" : "Galata to Taksim", true],
         [tr ? "/nowby/" : "/en/nowby/", "nowby."],
