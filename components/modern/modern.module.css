@@ -268,10 +268,3 @@ button.dugmeKoyu:focus-visible { outline: 2px solid var(--turkuaz); outline-offs
 .kapiUst .okDaire { grid-column: 2; grid-row: 1 / span 2; }
 @media (max-width: 900px) { .kapilarUst { grid-template-columns: 1fr; } .gunun { margin-top: 26px; } }
 
-/* Deneme B: koyu lacivert zemin + Inter gövde (Boğaz renkleri aynı) */
-.tema.koyu { --zemin: #07121f; --yazi: #eaf2f9; --soluk: #93acc6; --cizgi: rgba(234, 242, 249, .12);
-  --ufuk: radial-gradient(120% 90% at 85% 110%, rgba(63, 184, 192, .45) 0%, rgba(63, 184, 192, 0) 55%),
-          radial-gradient(90% 70% at 10% 100%, rgba(46, 111, 167, .6) 0%, rgba(46, 111, 167, 0) 60%),
-          linear-gradient(180deg, #06101c 0%, #0b1a2e 55%, #102f50 100%);
-  --ufukYazi: #eaf2f9; --ufukSoluk: rgba(234, 242, 249, .68);
-  --font-etiket: var(--font-inter); --font-sans: var(--font-inter); }

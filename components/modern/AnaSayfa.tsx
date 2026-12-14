@@ -11,7 +11,7 @@ import { TemaDugmesi } from "@/components/TemaDugmesi";
 import { SON_HABER } from "@/lib/haber";
 import { ayrilmis, TUR_ADI } from "@/lib/etkinlikler";
 import { gununKaresi, type GunKaresi } from "@/lib/gununKaresi";
-import { Bodoni_Moda, Inter } from "next/font/google";
+import { Bodoni_Moda } from "next/font/google";
 import { MobilMenu, Ok } from "@/components/modern/Parcalar";
 import s from "@/components/modern/modern.module.css";
 
@@ -51,13 +51,10 @@ const UYGULAMALAR = [
   { ad: "frameby", href: "/frameby/", metin: "Bir şehrin karesi, o anın radyosu: İstanbul'dan gerçek yerler, gerçek saatler; arkada bir radyo canlı çalar." },
 ];
 
-// Deneme B (14 Ara 2026, üçlü masa): koyu lacivert zemin + Inter gövde, Boğaz renkleriyle.
-const inter = Inter({ subsets: ["latin", "latin-ext"], variable: "--font-inter", display: "swap", preload: false });
-
 // Sitenin cümlesi (Berkay, 14 Ara 2026): Mürekkep ve Köz'den, lib/goruntu kare 0406 ile aynı doğrulanmış dize.
 const ILKE = "Yazmak, varoluşun en sessiz itirafıdır.";
 
-export default function AnaSayfa({ koyu = false }: { koyu?: boolean }) {
+export default function AnaSayfa() {
   const [tasfiye, murekkep] = KITAPLAR;
   const yazilar = [...YAYINDA].sort((a, b) => b.dateISO.localeCompare(a.dateISO)).slice(0, 3);
   const sonBasin = [...BASIN].sort((a, b) => b.tarihISO.localeCompare(a.tarihISO))[0];
@@ -76,8 +73,7 @@ export default function AnaSayfa({ koyu = false }: { koyu?: boolean }) {
       <TasfiyeBookSchema />
 
       {/* gz-ana: layout'taki genel üst çubuğu gizler (gazete.css); bu sayfanın kendi satırı var. */}
-      <div className={`${s.sayfa} ${s.tema} ${bodoni.variable} ${koyu ? `${s.koyu} ${inter.variable}` : ""} gz-ana`} id="top">
-        {koyu && <script dangerouslySetInnerHTML={{ __html: "document.documentElement.setAttribute('data-theme','dark')" }} />}
+      <div className={`${s.sayfa} ${s.tema} ${bodoni.variable} gz-ana`} id="top">
         <section className={`${s.ufuk} ${s.acilis}`} aria-label="Günün fotoğrafı ve dizesi">
           <div className={s.isik} aria-hidden />
           <div className={s.gren} aria-hidden />
