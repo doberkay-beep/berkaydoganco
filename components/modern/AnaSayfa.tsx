@@ -149,8 +149,8 @@ export default function AnaSayfa() {
                     <p className={s.meta}>{b.tur}, {b.altBaslik}. İskenderiye Yayınları, {b.cikis}.</p>
                     <p className={s.alinti}>“{a ? a.text : t.books.murekkep.excerpt}”</p>
                     <div className={s.dugmeler}>
-                      <Link href={`/kitaplar/${b.slug}/`} className={s.dugmeKoyu}>Kitap sayfası</Link>
-                      <a href={b.slug === tasfiye.slug ? "/git/trendyol/" : "/git/mvk-trendyol/"} {...dis} className={s.bagla}>Trendyol’da satın al <Ok dis /></a>
+                      <Link href={`/kitaplar/${b.slug}/`} className={s.dugmeKoyu}>Kitap sayfası<span className="sr-only">: {b.ad}</span></Link>
+                      <a href={b.slug === tasfiye.slug ? "/git/trendyol/" : "/git/mvk-trendyol/"} {...dis} className={s.bagla}>Trendyol’da satın al<span className="sr-only">: {b.ad}</span> <Ok dis /></a>
                     </div>
                   </article>
                 );
@@ -166,7 +166,7 @@ export default function AnaSayfa() {
             <div className={s.serit3}>
               {SERIT.map((g) => (
                 <figure key={g.no}>
-                  <Link href="/goruntu/"><img src={`/goruntu/${g.no}.jpg`} alt="Berkay Doğan'ın fotoğrafı" width={g.w} height={g.h} loading="lazy" /></Link>
+                  <Link href="/goruntu/" aria-label={`Görüntü ve dize sayfası: “${g.s}”`}><img src={`/goruntu/${g.no}.jpg`} alt="" width={g.w} height={g.h} loading="lazy" /></Link>
                   <figcaption>“{g.s}”<span>{g.kaynak}</span></figcaption>
                 </figure>
               ))}

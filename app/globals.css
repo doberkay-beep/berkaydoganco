@@ -253,6 +253,8 @@ g[tabindex]:focus-visible { outline: 3px solid var(--accent-2); outline-offset: 
   font-family: var(--font-grotesk); font-size: 0.8rem; font-weight: 600; letter-spacing: 0.02em;
   transition: transform 0.2s ease;
 }
+.skip-link > span { display: none; }
+html[lang="tr"] .skip-link .atla-tr, html[lang="en"] .skip-link .atla-en, html[lang="fr"] .skip-link .atla-fr, html[lang="es"] .skip-link .atla-es { display: inline; }
 .skip-link:focus-visible { transform: translateY(0); outline: none; }
 
 /* Anchor hedeflerinin üstünde nefes payı (odaklanınca gizlenmesin) */

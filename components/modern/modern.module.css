@@ -48,7 +48,7 @@
 .marka { font-family: var(--font-manset), Georgia, serif; font-size: 21px; letter-spacing: -0.01em; }
 .nokta { display: inline-block; width: .3em; height: .3em; border-radius: 50%; background: var(--kizil); margin-left: .08em; vertical-align: .05em; }
 .menu { display: flex; gap: 32px; }
-.menu a, .dil { color: var(--ufukSoluk); transition: color .3s var(--kolay); }
+.menu a, .dil { display: inline-flex; align-items: center; min-height: 24px; padding: 4px 0; color: var(--ufukSoluk); transition: color .3s var(--kolay); }
 .menu a:hover, .dil:hover { color: var(--ufukYazi); }
 .dil { justify-self: end; }
 
@@ -59,7 +59,7 @@
 .foto { margin: 0; }
 .foto img { display: block; width: 100%; height: auto; max-height: calc(100svh - 230px); object-fit: cover; border-radius: 6px; filter: none !important;
   box-shadow: 0 40px 80px -40px rgba(3, 10, 20, .7); }
-.foto figcaption { margin-top: 12px; font-size: 12px; color: var(--ufukSoluk); }
+.foto figcaption { margin-top: 12px; font-size: 14px; color: var(--ufukSoluk); }
 .kimlik { max-width: 1280px; margin: 0 auto; padding: 28px 40px 64px; font-size: 13px; color: var(--ufukSoluk); border-top: 1px solid color-mix(in srgb, var(--ufukYazi) 14%, transparent); background-clip: content-box; }
 
 /* ---------- düğmeler ---------- */
@@ -130,7 +130,7 @@
 :global([data-theme="light"]) .tema .son, .sabah .son { --ufuk: radial-gradient(90% 90% at 50% 120%, rgba(63, 184, 192, .7), transparent 60%), linear-gradient(180deg, #0b1a2e, #123a63); --ufukYazi: #eaf2f9; --ufukSoluk: rgba(234, 242, 249, .7); }
 :global([data-theme="light"]) .tema .son .dugmeAna, .sabah .son .dugmeAna { color: var(--lacivert) !important; }
 .sonDize { font-family: var(--font-manset), Georgia, serif; font-size: clamp(38px, 5vw, 76px); line-height: 1.05; letter-spacing: -0.03em; max-width: 13em; text-wrap: balance; }
-.son small { margin-top: 120px; font-size: 12px; color: var(--ufukSoluk); }
+.son small { margin-top: 120px; font-size: 14px; color: var(--ufukSoluk); }
 
 /* ---------- yaşayan ışık: göğün üstünde yavaşça kayan iki ışık (tek hareket anı) ---------- */
 .isik { position: absolute; inset: -20%; z-index: -2; pointer-events: none;

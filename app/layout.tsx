@@ -9,6 +9,7 @@ import "./bogaz.css";
 import { Analytics } from "@vercel/analytics/next";
 import { SiteMenu } from "@/components/SiteMenu";
 import { TEMA_BETIGI } from "@/lib/tema";
+import { DIL_YOLLARI } from "@/lib/menu";
 
 // Gazete: manşet Libre Caslon Display, metin Libre Caslon Text, künye ve menü Libre Franklin.
 // Eski bileşenler --font-sans'a bağlı; o değişken artık metin yazısını taşır (gazete.css).
@@ -62,6 +63,10 @@ export const metadata: Metadata = {
   },
 };
 
+/* Statik dışa aktarımda kök düzen tek: sayfanın dili ilk boyamadan önce yoldan düzeltilir.
+   /en/ İngilizce; müze ortak sayfaları kendi dillerinde (Buenos Aires İspanyolca, Paris Fransızca, Dublin İngilizce). */
+const DIL_BETIGI = `(function(){var p=location.pathname;if(p==="/en")p="/en/";var d=${JSON.stringify(DIL_YOLLARI)};for(var i=0;i<d.length;i++){if(p.indexOf(d[i][0])===0){document.documentElement.lang=d[i][1];return}}})()`;
+
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="tr" data-theme="light" suppressHydrationWarning className={`${manset.variable} ${metin.variable} ${kunye.variable}`}>
@@ -69,10 +74,16 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         {/* Tema ilk boyamadan önce: kayıtlı seçim > sistem tercihi > aydınlık */}
         <script dangerouslySetInnerHTML={{ __html: TEMA_BETIGI }} />
         {/* Statik dışa aktarımda kök düzen tek; /en/ sayfalarının dili ilk boyamadan önce düzeltilir. */}
-        <script dangerouslySetInnerHTML={{ __html: 'if(location.pathname.indexOf("/en/")===0||location.pathname==="/en")document.documentElement.lang="en"' }} />
+        <script dangerouslySetInnerHTML={{ __html: DIL_BETIGI }} />
       </head>
       <body>
-        <a href="#main" className="skip-link">İçeriğe geç</a>
+        {/* Atlama bağlantısı sayfanın dilinde: dört metin de HTML'de, CSS yalnız <html lang>'e uyanı gösterir (globals.css). */}
+        <a href="#main" className="skip-link">
+          <span lang="tr" className="atla-tr">İçeriğe geç</span>
+          <span lang="en" className="atla-en">Skip to content</span>
+          <span lang="fr" className="atla-fr">Aller au contenu</span>
+          <span lang="es" className="atla-es">Saltar al contenido</span>
+        </a>
         {/* Boğaz gök şeridi (app/bogaz.css): iç sayfaların üstünde gradyan + gren; ana sayfada gizli. */}
         <div className="bogaz-gok" aria-hidden />
         <SiteMenu />

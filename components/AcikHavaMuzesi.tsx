@@ -112,6 +112,7 @@ const KANATLAR: Kanat[] = [
           fr: "Une phrase de la partie de Notre-Dame de Paris consacrée à la cathédrale elle-même, juste en face, sur le parvis. En français original ; elle s’ouvre au coucher du soleil à Paris.",
         },
         ortak: { tr: "Maison de Victor Hugo ile birlikte", en: "Together with the Maison de Victor Hugo", fr: "Avec la Maison de Victor Hugo" },
+        sayfa: { href: "/hereby/paris", ad: { tr: "Fransızca salon sayfası", en: "Page of the room in French", fr: "La page de la salle" } },
         eserler: [
           { yer: "Notre-Dame · ön meydan", yerEn: "Notre-Dame, the parvis", yerFr: "Parvis de Notre-Dame", eser: "Notre-Dame de Paris (1831)", lat: 48.85345, lon: 2.3485 },
         ],
@@ -125,6 +126,7 @@ const KANATLAR: Kanat[] = [
           fr: "Les premières lignes d’Ulysse, devant la tour où le roman commence, à Sandycove. En anglais original ; Buck Mulligan surgit en haut de l’escalier.",
         },
         ortak: { tr: "James Joyce Kulesi ile birlikte", en: "Together with the James Joyce Tower", fr: "Avec la James Joyce Tower" },
+        sayfa: { href: "/hereby/dublin", ad: { tr: "İngilizce salon sayfası", en: "Page of the room", fr: "Page de la salle en anglais" } },
         eserler: [
           { yer: "Sandycove · James Joyce Kulesi", yerEn: "Sandycove, the James Joyce Tower", yerFr: "Sandycove, la tour James Joyce", eser: "Ulysses (1922)", lat: 53.2886714, lon: -6.1136084 },
         ],
@@ -301,7 +303,7 @@ export function AcikHavaMuzesi({ dil }: { dil: Dil }) {
               <h3 style={{ ...manset, fontSize: "clamp(1.6rem, 4vw, 2.2rem)", lineHeight: 1.1, margin: 0, letterSpacing: "-0.02em" }}>{s.yazar}</h3>
               <p style={{ maxWidth: 680, opacity: 0.75, lineHeight: 1.55, margin: "0.5rem 0 0.4rem" }}>{s.aciklama[dil]}</p>
               {s.ortak ? <p style={{ ...serif, fontStyle: "italic", color: TURKUAZ, margin: "0 0 0.9rem" }}>{s.ortak[dil]}</p> : <div style={{ height: "0.5rem" }} />}
-              {s.sayfa && <p style={{ margin: "-0.4rem 0 0.9rem" }}><Link href={s.sayfa.href} lang="es" style={{ fontFamily: "var(--font-etiket), system-ui, sans-serif", fontSize: "0.88rem", fontWeight: 600, color: KAGIT, textDecoration: "underline", textUnderlineOffset: 3 }}>{s.sayfa.ad[dil]} →</Link></p>}
+              {s.sayfa && <p style={{ margin: "-0.4rem 0 0.9rem" }}><Link href={s.sayfa.href} lang={s.sayfa.href.includes("paris") ? "fr" : s.sayfa.href.includes("dublin") ? "en" : "es"} style={{ fontFamily: "var(--font-etiket), system-ui, sans-serif", fontSize: "0.88rem", fontWeight: 600, color: KAGIT, textDecoration: "underline", textUnderlineOffset: 3 }}>{s.sayfa.ad[dil]} →</Link></p>}
               <ol className="ahm-eserler" style={{ listStyle: "none", padding: 0, margin: 0 }}>
                 {s.eserler.map((e) => (
                   <li key={e.yer + e.eser} style={{ borderTop: CIZGI, padding: "1rem 0 0.4rem", display: "grid", gap: "0.25rem" }}>

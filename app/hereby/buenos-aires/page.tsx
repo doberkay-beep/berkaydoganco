@@ -1,19 +1,14 @@
 import type { Metadata } from "next";
-import { MuzeBuenosAires } from "@/components/MuzeBuenosAires";
+import { MuzeSehir } from "@/components/MuzeSehir";
 
 export const metadata: Metadata = {
   itunes: { appId: "6825787016" },
   title: { absolute: "Buenos Aires · Museo de Literatura al Aire Libre — hereby." },
   description: "Carriego en la puerta de su casa en Palermo, Storni en la calle Florida: dos poemas esperan en el lugar donde nacieron. Junto con la Biblioteca Evaristo Carriego.",
   alternates: { canonical: "/hereby/buenos-aires" },
-  openGraph: {
-    title: "Buenos Aires · Museo de Literatura al Aire Libre",
-    description: "Dos poemas esperan en las calles donde nacieron. Hay que ir hasta la obra.",
-    locale: "es_AR",
-    images: [{ url: "/hereby/buenos-aires-og.jpg", width: 1200, height: 630 }],
-  },
+  openGraph: { title: "Buenos Aires · Museo de Literatura al Aire Libre — hereby.", description: "Carriego en la puerta de su casa en Palermo, Storni en la calle Florida: dos poemas esperan en el lugar donde nacieron. Junto con la Biblioteca Evaristo Carriego.", locale: "es_AR", images: [{ url: "/hereby/buenos-aires-og.jpg", width: 1200, height: 630 }] },
 };
 
-export default function BuenosAiresPage() {
-  return <MuzeBuenosAires />;
+export default function Page() {
+  return <MuzeSehir sehir="buenos-aires" />;
 }

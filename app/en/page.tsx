@@ -146,9 +146,9 @@ export default function EnglishPage() {
                   <p className={s.meta}>{b.genre} · {b.published} · <span lang="tr">{b.subtitle}</span>. {b.gloss}.</p>
                   {b.blurb.map((p, j) => <p key={j} className={s.govde}>{p}</p>)}
                   {b.original && <p className={s.alinti}><span lang="tr">“{b.original}”</span><span className={s.not}>literally: “{b.literally}”</span></p>}
-                  <p className={s.not}>İskenderiye Yayınları · {b.pages} pages · ISBN {b.isbn}</p>
+                  <p className={s.not}><span lang="tr">İskenderiye Yayınları</span> · {b.pages} pages · ISBN {b.isbn}</p>
                   <div className={s.dugmeler}>
-                    <Link href={`/kitaplar/${b.slug}/`} hrefLang="tr" className={s.dugmeKoyu}>Book page (Turkish)</Link>
+                    <Link href={`/kitaplar/${b.slug}/`} hrefLang="tr" className={s.dugmeKoyu}>Book page (Turkish)<span className="sr-only">: <span lang="tr">{b.title}</span></span></Link>
                     {b.slug === tasfiye.slug && <Link href="/film/" className={s.bagla}>Watch the short film <Ok /></Link>}
                   </div>
                 </article>

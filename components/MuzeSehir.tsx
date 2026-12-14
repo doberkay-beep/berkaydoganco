@@ -1,0 +1,246 @@
+import Link from "next/link";
+import { HEREBY_APP_STORE, HEREBY_PLAY } from "@/lib/site";
+
+/* Açık Hava Edebiyat Müzesi · ortak kurumların şehir sayfaları, her biri kendi dilinde ve kendi saatinde (14 Ara 2026, Berkay'ın isteği):
+   Buenos Aires (İspanyolca, mavi saat) · Paris (Fransızca, gün batımı) · Dublin (İngilizce, sabah).
+   Kurum tarihleri hafızadaki kayıtlardan: Casa de Carriego 24 Kas evet / 25 Kas izler açıldı; Maison de Victor Hugo 8 Ara evet,
+   iz 21 Ara 16:56 Paris gün batımında açılır; James Joyce Tower 9 Ara evet, iz 10 Ara'dan beri açık. Kişi adı yazılmaz, yalnız kurum.
+   Müze ilkesi: sözler sayfada yazmaz; yalnız oraya gidene açılır. Videolar yapay zekâ (Gemini/Veo), etiketli. Koordinatlar canlı izlerle aynı. */
+
+type Sehir = {
+  dil: "es" | "fr" | "en";
+  ad: string;
+  video: string;
+  kapak: string;
+  tema: { zemin: string; yazi: string; soluk: string; cizgi: string; vurgu: string; golge: string };
+  ust: string;
+  giris1: string;
+  giris2: string;
+  ortak: string;
+  yzEtiket: string;
+  eserBaslik: string;
+  eserler: { yer: string; yazar: string; eser: string; not: string; lat: number; lon: number }[];
+  kilit: string;
+  harita: string;
+  ortakBaslik: string;
+  ortakMetin: string;
+  ziyaretBaslik: string;
+  ziyaret: string[];
+  muzeBaslik: string;
+  muzeMetin: string;
+  magaza: string;
+  play: string;
+  butun: { href: string; ad: string };
+  alt1: string;
+  alt2: string;
+  atolye: string;
+};
+
+export const SEHIRLER: Record<"buenos-aires" | "paris" | "dublin", Sehir> = {
+  "buenos-aires": {
+    dil: "es",
+    ad: "Buenos Aires",
+    video: "/hereby/buenos-aires.mp4",
+    kapak: "/hereby/buenos-aires-kapak.jpg",
+    tema: { zemin: "radial-gradient(120% 70% at 50% 0%, #16304f 0%, #0B1A2E 60%)", yazi: "#EAF2F9", soluk: "rgba(234,242,249,.72)", cizgi: "rgba(234,242,249,.16)", vurgu: "#3FB8C0", golge: "0 30px 90px rgba(0,0,0,.45)" },
+    ust: "Museo de Literatura al Aire Libre · por hereby.",
+    giris1: "Dos poemas esperan en las calles donde nacieron. Sin entrada, sin horarios. Una sola regla: hay que ir hasta la obra.",
+    giris2: "hereby. es una pequeña aplicación del poeta Berkay Doğan, de Estambul. Una frase se deja en un lugar, y solo quien llega hasta allí puede leerla. Las palabras no están en esta página; hay que ir.",
+    ortak: "Junto con la Biblioteca Evaristo Carriego",
+    yzEtiket: "Imagen generada por IA (Gemini)",
+    eserBaslik: "En el lugar · 2 obras",
+    eserler: [
+      { yer: "Casa de Carriego · Palermo", yazar: "Evaristo Carriego", eser: "«El camino de nuestra casa» (1913)", not: "Te espera en la puerta de su casa, hoy biblioteca de poesía.", lat: -34.594216, lon: -58.416043 },
+      { yer: "Calle Florida", yazar: "Alfonsina Storni", eser: "«Encuentro» (Ocre, 1925)", not: "Te espera en una esquina de la calle Florida.", lat: -34.607571, lon: -58.374453 },
+    ],
+    kilit: "Solo se abre en el lugar",
+    harita: "Abrir en Mapas",
+    ortakBaslik: "El primer socio",
+    ortakMetin: "El 24 de noviembre de 2026, la Casa de Carriego fue la primera institución en decir que sí al museo. Al día siguiente abrimos juntos estas dos huellas, las primeras dejadas con una institución. Después llegaron París y Dublín.",
+    ziyaretBaslik: "Cómo visitar",
+    ziyaret: [
+      "Descargá hereby. y buscá Buenos Aires en el mapa; vas a ver la distancia hasta cada obra.",
+      "Si la señal es débil, descargá el paseo antes; las obras también se abren sin conexión.",
+      "Al llegar frente a la obra, las palabras se abren con su referencia.",
+      "Si querés, dejá tu propia frase al lado.",
+    ],
+    muzeBaslik: "El museo",
+    muzeMetin: "El Museo de Literatura al Aire Libre abre el 21 de diciembre de 2026: la noche más larga del año en Estambul, el día más largo en Buenos Aires. Sus otras salas están en Estambul (Orhan Veli, Sait Faik, Tevfik Fikret), en París (Victor Hugo) y en Dublín (James Joyce).",
+    magaza: "hereby. en el App Store",
+    play: "hereby. en Google Play",
+    butun: { href: "/en/hereby/museum/", ad: "Todo el museo (en inglés)" },
+    alt1: "Textos: copiados letra por letra de ediciones de dominio público. Selección y ubicación: Berkay Doğan.",
+    alt2: "Sin publicidad · Sin likes · Sin rankings",
+    atolye: "De by., el taller de Berkay Doğan",
+  },
+  paris: {
+    dil: "fr",
+    ad: "Paris",
+    video: "/hereby/paris.mp4",
+    kapak: "/hereby/paris-kapak.jpg",
+    tema: { zemin: "linear-gradient(180deg, #3b2d49 0%, #1f2747 32%, #0B1A2E 70%)", yazi: "#F4EEF2", soluk: "rgba(244,238,242,.74)", cizgi: "rgba(244,238,242,.16)", vurgu: "#F2B8A8", golge: "0 30px 90px rgba(10,6,20,.5)" },
+    ust: "Musée de littérature en plein air · par hereby.",
+    giris1: "Une phrase attend sur le parvis, face à la cathédrale dont elle parle. Pas de billet, pas d’horaires. Une seule règle : il faut aller jusqu’à l’œuvre.",
+    giris2: "hereby. est une petite application du poète Berkay Doğan, d’Istanbul. Une phrase est laissée dans un lieu, et seule la personne qui s’y rend peut la lire. Les mots ne sont pas sur cette page ; il faut y aller.",
+    ortak: "Avec la Maison de Victor Hugo",
+    yzEtiket: "Image générée par IA (Gemini)",
+    eserBaslik: "Sur place · 1 œuvre",
+    eserler: [
+      { yer: "Parvis de Notre-Dame", yazar: "Victor Hugo", eser: "« Notre-Dame de Paris » (1831)", not: "Une phrase du livre consacré à la cathédrale elle-même. Elle s’ouvre au coucher du soleil, le 21 décembre 2026 à 16 h 56.", lat: 48.85345, lon: 2.3485 },
+    ],
+    kilit: "Ne s’ouvre que sur place",
+    harita: "Ouvrir dans Plans",
+    ortakBaslik: "Avec la Maison de Victor Hugo",
+    ortakMetin: "Le 8 décembre 2026, la Maison de Victor Hugo a dit oui au musée. La phrase de Hugo s’ouvre le jour le plus court de l’année, au moment où le soleil se couche sur le parvis.",
+    ziyaretBaslik: "Comment visiter",
+    ziyaret: [
+      "Téléchargez hereby. et cherchez Paris sur la carte ; la distance jusqu’à l’œuvre s’affiche.",
+      "Si le réseau est faible, téléchargez la promenade à l’avance ; l’œuvre s’ouvre aussi hors ligne.",
+      "En arrivant sur le parvis, les mots s’ouvrent avec leur référence.",
+      "Si vous le souhaitez, laissez votre propre phrase à côté.",
+    ],
+    muzeBaslik: "Le musée",
+    muzeMetin: "Le Musée de littérature en plein air ouvre le 21 décembre 2026, la nuit la plus longue de l’année. Ses autres salles se trouvent à Istanbul (Orhan Veli, Sait Faik, Tevfik Fikret), à Buenos Aires (Evaristo Carriego, Alfonsina Storni) et à Dublin (James Joyce).",
+    magaza: "hereby. sur l’App Store",
+    play: "hereby. sur Google Play",
+    butun: { href: "/fr/hereby/musee/", ad: "Tout le musée" },
+    alt1: "Textes : recopiés lettre pour lettre d’éditions du domaine public. Sélection et mise en place : Berkay Doğan.",
+    alt2: "Pas de publicité · Pas de likes · Pas de classement",
+    atolye: "De by., l’atelier de Berkay Doğan",
+  },
+  dublin: {
+    dil: "en",
+    ad: "Dublin",
+    video: "/hereby/dublin.mp4",
+    kapak: "/hereby/dublin-kapak.jpg",
+    tema: { zemin: "linear-gradient(180deg, #F3F7FB 0%, #E3EDF6 55%, #EAF2F9 100%)", yazi: "#0B1A2E", soluk: "rgba(11,26,46,.74)", cizgi: "rgba(11,26,46,.16)", vurgu: "#245C8F", golge: "0 30px 80px rgba(11,26,46,.22)" },
+    ust: "Open-Air Museum of Literature · by hereby.",
+    giris1: "The opening of Ulysses waits by the tower where the novel begins, on its first morning. No ticket, no opening hours. One rule: you have to go to the work.",
+    giris2: "hereby. is a small app by Berkay Doğan, a poet from Istanbul. A line is left in a place, and only someone who goes there can read it. The words are not on this page; you have to go.",
+    ortak: "Together with the James Joyce Tower",
+    yzEtiket: "Image generated by AI (Gemini)",
+    eserBaslik: "On site · 1 work",
+    eserler: [
+      { yer: "Sandycove · the James Joyce Tower", yazar: "James Joyce", eser: "Ulysses (1922)", not: "The first lines of the novel, by the tower on the rocks above the sea. Open now.", lat: 53.2886714, lon: -6.1136084 },
+    ],
+    kilit: "Opens only there",
+    harita: "Open in Maps",
+    ortakBaslik: "With the James Joyce Tower",
+    ortakMetin: "On 9 December 2026 the James Joyce Tower said yes to the museum, and the trace has been open since the next day, at the place where the novel begins. On Bloomsday, 16 June, it will be waiting there too.",
+    ziyaretBaslik: "How to visit",
+    ziyaret: [
+      "Get hereby. and find Dublin on the map; it shows the distance to the work.",
+      "If the signal is weak, download the walk first; the work opens offline too.",
+      "When you reach the tower, the words open with their credit line.",
+      "If you like, leave a line of your own beside it.",
+    ],
+    muzeBaslik: "The museum",
+    muzeMetin: "The Open-Air Museum of Literature opens on 21 December 2026, the longest night of the year. Its other rooms are in Istanbul (Orhan Veli, Sait Faik, Tevfik Fikret), Buenos Aires (Evaristo Carriego, Alfonsina Storni) and Paris (Victor Hugo).",
+    magaza: "hereby. on the App Store",
+    play: "hereby. on Google Play",
+    butun: { href: "/en/hereby/museum/", ad: "The whole museum" },
+    alt1: "Texts: copied letter for letter from public-domain editions. Selection and placement: Berkay Doğan.",
+    alt2: "No ads · No likes · No rankings",
+    atolye: "From by., Berkay Doğan’s workshop",
+  },
+};
+
+const KIZIL = "#E5382C";
+const manset: React.CSSProperties = { fontFamily: "var(--font-manset), Georgia, serif", fontWeight: 400 };
+const serif: React.CSSProperties = { fontFamily: "var(--font-sans), Georgia, serif" };
+const SEHIR_DIL: Record<string, string> = { "buenos-aires": "Español", paris: "Français", dublin: "English" };
+
+export function MuzeSehir({ sehir }: { sehir: keyof typeof SEHIRLER }) {
+  const c = SEHIRLER[sehir];
+  const t = c.tema;
+  const kenar = "max(16px, env(safe-area-inset-left, 0px))";
+  const etiket: React.CSSProperties = { fontFamily: "var(--font-etiket), system-ui, sans-serif", fontSize: "0.875rem", fontWeight: 600, color: t.soluk };
+  const govde: React.CSSProperties = { ...serif, fontSize: "clamp(1.12rem, 2.5vw, 1.35rem)", lineHeight: 1.55, textWrap: "pretty", maxWidth: 680 };
+  const bolum = (ust = "3rem"): React.CSSProperties => ({ maxWidth: 980, margin: "0 auto", padding: `${ust} ${kenar} 0` });
+  const bag: React.CSSProperties = { display: "inline-flex", alignItems: "center", minHeight: 44, color: t.yazi, fontFamily: "var(--font-etiket), system-ui, sans-serif", fontSize: 15, fontWeight: 600, textDecoration: "underline", textUnderlineOffset: 4 };
+  const nokta = <span aria-hidden style={{ display: "inline-block", width: 7, height: 7, borderRadius: "50%", background: KIZIL, marginRight: 9, verticalAlign: "0.22em" }} />;
+  return (
+    <main lang={c.dil} style={{ color: t.yazi, background: t.zemin, minHeight: "100vh" }}>
+      <style>{`
+        .ms-ust{display:grid;gap:2.4rem;align-items:center;grid-template-columns:minmax(0,1fr)}
+        @media (min-width:820px){.ms-ust{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr)}}
+        .ms-eserler{display:grid;gap:0 2rem;grid-template-columns:minmax(0,1fr)}
+        @media (min-width:700px){.ms-eserler.iki{grid-template-columns:repeat(2,minmax(0,1fr))}}
+        .ms a:focus-visible{outline:2px solid ${t.vurgu};outline-offset:3px}
+        .ms .ms-etiket{font-family:var(--font-etiket),system-ui,sans-serif!important;font-size:.875rem!important;font-weight:600!important;letter-spacing:0!important;color:${t.soluk}!important}
+      `}</style>
+      <div className="ms">
+        <section className="ms-ust" style={bolum("max(84px, 9vh)")}>
+          <div>
+            <p style={etiket}>
+              <span aria-hidden style={{ display: "inline-block", width: 8, height: 8, borderRadius: "50%", background: KIZIL, marginRight: 10, verticalAlign: "0.08em" }} />
+              {c.ust}
+            </p>
+            <h1 style={{ ...manset, fontSize: "clamp(2.9rem, 9vw, 5.4rem)", lineHeight: 1.0, margin: "0.7rem 0 1.4rem", letterSpacing: "-0.03em" }}>
+              {c.ad}<span style={{ color: KIZIL }}>.</span>
+            </h1>
+            <p style={{ ...govde, fontStyle: "italic" }}>{c.giris1}</p>
+            <p style={{ ...govde, marginTop: "0.8rem", color: t.soluk }}>{c.giris2}</p>
+            <p style={{ ...serif, fontStyle: "italic", color: t.vurgu, marginTop: "1.2rem", fontSize: "1.1rem" }}>{c.ortak}</p>
+          </div>
+          <figure style={{ margin: 0, justifySelf: "center", width: "min(100%, 340px)" }}>
+            <video src={c.video} poster={c.kapak} controls playsInline preload="none" muted aria-label={`${c.ad} · ${c.yzEtiket}`}
+              style={{ width: "100%", aspectRatio: "9 / 16", display: "block", background: "#000", boxShadow: t.golge }} />
+            <figcaption style={{ ...etiket, fontSize: "0.875rem", fontWeight: 500, marginTop: "0.6rem", textAlign: "center" }}>{c.yzEtiket}</figcaption>
+          </figure>
+        </section>
+
+        <section style={bolum("2.4rem")} aria-labelledby="ms-eserler">
+          <h2 id="ms-eserler" className="ms-etiket" style={{ ...etiket, margin: "0 0 0.8rem" }}>{c.eserBaslik}</h2>
+          <ol className={`ms-eserler${c.eserler.length > 1 ? " iki" : ""}`} style={{ listStyle: "none", padding: 0, margin: 0 }}>
+            {c.eserler.map((e) => (
+              <li key={e.yer} style={{ borderTop: `1px solid ${t.cizgi}`, padding: "1.1rem 0 0.6rem", display: "grid", gap: "0.3rem" }}>
+                <h3 style={{ ...manset, fontSize: "1.65rem", lineHeight: 1.15, letterSpacing: "-0.01em", margin: 0 }}>{nokta}{e.yer}</h3>
+                <p style={{ margin: 0, fontWeight: 600 }}>{e.yazar} <span style={{ ...serif, fontStyle: "italic", fontWeight: 400, color: t.soluk }}>{e.eser}</span></p>
+                <p style={{ margin: 0, color: t.soluk, lineHeight: 1.5, maxWidth: 680 }}>{e.not}</p>
+                <p style={{ margin: "0.2rem 0 0", fontFamily: "var(--font-etiket), system-ui, sans-serif", fontSize: "0.875rem", color: t.soluk, display: "flex", justifyContent: "space-between", alignItems: "center", gap: "0.6rem", flexWrap: "wrap", maxWidth: 680 }}>
+                  <span>{c.kilit}</span>
+                  <a href={`https://maps.apple.com/?ll=${e.lat},${e.lon}&q=${encodeURIComponent(e.yer)}`} target="_blank" rel="noopener noreferrer" style={{ ...bag, fontSize: "0.875rem" }}>{c.harita}<span className="sr-only">: {e.yer}</span></a>
+                </p>
+              </li>
+            ))}
+          </ol>
+        </section>
+
+        <section style={bolum()} aria-labelledby="ms-ortak">
+          <h2 id="ms-ortak" className="ms-etiket" style={{ ...etiket, margin: "0 0 0.8rem" }}>{c.ortakBaslik}</h2>
+          <p style={govde}>{c.ortakMetin}</p>
+        </section>
+
+        <section style={bolum()} aria-labelledby="ms-ziyaret">
+          <h2 id="ms-ziyaret" className="ms-etiket" style={{ ...etiket, margin: "0 0 1rem" }}>{c.ziyaretBaslik}</h2>
+          <ol style={{ ...govde, paddingLeft: "1.3rem", margin: 0, display: "grid", gap: "0.5rem" }}>
+            {c.ziyaret.map((z) => <li key={z}>{z}</li>)}
+          </ol>
+        </section>
+
+        <section style={bolum()} aria-labelledby="ms-muze">
+          <h2 id="ms-muze" className="ms-etiket" style={{ ...etiket, margin: "0 0 0.8rem" }}>{c.muzeBaslik}</h2>
+          <p style={govde}>{c.muzeMetin}</p>
+          <p style={{ marginTop: "1.2rem", display: "flex", gap: "0.4rem 1.6rem", flexWrap: "wrap", alignItems: "center" }}>
+            <a href={HEREBY_APP_STORE} target="_blank" rel="noopener noreferrer" style={bag}>{c.magaza}</a>
+            <a href={HEREBY_PLAY} target="_blank" rel="noopener noreferrer" style={bag}>{c.play}</a>
+            <Link href={c.butun.href} style={bag}>{c.butun.ad}</Link>
+          </p>
+        </section>
+
+        <footer style={{ maxWidth: 760, margin: "0 auto", padding: `3.5rem ${kenar} 4rem`, textAlign: "center", color: t.soluk, fontSize: "0.9rem", lineHeight: 1.6 }}>
+          <p>{c.alt1}</p>
+          <p style={{ marginTop: "0.4rem" }}>{c.alt2}</p>
+          <p style={{ marginTop: "0.4rem" }}><Link href="/by" style={{ color: "inherit" }}>{c.atolye}</Link></p>
+          <nav aria-label="Museo · Musée · Museum" style={{ marginTop: "0.6rem" }}>
+            {(Object.keys(SEHIRLER) as (keyof typeof SEHIRLER)[]).filter((k) => k !== sehir).map((k, i) => (
+              <span key={k}>{i ? " · " : ""}<Link href={`/hereby/${k}/`} lang={SEHIRLER[k].dil} style={{ color: "inherit" }}>{SEHIRLER[k].ad} ({SEHIR_DIL[k]})</Link></span>
+            ))}
+            {" · "}<Link href="/hereby/muze/" lang="tr" style={{ color: "inherit" }}>Türkçe</Link>
+          </nav>
+        </footer>
+      </div>
+    </main>
+  );
+}
