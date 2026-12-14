@@ -46,7 +46,7 @@ export function menuGruplari(lang: "tr" | "en"): Grup[] {
       linkler: [
         [tr ? "/kitaplar/" : "/en/#books", tr ? "Kitaplar" : "Books"],
         ["/yazilar/", tr ? "Yazılar" : "Writing"],
-        [tr ? "/by/" : "/en/by/", tr ? "Uygulamalar" : "Apps"],
+        [tr ? "/by/" : "/en/by/", tr ? "Atölye (by.)" : "Studio (by.)"],
         [tr ? "/hakkimda/" : "/en/#about", tr ? "Hakkımda" : "About"],
         ...(tr ? [["/ogrenciler/", "Öğrenciler"] as Baglanti] : []),
         [tr ? "/press/" : "/en/#press-kit", tr ? "Basın odası" : "Press", true],

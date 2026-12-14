@@ -251,3 +251,27 @@ button.dugmeKoyu:focus-visible { outline: 2px solid var(--turkuaz); outline-offs
   .son { margin-top: 96px; padding: 96px 20px 40px; border-radius: 24px 24px 0 0; }
   .son small { margin-top: 72px; }
 }
+
+/* ---------- 14 Ara 2026 deneme: sitenin cümlesi + ilk ekranda iki kapı ---------- */
+.ustYazi { font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: var(--ufukSoluk); margin: 0 0 18px !important; }
+.ilke { font-family: var(--font-manset), Georgia, serif; font-weight: 400; font-size: clamp(42px, 5.6vw, 84px); line-height: 1.03; letter-spacing: -0.03em; text-wrap: balance; max-width: 11.5em; margin: 0; }
+.ilkeKaynak { margin-top: 14px !important; font-size: 14px; color: var(--ufukSoluk); }
+.gunun { margin-top: 36px; padding-top: 20px; border-top: 1px solid var(--cizgi); max-width: 34em; }
+.gununEtiket { display: flex; align-items: center; gap: 10px; font-size: 13px; color: var(--ufukSoluk); }
+.gununEtiket::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #e5382c; }
+.gununDize { font-family: var(--font-manset), Georgia, serif; font-size: clamp(22px, 2.2vw, 30px); line-height: 1.25; letter-spacing: -0.01em; margin: 10px 0 0 !important; text-wrap: balance; }
+.kapilarUst { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-top: 32px; max-width: 40em; }
+.kapiUst { display: grid; grid-template-columns: minmax(0, 1fr) auto; row-gap: 6px; column-gap: 14px; align-items: end; padding: 18px 20px; border: 1px solid var(--cizgi); border-radius: 14px; background: color-mix(in srgb, var(--zemin) 55%, transparent); backdrop-filter: blur(6px); transition: border-color .4s var(--kolay); }
+.kapiUst:hover { border-color: var(--ufukYazi); }
+.kapiUst .kapiSoru { font-size: clamp(20px, 1.8vw, 24px); }
+.kapiUst .kapiMetin { font-size: 14px; color: var(--ufukSoluk); }
+.kapiUst .okDaire { grid-column: 2; grid-row: 1 / span 2; }
+@media (max-width: 900px) { .kapilarUst { grid-template-columns: 1fr; } .gunun { margin-top: 26px; } }
+
+/* Deneme B: koyu lacivert zemin + Inter gövde (Boğaz renkleri aynı) */
+.tema.koyu { --zemin: #07121f; --yazi: #eaf2f9; --soluk: #93acc6; --cizgi: rgba(234, 242, 249, .12);
+  --ufuk: radial-gradient(120% 90% at 85% 110%, rgba(63, 184, 192, .45) 0%, rgba(63, 184, 192, 0) 55%),
+          radial-gradient(90% 70% at 10% 100%, rgba(46, 111, 167, .6) 0%, rgba(46, 111, 167, 0) 60%),
+          linear-gradient(180deg, #06101c 0%, #0b1a2e 55%, #102f50 100%);
+  --ufukYazi: #eaf2f9; --ufukSoluk: rgba(234, 242, 249, .68);
+  --font-etiket: var(--font-inter); --font-sans: var(--font-inter); }
