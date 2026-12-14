@@ -62,8 +62,8 @@ export default function AnaSayfa() {
   const buAy = yakinda();
   const k0 = gununKaresi(KARELER_GUN, OZEL);
   const k = k0.s === ILKE ? KARELER_GUN.find((g) => g.no === "0323")! : k0;
-  // Kapanış: "Ben yine seni seçtim İstanbul." (MvK s. 115); açılışta o gün aynı kare varsa "Yazmak, varoluşun en sessiz itirafıdır."
-  const son = KARELER_GUN.find((g) => g.no === (k.no === "0323" ? "0406" : "0323"))!;
+  // Kapanış: "Ben yine seni seçtim İstanbul." (MvK s. 115); açılışta o gün aynı kare varsa "Bir umut daha gökyüzünden kaydı…" (s. 28). Manşet sözü (ILKE) kapanışta tekrarlanmaz.
+  const son = KARELER_GUN.find((g) => g.no === (k.no === "0323" ? "0334" : "0323"))!;
 
   return (
     <>
@@ -117,6 +117,10 @@ export default function AnaSayfa() {
                 <span><strong>Açık Hava Edebiyat Müzesi</strong> · Duvarı olmayan bir müze</span>
                 <Ok />
               </Link>
+              <Link href="/ogrenciler/#soylesi" className={s.davetSatir}>
+                <span><strong>Öğretmenler ve kulüpler</strong> · Okulunuza söyleşiye davet edin</span>
+                <Ok />
+              </Link>
             </div>
             <figure className={s.foto}>
               <img src={`/goruntu/${k.no}.jpg`} alt="Berkay Doğan'ın fotoğrafı" width={k.w} height={k.h} fetchPriority="high" />
@@ -132,6 +136,42 @@ export default function AnaSayfa() {
         </section>
 
         <main className={s.yaprak}>
+          <section className={s.bolum} aria-labelledby="yazar-baslik">
+            <div className={s.baslikSatir}>
+              <h2 id="yazar-baslik">Yazar</h2>
+              <Link href="/hakkimda/" className={s.bagla}>Hakkımda <Ok /></Link>
+            </div>
+            <div className={s.yazar}>
+              <div>
+                <p className={s.giris}>{t.about.paras[0]}</p>
+                <p className={s.govde}>{t.about.paras[1]}</p>
+                <div className={s.dugmeler}>
+                  <Link href="/ogrenciler/" className={s.dugmeKoyu}>Öğrenciler için</Link>
+                  <Link href="/hakkimda/" className={s.bagla}>Hakkımda <Ok /></Link>
+                </div>
+              </div>
+              <img className={s.portre} src="/images/portre-dikey-600.jpg" srcSet="/images/portre-dikey-600.jpg 600w, /images/portre-dikey.jpg 827w" sizes="(max-width: 900px) 80vw, 420px" alt="Berkay Doğan portresi" width={600} height={750} loading="lazy" />
+            </div>
+          </section>
+
+          <section className={s.bolum} aria-labelledby="yazilar-baslik">
+            <div className={s.baslikSatir}>
+              <h2 id="yazilar-baslik">Yazılar</h2>
+              <Link href="/yazilar/" className={s.bagla}>Bütün yazılar <Ok /></Link>
+            </div>
+            <ul className={s.yazilar}>
+              {yazilar.map((y) => (
+                <li key={y.slug}>
+                  <Link href={`/yazilar/${y.slug}/`}>
+                    <time dateTime={y.dateISO}>{tarih(y.dateISO)}</time>
+                    <span>{y.title}</span>
+                    <Ok />
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </section>
+
           <section className={s.bolum} aria-labelledby="kitaplar-baslik">
             <div className={s.baslikSatir}>
               <h2 id="kitaplar-baslik">Kitaplar</h2>
@@ -173,24 +213,6 @@ export default function AnaSayfa() {
             </div>
           </section>
 
-          <section className={s.bolum} aria-labelledby="yazar-baslik">
-            <div className={s.baslikSatir}>
-              <h2 id="yazar-baslik">Yazar</h2>
-              <Link href="/hakkimda/" className={s.bagla}>Hakkımda <Ok /></Link>
-            </div>
-            <div className={s.yazar}>
-              <div>
-                <p className={s.giris}>{t.about.paras[0]}</p>
-                <p className={s.govde}>{t.about.paras[1]}</p>
-                <div className={s.dugmeler}>
-                  <Link href="/ogrenciler/" className={s.dugmeKoyu}>Öğrenciler için</Link>
-                  <Link href="/hakkimda/" className={s.bagla}>Hakkımda <Ok /></Link>
-                </div>
-              </div>
-              <img className={s.portre} src="/images/portre-dikey-600.jpg" srcSet="/images/portre-dikey-600.jpg 600w, /images/portre-dikey.jpg 827w" sizes="(max-width: 900px) 80vw, 420px" alt="Berkay Doğan portresi" width={600} height={750} loading="lazy" />
-            </div>
-          </section>
-
           <section className={s.bolum} aria-labelledby="by-baslik">
             <div className={s.baslikSatir}>
               <h2 id="by-baslik">by. atölyesi</h2>
@@ -210,44 +232,23 @@ export default function AnaSayfa() {
             </ul>
           </section>
 
-          <section className={s.bolum} aria-labelledby="yazilar-baslik">
+          <section className={s.bolum} aria-labelledby="gundem-baslik">
             <div className={s.baslikSatir}>
-              <h2 id="yazilar-baslik">Yazılar</h2>
-              <Link href="/yazilar/" className={s.bagla}>Bütün yazılar <Ok /></Link>
+              <h2 id="gundem-baslik">Gündem</h2>
+              <Link href="/sahne/" className={s.bagla}>Bütün etkinlikler <Ok /></Link>
             </div>
-            <ul className={s.yazilar}>
-              {yazilar.map((y) => (
-                <li key={y.slug}>
-                  <Link href={`/yazilar/${y.slug}/`}>
-                    <time dateTime={y.dateISO}>{tarih(y.dateISO)}</time>
-                    <span>{y.title}</span>
-                    <Ok />
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </section>
-
-          {buAy.length > 0 && (
-            <section className={s.bolum} aria-labelledby="ajanda-baslik">
-              <div className={s.baslikSatir}>
-                <h2 id="ajanda-baslik">Yakında</h2>
-                <Link href="/sahne/" className={s.bagla}>Bütün etkinlikler <Ok /></Link>
-              </div>
-              <ul className={`${s.yazilar} ${s.ajanda}`}>
-                {buAy.map((e) => {
-                  const ic = <><time dateTime={e.tarihISO}>{tarih(e.tarihISO.slice(0, 10))}</time><span>{e.baslik}</span><small>{e.tur ? `${TUR_ADI[e.tur]}, ` : ""}{e.mekan}, {e.sehir}</small></>;
-                  return <li key={e.tarihISO + e.baslik}>{e.link ? <a href={e.link}>{ic}</a> : <Link href="/sahne/">{ic}</Link>}</li>;
-                })}
-              </ul>
-            </section>
-          )}
-
-          <section className={s.bolum} aria-labelledby="basin-baslik">
-            <div className={s.baslikSatir}>
-              <h2 id="basin-baslik">Basında</h2>
-              <Link href="/press/" className={s.bagla}>Basın odası <Ok /></Link>
-            </div>
+            {buAy.length > 0 && (
+              <>
+                <h3 className={s.altBaslik}>Yakında</h3>
+                <ul className={`${s.yazilar} ${s.ajanda}`}>
+                  {buAy.map((e) => {
+                    const ic = <><time dateTime={e.tarihISO}>{tarih(e.tarihISO.slice(0, 10))}</time><span>{e.baslik}</span><small>{e.tur ? `${TUR_ADI[e.tur]}, ` : ""}{e.mekan}, {e.sehir}</small></>;
+                    return <li key={e.tarihISO + e.baslik}>{e.link ? <a href={e.link}>{ic}</a> : <Link href="/sahne/">{ic}</Link>}</li>;
+                  })}
+                </ul>
+              </>
+            )}
+            <h3 className={s.altBaslik}>Basında <Link href="/press/" className={s.altBagla}>Basın odası <Ok /></Link></h3>
             <ul className={s.yazilar}>
               <li>
                 <a href={sonBasin.url} {...(sonBasin.url.startsWith("http") ? dis : {})}>
@@ -265,7 +266,7 @@ export default function AnaSayfa() {
           <p className={s.sonDize}>{son.s}</p>
           <p className={s.kaynak}>{son.kaynak}</p>
           <div className={s.dugmeler}>
-            <a href={`mailto:${EMAIL}`} className={s.dugmeAna}>Yaz <span className={s.okDaire}><Ok /></span></a>
+            <a href={`mailto:${EMAIL}`} className={s.dugmeAna}>Bana yaz <span className={s.okDaire}><Ok /></span></a>
             <a href="/en/" lang="en" hrefLang="en" className={s.dugmeIkinci}>English</a>
           </div>
           <div className={s.sonAlt}>
