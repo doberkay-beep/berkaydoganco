@@ -55,28 +55,9 @@ export default function OgrencilerPage() {
         Bir ödev, bir proje, bir kulüp etkinliği ya da sadece aklına takılan bir soru: yaz, cevap vereyim.
       </p>
 
-      {/* 1 · Röportaj */}
-      <section id="roportaj" style={secStil}>
-        <h2 style={secBaslik}>01 · Ödevin ya da projen için röportaj</h2>
-        <p style={govde}>
-          Felsefe, edebiyat ya da Türkçe dersi için bir yazarla röportaj yapman gerekiyorsa sorularını e-postayla gönder;
-          yazılı olarak yanıtlarım. Okulunu, dersini ve teslim tarihini de yazarsan ona göre zamanında dönerim.
-        </p>
-        <ul style={{ ...govde, marginTop: "1rem", paddingLeft: "1.2rem" }}>
-          <li>Soruların kısa ya da uzun olabilir; "doğru" bir soru yoktur.</li>
-          <li>Kitaplarımı okumuş olman gerekmiyor.</li>
-          <li>Yanıtlarımı projende adımla birlikte kullanabilirsin.</li>
-        </ul>
-        <div style={{ marginTop: "1.6rem" }}>
-          <a href={mailto("Öğrenci röportajı — [okul / ders]", "Merhaba Berkay Bey,\n\nAdım ... , ... okulunda ... sınıf öğrencisiyim. ... dersi için bir proje hazırlıyorum.\n\nTeslim tarihi: ...\n\nSorularım:\n1. \n2. \n3. \n")} style={buton}>
-            Sorularımı gönder
-          </a>
-        </div>
-      </section>
-
-      {/* 2 · Yazma çağrısı */}
+      {/* 1 · Yazma çağrısı (önce gencin kendi sesi) */}
       <section id="cagri" style={secStil}>
-        <h2 style={secBaslik}>02 · Yazma çağrısı: Sesin Duyulsun</h2>
+        <h2 style={secBaslik}>01 · Yazma çağrısı: Sesin Duyulsun</h2>
         <p className="cg-serif" style={{ fontSize: "clamp(1.4rem, 3vw, 1.9rem)", lineHeight: 1.25, fontWeight: 600, maxWidth: "30ch", marginBottom: "1.2rem" }}>
           Bir şiirin ya da bir denemen mi var? Gönder; okuyayım.
         </p>
@@ -109,6 +90,25 @@ export default function OgrencilerPage() {
             Düğme açılmıyorsa metnini <strong>{EMAIL}</strong> adresine yaz ya da{" "}
             <a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer" style={{ borderBottom: "1px solid var(--accent)" }}>Instagram&apos;dan gönder</a>.
           </p>
+        </div>
+      </section>
+
+      {/* 2 · Röportaj */}
+      <section id="roportaj" style={secStil}>
+        <h2 style={secBaslik}>02 · Ödevin ya da projen için röportaj</h2>
+        <p style={govde}>
+          Felsefe, edebiyat ya da Türkçe dersi için bir yazarla röportaj yapman gerekiyorsa sorularını e-postayla gönder;
+          yazılı olarak yanıtlarım. Okulunu, dersini ve teslim tarihini de yazarsan ona göre zamanında dönerim.
+        </p>
+        <ul style={{ ...govde, marginTop: "1rem", paddingLeft: "1.2rem" }}>
+          <li>Soruların kısa ya da uzun olabilir; "doğru" bir soru yoktur.</li>
+          <li>Kitaplarımı okumuş olman gerekmiyor.</li>
+          <li>Yanıtlarımı projende adımla birlikte kullanabilirsin.</li>
+        </ul>
+        <div style={{ marginTop: "1.6rem" }}>
+          <a href={mailto("Öğrenci röportajı — [okul / ders]", "Merhaba Berkay Bey,\n\nAdım ... , ... okulunda ... sınıf öğrencisiyim. ... dersi için bir proje hazırlıyorum.\n\nTeslim tarihi: ...\n\nSorularım:\n1. \n2. \n3. \n")} style={buton}>
+            Sorularımı gönder
+          </a>
         </div>
       </section>
 

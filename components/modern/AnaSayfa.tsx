@@ -59,6 +59,7 @@ export default function AnaSayfa() {
   const yazilar = [...YAYINDA].sort((a, b) => b.dateISO.localeCompare(a.dateISO)).slice(0, 3);
   const sonBasin = [...BASIN].sort((a, b) => b.tarihISO.localeCompare(a.tarihISO))[0];
   const menu = ustMenu("tr");
+  const [yolculuk, eserler] = t.about.paras[0].split("; sonra ");
   const buAy = yakinda();
   const k0 = gununKaresi(KARELER_GUN, OZEL);
   const k = k0.s === ILKE ? KARELER_GUN.find((g) => g.no === "0323")! : k0;
@@ -143,7 +144,8 @@ export default function AnaSayfa() {
             </div>
             <div className={s.yazar}>
               <div>
-                <p className={s.giris}>{t.about.paras[0]}</p>
+                {/* Sekiz yıllık yolculuk baskın, bir yılın sayısı ikincil (metin aynen lib/site.ts'ten) */}
+                <p className={s.giris}>{yolculuk};<span className={s.girisSonra}>sonra {eserler}</span></p>
                 <p className={s.govde}>{t.about.paras[1]}</p>
                 <div className={s.dugmeler}>
                   <Link href="/ogrenciler/" className={s.dugmeKoyu}>Öğrenciler için</Link>

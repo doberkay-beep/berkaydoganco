@@ -270,6 +270,7 @@ button.dugmeKoyu:focus-visible { outline: 2px solid var(--turkuaz); outline-offs
 .muzeSatir { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; margin-top: 18px; font-size: 15px; color: var(--ufukYazi); text-decoration: none; }
 .muzeSatir strong { font-weight: 600; }
 .muzeSatir:hover span, .muzeSatir:focus-visible span { text-decoration: underline; text-underline-offset: 3px; }
+.girisSonra { display: block; margin-top: 14px; font-size: .62em; line-height: 1.4; color: var(--soluk); }
 .davetSatir { display: flex; align-items: center; gap: 10px; min-height: 44px; font-size: 15px; color: var(--ufukYazi); text-decoration: none; padding-left: 17px; }
 .kapilarUst + .davetSatir { margin-top: 18px; padding-left: 0; }
 .davetSatir strong { font-weight: 600; }
