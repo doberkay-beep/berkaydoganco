@@ -106,8 +106,8 @@ export default function AnaSayfa() {
                   <span className={s.okDaire}><Ok /></span>
                 </Link>
                 <Link href="/ogrenciler/" className={s.kapiUst}>
-                  <span className={s.kapiSoru}>Gençler ve kurumlar için</span>
-                  <span className={s.kapiMetin}>Öğrenciler, öğretmenler, basın ve Açık Hava Edebiyat Müzesi.</span>
+                  <span className={s.kapiSoru}>Yazmaya başlamak isteyenler için</span>
+                  <span className={s.kapiMetin}>Gençler için yazma çağrısı, ilk adımlar ve söyleşiler.</span>
                   <span className={s.okDaire}><Ok /></span>
                 </Link>
               </div>
@@ -190,7 +190,6 @@ export default function AnaSayfa() {
                     <p className={s.alinti}>“{a ? a.text : t.books.murekkep.excerpt}”</p>
                     <div className={s.dugmeler}>
                       <Link href={`/kitaplar/${b.slug}/`} className={s.dugmeKoyu}>Kitap sayfası<span className="sr-only">: {b.ad}</span></Link>
-                      <a href={b.slug === tasfiye.slug ? "/git/trendyol/" : "/git/mvk-trendyol/"} {...dis} className={s.bagla}>Trendyol’da satın al<span className="sr-only">: {b.ad}</span> <Ok dis /></a>
                     </div>
                   </article>
                 );
