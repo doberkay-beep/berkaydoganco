@@ -111,6 +111,12 @@ export default function AnaSayfa() {
                   <span className={s.okDaire}><Ok /></span>
                 </Link>
               </div>
+              {/* 21 Ara 2026: müze açılışıyla ilk ekranda tek satır */}
+              <Link href="/hereby/muze/" className={s.muzeSatir}>
+                <span className={s.muzeNokta} aria-hidden />
+                <span><strong>Açık Hava Edebiyat Müzesi</strong> · Duvarı olmayan bir müze</span>
+                <Ok />
+              </Link>
             </div>
             <figure className={s.foto}>
               <img src={`/goruntu/${k.no}.jpg`} alt="Berkay Doğan'ın fotoğrafı" width={k.w} height={k.h} fetchPriority="high" />

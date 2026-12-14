@@ -267,4 +267,8 @@ button.dugmeKoyu:focus-visible { outline: 2px solid var(--turkuaz); outline-offs
 .kapiUst .kapiMetin { font-size: 14px; color: var(--ufukSoluk); }
 .kapiUst .okDaire { grid-column: 2; grid-row: 1 / span 2; }
 @media (max-width: 900px) { .kapilarUst { grid-template-columns: 1fr; } .gunun { margin-top: 26px; } }
+.muzeSatir { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; margin-top: 18px; font-size: 15px; color: var(--ufukYazi); text-decoration: none; }
+.muzeSatir strong { font-weight: 600; }
+.muzeSatir:hover span, .muzeSatir:focus-visible span { text-decoration: underline; text-underline-offset: 3px; }
+.muzeNokta { width: 7px; height: 7px; flex: none; border-radius: 50%; background: #e5382c; }
 

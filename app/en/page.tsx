@@ -108,6 +108,11 @@ export default function EnglishPage() {
               <a href="#books" className={s.dugmeAna}>Books <span className={s.okDaire}><Ok /></span></a>
               <a href="#press-kit" className={s.dugmeIkinci}>Press kit</a>
             </div>
+            <a href="/en/hereby/museum/" className={s.muzeSatir}>
+              <span className={s.muzeNokta} aria-hidden />
+              <span><strong>Open-Air Museum of Literature</strong> · A museum without walls</span>
+              <Ok />
+            </a>
           </div>
           <figure className={s.foto}>
             <img src={`/goruntu/${kare.no}.jpg`} alt="Photograph by Berkay Doğan" width={kare.w} height={kare.h} fetchPriority="high" />
