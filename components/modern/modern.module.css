@@ -271,6 +271,7 @@ button.dugmeKoyu:focus-visible { outline: 2px solid var(--turkuaz); outline-offs
 .muzeSatir strong { font-weight: 600; }
 .muzeSatir:hover span, .muzeSatir:focus-visible span { text-decoration: underline; text-underline-offset: 3px; }
 .davetSatir { display: flex; align-items: center; gap: 10px; min-height: 44px; font-size: 15px; color: var(--ufukYazi); text-decoration: none; padding-left: 17px; }
+.kapilarUst + .davetSatir { margin-top: 18px; padding-left: 0; }
 .davetSatir strong { font-weight: 600; }
 .davetSatir:hover span, .davetSatir:focus-visible span { text-decoration: underline; text-underline-offset: 3px; }
 .altBaslik { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; font-family: var(--font-etiket), system-ui, sans-serif; font-size: 14px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--soluk); margin: 0 0 12px; }
