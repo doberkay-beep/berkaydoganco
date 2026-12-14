@@ -150,7 +150,7 @@ const KANATLAR: Kanat[] = [
 
 const METIN = {
   tr: {
-    ust: "hereby. · Açık Hava Edebiyat Müzesi",
+    ust: "Açık Hava Edebiyat Müzesi · hereby. tarafından",
     baslik: "Duvarı olmayan bir müze",
     giris1: "Eserler, yazıldıkları yerde asılı. Bilet yok, saat yok, sıra yok. Tek kural: esere gitmen gerek.",
     giris2: "hereby., İstanbullu şair Berkay Doğan’ın küçük bir uygulaması. Bir yere bir satır bırakılır; yalnız oraya yürüyen okuyabilir. Açık Hava Edebiyat Müzesi bu uygulamanın içinde: yazarların sözleri, anlattıkları sokaklarda, kıyılarda ve evlerde bekliyor. Sözler bu sayfada yazmıyor; oraya gitmen gerek.",
@@ -173,10 +173,11 @@ const METIN = {
     nedir: "hereby. nedir?",
     alt1: "Metinler: kamu malı baskılardan harfi harfine; konuk şairin dizesi kendi izniyle. Seçki ve yerleştirme: Berkay Doğan.",
     alt2: "Reklam yok · Beğeni yok · Sıralama yok",
+    atolye: "Berkay Doğan’ın by. atölyesinden",
     eser: "eser",
   },
   en: {
-    ust: "hereby. · Open-Air Museum of Literature",
+    ust: "Open-Air Museum of Literature · by hereby.",
     baslik: "A museum without walls",
     giris1: "The works hang where they were written. No ticket, no opening hours, no queue. One rule: you have to go to the work.",
     giris2: "hereby. is a small app by the Istanbul poet Berkay Doğan. A line is left at a place, and only someone who walks there can read it. The Open-Air Museum of Literature lives inside the app: writers’ words wait in the streets, on the shores and at the houses they wrote about. The words are not on this page; you have to go there.",
@@ -199,10 +200,11 @@ const METIN = {
     nedir: "What is hereby.?",
     alt1: "Texts: copied letter for letter from public-domain editions; the guest poet’s line with his own permission. Selection and placement: Berkay Doğan.",
     alt2: "No ads · No likes · No rankings",
+    atolye: "From by., Berkay Doğan’s studio",
     eser: "works",
   },
   fr: {
-    ust: "hereby. · Musée de littérature en plein air",
+    ust: "Musée de littérature en plein air · par hereby.",
     baslik: "Un musée sans murs",
     giris1: "Les œuvres sont accrochées là où elles ont été écrites. Pas de billet, pas d’horaires, pas de file d’attente. Une seule règle : il faut aller jusqu’à l’œuvre.",
     giris2: "hereby. est une petite application du poète stambouliote Berkay Doğan. Une phrase est laissée dans un lieu, et seule la personne qui s’y rend peut la lire. Le Musée de littérature en plein air vit dans l’application : les mots des écrivains attendent dans les rues, sur les rivages et devant les maisons dont ils ont parlé. Les mots ne sont pas sur cette page ; il faut y aller.",
@@ -225,6 +227,7 @@ const METIN = {
     nedir: "Qu’est-ce que hereby. ?",
     alt1: "Textes : recopiés lettre pour lettre d’éditions du domaine public ; le vers du poète invité avec son accord. Sélection et mise en place : Berkay Doğan.",
     alt2: "Pas de publicité · Pas de likes · Pas de classement",
+    atolye: "De by., l’atelier de Berkay Doğan",
     eser: "œuvres",
   },
 } as const;
@@ -300,7 +303,7 @@ export function AcikHavaMuzesi({ dil }: { dil: Dil }) {
               <ol className="ahm-eserler" style={{ listStyle: "none", padding: 0, margin: 0 }}>
                 {s.eserler.map((e) => (
                   <li key={e.yer + e.eser} style={{ borderTop: CIZGI, padding: "1rem 0 0.4rem", display: "grid", gap: "0.25rem" }}>
-                    <span style={{ ...manset, fontSize: "1.45rem", lineHeight: 1.15, letterSpacing: "-0.01em" }}>{(dil === "fr" && e.yerFr) || (dil !== "tr" && e.yerEn) || e.yer}</span>
+                    <span style={{ ...manset, fontSize: "1.45rem", lineHeight: 1.15, letterSpacing: "-0.01em" }}><span aria-hidden style={{ display: "inline-block", width: 7, height: 7, borderRadius: "50%", background: KIZIL, marginRight: 9, verticalAlign: "0.22em" }} />{(dil === "fr" && e.yerFr) || (dil !== "tr" && e.yerEn) || e.yer}</span>
                     <span style={{ ...serif, fontStyle: "italic", fontSize: "0.92rem", opacity: 0.75 }}>{e.eser}</span>
                     <span style={{ fontFamily: "var(--font-etiket), system-ui, sans-serif", fontSize: "0.82rem", color: SOLUK, display: "flex", justifyContent: "space-between", gap: "0.6rem", flexWrap: "wrap", marginTop: "0.2rem" }}>
                       <span>{m.kilit}</span>
@@ -352,6 +355,7 @@ export function AcikHavaMuzesi({ dil }: { dil: Dil }) {
       <footer style={{ maxWidth: 760, margin: "0 auto", padding: `3.5rem ${kenar} 4rem`, textAlign: "center", opacity: 0.6, fontSize: "0.9rem", lineHeight: 1.6 }}>
         <p>{m.alt1}</p>
         <p style={{ marginTop: "0.4rem" }}>{m.alt2}</p>
+        <p style={{ marginTop: "0.4rem" }}><Link href="/by" style={{ color: "inherit" }}>{m.atolye}</Link></p>
         <p style={{ marginTop: "0.5rem" }}>
           {(["tr", "en", "fr"] as const).filter((d) => d !== dil).map((d, i) => (
             <span key={d}>{i ? " · " : ""}<Link href={DIL_YOL[d]} lang={d} style={{ color: "inherit" }}>{DIL_AD[d]}</Link></span>
