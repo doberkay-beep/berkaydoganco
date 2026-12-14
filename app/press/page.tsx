@@ -262,7 +262,7 @@ export default function PressPage() {
         <div style={{ display: "grid", gridTemplateColumns: "minmax(120px, 180px) 1fr", marginTop: "0.5rem" }}>
           {[
             ["Books", `${KITAP_ADI.mvk} — poetry, 2025, ISBN ${KITAPLAR[1].isbn} · ${KITAP_ADI.tas} — essays, 2026, ISBN ${KITAPLAR[0].isbn}`],
-            ["Recognition", "Most visited poetry title on Trendyol · 10/10 reader rating on 1000Kitap · hereby. covered by Webrazzi and Teknoblog (November 2026)"],
+            ["Recognition", "10/10 reader rating on 1000Kitap · hereby. covered by Webrazzi and Teknoblog (November 2026)"],
             ["Contact", EMAIL],
           ].map(([k, v]) => (
             <div key={k} style={{ display: "contents" }}>

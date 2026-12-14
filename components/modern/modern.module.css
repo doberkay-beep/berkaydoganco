@@ -85,6 +85,16 @@
 .baslikSatir { display: flex; justify-content: space-between; align-items: baseline; gap: 24px; padding-bottom: 28px; margin-bottom: 48px; border-bottom: 1px solid var(--cizgi); }
 .baslikSatir h2 { font-family: var(--font-manset), Georgia, serif; font-weight: 400; font-size: clamp(40px, 5vw, 72px); line-height: 1; letter-spacing: -0.03em; }
 
+/* iki kapı (13 Ara): öğrenci/öğretmen ve basın/kurum */
+.kapilar { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+.kapi { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: auto auto; column-gap: 24px; row-gap: 10px; align-items: end; padding: 32px; border: 1px solid var(--cizgi); border-radius: 16px; transition: border-color .4s var(--kolay); }
+.kapi:hover { border-color: var(--yazi); }
+.kapi:hover .okDaire { transform: translateX(4px); }
+.kapiSoru { grid-column: 1; font-family: var(--font-manset), Georgia, serif; font-size: clamp(24px, 2.4vw, 32px); line-height: 1.15; letter-spacing: -0.02em; }
+.kapiMetin { grid-column: 1; font-size: 15px; line-height: 1.55; color: var(--soluk); max-width: 46ch; }
+.kapi .okDaire { grid-column: 2; grid-row: 1 / span 2; }
+@media (max-width: 900px) { .kapilar { grid-template-columns: 1fr; } .kapi { padding: 24px; } }
+
 /* kitaplar: kapak, gradyanlı bir kaidede */
 .kitaplar { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px; }
 .kaide { display: grid; place-items: center; aspect-ratio: 5 / 4; border-radius: 8px; margin-bottom: 28px; overflow: hidden;
@@ -241,3 +251,20 @@ button.dugmeKoyu:focus-visible { outline: 2px solid var(--turkuaz); outline-offs
   .son { margin-top: 96px; padding: 96px 20px 40px; border-radius: 24px 24px 0 0; }
   .son small { margin-top: 72px; }
 }
+
+/* ---------- 14 Ara 2026 deneme: sitenin cümlesi + ilk ekranda iki kapı ---------- */
+.ustYazi { font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: var(--ufukSoluk); margin: 0 0 18px !important; }
+.ilke { font-family: var(--font-manset), Georgia, serif; font-weight: 400; font-size: clamp(42px, 5.6vw, 84px); line-height: 1.03; letter-spacing: -0.03em; text-wrap: balance; max-width: 11.5em; margin: 0; }
+.ilkeKaynak { margin-top: 14px !important; font-size: 14px; color: var(--ufukSoluk); }
+.gunun { margin-top: 36px; padding-top: 20px; border-top: 1px solid var(--cizgi); max-width: 34em; }
+.gununEtiket { display: flex; align-items: center; gap: 10px; font-size: 13px; color: var(--ufukSoluk); }
+.gununEtiket::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #e5382c; }
+.gununDize { font-family: var(--font-manset), Georgia, serif; font-size: clamp(22px, 2.2vw, 30px); line-height: 1.25; letter-spacing: -0.01em; margin: 10px 0 0 !important; text-wrap: balance; }
+.kapilarUst { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-top: 32px; max-width: 40em; }
+.kapiUst { display: grid; grid-template-columns: minmax(0, 1fr) auto; row-gap: 6px; column-gap: 14px; align-items: end; padding: 18px 20px; border: 1px solid var(--cizgi); border-radius: 14px; background: color-mix(in srgb, var(--zemin) 55%, transparent); backdrop-filter: blur(6px); transition: border-color .4s var(--kolay); }
+.kapiUst:hover { border-color: var(--ufukYazi); }
+.kapiUst .kapiSoru { font-size: clamp(20px, 1.8vw, 24px); }
+.kapiUst .kapiMetin { font-size: 14px; color: var(--ufukSoluk); }
+.kapiUst .okDaire { grid-column: 2; grid-row: 1 / span 2; }
+@media (max-width: 900px) { .kapilarUst { grid-template-columns: 1fr; } .gunun { margin-top: 26px; } }
+

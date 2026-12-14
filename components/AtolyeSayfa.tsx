@@ -43,7 +43,7 @@ type Is = {
 type Soru = { b: string; s: string; h: string; n: string };
 /* Yön B vitrini (4 Ara 2026): dört uygulama aynı boyda kareler. Cümleler uygulama sayfalarının onaylı metinlerinden. */
 type VitrinKare = {
-  id: string; ad: string; soru: string; cumle: string; href: string;
+  id: string; ad: string; soru: string; islev?: string; cumle: string; href: string;
   gorsel: string; gorselAlt: string; tur: "telefon" | "kare";
   platform: string;
   rozetler?: { magaza: Magaza; href: string }[];
@@ -170,7 +170,7 @@ function Vitrin({ m }: { m: AtolyeMetin }) {
       {m.vitrin.map((k) => (
         <article key={k.id} className="bv-kare" id={`kare-${k.id}`}>
           <a href={k.href} className="bv-ust" aria-label={k.ad + "."}>
-            <span className="bv-soru">{k.soru}</span>
+            <span className="bv-soru">{k.soru}{k.islev && <> · {k.islev}</>}</span>
             <span style={{ ...bodoni, fontSize: "clamp(2.6rem, 5.2vw, 3.6rem)", color: KAGIT }}>{k.ad}<span style={{ color: KIZIL }}>.</span></span>
             <span className="bv-cumle">{k.cumle}</span>
           </a>
