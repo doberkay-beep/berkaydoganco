@@ -85,6 +85,9 @@ export const BASIN: Basin[] = [
     url: "https://webrazzi.com/2026/11/12/konuma-bagli-dijital-izler-birakmayi-saglayan-ios-uygulamasi-hereby",
     yeniden: [
       { yayin: "大数跨境", dil: { tr: "Çince", en: "Chinese" }, url: "https://www.10100.com/article/158773638" },
+      { yayin: "certi.news", dil: { tr: "Rusça", en: "Russian" }, url: "https://certi.news/ru/article/17637" },
+      { yayin: "Osegi", url: "https://osegi.com/tr/hereby-ios-uygulamasi-konuma-bagli-satir" },
+      { yayin: "BTinteraktif", url: "https://www.btinteraktif.com/konuma-bagli-dijital-izler-birakmanizi-saglayan-ios-uygulamasi-hereby/" },
     ],
   },
   {
