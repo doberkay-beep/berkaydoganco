@@ -88,7 +88,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
 [tabindex]:focus-visible, [role="button"]:focus-visible, summary:focus-visible {
   outline: 2px solid currentColor !important; outline-offset: 4px; border-radius: 0 !important;
 }
-.skip-link { background: var(--murekkep); color: var(--zemin); border-radius: 0; font-size: 12px; letter-spacing: 0; }
+.skip-link { background: var(--murekkep); color: var(--zemin); border-radius: 0; font-size: 14px; letter-spacing: 0; }
 
 /* Küçük künye etiketleri: italik değil, küçük büyük harf */
 .ed-folio-label, .ed-footer-head, .sm-grup-baslik, .cg-playlist-meta, .cg-lang,

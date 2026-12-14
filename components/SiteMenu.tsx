@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { Muhur } from "./Muhur";
-import { menuGruplari, digerDil, ustMenu } from "@/lib/menu";
+import { menuGruplari, digerDil, ustMenu, sayfaDili } from "@/lib/menu";
 import { TemaDugmesi } from "./TemaDugmesi";
 import { geceMi, temaUygula } from "@/lib/tema";
 
@@ -68,7 +68,7 @@ export function SiteMenu() {
   const [acik, setAcik] = useState(false);
   // İstemci geçişlerinde <html lang> da sayfayla birlikte değişsin (ilk yüklemeyi layout'taki betik yapar).
   useEffect(() => {
-    document.documentElement.lang = yol.startsWith("/en/") || yol === "/en" ? "en" : "tr";
+    document.documentElement.lang = sayfaDili(yol);
     temaUygula(yol);
   }, [yol]);
   if (GIZLI.some((g) => yol.startsWith(g))) return null;

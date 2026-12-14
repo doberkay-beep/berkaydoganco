@@ -20,6 +20,7 @@ const ESLER: [tr: string, en: string][] = [
   ["/studio/radyo/", "/en/studio/radio/"],
   ["/nowby/gizlilik/", "/en/nowby/privacy/"],
   ["/hereby/iz/", "/en/hereby/trace/"],
+  ["/hereby/muze/", "/en/hereby/museum/"],
 ];
 export function digerDil(yol: string): string {
   const y = yol.endsWith("/") ? yol : `${yol}/`;
@@ -79,6 +80,7 @@ export function menuGruplari(lang: "tr" | "en"): Grup[] {
       baslik: tr ? "Uygulamalar" : "Apps",
       linkler: [
         [tr ? "/hereby/" : "/en/hereby/", "hereby."],
+        [tr ? "/hereby/muze/" : "/en/hereby/museum/", tr ? "Açık Hava Edebiyat Müzesi" : "Open-Air Museum of Literature", true],
         [tr ? "/gidis/" : "/en/departures/", tr ? "Gidiş zinciri" : "Departure chain", true],
         [tr ? "/yuruyus/galata-taksim/" : "/en/walk/galata-taksim/", tr ? "Galata'dan Taksim'e" : "Galata to Taksim", true],
         [tr ? "/nowby/" : "/en/nowby/", "nowby."],
@@ -103,4 +105,12 @@ const ARSIV = ["/notlar/", "/sozluk/", "/takvim/", "/mektup/", "/film/", "/video
 export function arsivBaglantilari(lang: "tr" | "en"): Baglanti[] {
   const hepsi = menuGruplari(lang).flatMap((g) => g.linkler);
   return ARSIV.map((h) => hepsi.find(([href]) => href === h)).filter((b): b is Baglanti => !!b);
+}
+
+/** Sayfanın dili, yoldan (layout'taki ilk boyama betiği ile aynı tablo): /en/ İngilizce, /fr/ Fransızca,
+    müze ortak sayfaları kendi dillerinde (Buenos Aires İspanyolca, Paris Fransızca, Dublin İngilizce). */
+export const DIL_YOLLARI: [string, string][] = [["/en/", "en"], ["/fr/", "fr"], ["/hereby/buenos-aires", "es"], ["/hereby/paris", "fr"], ["/hereby/dublin", "en"]];
+export function sayfaDili(yol: string): string {
+  const y = yol === "/en" ? "/en/" : yol;
+  return DIL_YOLLARI.find(([o]) => y.startsWith(o))?.[1] ?? "tr";
 }
