@@ -4,7 +4,7 @@ import { HEREBY_APP_STORE, HEREBY_PLAY } from "@/lib/site";
 
 /* hereby. · Açık Hava Edebiyat Müzesi / Open-Air Museum of Literature (21 Aralık 2026 açılışı için, 2 Ara 2026 taslak).
    Koleksiyon hereby'deki CANLI yazar izlerinden (2 Ara'da veritabanından okundu): Orhan Veli 10, Sait Faik 7, Tevfik Fikret 2
-   (İstanbul), Evaristo Carriego 1 + Alfonsina Storni 1 (Buenos Aires, Biblioteca Evaristo Carriego ile), Victor Hugo 1 (Paris, Maison de Victor Hugo ile; 9 Ara eklendi, iz 21 Ara 16:56 Paris'te açılır), James Joyce 1 (Dublin, James Joyce Tower ile; Alice Ryan 10 Ara onayladı, iz açık), Lee Keun Ho 1 (konuk,
+   (İstanbul), Evaristo Carriego 1 + Alfonsina Storni 1 (Buenos Aires, Biblioteca Evaristo Carriego ile), Victor Hugo 1 (Paris, Maison de Victor Hugo ile; 9 Ara eklendi, iz 21 Ara 16:56 Paris'te açılır), James Joyce 1 (Dublin, James Joyce Tower ile; Alice Ryan 10 Ara onayladı, iz açık), Eça de Queiroz 1 (Lizbon, Fundação Eça de Queiroz ile; 15 Ara onaylı, iz 21 Ara açılır), Lee Keun Ho 1 (konuk,
    kendi izniyle). Gizli izler (Montréal/Nelligan vb.) ve mektup gönderilip cevap bekleyen kurumlar anılmaz.
    Sözler sayfada yazmaz: yalnız oraya gidene açılır. Koordinatlar canlı izlerle aynı. */
 
@@ -129,6 +129,19 @@ const KANATLAR: Kanat[] = [
         sayfa: { href: "/hereby/dublin", ad: { tr: "İngilizce salon sayfası", en: "Page of the room", fr: "Page de la salle en anglais" } },
         eserler: [
           { yer: "Sandycove · James Joyce Kulesi", yerEn: "Sandycove, the James Joyce Tower", yerFr: "Sandycove, la tour James Joyce", eser: "Ulysses (1922)", lat: 53.2886714, lon: -6.1136084 },
+        ],
+      },
+      {
+        yazar: "Eça de Queiroz",
+        yillar: "Lisboa",
+        aciklama: {
+          tr: "Os Maias’ın ilk cümlesi, Ramalhete’ye ilham verdiği düşünülen evin, Solar dos Sabugosas’ın önünde. Portekizce aslıyla, 1888 baskısının yazımıyla.",
+          en: "The first sentence of Os Maias, in front of the Solar dos Sabugosas, the house believed to have inspired the Ramalhete. In the original Portuguese, spelled as in the 1888 edition.",
+          fr: "La première phrase d’Os Maias, devant le Solar dos Sabugosas, la maison qui aurait inspiré le Ramalhete. En portugais original, dans la graphie de l’édition de 1888.",
+        },
+        ortak: { tr: "Eça de Queiroz Vakfı ile birlikte", en: "Together with the Fundação Eça de Queiroz", fr: "Avec la Fundação Eça de Queiroz" },
+        eserler: [
+          { yer: "Santo Amaro · Solar dos Sabugosas", yerEn: "Santo Amaro, the Solar dos Sabugosas", yerFr: "Santo Amaro, le Solar dos Sabugosas", eser: "Os Maias (1888)", lat: 38.7029211, lon: -9.1802652 },
         ],
       },
     ],
