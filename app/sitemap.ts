@@ -63,6 +63,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${SITE}/hereby/buenos-aires/`, changeFrequency: "monthly" as const, priority: 0.4 },
     { url: `${SITE}/hereby/paris/`, changeFrequency: "monthly" as const, priority: 0.4 },
     { url: `${SITE}/hereby/dublin/`, changeFrequency: "monthly" as const, priority: 0.4 },
+    { url: `${SITE}/hereby/lisboa/`, changeFrequency: "monthly" as const, priority: 0.4 },
     {
       url: `${SITE}/writtenby/`,
       changeFrequency: "monthly" as const,

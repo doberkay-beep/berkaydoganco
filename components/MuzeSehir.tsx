@@ -2,13 +2,13 @@ import Link from "next/link";
 import { HEREBY_APP_STORE, HEREBY_PLAY } from "@/lib/site";
 
 /* Açık Hava Edebiyat Müzesi · ortak kurumların şehir sayfaları, her biri kendi dilinde ve kendi saatinde (14 Ara 2026, Berkay'ın isteği):
-   Buenos Aires (İspanyolca, mavi saat) · Paris (Fransızca, gün batımı) · Dublin (İngilizce, sabah).
+   Buenos Aires (İspanyolca, mavi saat) · Paris (Fransızca, gün batımı) · Dublin (İngilizce, sabah) · Lisboa (Portekizce, ikindi ışığı; 15 Ara, Fundação Eça de Queiroz onayı, iz 21 Ara açılır).
    Kurum tarihleri hafızadaki kayıtlardan: Casa de Carriego 24 Kas evet / 25 Kas izler açıldı; Maison de Victor Hugo 8 Ara evet,
    iz 21 Ara 16:56 Paris gün batımında açılır; James Joyce Tower 9 Ara evet, iz 10 Ara'dan beri açık. Kişi adı yazılmaz, yalnız kurum.
    Müze ilkesi: sözler sayfada yazmaz; yalnız oraya gidene açılır. Videolar yapay zekâ (Gemini/Veo), etiketli. Koordinatlar canlı izlerle aynı. */
 
 type Sehir = {
-  dil: "es" | "fr" | "en";
+  dil: "es" | "fr" | "en" | "pt";
   ad: string;
   video: string;
   kapak: string;
@@ -36,7 +36,7 @@ type Sehir = {
   atolye: string;
 };
 
-export const SEHIRLER: Record<"buenos-aires" | "paris" | "dublin", Sehir> = {
+export const SEHIRLER: Record<"buenos-aires" | "paris" | "dublin" | "lisboa", Sehir> = {
   "buenos-aires": {
     dil: "es",
     ad: "Buenos Aires",
@@ -143,12 +143,47 @@ export const SEHIRLER: Record<"buenos-aires" | "paris" | "dublin", Sehir> = {
     alt2: "No ads · No likes · No rankings",
     atolye: "From by., Berkay Doğan’s workshop",
   },
+  lisboa: {
+    dil: "pt",
+    ad: "Lisboa",
+    video: "/hereby/lisboa.mp4",
+    kapak: "/hereby/lisboa-kapak.jpg",
+    tema: { zemin: "linear-gradient(180deg, #F7F3EA 0%, #EEF2F6 55%, #EAF2F9 100%)", yazi: "#0B1A2E", soluk: "rgba(11,26,46,.74)", cizgi: "rgba(11,26,46,.16)", vurgu: "#1F4E8C", golge: "0 30px 80px rgba(11,26,46,.22)" },
+    ust: "Museu de Literatura ao Ar Livre · por hereby.",
+    giris1: "A primeira frase de Os Maias espera em Santo Amaro, diante da casa que terá inspirado o Ramalhete. Sem bilhete, sem horário. Uma só regra: é preciso ir até à obra.",
+    giris2: "hereby. é uma pequena aplicação do poeta Berkay Doğan, de Istambul. Uma frase é deixada num lugar, e só quem lá chega a pode ler. As palavras não estão nesta página; é preciso ir.",
+    ortak: "Juntamente com a Fundação Eça de Queiroz",
+    yzEtiket: "Imagem gerada por IA (Gemini)",
+    eserBaslik: "No local · 1 obra",
+    eserler: [
+      { yer: "Santo Amaro · Solar dos Sabugosas", yazar: "Eça de Queiroz", eser: "Os Maias (1888)", not: "A primeira frase do romance, na grafia da edição de 1888, diante do solar da Rua 1.º de Maio. Abre-se a 21 de dezembro de 2026.", lat: 38.7029211, lon: -9.1802652 },
+    ],
+    kilit: "Só se abre no local",
+    harita: "Abrir em Mapas",
+    ortakBaslik: "Com a Fundação Eça de Queiroz",
+    ortakMetin: "Em dezembro de 2026, a Fundação Eça de Queiroz disse sim ao museu e escolheu connosco o lugar. No romance, o Ramalhete fica às Janelas Verdes; mas crê-se que a casa que o inspirou é o Solar dos Sabugosas, em Santo Amaro. É aí que a frase espera.",
+    ziyaretBaslik: "Como visitar",
+    ziyaret: [
+      "Descarregue a hereby. e procure Lisboa no mapa; verá a distância até à obra.",
+      "Se o sinal for fraco, descarregue o passeio antes; a obra também se abre sem ligação.",
+      "Ao chegar ao solar, as palavras abrem-se com a sua referência.",
+      "Se quiser, deixe ao lado uma frase sua.",
+    ],
+    muzeBaslik: "O museu",
+    muzeMetin: "O Museu de Literatura ao Ar Livre abre a 21 de dezembro de 2026, a noite mais longa do ano. As suas outras salas ficam em Istambul (Orhan Veli, Sait Faik, Tevfik Fikret), em Buenos Aires (Evaristo Carriego, Alfonsina Storni), em Paris (Victor Hugo) e em Dublin (James Joyce).",
+    magaza: "hereby. na App Store",
+    play: "hereby. no Google Play",
+    butun: { href: "/en/hereby/museum/", ad: "O museu inteiro (em inglês)" },
+    alt1: "Textos: copiados letra a letra de edições em domínio público. Seleção e colocação: Berkay Doğan.",
+    alt2: "Sem publicidade · Sem gostos · Sem classificações",
+    atolye: "Da by., o ateliê de Berkay Doğan",
+  },
 };
 
 const KIZIL = "#E5382C";
 const manset: React.CSSProperties = { fontFamily: "var(--font-manset), Georgia, serif", fontWeight: 400 };
 const serif: React.CSSProperties = { fontFamily: "var(--font-sans), Georgia, serif" };
-const SEHIR_DIL: Record<string, string> = { "buenos-aires": "Español", paris: "Français", dublin: "English" };
+const SEHIR_DIL: Record<string, string> = { "buenos-aires": "Español", paris: "Français", dublin: "English", lisboa: "Português" };
 
 export function MuzeSehir({ sehir }: { sehir: keyof typeof SEHIRLER }) {
   const c = SEHIRLER[sehir];
@@ -233,7 +268,7 @@ export function MuzeSehir({ sehir }: { sehir: keyof typeof SEHIRLER }) {
           <p>{c.alt1}</p>
           <p style={{ marginTop: "0.4rem" }}>{c.alt2}</p>
           <p style={{ marginTop: "0.4rem" }}><Link href="/by" style={{ color: "inherit" }}>{c.atolye}</Link></p>
-          <nav aria-label="Museo · Musée · Museum" style={{ marginTop: "0.6rem" }}>
+          <nav aria-label="Museo · Musée · Museum · Museu" style={{ marginTop: "0.6rem" }}>
             {(Object.keys(SEHIRLER) as (keyof typeof SEHIRLER)[]).filter((k) => k !== sehir).map((k, i) => (
               <span key={k}>{i ? " · " : ""}<Link href={`/hereby/${k}/`} lang={SEHIRLER[k].dil} style={{ color: "inherit" }}>{SEHIRLER[k].ad} ({SEHIR_DIL[k]})</Link></span>
             ))}
