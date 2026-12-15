@@ -1,10 +1,14 @@
 {
  "surum": 1,
- "guncelleme": "2026-11-30T12:50",
+ "guncelleme": "2026-12-15T18:55",
  "gorselKoku": "/frameby/kareler/",
  "ozelKoku": "/api/frameby/kare/",
  "anahtarAdresi": "/api/frameby/anahtar/",
- "disarida": ["borusan-klasik", "joyturk-akustik", "retro-turk"],
+ "disarida": [
+  "borusan-klasik",
+  "joyturk-akustik",
+  "retro-turk"
+ ],
  "katmanlar": [
   {
    "id": "gun",
@@ -1812,6 +1816,550 @@
    "fotografci": "Abdullah Frères",
    "lisans": "Kamu malı",
    "kaynak": "https://www.loc.gov/item/2003662038/"
+  }
+ ],
+ "pencereler": [
+  {
+   "id": "sao-paulo",
+   "sehir": "São Paulo",
+   "sehirEn": "São Paulo",
+   "saatDilimi": "America/Sao_Paulo",
+   "radyolar": [
+    "groove-wave-lounge"
+   ],
+   "kareler": [
+    {
+     "id": "sao-paulo-01",
+     "dikey": false,
+     "semt": "Avenida Paulista (I), São Paulo",
+     "saat": "c. 1910",
+     "radyo": "groove-wave-lounge",
+     "katman": "arsiv",
+     "fotografci": "Guilherme Gaensly",
+     "lisans": "Kamu malı (Museu Paulista da USP)",
+     "kaynak": "https://commons.wikimedia.org/wiki/File:Guilherme_Gaensly_-_S%C3%A3o_Paulo._Avenida_Paulista_I,_Acervo_do_Museu_Paulista_da_USP.jpg"
+    },
+    {
+     "id": "sao-paulo-02",
+     "dikey": false,
+     "semt": "Avenida Paulista (II), São Paulo",
+     "saat": "c. 1910",
+     "radyo": "groove-wave-lounge",
+     "katman": "arsiv",
+     "fotografci": "Guilherme Gaensly",
+     "lisans": "Kamu malı (Museu Paulista da USP)",
+     "kaynak": "https://commons.wikimedia.org/wiki/File:Guilherme_Gaensly_-_S%C3%A3o_Paulo._Avenida_Paulista_II,_Acervo_do_Museu_Paulista_da_USP.jpg"
+    },
+    {
+     "id": "sao-paulo-03",
+     "dikey": false,
+     "semt": "Theatro Municipal, São Paulo",
+     "saat": "c. 1910",
+     "radyo": "groove-wave-lounge",
+     "katman": "arsiv",
+     "fotografci": "Guilherme Gaensly",
+     "lisans": "Kamu malı (Museu Paulista da USP)",
+     "kaynak": "https://commons.wikimedia.org/wiki/File:Guilherme_Gaensly_-_S%C3%A3o_Paulo._Theatro_Municipal,_Acervo_do_Museu_Paulista_da_USP.jpg"
+    },
+    {
+     "id": "sao-paulo-04",
+     "dikey": false,
+     "semt": "Jardim da Luz (I), São Paulo",
+     "saat": "c. 1910",
+     "radyo": "groove-wave-lounge",
+     "katman": "arsiv",
+     "fotografci": "Guilherme Gaensly",
+     "lisans": "Kamu malı (Museu Paulista da USP)",
+     "kaynak": "https://commons.wikimedia.org/wiki/File:Guilherme_Gaensly_-_S%C3%A3o_Paulo._Jardim_da_Luz_I.,_Acervo_do_Museu_Paulista_da_USP.jpg"
+    },
+    {
+     "id": "sao-paulo-05",
+     "dikey": false,
+     "semt": "Jardim da Luz (II), São Paulo",
+     "saat": "tarih yok (≤1928)",
+     "radyo": "groove-wave-lounge",
+     "katman": "arsiv",
+     "fotografci": "Guilherme Gaensly",
+     "lisans": "Kamu malı (Museu Paulista da USP)",
+     "kaynak": "https://commons.wikimedia.org/wiki/File:Guilherme_Gaensly_-_S%C3%A3o_Paulo._Jardim_da_Luz_II.,_Acervo_do_Museu_Paulista_da_USP.jpg"
+    },
+    {
+     "id": "sao-paulo-06",
+     "dikey": false,
+     "semt": "Largo da Sé, São Paulo",
+     "saat": "20. yy başı",
+     "radyo": "groove-wave-lounge",
+     "katman": "arsiv",
+     "fotografci": "Guilherme Gaensly",
+     "lisans": "Kamu malı (Museu Paulista da USP)",
+     "kaynak": "https://commons.wikimedia.org/wiki/File:Guilherme_Gaensly_-_S%C3%A3o_Paulo._Largo_da_S%C3%A9,_Acervo_do_Museu_Paulista_da_USP.jpg"
+    },
+    {
+     "id": "sao-paulo-07",
+     "dikey": false,
+     "semt": "Largo do Tesouro, São Paulo",
+     "saat": "c. 1910",
+     "radyo": "groove-wave-lounge",
+     "katman": "arsiv",
+     "fotografci": "Guilherme Gaensly",
+     "lisans": "Kamu malı (Museu Paulista da USP)",
+     "kaynak": "https://commons.wikimedia.org/wiki/File:Guilherme_Gaensly_-_S%C3%A3o_Paulo._Largo_do_Thesouro,_Acervo_do_Museu_Paulista_da_USP.jpg"
+    },
+    {
+     "id": "sao-paulo-08",
+     "dikey": false,
+     "semt": "Rua 15 de Novembro, São Paulo",
+     "saat": "20. yy başı",
+     "radyo": "groove-wave-lounge",
+     "katman": "arsiv",
+     "fotografci": "Guilherme Gaensly",
+     "lisans": "Kamu malı (Museu Paulista da USP)",
+     "kaynak": "https://commons.wikimedia.org/wiki/File:Guilherme_Gaensly_-_S%C3%A3o_Paulo._Rua_15_de_Novembro_I.,_Acervo_do_Museu_Paulista_da_USP.jpg"
+    },
+    {
+     "id": "sao-paulo-09",
+     "dikey": true,
+     "semt": "Rua Direita, São Paulo",
+     "saat": "20. yy başı",
+     "radyo": "groove-wave-lounge",
+     "katman": "arsiv",
+     "fotografci": "Guilherme Gaensly",
+     "lisans": "Kamu malı (Museu Paulista da USP)",
+     "kaynak": "https://commons.wikimedia.org/wiki/File:Guilherme_Gaensly_-_S%C3%A3o_Paulo._Rua_Direita.,_Acervo_do_Museu_Paulista_da_USP.jpg"
+    },
+    {
+     "id": "sao-paulo-10",
+     "dikey": false,
+     "semt": "Praça da República bahçesi, São Paulo",
+     "saat": "c. 1910",
+     "radyo": "groove-wave-lounge",
+     "katman": "arsiv",
+     "fotografci": "Guilherme Gaensly",
+     "lisans": "Kamu malı (Museu Paulista da USP)",
+     "kaynak": "https://commons.wikimedia.org/wiki/File:Guilherme_Gaensly_-_S%C3%A3o_Paulo._Jardim_da_Pra%C3%A7a_da_Republica_I,_Acervo_do_Museu_Paulista_da_USP.jpg"
+    },
+    {
+     "id": "sao-paulo-11",
+     "dikey": false,
+     "semt": "Avenida Tiradentes, São Paulo",
+     "saat": "c. 1920",
+     "radyo": "groove-wave-lounge",
+     "katman": "arsiv",
+     "fotografci": "Guilherme Gaensly",
+     "lisans": "Kamu malı (Museu Paulista da USP)",
+     "kaynak": "https://commons.wikimedia.org/wiki/File:Guilherme_Gaensly_-_S%C3%A3o_Paulo._Avenida_Tiradentes_I,_Acervo_do_Museu_Paulista_da_USP.jpg"
+    },
+    {
+     "id": "sao-paulo-14",
+     "dikey": false,
+     "semt": "Parque Antarctica, São Paulo",
+     "saat": "c. 1910",
+     "radyo": "groove-wave-lounge",
+     "katman": "arsiv",
+     "fotografci": "Guilherme Gaensly",
+     "lisans": "Kamu malı (Museu Paulista da USP)",
+     "kaynak": "https://commons.wikimedia.org/wiki/File:Guilherme_Gaensly_-_S%C3%A3o_Paulo._Parque_Antarctica_II,_Acervo_do_Museu_Paulista_da_USP.jpg"
+    },
+    {
+     "id": "sao-paulo-16",
+     "dikey": false,
+     "semt": "Cantareira, São Paulo",
+     "saat": "c. 1910",
+     "radyo": "groove-wave-lounge",
+     "katman": "arsiv",
+     "fotografci": "Guilherme Gaensly",
+     "lisans": "Kamu malı (Museu Paulista da USP)",
+     "kaynak": "https://commons.wikimedia.org/wiki/File:Guilherme_Gaensly_-_S%C3%A3o_Paulo._Cantareira_I.,_Acervo_do_Museu_Paulista_da_USP.jpg"
+    }
+   ]
+  },
+  {
+   "id": "tokyo",
+   "sehir": "Tokyo",
+   "sehirEn": "Tokyo",
+   "saatDilimi": "Asia/Tokyo",
+   "radyolar": [
+    "jazz-sakura"
+   ],
+   "kareler": [
+    {
+     "id": "tokyo-01",
+     "dikey": false,
+     "semt": "Tokyo sokağı, Tokyo",
+     "saat": "1868–1880",
+     "radyo": "jazz-sakura",
+     "katman": "arsiv",
+     "fotografci": "Raimund von Stillfried",
+     "lisans": "Kamu malı",
+     "kaynak": "https://commons.wikimedia.org/wiki/File:Tokio_Japan_by_Baron_Stillfried.jpg"
+    },
+    {
+     "id": "tokyo-02",
+     "dikey": false,
+     "semt": "Horikiri iris bahçesi, Tokyo",
+     "saat": "c. 1890",
+     "radyo": "jazz-sakura",
+     "katman": "arsiv",
+     "fotografci": "Kusakabe Kimbei",
+     "lisans": "Kamu malı",
+     "kaynak": "https://commons.wikimedia.org/wiki/File:Circa_1870_Iris_garden,_Horikiri_in_Tokyo_(hand-colored_albumen_print_by_Kimbei_Kusakabe,_Japan"
+    },
+    {
+     "id": "tokyo-03",
+     "dikey": false,
+     "semt": "Imperial Hotel ve kiraz ağaçları, Tokyo",
+     "saat": "c. 1890",
+     "radyo": "jazz-sakura",
+     "katman": "arsiv",
+     "fotografci": "Kusakabe Kimbei",
+     "lisans": "Kamu malı",
+     "kaynak": "https://commons.wikimedia.org/wiki/File:KITLV_-_110618_-_Kusakabe,_Kimbei_-_Imperial_Palace_in_Tokyo,_Japan_-_circa_1890.tif"
+    },
+    {
+     "id": "tokyo-04",
+     "dikey": false,
+     "semt": "Mukojima kiraz yolunda jinrikişa, Tokyo",
+     "saat": "c. 1890",
+     "radyo": "jazz-sakura",
+     "katman": "arsiv",
+     "fotografci": "Kusakabe Kimbei",
+     "lisans": "Kamu malı",
+     "kaynak": "https://commons.wikimedia.org/wiki/File:KITLV_-_110669_-_Kusakabe,_Kimbei_-_Japanese_woman_in_jinrikisha_at_Avenue_Mukojima,_Tokyo,_Japan_-_circa_1890.tif"
+    },
+    {
+     "id": "tokyo-06",
+     "dikey": false,
+     "semt": "Zōjō-ji kapısı, Shiba, Tokyo",
+     "saat": "c. 1890–1900",
+     "radyo": "jazz-sakura",
+     "katman": "arsiv",
+     "fotografci": "Anonim",
+     "lisans": "CC0 (Rijksmuseum)",
+     "kaynak": "https://commons.wikimedia.org/wiki/File:Man_bij_de_poort_van_een_tempel_in_Shiba,_Tokyo,_Japan,_RP-F-2003-147-3.jpg"
+    },
+    {
+     "id": "tokyo-08",
+     "dikey": false,
+     "semt": "Kameido'da wisteria ve köprü, Tokyo",
+     "saat": "c. 1890–1900",
+     "radyo": "jazz-sakura",
+     "katman": "arsiv",
+     "fotografci": "Anonim",
+     "lisans": "CC0 (Rijksmuseum)",
+     "kaynak": "https://commons.wikimedia.org/wiki/File:Mensen_op_een_brug,_met_op_de_voorgrond_bloeiende_blauweregen,_in_Kameido,_Tokyo,_Japan,_RP-F-2003-147-116.jpg"
+    },
+    {
+     "id": "tokyo-09",
+     "dikey": false,
+     "semt": "Prens Hotta'nın bahçesi, Tokyo",
+     "saat": "c. 1870–1891",
+     "radyo": "jazz-sakura",
+     "katman": "arsiv",
+     "fotografci": "Anonim",
+     "lisans": "CC0 (Rijksmuseum)",
+     "kaynak": "https://commons.wikimedia.org/wiki/File:Prins_Hotta%27s_tuin_in_Tokyo_Prince_Hotta%27s_garden_Tokio_(titel_op_object"
+    },
+    {
+     "id": "tokyo-10",
+     "dikey": false,
+     "semt": "Wisteria, Kameido tapınağı, Tokyo",
+     "saat": "c. 1895–1905",
+     "radyo": "jazz-sakura",
+     "katman": "arsiv",
+     "fotografci": "Anonim",
+     "lisans": "CC0 (Rijksmuseum)",
+     "kaynak": "https://commons.wikimedia.org/wiki/File:Blauweregen_in_bloei_boven_het_water_in_Tokyo,_RP-F-2001-7-587C-7.jpg"
+    },
+    {
+     "id": "tokyo-11",
+     "dikey": false,
+     "semt": "Zōjō-ji, Shiba Parkı, Tokyo",
+     "saat": "c. 1895–1905",
+     "radyo": "jazz-sakura",
+     "katman": "arsiv",
+     "fotografci": "Anonim",
+     "lisans": "CC0 (Rijksmuseum)",
+     "kaynak": "https://commons.wikimedia.org/wiki/File:Gezicht_op_de_Z%C5%8Dj%C5%8D-ji_in_het_Shibapark_in_Tokyo,_RP-F-2001-7-587C-6.jpg"
+    },
+    {
+     "id": "tokyo-12",
+     "dikey": false,
+     "semt": "İmparatorluk sarayı hendeği, Tokyo",
+     "saat": "c. 1895–1905",
+     "radyo": "jazz-sakura",
+     "katman": "arsiv",
+     "fotografci": "Anonim",
+     "lisans": "CC0 (Rijksmuseum)",
+     "kaynak": "https://commons.wikimedia.org/wiki/File:Gezicht_op_de_slotgracht_van_het_Kokyo_in_Tokyo,_RP-F-2001-7-587C-11.jpg"
+    },
+    {
+     "id": "tokyo-13",
+     "dikey": false,
+     "semt": "Takinogawa'da köprü, Tokyo",
+     "saat": "c. 1895–1905",
+     "radyo": "jazz-sakura",
+     "katman": "arsiv",
+     "fotografci": "Anonim",
+     "lisans": "CC0 (Rijksmuseum)",
+     "kaynak": "https://commons.wikimedia.org/wiki/File:Gezicht_op_een_brug_omringt_door_bomen_in_de_wijk_Takinogawa_in_Tokyo,_RP-F-2001-7-587C-8.jpg"
+    },
+    {
+     "id": "tokyo-14",
+     "dikey": false,
+     "semt": "Ueno Parkı'nda kiraz çiçekleri, Tokyo",
+     "saat": "c. 1895–1905",
+     "radyo": "jazz-sakura",
+     "katman": "arsiv",
+     "fotografci": "Anonim",
+     "lisans": "CC0 (Rijksmuseum)",
+     "kaynak": "https://commons.wikimedia.org/wiki/File:Kersenbloesems_in_het_Uenopark_in_Tokyo,_RP-F-2001-7-587C-3.jpg"
+    },
+    {
+     "id": "tokyo-15",
+     "dikey": false,
+     "semt": "Horikiri iris bahçesi, Tokyo",
+     "saat": "c. 1895–1905",
+     "radyo": "jazz-sakura",
+     "katman": "arsiv",
+     "fotografci": "Anonim",
+     "lisans": "CC0 (Rijksmuseum)",
+     "kaynak": "https://commons.wikimedia.org/wiki/File:Tuin_vol_irissen_in_de_wijk_Horikiri_in_Tokyo,_RP-F-2001-7-587C-4.jpg"
+    },
+    {
+     "id": "tokyo-17",
+     "dikey": false,
+     "semt": "Ginza'da tramvaylar, Tokyo",
+     "saat": "1912",
+     "radyo": "jazz-sakura",
+     "katman": "arsiv",
+     "fotografci": "Tokyo Belediyesi Ulaşım İdaresi arşivi",
+     "lisans": "Kamu malı",
+     "kaynak": "https://commons.wikimedia.org/wiki/File:Tokyo_electric_railway_running_at_Ginza_street_in_Meiji_Era_in_1912.png"
+    }
+   ]
+  },
+  {
+   "id": "toronto",
+   "sehir": "Toronto",
+   "sehirEn": "Toronto",
+   "saatDilimi": "America/Toronto",
+   "radyolar": [
+    "smooth-jazz-deluxe",
+    "airport-lounge-radio-ca",
+    "100-acid-jazz",
+    "a-mississippi-blues"
+   ],
+   "kareler": [
+    {
+     "id": "toronto-03",
+     "dikey": false,
+     "semt": "Union Station ve tren sundurmaları, Toronto",
+     "saat": "1890–1901",
+     "radyo": "smooth-jazz-deluxe",
+     "katman": "arsiv",
+     "fotografci": "Detroit Publishing Co.",
+     "lisans": "Kamu malı",
+     "kaynak": "https://commons.wikimedia.org/wiki/File:Original_Union_Station_1890-1901.jpg"
+    },
+    {
+     "id": "toronto-04",
+     "dikey": false,
+     "semt": "Ontario Meclis Binası, Queen's Park, Toronto",
+     "saat": "1909–1932",
+     "radyo": "airport-lounge-radio-ca",
+     "katman": "arsiv",
+     "fotografci": "National Photo Company",
+     "lisans": "Kamu malı",
+     "kaynak": "https://commons.wikimedia.org/wiki/File:Ontario_Legislature_LOC_npcc_18546u.jpg"
+    },
+    {
+     "id": "toronto-06",
+     "dikey": true,
+     "semt": "High Park'ta curling, Toronto",
+     "saat": "c. 1913",
+     "radyo": "100-acid-jazz",
+     "katman": "arsiv",
+     "fotografci": "John Boyd",
+     "lisans": "Kamu malı",
+     "kaynak": "https://commons.wikimedia.org/wiki/File:Curling_in_High_Park,_Toronto_(I0003460"
+    },
+    {
+     "id": "toronto-10",
+     "dikey": false,
+     "semt": "Körfezden Toronto",
+     "saat": "1901",
+     "radyo": "a-mississippi-blues",
+     "katman": "arsiv",
+     "fotografci": "Detroit Photographic Co.",
+     "lisans": "Kamu malı",
+     "kaynak": "https://commons.wikimedia.org/wiki/File:Flickr_-_%E2%80%A6trialsanderrors_-_Toronto_from_the_Bay,_1901.jpg"
+    },
+    {
+     "id": "toronto-11",
+     "dikey": false,
+     "semt": "Meclis Binası ve Queen's Park (fotokrom), Toronto",
+     "saat": "c. 1890–1901",
+     "radyo": "smooth-jazz-deluxe",
+     "katman": "arsiv",
+     "fotografci": "Detroit Publishing (fotokrom)",
+     "lisans": "Kamu malı",
+     "kaynak": "https://commons.wikimedia.org/wiki/File:Parliament_Buildings,_Toronto.jpg"
+    },
+    {
+     "id": "toronto-12",
+     "dikey": true,
+     "semt": "Gece, ışıldaklar ve Belediye Binası, Toronto",
+     "saat": "1901",
+     "radyo": "airport-lounge-radio-ca",
+     "katman": "arsiv",
+     "fotografci": "H. D. McClellan",
+     "lisans": "Kamu malı",
+     "kaynak": "https://commons.wikimedia.org/wiki/File:The_City_Hall,_Toronto_(HS85-10-12681"
+    },
+    {
+     "id": "toronto-14",
+     "dikey": true,
+     "semt": "Temple Building, Toronto",
+     "saat": "1902",
+     "radyo": "100-acid-jazz",
+     "katman": "arsiv",
+     "fotografci": "F. W. Micklethwaite",
+     "lisans": "Kamu malı",
+     "kaynak": "https://commons.wikimedia.org/wiki/File:The_Temple_Building,_Toronto_Photo_B_(HS85-10-12957"
+    },
+    {
+     "id": "toronto-18",
+     "dikey": false,
+     "semt": "Wychwood vadisi (muhtemelen Garrison Creek), Toronto",
+     "saat": "1907",
+     "radyo": "a-mississippi-blues",
+     "katman": "arsiv",
+     "fotografci": "William James",
+     "lisans": "Kamu malı",
+     "kaynak": "https://commons.wikimedia.org/wiki/File:Possibly_Garrison_Creek,_in_1907.jpg"
+    },
+    {
+     "id": "toronto-20",
+     "dikey": false,
+     "semt": "Harbord'da köprü, Garrison Creek, Toronto",
+     "saat": "1917",
+     "radyo": "smooth-jazz-deluxe",
+     "katman": "arsiv",
+     "fotografci": "Toronto Bayındırlık Dairesi (DPW 52-33)",
+     "lisans": "Kamu malı",
+     "kaynak": "https://commons.wikimedia.org/wiki/File:Bridge_at_Harbord,_over_Garrison_Creek,_Toronto.jpg"
+    },
+    {
+     "id": "toronto-t01",
+     "dikey": false,
+     "semt": "King Street West, Yonge'nin doğusundan batıya, Toronto",
+     "saat": "c. 1888",
+     "radyo": "airport-lounge-radio-ca",
+     "katman": "arsiv",
+     "fotografci": "Frank W. Micklethwaite",
+     "lisans": "Kamu malı (Toronto Public Library)",
+     "kaynak": "Toronto Public Library Digital Archive, E9-153"
+    },
+    {
+     "id": "toronto-t02",
+     "dikey": false,
+     "semt": "King Street West, Yonge'den batıya, Toronto",
+     "saat": "1866",
+     "radyo": "100-acid-jazz",
+     "katman": "arsiv",
+     "fotografci": "William Notman & Fraser",
+     "lisans": "Kamu malı (Toronto Public Library)",
+     "kaynak": "Toronto Public Library Digital Archive, E9-239"
+    },
+    {
+     "id": "toronto-t03",
+     "dikey": false,
+     "semt": "Yonge Street, Front St'ten kuzeye, Toronto",
+     "saat": "1868?",
+     "radyo": "a-mississippi-blues",
+     "katman": "arsiv",
+     "fotografci": "William Notman (firma)",
+     "lisans": "Kamu malı (Toronto Public Library)",
+     "kaynak": "Toronto Public Library Digital Archive, F107"
+    },
+    {
+     "id": "toronto-t04",
+     "dikey": false,
+     "semt": "Çatılardan Toronto, kuzeybatıya",
+     "saat": "1869?",
+     "radyo": "smooth-jazz-deluxe",
+     "katman": "arsiv",
+     "fotografci": "William Notman",
+     "lisans": "Kamu malı (Toronto Public Library)",
+     "kaynak": "Toronto Public Library Digital Archive, F113"
+    },
+    {
+     "id": "toronto-t05",
+     "dikey": false,
+     "semt": "Humber Nehri köprüsü, Toronto",
+     "saat": "1925",
+     "radyo": "airport-lounge-radio-ca",
+     "katman": "arsiv",
+     "fotografci": "John Boyd",
+     "lisans": "Kamu malı (Toronto Public Library)",
+     "kaynak": "Toronto Public Library Digital Archive, TSPA_0106528F"
+    },
+    {
+     "id": "toronto-t06",
+     "dikey": false,
+     "semt": "High Park, Catfish Pond, Toronto",
+     "saat": "1915",
+     "radyo": "100-acid-jazz",
+     "katman": "arsiv",
+     "fotografci": "John Boyd",
+     "lisans": "Kamu malı (Toronto Public Library)",
+     "kaynak": "Toronto Public Library Digital Archive, TSPA_0114489F"
+    },
+    {
+     "id": "toronto-t07",
+     "dikey": false,
+     "semt": "Riverdale Park, Toronto",
+     "saat": "1925",
+     "radyo": "a-mississippi-blues",
+     "katman": "arsiv",
+     "fotografci": "John Boyd",
+     "lisans": "Kamu malı (Toronto Public Library)",
+     "kaynak": "Toronto Public Library Digital Archive, TSPA_0114545F"
+    },
+    {
+     "id": "toronto-t08",
+     "dikey": false,
+     "semt": "Humber Nehri batı kıyısı, karda kızak, Toronto",
+     "saat": "1923?",
+     "radyo": "smooth-jazz-deluxe",
+     "katman": "arsiv",
+     "fotografci": "John Harold Boyd",
+     "lisans": "Kamu malı (Toronto Public Library)",
+     "kaynak": "Toronto Public Library Digital Archive, X65-150"
+    },
+    {
+     "id": "toronto-t09",
+     "dikey": false,
+     "semt": "Humber Nehri'nde kürek, Toronto",
+     "saat": "1928?",
+     "radyo": "airport-lounge-radio-ca",
+     "katman": "arsiv",
+     "fotografci": "Pringle & Booth",
+     "lisans": "Kamu malı (Toronto Public Library)",
+     "kaynak": "Toronto Public Library Digital Archive, PICTURES-R-2810"
+    },
+    {
+     "id": "toronto-t10",
+     "dikey": false,
+     "semt": "Humber Nehri, Old Mill köprüsüne doğru, Toronto",
+     "saat": "c. 1910",
+     "radyo": "100-acid-jazz",
+     "katman": "arsiv",
+     "fotografci": "Harry Jefferson",
+     "lisans": "Kamu malı (Toronto Public Library)",
+     "kaynak": "Toronto Public Library Digital Archive, 976-15-7"
+    }
+   ]
   }
  ]
 }
