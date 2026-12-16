@@ -32,9 +32,10 @@ export function KitapSayfasi({ kitap, diger }: { kitap: Kitap; diger: Kitap }) {
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "Book",
+    "@id": `${SITE}/kitaplar/${kitap.slug}/#book`, // sayfa şemasıyla aynı düğüm (17 Ara 2026: çift Book birleşsin)
     name: kitap.ad,
     alternateName: kitap.altBaslik,
-    author: { "@type": "Person", name: "Berkay Doğan", url: SITE },
+    author: { "@type": "Person", "@id": `${SITE}/#person`, name: "Berkay Doğan", url: SITE },
     publisher: { "@type": "Organization", name: "İskenderiye Yayınları" },
     ...(kitap.isbn ? { isbn: kitap.isbn } : {}),
     ...(kitap.sayfaSayisi ? { numberOfPages: kitap.sayfaSayisi } : {}),
