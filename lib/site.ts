@@ -40,6 +40,19 @@ export const VALSANAT_URL = "https://online.fliphtml5.com/jqzww/ezec/#p=1";
 export const TASFIYE_URL =
   "https://www.trendyol.com/pd/iskenderiye-kitap/tasfiye-berkay-dogan-p-1189808209?boutiqueId=61&merchantId=130994";
 
+/* 50 dil sayfaları: kitabın alınabileceği yerler (yalnız mağaza adı; çeviri gerektirmez).
+   16 Ara 2026: yayınevi sayfaları 200 döndü. Amazon bağlantısı Berkay'dan gelince eklenecek. */
+export const KITAP_MAGAZA: Record<string, { name: string; url: string }[]> = {
+  "murekkep-ve-koz": [
+    { name: "İskenderiye Kitap", url: "https://www.iskenderiyekitap.com/urun/murekkep-ve-koz-bir-sairin-hesabi-berkay-dogan-9786259620329" },
+    { name: "Trendyol", url: TRENDYOL_URL },
+  ],
+  tasfiye: [
+    { name: "İskenderiye Kitap", url: "https://www.iskenderiyekitap.com/urun/tasfiye-berkay-dogan-9786259031248" },
+    { name: "Trendyol", url: TASFIYE_URL },
+  ],
+};
+
 /* ---- Dilden bağımsız paylaşılan veri ---- */
 export const RETAILERS: { name: string; url: string }[] = [
   { name: "Trendyol", url: TRENDYOL_URL },

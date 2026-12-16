@@ -2,6 +2,7 @@ import type { MetadataRoute } from "next";
 import { YAYINDA } from "@/lib/yazilar";
 import { SOZLER, sozSlug, TEMALAR } from "@/lib/sozler";
 import { KAVRAMLAR, kavramSlug } from "@/lib/sozluk";
+import { DILLER, dilAlternatifleri } from "@/lib/dil/tanitim";
 
 // Statik export için zorunlu
 export const dynamic = "force-static";
@@ -10,7 +11,14 @@ const SITE = "https://www.berkaydogan.co";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const lastModified = new Date();
+  // 16 Ara 2026: 48 dil tanıtım sayfası + /diller/ haritada yoktu. Ana sayfalar dahil 50'lik küme karşılıklı hreflang taşır.
+  const dilKumesi = Object.fromEntries(Object.entries(dilAlternatifleri()).map(([k, v]) => [k, `${SITE}${v}`]));
+  const dilSayfalari: MetadataRoute.Sitemap = [
+    ...Object.keys(DILLER).map((k) => ({ url: `${SITE}/${k}/`, changeFrequency: "monthly" as const, priority: 0.5, alternates: { languages: dilKumesi } })),
+    { url: `${SITE}/diller/`, changeFrequency: "monthly" as const, priority: 0.4 },
+  ];
   const girdiler: MetadataRoute.Sitemap = [
+    ...dilSayfalari,
     // 14 Kas 2026: hereby ve İngilizce uygulama sayfaları haritada yoktu; Google /hereby/'yi hiç tanımıyordu.
     {
       url: `${SITE}/hereby/`,
@@ -148,13 +156,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
       url: `${SITE}/`,
       changeFrequency: "weekly",
       priority: 1,
-      alternates: { languages: { tr: `${SITE}/`, en: `${SITE}/en/` } },
+      alternates: { languages: dilKumesi },
     },
     {
       url: `${SITE}/en/`,
       changeFrequency: "monthly",
       priority: 0.7,
-      alternates: { languages: { tr: `${SITE}/`, en: `${SITE}/en/` } },
+      alternates: { languages: dilKumesi },
     },
     {
       url: `${SITE}/yazilar/`,

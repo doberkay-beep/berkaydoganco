@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { dilAlternatifleri } from "@/lib/dil/tanitim";
 import AnaSayfa from "@/components/modern/AnaSayfa";
 
 // hreflang çifti: Türkçe ana sayfa ↔ İngilizce sayfa (/en/).
@@ -6,7 +7,7 @@ import AnaSayfa from "@/components/modern/AnaSayfa";
 export const metadata: Metadata = {
   alternates: {
     canonical: "/",
-    languages: { tr: "/", en: "/en/", "x-default": "/" },
+    languages: dilAlternatifleri(), // 16 Ara 2026: 50 dille karşılıklı hreflang (dil sayfaları da bu kümeyi veriyor)
     types: { "application/rss+xml": [{ url: "/feed.xml", title: "Berkay Doğan — Yazılar" }] },
   },
 };
