@@ -1,0 +1,89 @@
+{
+  "dil": "sl",
+  "ad": "Slovenščina",
+  "dir": "ltr",
+  "ogLocale": "sl_SI",
+  "baslik": "Berkay Doğan — turški pesnik in pisatelj",
+  "aciklama": "Berkay Doğan je pesnik in pisatelj iz Istanbula, ki piše v turščini: avtor knjig Mürekkep ve Köz (poezija, 2025) in Tasfiye (eseji, 2026); ustvarja aplikacije hereby., nowby. in frameby.",
+  "rol": "Pesnik in pisatelj · Istanbul",
+  "kisa": "Piše v turščini. Avtor dveh knjig, kratkega filma in treh aplikacij, ki literaturo prenašajo v kraje.",
+  "yzNotu": "Ta stran je bila iz angleščine prevedena s pomočjo umetne inteligence. Verzi vedno ostanejo v turškem izvirniku.",
+  "bolum": {
+    "sobre": "O avtorju",
+    "livros": "Knjige",
+    "filme": "Film",
+    "atelie": "Delavnica (by.)",
+    "museu": "Muzej literature na prostem",
+    "contacto": "Kontakt"
+  },
+  "idler": {
+    "sobre": "about",
+    "livros": "books",
+    "atelie": "studio",
+    "museu": "museum",
+    "contacto": "contact"
+  },
+  "bio": [
+    "Berkay Doğan je pesnik in pisatelj iz Istanbula, ki piše v turščini. Pisati je začel leta 2017, pri sedemnajstih; po osmih tihih letih je v enem letu izdal dve knjigi, kratki film in tri aplikacije.",
+    "Njegova pesniška prvenka Mürekkep ve Köz (dobesedno »Črnilo in žerjavica«; İskenderiye Yayınları, december 2025) ima na turški bralni platformi 1000Kitap bralsko oceno 10/10. Njegova druga knjiga, Tasfiye (v turščini »čistka« ali »očiščenje«; eseji, avgust 2026), posadi samega pisatelja na zatožno klop v sodni dvorani, postavljeni na oder; kratki film po njej, TASFİYE: Film (8 min, besedilo iz knjige, bere avtor), je septembra 2026 izšel na platformi YouTube.",
+    "Svoje literarno delo nadaljuje v digitalnih izkušnjah, ki jih ustvarja: hereby., aplikacija za vrstice, puščene na nekem kraju, ki jih lahko prebere le tisti, ki pride tja; nowby. (nowby.co), ki prikazuje skladbe, ki se prav zdaj vrtijo na radijskih postajah; in frameby., ambientalna galerija fotografij Istanbula, za katerimi igra radio."
+  ],
+  "kitaplar": [
+    {
+      "slug": "murekkep-ve-koz",
+      "gloss": "Dobesedno »Črnilo in žerjavica« — podnaslov: Obračun pesnika",
+      "tur": "Poezija",
+      "tarih": "december 2025",
+      "sayfa": "183 strani",
+      "blurb": [
+        "Prvenec, s katerim se je predstavil Berkay Doğan, združuje več kot 200 pesmi, napisanih iz dušeče samote, kaosa v državi in eksistencialne krize.",
+        "Na turški bralni platformi 1000Kitap ima bralsko oceno 10/10."
+      ]
+    },
+    {
+      "slug": "tasfiye",
+      "gloss": "V turščini »čistka« ali »očiščenje« — podnaslov: Obračun pisatelja",
+      "tur": "Eseji",
+      "tarih": "25. avgusta 2026",
+      "sayfa": "151 strani",
+      "blurb": [
+        "Zastor se dvigne nad sodno dvorano, na zatožni klopi pa sedi pisatelj sam. Ne obtožba, temveč obračun: iz ruševin sodobnega sveta soočenje, ki seže do človeka, ki nosi lastno giljotino.",
+        "Njen podnaslov odgovarja prvi knjigi: po Obračunu pesnika še Obračun pisatelja."
+      ]
+    }
+  ],
+  "aslinda": "V turškem izvirniku",
+  "yayinevi": "V turščini sta izšli pri založbi İskenderiye Yayınları (Istanbul).",
+  "film": "TASFİYE: Film — 8-minutni kratki film z besedilom iz knjige, ki ga v turščini bere avtor (YouTube, september 2026).",
+  "filmBag": "Oglejte si na YouTube",
+  "uygulamalar": [
+    {
+      "ad": "hereby.",
+      "metin": "Pustite misel na nekem kraju. Vrstica, ki vam je na misli, ostane tam, kjer greste mimo; prebere jo lahko le tisti, ki pride tja. Brez všečkov, brez sledilcev. Brezplačno v App Store in Google Play.",
+      "href": "/en/hereby/"
+    },
+    {
+      "ad": "nowby.",
+      "metin": "Na enem zaslonu prikazuje skladbe, ki se prav zdaj vrtijo na postajah, ki so dovolile deljenje svojega oddajanja. Za iPhone, iPad, Mac, Apple TV, Apple Watch in Windows.",
+      "href": "https://nowby.co"
+    },
+    {
+      "ad": "frameby.",
+      "metin": "Okvir mesta, radio tistega trenutka: resnični kraji v Istanbulu, resnične ure, za njimi pa v živo igra radijska postaja. Za iPhone in iPad.",
+      "href": "/en/frameby/"
+    }
+  ],
+  "muze": "S hereby. besedila, ki so postala javna last, čakajo na krajih, h katerim sodijo, in se odprejo le tistemu, ki gre tja. Muzej se odpre 21. decembra 2026, z dvoranami v Istanbulu, Parizu, Dublinu, Buenos Airesu in Lizboni.",
+  "muzeSehir": null,
+  "muzeHepsi": "Ves muzej (v angleščini)",
+  "iletisim": "Za medije, ustanove in bralce:",
+  "dahaFazla": "Več v angleščini",
+  "arayuz": {
+    "Start here": "Začnite tukaj",
+    "Menu": "Meni",
+    "Close": "Zapri",
+    "Close menu": "Zapri meni",
+    "Site menu": "Meni strani",
+    "Main menu": "Glavni meni"
+  }
+}

@@ -1,0 +1,89 @@
+{
+  "dil": "zh-hans",
+  "ad": "简体中文",
+  "dir": "ltr",
+  "ogLocale": "zh_CN",
+  "baslik": "Berkay Doğan — 土耳其诗人、作家",
+  "aciklama": "Berkay Doğan 是常居伊斯坦布尔、用土耳其语写作的诗人和作家，著有《Mürekkep ve Köz》（诗集，2025）和《Tasfiye》（散文，2026），并开发了应用 hereby.、nowby. 和 frameby.。",
+  "rol": "诗人、作家 · 伊斯坦布尔",
+  "kisa": "他用土耳其语写作。著有两本书、一部短片，以及三款把文学带进具体地点的应用。",
+  "yzNotu": "本页由人工智能从英文翻译而成。诗句始终保留土耳其语原文。",
+  "bolum": {
+    "sobre": "关于",
+    "livros": "著作",
+    "filme": "影片",
+    "atelie": "工作室（by.）",
+    "museu": "露天文学博物馆",
+    "contacto": "联系"
+  },
+  "idler": {
+    "sobre": "about",
+    "livros": "books",
+    "atelie": "studio",
+    "museu": "museum",
+    "contacto": "contact"
+  },
+  "bio": [
+    "Berkay Doğan 是常居伊斯坦布尔、用土耳其语写作的诗人和作家。他于2017年、十七岁时开始写作；在安静的八年之后，他在一年之内推出了两本书、一部短片和三款应用。",
+    "他的首部诗集《Mürekkep ve Köz》（直译为“墨与余烬”；İskenderiye Yayınları，2025年12月）在土耳其阅读平台 1000Kitap 上获得10/10的读者评分。第二本书《Tasfiye》（土耳其语意为“清洗”或“净化”；散文，2026年8月）让作家本人站上舞台上一座法庭的被告席；由此而来的短片《TASFİYE: Film》（8分钟，文本取自原书，由作者旁白）于2026年9月在 YouTube 上发布。",
+    "他通过自己打造的数字体验延伸文学创作：hereby.，一款让文字留在某个地点、只有来到那里的人才能读到的应用；nowby.（nowby.co），显示各电台此刻正在播放的歌曲；以及 frameby.，一座伊斯坦布尔照片的氛围画廊，背后播放着电台。"
+  ],
+  "kitaplar": [
+    {
+      "slug": "murekkep-ve-koz",
+      "gloss": "直译为“墨与余烬”——副标题：一位诗人的清算",
+      "tur": "诗歌",
+      "tarih": "2025年12月",
+      "sayfa": "183页",
+      "blurb": [
+        "Berkay Doğan 的首部诗集，收录两百多首诗，写于令人窒息的孤独、国家的混乱与存在的危机之中。",
+        "在土耳其阅读平台 1000Kitap 上获得10/10的读者评分。"
+      ]
+    },
+    {
+      "slug": "tasfiye",
+      "gloss": "土耳其语意为“清洗”或“净化”——副标题：一位作家的清算",
+      "tur": "散文",
+      "tarih": "2026年8月25日",
+      "sayfa": "151页",
+      "blurb": [
+        "幕布拉开，是一座法庭，被告席上站着作家本人。这不是控诉，而是清算：从现代世界的废墟出发，一场直抵那个背负着自己断头台的人的对质。",
+        "它的副标题回应了第一本书：在《一位诗人的清算》之后，是《一位作家的清算》。"
+      ]
+    }
+  ],
+  "aslinda": "土耳其语原文",
+  "yayinevi": "土耳其语版由 İskenderiye Yayınları（伊斯坦布尔）出版。",
+  "film": "TASFİYE: Film——一部8分钟的短片，文本取自原书，由作者用土耳其语旁白（YouTube，2026年9月）。",
+  "filmBag": "在 YouTube 上观看",
+  "uygulamalar": [
+    {
+      "ad": "hereby.",
+      "metin": "在一个地方留下一个念头。你心里的那句话会留在你经过的地方，只有来到那里的人才能读到。没有点赞，没有粉丝。可在 App Store 和 Google Play 免费下载。",
+      "href": "/en/hereby/"
+    },
+    {
+      "ad": "nowby.",
+      "metin": "在同一个屏幕上显示那些已允许分享其广播的电台此刻正在播放的歌曲。支持 iPhone、iPad、Mac、Apple TV、Apple Watch 和 Windows。",
+      "href": "https://nowby.co"
+    },
+    {
+      "ad": "frameby.",
+      "metin": "一座城市的一帧画面，那一刻的电台：伊斯坦布尔的真实地点、真实时刻，背后有一家电台正在直播。支持 iPhone 和 iPad。",
+      "href": "/en/frameby/"
+    }
+  ],
+  "muze": "借助 hereby.，公有领域的文本在它们所属的地方等待，只向前往那里的人开启。博物馆将于2026年12月21日开放，在伊斯坦布尔、巴黎、都柏林、布宜诺斯艾利斯和里斯本设有展厅。",
+  "muzeSehir": null,
+  "muzeHepsi": "整个博物馆（英文）",
+  "iletisim": "媒体、机构与读者请联系：",
+  "dahaFazla": "更多英文内容",
+  "arayuz": {
+    "Start here": "从这里开始",
+    "Menu": "菜单",
+    "Close": "关闭",
+    "Close menu": "关闭菜单",
+    "Site menu": "网站菜单",
+    "Main menu": "主菜单"
+  }
+}

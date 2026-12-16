@@ -1,0 +1,89 @@
+{
+  "dil": "de",
+  "ad": "Deutsch",
+  "dir": "ltr",
+  "ogLocale": "de_DE",
+  "baslik": "Berkay Doğan — türkischer Dichter und Schriftsteller",
+  "aciklama": "Berkay Doğan ist ein Dichter und Schriftsteller aus Istanbul, der auf Türkisch schreibt: Autor von Mürekkep ve Köz (Lyrik, 2025) und Tasfiye (Essays, 2026); er entwickelt die Apps hereby., nowby. und frameby.",
+  "rol": "Dichter und Schriftsteller · Istanbul",
+  "kisa": "Er schreibt auf Türkisch. Autor von zwei Büchern, einem Kurzfilm und drei Apps, die Literatur an Orte bringen.",
+  "yzNotu": "Diese Seite wurde mit künstlicher Intelligenz aus dem Englischen übersetzt. Die Verse bleiben immer im türkischen Original.",
+  "bolum": {
+    "sobre": "Über ihn",
+    "livros": "Bücher",
+    "filme": "Film",
+    "atelie": "Atelier (by.)",
+    "museu": "Freiluftmuseum der Literatur",
+    "contacto": "Kontakt"
+  },
+  "idler": {
+    "sobre": "about",
+    "livros": "books",
+    "atelie": "studio",
+    "museu": "museum",
+    "contacto": "contact"
+  },
+  "bio": [
+    "Berkay Doğan ist ein Dichter und Schriftsteller aus Istanbul, der auf Türkisch schreibt. Er begann 2017 mit siebzehn Jahren zu schreiben; nach acht stillen Jahren veröffentlichte er innerhalb eines Jahres zwei Bücher, einen Kurzfilm und drei Apps.",
+    "Sein erster Gedichtband, Mürekkep ve Köz (wörtlich „Tinte und Glut“; İskenderiye Yayınları, Dezember 2025), hat auf der türkischen Leseplattform 1000Kitap eine Leserbewertung von 10/10. Sein zweites Buch, Tasfiye (türkisch für „Säuberung“ oder „Reinigung“; Essays, August 2026), setzt den Schriftsteller selbst auf die Anklagebank eines Gerichtssaals, der auf einer Bühne steht; der Kurzfilm dazu, TASFİYE: Film (8 Min., Text aus dem Buch, gesprochen vom Autor), erschien im September 2026 auf YouTube.",
+    "Sein literarisches Werk setzt er in den digitalen Erfahrungen fort, die er baut: hereby., eine App für Zeilen, die an einem Ort hinterlassen werden und nur von jemandem gelesen werden können, der dorthin kommt; nowby. (nowby.co), das die Lieder zeigt, die gerade jetzt bei Radiosendern laufen; und frameby., eine atmosphärische Galerie mit Fotografien aus Istanbul, hinter denen ein Radio spielt."
+  ],
+  "kitaplar": [
+    {
+      "slug": "murekkep-ve-koz",
+      "gloss": "Wörtlich „Tinte und Glut“ — Untertitel: Die Abrechnung eines Dichters",
+      "tur": "Lyrik",
+      "tarih": "Dezember 2025",
+      "sayfa": "183 Seiten",
+      "blurb": [
+        "Berkay Doğans erster Gedichtband versammelt mehr als 200 Gedichte, geschrieben aus erdrückender Einsamkeit, nationalem Chaos und existenzieller Krise heraus.",
+        "Auf der türkischen Leseplattform 1000Kitap hat er eine Leserbewertung von 10/10."
+      ]
+    },
+    {
+      "slug": "tasfiye",
+      "gloss": "Türkisch für „Säuberung“ oder „Reinigung“ — Untertitel: Die Abrechnung eines Schriftstellers",
+      "tur": "Essays",
+      "tarih": "25. August 2026",
+      "sayfa": "151 Seiten",
+      "blurb": [
+        "Der Vorhang hebt sich über einem Gerichtssaal, und auf der Anklagebank sitzt der Schriftsteller selbst. Keine Anklage, sondern eine Abrechnung: aus den Trümmern der modernen Welt eine Konfrontation, die bis zu dem Menschen reicht, der seine eigene Guillotine mit sich trägt.",
+        "Sein Untertitel antwortet auf den des ersten Buches: nach Die Abrechnung eines Dichters nun Die Abrechnung eines Schriftstellers."
+      ]
+    }
+  ],
+  "aslinda": "Im türkischen Original",
+  "yayinevi": "Auf Türkisch erschienen bei İskenderiye Yayınları (Istanbul).",
+  "film": "TASFİYE: Film — ein achtminütiger Kurzfilm mit Text aus dem Buch, auf Türkisch gesprochen vom Autor (YouTube, September 2026).",
+  "filmBag": "Auf YouTube ansehen",
+  "uygulamalar": [
+    {
+      "ad": "hereby.",
+      "metin": "Hinterlasse einen Gedanken an einem Ort. Die Zeile, die dir durch den Kopf geht, bleibt dort, wo du vorbeikommst; lesen kann sie nur, wer dorthin kommt. Keine Likes, keine Follower. Kostenlos im App Store und bei Google Play.",
+      "href": "/en/hereby/"
+    },
+    {
+      "ad": "nowby.",
+      "metin": "Zeigt auf einem Bildschirm die Lieder, die gerade jetzt bei Sendern laufen, die erlaubt haben, ihr Programm zu teilen. Auf iPhone, iPad, Mac, Apple TV, Apple Watch und Windows.",
+      "href": "https://nowby.co"
+    },
+    {
+      "ad": "frameby.",
+      "metin": "Ein Ausschnitt einer Stadt, das Radio dieses Augenblicks: echte Orte in Istanbul, echte Uhrzeiten, dahinter ein Radiosender, der live läuft. Auf iPhone und iPad.",
+      "href": "/en/frameby/"
+    }
+  ],
+  "muze": "Mit hereby. warten gemeinfreie Texte an den Orten, zu denen sie gehören, und öffnen sich nur dem, der dorthin geht. Das Museum öffnet am 21. Dezember 2026, mit Räumen in Istanbul, Paris, Dublin, Buenos Aires und Lissabon.",
+  "muzeSehir": null,
+  "muzeHepsi": "Das ganze Museum (auf Englisch)",
+  "iletisim": "Für Presse, Institutionen und Leser:",
+  "dahaFazla": "Mehr auf Englisch",
+  "arayuz": {
+    "Start here": "Hier beginnen",
+    "Menu": "Menü",
+    "Close": "Schließen",
+    "Close menu": "Menü schließen",
+    "Site menu": "Website-Menü",
+    "Main menu": "Hauptmenü"
+  }
+}

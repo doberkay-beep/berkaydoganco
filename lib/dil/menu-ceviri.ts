@@ -2,9 +2,14 @@
    Anahtar menünün İngilizce etiketi; eksik çeviri İngilizce kalır. Bağlantılar şimdilik İngilizce sayfalara gider
    (o dilde sayfa yoksa). Yeni dil → buraya bir blok + DIL_ADLARI. Edebi metin yok, yalnız arayüz kelimeleri. */
 
-export const DIL_ADLARI: Record<string, string> = {
-  tr: "Türkçe", en: "English", fr: "Français", es: "Español", pt: "Português",
-};
+import { tanitimBul } from "./tanitim";
+
+/** Dil adları (kendi dilinde): tanıtım sayfası olan her dil + tr/en. */
+export function dilAdi(lang: string): string {
+  if (lang === "tr") return "Türkçe";
+  if (lang === "en") return "English";
+  return tanitimBul(lang)?.ad ?? lang;
+}
 
 export const MENU_CEVIRI: Record<string, Record<string, string>> = {
   fr: {
@@ -35,7 +40,7 @@ export const MENU_CEVIRI: Record<string, Record<string, string>> = {
 
 /** Arayüz kelimesi: Türkçe ve İngilizce kendi metnini verir; öteki diller İngilizce anahtardan çevrilir. */
 export function cevir(lang: string, en: string): string {
-  return MENU_CEVIRI[lang]?.[en] ?? en;
+  return MENU_CEVIRI[lang]?.[en] ?? tanitimBul(lang)?.arayuz?.[en] ?? en;
 }
 
 /** Tek dilli sayfaların (müze şehir sayfaları, /fr/) Türkçe ve İngilizce karşılıkları. */
@@ -53,5 +58,6 @@ export function karsilik(yol: string): { tr: string; en: string } {
 
 /** Marka bağlantısı (sol üstteki ad): kendi tanıtım sayfası olan dilde o sayfa, yoksa İngilizce. */
 export function anaSayfa(lang: string): string {
-  return lang === "tr" ? "/" : ["pt", "es", "fr"].includes(lang) ? `/${lang}/` : "/en/";
+  const t = tanitimBul(lang);
+  return lang === "tr" ? "/" : t ? `/${t.dil}/` : "/en/";
 }

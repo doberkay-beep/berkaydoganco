@@ -1,0 +1,89 @@
+{
+  "dil": "lt",
+  "ad": "Lietuvių",
+  "dir": "ltr",
+  "ogLocale": "lt_LT",
+  "baslik": "Berkay Doğan — turkų poetas ir rašytojas",
+  "aciklama": "Berkay Doğan — Stambule gyvenantis poetas ir rašytojas, rašantis turkiškai: knygų Mürekkep ve Köz (poezija, 2025) ir Tasfiye (esė, 2026) autorius; kuria programėles hereby., nowby. ir frameby.",
+  "rol": "Poetas ir rašytojas · Stambulas",
+  "kisa": "Rašo turkiškai. Dviejų knygų, trumpametražio filmo ir trijų programėlių, nešančių literatūrą į vietas, autorius.",
+  "yzNotu": "Šis puslapis išverstas iš anglų kalbos pasitelkus dirbtinį intelektą. Eilėraščių eilutės visada lieka turkiškame originale.",
+  "bolum": {
+    "sobre": "Apie mane",
+    "livros": "Knygos",
+    "filme": "Filmas",
+    "atelie": "Dirbtuvės (by.)",
+    "museu": "Literatūros muziejus po atviru dangumi",
+    "contacto": "Kontaktai"
+  },
+  "idler": {
+    "sobre": "about",
+    "livros": "books",
+    "atelie": "studio",
+    "museu": "museum",
+    "contacto": "contact"
+  },
+  "bio": [
+    "Berkay Doğan — Stambule gyvenantis poetas ir rašytojas, rašantis turkiškai. Rašyti pradėjo 2017 m., būdamas septyniolikos; po aštuonerių tylių metų per vienus metus išleido dvi knygas, trumpametražį filmą ir tris programėles.",
+    "Jo pirmasis poezijos rinkinys Mürekkep ve Köz (pažodžiui „Rašalas ir žarija“; İskenderiye Yayınları, 2025 m. gruodis) turkų skaitymo platformoje 1000Kitap turi 10/10 skaitytojų įvertinimą. Antroji jo knyga Tasfiye (turkiškai „valymas“ arba „apsivalymas“; esė, 2026 m. rugpjūtis) pasodina patį rašytoją į kaltinamųjų suolą scenoje įrengtoje teismo salėje; pagal ją sukurtas trumpametražis filmas TASFİYE: Film (8 min., tekstas iš knygos, skaito autorius) pasirodė YouTube 2026 m. rugsėjį.",
+    "Savo literatūrinį darbą jis tęsia kurdamas skaitmenines patirtis: hereby. — programėlė eilutėms, paliktoms kurioje nors vietoje, kurias perskaityti gali tik ten atėjęs žmogus; nowby. (nowby.co), rodanti dainas, kurios šiuo metu skamba radijo stotyse; ir frameby. — ambientinė Stambulo fotografijų galerija, už kurios groja radijas."
+  ],
+  "kitaplar": [
+    {
+      "slug": "murekkep-ve-koz",
+      "gloss": "Pažodžiui „Rašalas ir žarija“ — paantraštė: Poeto atsiskaitymas",
+      "tur": "Poezija",
+      "tarih": "2025 m. gruodis",
+      "sayfa": "183 puslapiai",
+      "blurb": [
+        "Pirmajame Berkay Doğano rinkinyje — daugiau nei 200 eilėraščių, gimusių iš dusinančios vienatvės, šalies chaoso ir egzistencinės krizės.",
+        "Turkų skaitymo platformoje 1000Kitap jis turi 10/10 skaitytojų įvertinimą."
+      ]
+    },
+    {
+      "slug": "tasfiye",
+      "gloss": "Turkiškai „valymas“ arba „apsivalymas“ — paantraštė: Rašytojo atsiskaitymas",
+      "tur": "Esė",
+      "tarih": "2026 m. rugpjūčio 25 d.",
+      "sayfa": "151 puslapis",
+      "blurb": [
+        "Uždanga pakyla virš teismo salės, o kaltinamųjų suole — pats rašytojas. Ne kaltinimas, o atsiskaitymas: iš modernaus pasaulio griuvėsių kylanti akistata, pasiekianti žmogų, kuris nešiojasi savo paties giljotiną.",
+        "Jos paantraštė atsiliepia pirmajai knygai: po Poeto atsiskaitymo — Rašytojo atsiskaitymas."
+      ]
+    }
+  ],
+  "aslinda": "Turkiškame originale",
+  "yayinevi": "Turkiškai išleido İskenderiye Yayınları (Stambulas).",
+  "film": "TASFİYE: Film — 8 minučių trumpametražis filmas su tekstu iš knygos, turkiškai skaito autorius (YouTube, 2026 m. rugsėjis).",
+  "filmBag": "Žiūrėti YouTube",
+  "uygulamalar": [
+    {
+      "ad": "hereby.",
+      "metin": "Palikite mintį kurioje nors vietoje. Galvoje sukanti eilutė lieka ten, pro kur einate; perskaityti ją gali tik ten atėjęs žmogus. Jokių paspaudimų „patinka“, jokių sekėjų. Nemokamai App Store ir Google Play.",
+      "href": "/en/hereby/"
+    },
+    {
+      "ad": "nowby.",
+      "metin": "Viename ekrane rodo dainas, kurios šiuo metu skamba stotyse, leidusiose dalytis savo transliacijomis. iPhone, iPad, Mac, Apple TV, Apple Watch ir Windows.",
+      "href": "https://nowby.co"
+    },
+    {
+      "ad": "frameby.",
+      "metin": "Miesto kadras, to akimirkos radijas: tikros Stambulo vietos, tikros valandos, o už jų gyvai groja radijo stotis. iPhone ir iPad.",
+      "href": "/en/frameby/"
+    }
+  ],
+  "muze": "Su hereby. viešojo domeno tekstai laukia vietose, kurioms priklauso, ir atsiveria tik ten nuėjusiam žmogui. Muziejus atidaromas 2026 m. gruodžio 21 d., su salėmis Stambule, Paryžiuje, Dubline, Buenos Airėse ir Lisabonoje.",
+  "muzeSehir": null,
+  "muzeHepsi": "Visas muziejus (anglų kalba)",
+  "iletisim": "Spaudai, institucijoms ir skaitytojams:",
+  "dahaFazla": "Daugiau anglų kalba",
+  "arayuz": {
+    "Start here": "Pradėkite čia",
+    "Menu": "Meniu",
+    "Close": "Uždaryti",
+    "Close menu": "Uždaryti meniu",
+    "Site menu": "Svetainės meniu",
+    "Main menu": "Pagrindinis meniu"
+  }
+}

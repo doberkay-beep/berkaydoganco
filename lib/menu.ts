@@ -1,6 +1,6 @@
 import { ETKINLIKLER } from "@/lib/etkinlikler";
 import { cevir } from "@/lib/dil/menu-ceviri";
-import { DILLER } from "@/lib/dil/tanitim";
+import { tanitimBul, DILLER, HTML_LANG } from "@/lib/dil/tanitim";
 
 /** Bir sayfanın öteki dildeki karşılığı; karşılığı yoksa öteki dilin ana sayfası. */
 const ESLER: [tr: string, en: string][] = [
@@ -43,7 +43,7 @@ export function menuGruplari(lang: string): Grup[] {
   const gruplar = menuGruplariTrEn(lang === "tr" ? "tr" : "en");
   if (lang === "tr" || lang === "en") return gruplar;
   // Kendi tanıtım sayfası olan diller (/pt/, /es/, /fr/): menü o sayfanın bölümlerine gider; geri kalanı "İngilizce" satırında.
-  const t = DILLER[lang as keyof typeof DILLER];
+  const t = tanitimBul(lang);
   if (t) {
     const k = `/${t.dil}/#`;
     return [{

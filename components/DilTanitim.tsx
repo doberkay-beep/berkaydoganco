@@ -1,5 +1,5 @@
 /* eslint-disable @next/next/no-img-element */
-import { DILLER, MUZE_HEPSI } from "@/lib/dil/tanitim";
+import { DILLER, muzeHepsi, HTML_LANG } from "@/lib/dil/tanitim";
 import { EN_BOOKS } from "@/lib/en";
 import { KITAPLAR } from "@/lib/kitaplar";
 import { EMAIL, INSTAGRAM_URL, YOUTUBE_URL, HEREBY_APP_STORE, HEREBY_PLAY } from "@/lib/site";
@@ -11,7 +11,7 @@ const LACIVERT = "#0B1A2E";
 const BOGAZ = "#2E6FA7";
 const KIZIL = "#E5382C";
 
-export function DilTanitim({ dil }: { dil: keyof typeof DILLER }) {
+export function DilTanitim({ dil }: { dil: string }) {
   const c = DILLER[dil];
   const kitap = (slug: string) => KITAPLAR.find((k) => k.slug === slug)!;
   const asil = (slug: string) => EN_BOOKS.find((b) => b.slug === slug)!;
@@ -25,7 +25,7 @@ export function DilTanitim({ dil }: { dil: keyof typeof DILLER }) {
   const nokta = <span aria-hidden style={{ display: "inline-block", width: 7, height: 7, borderRadius: "50%", background: KIZIL, marginRight: 9, verticalAlign: "0.2em" }} />;
 
   return (
-    <main lang={c.dil} style={{ background: "linear-gradient(180deg, #F3F7FB 0%, #EAF2F9 100%)", color: LACIVERT, minHeight: "100vh", paddingBottom: "4rem" }}>
+    <main lang={HTML_LANG[c.dil]} dir={c.dir} style={{ background: "linear-gradient(180deg, #F3F7FB 0%, #EAF2F9 100%)", color: LACIVERT, minHeight: "100vh", paddingBottom: "4rem" }}>
       <style>{`
         .dt-ust{display:grid;gap:2rem;align-items:center;grid-template-columns:minmax(0,1fr)}
         @media (min-width: 760px){.dt-ust{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr)}}
@@ -59,14 +59,14 @@ export function DilTanitim({ dil }: { dil: keyof typeof DILLER }) {
               <article key={b.slug} style={{ display: "grid", gridTemplateColumns: "120px minmax(0,1fr)", gap: "1.2rem", alignItems: "start" }}>
                 <img src={k.kapak400} alt={a.title} width={120} style={{ width: 120, height: "auto", boxShadow: "0 14px 34px rgba(11,26,46,.22)" }} />
                 <div>
-                  <h3 lang="tr" style={{ ...manset, fontSize: "1.7rem", margin: 0 }}>{a.title}</h3>
+                  <h3 lang="tr" dir="ltr" style={{ ...manset, fontSize: "1.7rem", margin: 0, textAlign: "start" }}>{a.title}</h3>
                   <p lang="tr" style={{ ...etiket, marginTop: 4 }}>{a.subtitle}</p>
                   <p style={{ ...etiket, marginTop: 6, fontWeight: 400 }}>{b.gloss}</p>
                   <p style={{ ...etiket, marginTop: 6 }}>{b.tur} · {b.tarih} · {b.sayfa}</p>
                   {b.blurb.map((p) => <p key={p.slice(0, 24)} style={{ ...govde, fontSize: "1.05rem", margin: "0.8rem 0 0" }}>{p}</p>)}
                   {a.original && (
                     <figure style={{ margin: "1rem 0 0", paddingLeft: 14, borderLeft: `2px solid ${KIZIL}` }}>
-                      <blockquote lang="tr" style={{ ...govde, fontStyle: "italic", fontSize: "1.05rem", margin: 0 }}>“{a.original}”</blockquote>
+                      <blockquote lang="tr" dir="ltr" style={{ ...govde, fontStyle: "italic", fontSize: "1.05rem", margin: 0 }}>“{a.original}”</blockquote>
                       <figcaption style={{ ...etiket, marginTop: 4, fontWeight: 400 }}>{c.aslinda}</figcaption>
                     </figure>
                   )}
@@ -102,8 +102,8 @@ export function DilTanitim({ dil }: { dil: keyof typeof DILLER }) {
         <h2 style={h2}>{c.bolum.museu}</h2>
         <p style={govde}>{c.muze}</p>
         <p style={{ display: "flex", gap: 18, flexWrap: "wrap", marginTop: "0.6rem" }}>
-          <a href={c.muzeSehir.href} style={bag}>{c.muzeSehir.ad}</a>
-          <a href={MUZE_HEPSI[c.dil]} style={bag}>{c.muzeHepsi}</a>
+          {c.muzeSehir && <a href={c.muzeSehir.href} style={bag}>{c.muzeSehir.ad}</a>}
+          <a href={muzeHepsi(c.dil)} style={bag}>{c.muzeHepsi}</a>
         </p>
       </section>
 
@@ -115,6 +115,7 @@ export function DilTanitim({ dil }: { dil: keyof typeof DILLER }) {
           <a href={INSTAGRAM_URL} style={bag}>Instagram</a>
           <a href={YOUTUBE_URL} style={bag}>YouTube</a>
           <a href="/en/" style={bag}>{c.dahaFazla}</a>
+          <a href="/diller/" style={bag}><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" style={{ marginInlineEnd: 6 }}><circle cx="12" cy="12" r="9.5" /><path d="M2.5 12h19M12 2.5c2.6 2.8 3.9 6 3.9 9.5s-1.3 6.7-3.9 9.5M12 2.5C9.4 5.3 8.1 8.5 8.1 12s1.3 6.7 3.9 9.5" /></svg>50</a>
         </p>
         <p style={{ ...etiket, fontWeight: 400, marginTop: "2.4rem", maxWidth: 620 }}>{c.yzNotu}</p>
       </section>

@@ -1,0 +1,89 @@
+{
+  "dil": "az",
+  "ad": "Azərbaycanca",
+  "dir": "ltr",
+  "ogLocale": "az_AZ",
+  "baslik": "Berkay Doğan — türk şairi və yazıçısı",
+  "aciklama": "Berkay Doğan türkcə yazan, İstanbulda yaşayan şair və yazıçıdır: Mürekkep ve Köz (poeziya, 2025) və Tasfiye (esse, 2026) kitablarının müəllifi; hereby., nowby. və frameby. tətbiqlərini yaradır.",
+  "rol": "Şair və yazıçı · İstanbul",
+  "kisa": "Türkcə yazır. İki kitabın, bir qısametrajlı filmin və ədəbiyyatı məkanlara aparan üç tətbiqin müəllifidir.",
+  "yzNotu": "Bu səhifə ingilis dilindən süni intellektlə tərcümə edilib. Misralar həmişə türkcə orijinalda qalır.",
+  "bolum": {
+    "sobre": "Haqqımda",
+    "livros": "Kitablar",
+    "filme": "Film",
+    "atelie": "Emalatxana (by.)",
+    "museu": "Açıq Hava Ədəbiyyat Muzeyi",
+    "contacto": "Əlaqə"
+  },
+  "idler": {
+    "sobre": "about",
+    "livros": "books",
+    "atelie": "studio",
+    "museu": "museum",
+    "contacto": "contact"
+  },
+  "bio": [
+    "Berkay Doğan türkcə yazan, İstanbulda yaşayan şair və yazıçıdır. 2017-ci ildə, on yeddi yaşında yazmağa başlayıb; səssiz keçən səkkiz ildən sonra bir il ərzində iki kitab, bir qısametrajlı film və üç tətbiq təqdim edib.",
+    "İlk şeir kitabı Mürekkep ve Köz (hərfi mənada “Mürəkkəb və köz”; İskenderiye Yayınları, dekabr 2025) türk oxu platforması 1000Kitap-da oxuculardan 10/10 qiymət alıb. İkinci kitabı Tasfiye (türkcə “təmizləmə” və ya “arınma”; esse, avqust 2026) yazıçının özünü səhnədə qurulmuş məhkəmə zalında müttəhim kürsüsünə oturdur; kitabın qısametrajlı filmi TASFİYE: Film (8 dəq., mətn kitabdandır, müəllif oxuyur) 2026-cı ilin sentyabrında YouTube-da yayımlanıb.",
+    "Ədəbi işini yaratdığı rəqəmsal təcrübələrlə davam etdirir: hereby. — bir məkanda qoyulan və yalnız ora gələnin oxuya bildiyi misralar üçün tətbiq; nowby. (nowby.co) — radiostansiyalarda bu an səslənən mahnıları göstərir; frameby. isə arxada radio çalınan, İstanbul fotoşəkillərindən ibarət ab-hava qalereyasıdır."
+  ],
+  "kitaplar": [
+    {
+      "slug": "murekkep-ve-koz",
+      "gloss": "Hərfi mənada “Mürəkkəb və köz” — alt başlıq: Bir şairin hesablaşması",
+      "tur": "Poeziya",
+      "tarih": "dekabr 2025",
+      "sayfa": "183 səhifə",
+      "blurb": [
+        "Berkay Doğanın ilk kitabı boğucu tənhalıqdan, ölkədəki xaosdan və ekzistensial böhrandan doğan 200-dən çox şeiri bir araya gətirir.",
+        "Türk oxu platforması 1000Kitap-da oxuculardan 10/10 qiymət alıb."
+      ]
+    },
+    {
+      "slug": "tasfiye",
+      "gloss": "Türkcə “təmizləmə” və ya “arınma” — alt başlıq: Bir yazıçının hesablaşması",
+      "tur": "Esse",
+      "tarih": "25 avqust 2026",
+      "sayfa": "151 səhifə",
+      "blurb": [
+        "Pərdə məhkəmə zalının üzərində açılır və müttəhim kürsüsündə yazıçının özü oturur. Bu, ittiham deyil, hesablaşmadır: müasir dünyanın xarabalıqlarından öz gilyotinini daşıyan insana qədər uzanan bir üzləşmə.",
+        "Alt başlığı ilk kitaba cavab verir: Bir şairin hesablaşmasından sonra Bir yazıçının hesablaşması."
+      ]
+    }
+  ],
+  "aslinda": "Türkcə orijinalda",
+  "yayinevi": "Türkcə İskenderiye Yayınları (İstanbul) tərəfindən nəşr edilib.",
+  "film": "TASFİYE: Film — kitabdakı mətnlə, müəllifin türkcə oxuduğu 8 dəqiqəlik qısametrajlı film (YouTube, sentyabr 2026).",
+  "filmBag": "YouTube-da izləyin",
+  "uygulamalar": [
+    {
+      "ad": "hereby.",
+      "metin": "Bir məkanda bir fikir qoyun. Ağlınızdakı misra keçdiyiniz yerdə qalır; onu yalnız ora gələn oxuya bilər. Bəyənmə yoxdur, izləyici yoxdur. App Store və Google Play-də pulsuz.",
+      "href": "/en/hereby/"
+    },
+    {
+      "ad": "nowby.",
+      "metin": "Yayımlarının paylaşılmasına icazə vermiş stansiyalarda bu an səslənən mahnıları bir ekranda göstərir. iPhone, iPad, Mac, Apple TV, Apple Watch və Windows-da.",
+      "href": "https://nowby.co"
+    },
+    {
+      "ad": "frameby.",
+      "metin": "Bir şəhərin kadrı, o anın radiosu: İstanbulun real məkanları, real saatlar, arxada isə canlı səslənən bir radiostansiya. iPhone və iPad-də.",
+      "href": "/en/frameby/"
+    }
+  ],
+  "muze": "hereby. ilə ictimai mülkiyyətdəki mətnlər aid olduqları məkanlarda gözləyir və yalnız ora gedənə açılır. Muzey 21 dekabr 2026-da İstanbul, Paris, Dublin, Buenos-Ayres və Lissabondakı zalları ilə açılır.",
+  "muzeSehir": null,
+  "muzeHepsi": "Bütün muzey (ingilis dilində)",
+  "iletisim": "Mətbuat, qurumlar və oxucular üçün:",
+  "dahaFazla": "Daha çoxu ingilis dilində",
+  "arayuz": {
+    "Start here": "Buradan başlayın",
+    "Menu": "Menyu",
+    "Close": "Bağla",
+    "Close menu": "Menyunu bağla",
+    "Site menu": "Sayt menyusu",
+    "Main menu": "Əsas menyu"
+  }
+}
