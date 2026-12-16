@@ -1,4 +1,5 @@
 import { ETKINLIKLER } from "@/lib/etkinlikler";
+import { cevir } from "@/lib/dil/menu-ceviri";
 
 /** Bir sayfanın öteki dildeki karşılığı; karşılığı yoksa öteki dilin ana sayfası. */
 const ESLER: [tr: string, en: string][] = [
@@ -37,7 +38,14 @@ export function digerDil(yol: string): string {
 export type Baglanti = [href: string, ad: string, tur?: true | "ara"];
 export type Grup = { baslik: string; ana?: boolean; linkler: Baglanti[] };
 
-export function menuGruplari(lang: "tr" | "en"): Grup[] {
+export function menuGruplari(lang: string): Grup[] {
+  const gruplar = menuGruplariTrEn(lang === "tr" ? "tr" : "en");
+  if (lang === "tr" || lang === "en") return gruplar;
+  // Öteki diller: İngilizce menü, etiketler o dile çevrilmiş (lib/dil/menu-ceviri).
+  return gruplar.map((g) => ({ ...g, baslik: cevir(lang, g.baslik), linkler: g.linkler.map(([h, a, t]) => [h, cevir(lang, a), t] as Baglanti) }));
+}
+
+function menuGruplariTrEn(lang: "tr" | "en"): Grup[] {
   const tr = lang === "tr";
   return [
     {
@@ -93,7 +101,7 @@ export function menuGruplari(lang: "tr" | "en"): Grup[] {
 }
 
 /** Üst çubuktaki beş başlık: ilk grubun alt satırları hariç. */
-export function ustMenu(lang: "tr" | "en"): [string, string][] {
+export function ustMenu(lang: string): [string, string][] {
   return menuGruplari(lang)[0].linkler.filter(([, , tur]) => !tur).map(([h, a]) => [h, a]);
 }
 
