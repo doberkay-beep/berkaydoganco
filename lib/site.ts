@@ -30,6 +30,7 @@ export const HEREBY_APP_STORE = "https://apps.apple.com/app/id6825787016";
 export const HEREBY_PLAY = "https://play.google.com/store/apps/details?id=co.berkaydogan.hereby";
 export const NOWBY_APP_STORE = "https://apps.apple.com/app/id6825787056";
 export const NOWBY_MS_STORE = "https://apps.microsoft.com/detail/9PFGNB14G620";
+export const NOWBY_PLAY = "https://play.google.com/store/apps/details?id=co.nowby.app";
 // frameby. App Store'da (iPhone, iPad; Apple TV incelemede).
 export const FRAMEBY_APP_STORE = "https://apps.apple.com/app/frameby/id6839284183";
 export const GOODREADS_URL = "https://www.goodreads.com/book/show/252900764-m-rekkep-ve-k-z";
