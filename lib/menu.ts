@@ -108,7 +108,7 @@ export function arsivBaglantilari(lang: "tr" | "en"): Baglanti[] {
 
 /** Sayfanın dili, yoldan (layout'taki ilk boyama betiği ile aynı tablo): /en/ İngilizce, /fr/ Fransızca,
     müze ortak sayfaları kendi dillerinde (Buenos Aires İspanyolca, Paris Fransızca, Dublin İngilizce). */
-export const DIL_YOLLARI: [string, string][] = [["/en/", "en"], ["/fr/", "fr"], ["/hereby/buenos-aires", "es"], ["/hereby/paris", "fr"], ["/hereby/dublin", "en"]];
+export const DIL_YOLLARI: [string, string][] = [["/en/", "en"], ["/fr/", "fr"], ["/hereby/buenos-aires", "es"], ["/hereby/paris", "fr"], ["/hereby/dublin", "en"], ["/hereby/lisboa", "pt"]];
 export function sayfaDili(yol: string): string {
   const y = yol === "/en" ? "/en/" : yol;
   return DIL_YOLLARI.find(([o]) => y.startsWith(o))?.[1] ?? "tr";
