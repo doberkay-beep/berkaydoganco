@@ -4,12 +4,12 @@ import { PersonSchema, ProfilePageSchema } from "@/components/Schema";
 import { VARSAYILAN_OG } from "@/lib/ogVarsayilan";
 
 export const metadata: Metadata = {
-  title: { absolute: "Hakkımda — Berkay Doğan" },
-  description: "Şair ve yazar Berkay Doğan: Mürekkep ve Köz ile Tasfiye'nin yazarı; hereby., nowby. ve frameby. uygulamalarını geliştiriyor. Yolculuk, biyografi ve okur yorumları.",
+  title: { absolute: "Berkay Doğan — Şair ve yazar" },
+  description: "Şair ve yazar Berkay Doğan: Mürekkep ve Köz şiir kitabının ve Tasfiye'nin yazarı; hereby., nowby. ve frameby. uygulamalarını yapıyor. Biyografi ve okur yorumları.",
   alternates: { canonical: "/hakkimda" },
   openGraph: {
-    title: "Hakkımda — Berkay Doğan",
-    description: "Şair ve yazar Berkay Doğan: Mürekkep ve Köz ile Tasfiye'nin yazarı; hereby., nowby. ve frameby. uygulamalarını geliştiriyor. Yolculuk, biyografi ve okur yorumları.",
+    title: "Berkay Doğan — Şair ve yazar",
+    description: "Şair ve yazar Berkay Doğan: Mürekkep ve Köz şiir kitabının ve Tasfiye'nin yazarı; hereby., nowby. ve frameby. uygulamalarını yapıyor. Biyografi ve okur yorumları.",
     url: "https://www.berkaydogan.co/hakkimda",
     type: "website",
     images: [VARSAYILAN_OG]
