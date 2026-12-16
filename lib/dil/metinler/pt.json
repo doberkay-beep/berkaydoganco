@@ -23,7 +23,7 @@
   },
   "bio": [
     "Berkay Doğan é um poeta e escritor de Istambul que escreve em turco. Começou a escrever em 2017, aos dezassete anos; depois de oito anos em silêncio, lançou no espaço de um ano dois livros, uma curta-metragem e três aplicações.",
-    "O seu primeiro livro de poesia, Mürekkep ve Köz (literalmente «Tinta e Brasa»; İskenderiye Yayınları, dezembro de 2025), tem uma avaliação de 10/10 dos leitores na plataforma turca de leitura 1000Kitap. O segundo, Tasfiye (em turco, «purga» ou «depuração»; ensaio, agosto de 2026), coloca o próprio escritor no banco dos réus de um tribunal montado num palco; a curta-metragem TASFİYE: Film (8 min, texto do livro, narrado pelo autor) estreou no YouTube em setembro de 2026.",
+    "O seu primeiro livro de poesia, Mürekkep ve Köz (literalmente «Tinta e Brasa»; İskenderiye Yayınları, dezembro de 2025), tem uma avaliação de 10/10 dos leitores na plataforma turca de leitura 1000Kitap. O segundo, Tasfiye (em turco, «purificação»; ensaio, agosto de 2026), coloca o próprio escritor no banco dos réus de um tribunal montado num palco; a curta-metragem TASFİYE: Film (8 min, texto do livro, narrado pelo autor) estreou no YouTube em setembro de 2026.",
     "Prolonga a sua obra literária nas experiências digitais que cria: hereby., uma aplicação de frases deixadas num lugar e que só pode ler quem lá chega; nowby. (nowby.co), que mostra as canções que estão a tocar agora nas rádios; e frameby., uma galeria ambiente de fotografias de Istambul com uma rádio a tocar por trás."
   ],
   "kitaplar": [
@@ -40,7 +40,7 @@
     },
     {
       "slug": "tasfiye",
-      "gloss": "Em turco, «purga» ou «depuração» — subtítulo: O Ajuste de Contas de um Escritor",
+      "gloss": "Em turco, «purificação» — subtítulo: O Ajuste de Contas de um Escritor",
       "tur": "Ensaio",
       "tarih": "25 de agosto de 2026",
       "sayfa": "151 páginas",
