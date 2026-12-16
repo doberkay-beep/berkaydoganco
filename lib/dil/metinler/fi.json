@@ -6,7 +6,7 @@
   "baslik": "Berkay Doğan — turkkilainen runoilija ja kirjailija",
   "aciklama": "Berkay Doğan on istanbulilainen runoilija ja kirjailija, joka kirjoittaa turkiksi: hän on kirjoittanut teokset Mürekkep ve Köz (runoja, 2025) ja Tasfiye (esseitä, 2026) ja tekee sovellukset hereby., nowby. ja frameby.",
   "rol": "Runoilija ja kirjailija · Istanbul",
-  "kisa": "Hän kirjoittaa turkiksi. Kahden kirjan, lyhytelokuvan ja kolmen sovelluksen tekijä; sovellukset vievät kirjallisuuden paikkoihin.",
+  "kisa": "Hän kirjoittaa turkiksi. Kahden kirjan, lyhytelokuvan ja kolmen sovelluksen tekijä; sovellukset vievät kirjallisuuden todellisiin paikkoihin.",
   "yzNotu": "Tämä sivu on käännetty englannista tekoälyn avulla. Runosäkeet ovat aina turkinkielisessä alkuperäisasussaan.",
   "bolum": {
     "sobre": "Tietoa",
@@ -25,7 +25,7 @@
   },
   "bio": [
     "Berkay Doğan on istanbulilainen runoilija ja kirjailija, joka kirjoittaa turkiksi. Hän alkoi kirjoittaa vuonna 2017 seitsemäntoistavuotiaana; kahdeksan hiljaisen vuoden jälkeen hän julkaisi vuoden sisällä kaksi kirjaa, lyhytelokuvan ja kolme sovellusta.",
-    "Hänen esikoisrunokokoelmansa Mürekkep ve Köz (suoraan käännettynä ”Muste ja hiillos”; İskenderiye Yayınları, joulukuu 2025) on saanut lukijoilta arvosanan 10/10 turkkilaisessa lukupalvelussa 1000Kitap. Hänen toinen kirjansa Tasfiye (turkiksi ”puhdistus” tai ”puhdistautuminen”; esseitä, elokuu 2026) asettaa kirjailijan itsensä syytetyn penkille näyttämölle rakennetussa oikeussalissa; lyhytelokuva TASFİYE: Film (8 min, teksti kirjasta, kertojana kirjailija) julkaistiin YouTubessa syyskuussa 2026.",
+    "Hänen esikoisrunokokoelmansa Mürekkep ve Köz (suoraan käännettynä ”Muste ja hiillos”; İskenderiye Yayınları, joulukuu 2025) on saanut lukijoilta arvosanan 10/10 turkkilaisessa lukupalvelussa 1000Kitap. Hänen toinen kirjansa Tasfiye (turkiksi ”puhdistautuminen”; esseitä, elokuu 2026) asettaa kirjailijan itsensä syytetyn penkille näyttämölle rakennetussa oikeussalissa; lyhytelokuva TASFİYE: Film (8 min, teksti kirjasta, kertojana kirjailija) julkaistiin YouTubessa syyskuussa 2026.",
     "Hän jatkaa kirjallista työtään rakentamissaan digitaalisissa kokemuksissa: hereby. on sovellus riveille, jotka jätetään johonkin paikkaan ja jotka voi lukea vain sinne tuleva; nowby. (nowby.co) näyttää kappaleet, jotka soivat juuri nyt radioasemilla; ja frameby. on tunnelmallinen Istanbul-valokuvien galleria, jonka taustalla soi radio."
   ],
   "kitaplar": [
@@ -42,13 +42,13 @@
     },
     {
       "slug": "tasfiye",
-      "gloss": "Turkiksi ”puhdistus” tai ”puhdistautuminen” — alaotsikko: Kirjailijan tilinteko",
+      "gloss": "Turkiksi ”puhdistautuminen” — alaotsikko: Kirjailijan tilinteko",
       "tur": "Esseet",
       "tarih": "25. elokuuta 2026",
       "sayfa": "151 sivua",
       "blurb": [
         "Esirippu nousee, ja näyttämöllä on oikeussali; syytetyn penkillä istuu kirjailija itse. Ei syytös vaan tilinteko: modernin maailman raunioista nouseva kohtaaminen, joka ulottuu ihmiseen, joka kantaa omaa giljotiiniaan.",
-        "Sen alaotsikko vastaa ensimmäisen kirjan alaotsikkoon: Runoilijan tilinteon jälkeen Kirjailijan tilinteko."
+        "Sen alaotsikko on vastine ensimmäisen kirjan alaotsikolle: Runoilijan tilinteon jälkeen Kirjailijan tilinteko."
       ]
     }
   ],
@@ -69,11 +69,11 @@
     },
     {
       "ad": "frameby.",
-      "metin": "Kehys kaupungista, sen hetken radio: todellisia paikkoja Istanbulissa, todellisia kellonaikoja, ja taustalla suorana soiva radioasema. iPhonelle ja iPadille.",
+      "metin": "Kehys kaupungista, sen hetken radio: todellisia paikkoja Istanbulissa, todellisia vuorokaudenaikoja, ja taustalla suorana soiva radioasema. iPhonelle ja iPadille.",
       "href": "/en/frameby/"
     }
   ],
-  "muze": "hereby.-sovelluksessa tekijänoikeudesta vapaat tekstit odottavat paikoissa, joihin ne kuuluvat, ja avautuvat vain sille, joka menee paikalle. Museo avautuu 21. joulukuuta 2026, ja sillä on salit Istanbulissa, Pariisissa, Dublinissa, Buenos Airesissa ja Lissabonissa.",
+  "muze": "hereby.-sovelluksessa tekijänoikeusvapaat tekstit odottavat paikoissa, joihin ne kuuluvat, ja avautuvat vain sille, joka menee paikalle. Museo avautuu 21. joulukuuta 2026, ja sillä on salit Istanbulissa, Pariisissa, Dublinissa, Buenos Airesissa ja Lissabonissa.",
   "muzeSehir": null,
   "muzeHepsi": "Koko museo (englanniksi)",
   "iletisim": "Lehdistölle, instituutioille ja lukijoille:",

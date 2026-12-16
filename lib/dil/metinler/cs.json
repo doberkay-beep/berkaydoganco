@@ -25,7 +25,7 @@
   },
   "bio": [
     "Berkay Doğan je básník a spisovatel z Istanbulu, který píše turecky. Psát začal v roce 2017, v sedmnácti letech; po osmi tichých letech vydal během jediného roku dvě knihy, krátký film a tři aplikace.",
-    "Jeho debutová sbírka Mürekkep ve Köz (doslova „Inkoust a žár“; İskenderiye Yayınları, prosinec 2025) má na turecké čtenářské platformě 1000Kitap čtenářské hodnocení 10/10. Jeho druhá kniha Tasfiye (turecky „čistka“ nebo „očista“; eseje, srpen 2026) posazuje samotného spisovatele na lavici obžalovaných v soudní síni postavené na jevišti; krátký film TASFİYE: Film (8 min, text z knihy, čte autor) vyšel na YouTube v září 2026.",
+    "Jeho debutová sbírka Mürekkep ve Köz (doslova „Inkoust a žár“; İskenderiye Yayınları, prosinec 2025) má na turecké čtenářské platformě 1000Kitap čtenářské hodnocení 10/10. Jeho druhá kniha Tasfiye (turecky „očista“; eseje, srpen 2026) posazuje samotného spisovatele na lavici obžalovaných v soudní síni postavené na jevišti; krátký film TASFİYE: Film (8 min, text z knihy, čte autor) vyšel na YouTube v září 2026.",
     "Svou literární práci rozšiřuje do digitálních zážitků, které vytváří: hereby., aplikace pro verše zanechané na určitém místě, které si může přečíst jen ten, kdo tam přijde; nowby. (nowby.co), která ukazuje písně, jež právě teď hrají na rozhlasových stanicích; a frameby., atmosférická galerie fotografií Istanbulu s rádiem hrajícím v pozadí."
   ],
   "kitaplar": [
@@ -42,13 +42,13 @@
     },
     {
       "slug": "tasfiye",
-      "gloss": "Turecky „čistka“ nebo „očista“ — podtitul: Spisovatelovo zúčtování",
+      "gloss": "Turecky „očista“ — podtitul: Spisovatelovo zúčtování",
       "tur": "Eseje",
       "tarih": "25. srpna 2026",
       "sayfa": "151 stran",
       "blurb": [
         "Opona se zvedá nad soudní síní a na lavici obžalovaných sedí sám spisovatel. Ne obvinění, ale zúčtování: z trosek moderního světa konfrontace, která sahá až k člověku nesoucímu svou vlastní gilotinu.",
-        "Její podtitul odpovídá podtitulu první knihy: po Básníkově zúčtování přichází Spisovatelovo zúčtování."
+        "Její podtitul navazuje na podtitul první knihy: po Básníkově zúčtování přichází Spisovatelovo zúčtování."
       ]
     }
   ],
@@ -69,11 +69,11 @@
     },
     {
       "ad": "frameby.",
-      "metin": "Výřez města, rádio té chvíle: skutečná místa v Istanbulu, skutečné hodiny a v pozadí živě hrající rozhlasová stanice. Pro iPhone a iPad.",
+      "metin": "Výřez města, rádio té chvíle: skutečná místa v Istanbulu, skutečná denní doba a v pozadí živě hrající rozhlasová stanice. Pro iPhone a iPad.",
       "href": "/en/frameby/"
     }
   ],
-  "muze": "S hereby. čekají texty, které jsou volným dílem, na místech, kam patří, a otevírají se jen tomu, kdo tam přijde. Muzeum se otevírá 21. prosince 2026 se sály v Istanbulu, Paříži, Dublinu, Buenos Aires a Lisabonu.",
+  "muze": "S hereby. čekají texty, které jsou volným dílem, na místech, kam patří, a zpřístupní se jen tomu, kdo tam přijde. Muzeum se otevírá 21. prosince 2026 se sály v Istanbulu, Paříži, Dublinu, Buenos Aires a Lisabonu.",
   "muzeSehir": null,
   "muzeHepsi": "Celé muzeum (anglicky)",
   "iletisim": "Pro tisk, instituce a čtenáře:",

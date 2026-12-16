@@ -6,7 +6,7 @@
   "baslik": "Berkay Doğan — poeta e scrittore turco",
   "aciklama": "Berkay Doğan è un poeta e scrittore di Istanbul che scrive in turco: autore di Mürekkep ve Köz (poesia, 2025) e Tasfiye (saggi, 2026); crea le app hereby., nowby. e frameby.",
   "rol": "Poeta e scrittore · Istanbul",
-  "kisa": "Scrive in turco. Autore di due libri, un cortometraggio e tre app che portano la letteratura nei luoghi.",
+  "kisa": "Scrive in turco. Autore di due libri, un cortometraggio e tre app che portano la letteratura nei luoghi reali.",
   "yzNotu": "Questa pagina è stata tradotta dall’inglese con l’intelligenza artificiale. I versi restano sempre nell’originale turco.",
   "bolum": {
     "sobre": "Chi è",
@@ -24,9 +24,9 @@
     "contacto": "contact"
   },
   "bio": [
-    "Berkay Doğan è un poeta e scrittore di Istanbul che scrive in turco. Ha cominciato a scrivere nel 2017, a diciassette anni; dopo otto anni silenziosi, nell’arco di un anno ha pubblicato due libri, un cortometraggio e tre app.",
-    "La sua prima raccolta di poesie, Mürekkep ve Köz (letteralmente «Inchiostro e brace»; İskenderiye Yayınları, dicembre 2025), ha una valutazione dei lettori di 10/10 sulla piattaforma di lettura turca 1000Kitap. Il secondo libro, Tasfiye (in turco «epurazione» o «purificazione»; saggi, agosto 2026), mette lo scrittore stesso sul banco degli imputati di un tribunale allestito su un palcoscenico; il cortometraggio tratto dal libro, TASFİYE: Film (8 min, testo dal libro, letto dall’autore), è uscito su YouTube nel settembre 2026.",
-    "Prolunga il suo lavoro letterario nelle esperienze digitali che costruisce: hereby., un’app per righe lasciate in un luogo e leggibili solo da chi ci arriva; nowby. (nowby.co), che mostra le canzoni in onda in questo momento sulle radio; e frameby., una galleria d’atmosfera di fotografie di Istanbul con una radio in sottofondo."
+    "Berkay Doğan è un poeta e scrittore di Istanbul che scrive in turco. Ha cominciato a scrivere nel 2017, a diciassette anni; dopo otto anni di silenzio, nell’arco di un anno ha pubblicato due libri, un cortometraggio e tre app.",
+    "La sua prima raccolta di poesie, Mürekkep ve Köz (letteralmente «Inchiostro e brace»; İskenderiye Yayınları, dicembre 2025), ha una valutazione dei lettori di 10/10 sulla piattaforma di lettura turca 1000Kitap. Il secondo libro, Tasfiye (in turco «purificazione»; saggi, agosto 2026), mette lo scrittore stesso sul banco degli imputati di un tribunale allestito su un palcoscenico; il cortometraggio tratto dal libro, TASFİYE: Film (8 min, testo dal libro, letto dall’autore), è uscito su YouTube nel settembre 2026.",
+    "Prosegue il suo lavoro letterario nelle esperienze digitali che costruisce: hereby., un’app per righe lasciate in un luogo e leggibili solo da chi ci arriva; nowby. (nowby.co), che mostra le canzoni in onda in questo momento sulle radio; e frameby., una galleria d’atmosfera di fotografie di Istanbul con una radio in sottofondo."
   ],
   "kitaplar": [
     {
@@ -42,13 +42,13 @@
     },
     {
       "slug": "tasfiye",
-      "gloss": "In turco «epurazione» o «purificazione» — sottotitolo: La resa dei conti di uno scrittore",
+      "gloss": "In turco «purificazione» — sottotitolo: La resa dei conti di uno scrittore",
       "tur": "Saggi",
       "tarih": "25 agosto 2026",
       "sayfa": "151 pagine",
       "blurb": [
         "Il sipario si alza su un’aula di tribunale, e sul banco degli imputati c’è lo scrittore stesso. Non un’accusa ma una resa dei conti: dalle macerie del mondo moderno, un confronto che arriva fino alla persona che porta con sé la propria ghigliottina.",
-        "Il sottotitolo risponde a quello del primo libro: dopo La resa dei conti di un poeta, La resa dei conti di uno scrittore."
+        "Il sottotitolo fa eco a quello del primo libro: dopo La resa dei conti di un poeta, La resa dei conti di uno scrittore."
       ]
     }
   ],
@@ -69,7 +69,7 @@
     },
     {
       "ad": "frameby.",
-      "metin": "L’inquadratura di una città, la radio di quel momento: luoghi veri di Istanbul, ore vere, con una radio in diretta in sottofondo. Su iPhone e iPad.",
+      "metin": "L’inquadratura di una città, la radio di quel momento: luoghi veri di Istanbul, orari reali, con una radio in diretta in sottofondo. Su iPhone e iPad.",
       "href": "/en/frameby/"
     }
   ],

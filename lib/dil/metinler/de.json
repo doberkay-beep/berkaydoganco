@@ -6,7 +6,7 @@
   "baslik": "Berkay Doğan — türkischer Dichter und Schriftsteller",
   "aciklama": "Berkay Doğan ist ein Dichter und Schriftsteller aus Istanbul, der auf Türkisch schreibt: Autor von Mürekkep ve Köz (Lyrik, 2025) und Tasfiye (Essays, 2026); er entwickelt die Apps hereby., nowby. und frameby.",
   "rol": "Dichter und Schriftsteller · Istanbul",
-  "kisa": "Er schreibt auf Türkisch. Autor von zwei Büchern, einem Kurzfilm und drei Apps, die Literatur an Orte bringen.",
+  "kisa": "Er schreibt auf Türkisch. Autor von zwei Büchern, einem Kurzfilm und drei Apps, die Literatur an konkrete Orte bringen.",
   "yzNotu": "Diese Seite wurde mit künstlicher Intelligenz aus dem Englischen übersetzt. Die Verse bleiben immer im türkischen Original.",
   "bolum": {
     "sobre": "Über ihn",
@@ -24,8 +24,8 @@
     "contacto": "contact"
   },
   "bio": [
-    "Berkay Doğan ist ein Dichter und Schriftsteller aus Istanbul, der auf Türkisch schreibt. Er begann 2017 mit siebzehn Jahren zu schreiben; nach acht stillen Jahren veröffentlichte er innerhalb eines Jahres zwei Bücher, einen Kurzfilm und drei Apps.",
-    "Sein erster Gedichtband, Mürekkep ve Köz (wörtlich „Tinte und Glut“; İskenderiye Yayınları, Dezember 2025), hat auf der türkischen Leseplattform 1000Kitap eine Leserbewertung von 10/10. Sein zweites Buch, Tasfiye (türkisch für „Säuberung“ oder „Reinigung“; Essays, August 2026), setzt den Schriftsteller selbst auf die Anklagebank eines Gerichtssaals, der auf einer Bühne steht; der Kurzfilm dazu, TASFİYE: Film (8 Min., Text aus dem Buch, gesprochen vom Autor), erschien im September 2026 auf YouTube.",
+    "Berkay Doğan ist ein Dichter und Schriftsteller aus Istanbul, der auf Türkisch schreibt. Er begann 2017 mit siebzehn Jahren zu schreiben; nach acht Jahren im Stillen veröffentlichte er innerhalb eines Jahres zwei Bücher, einen Kurzfilm und drei Apps.",
+    "Sein erster Gedichtband, Mürekkep ve Köz (wörtlich „Tinte und Glut“; İskenderiye Yayınları, Dezember 2025), hat auf der türkischen Leseplattform 1000Kitap eine Leserbewertung von 10/10. Sein zweites Buch, Tasfiye (türkisch für „Läuterung“; Essays, August 2026), setzt den Schriftsteller selbst auf die Anklagebank eines Gerichtssaals, der auf einer Bühne steht; der Kurzfilm dazu, TASFİYE: Film (8 Min., Text aus dem Buch, gesprochen vom Autor), erschien im September 2026 auf YouTube.",
     "Sein literarisches Werk setzt er in den digitalen Erfahrungen fort, die er baut: hereby., eine App für Zeilen, die an einem Ort hinterlassen werden und nur von jemandem gelesen werden können, der dorthin kommt; nowby. (nowby.co), das die Lieder zeigt, die gerade jetzt bei Radiosendern laufen; und frameby., eine atmosphärische Galerie mit Fotografien aus Istanbul, hinter denen ein Radio spielt."
   ],
   "kitaplar": [
@@ -42,13 +42,13 @@
     },
     {
       "slug": "tasfiye",
-      "gloss": "Türkisch für „Säuberung“ oder „Reinigung“ — Untertitel: Die Abrechnung eines Schriftstellers",
+      "gloss": "Türkisch für „Läuterung“ — Untertitel: Die Abrechnung eines Schriftstellers",
       "tur": "Essays",
       "tarih": "25. August 2026",
       "sayfa": "151 Seiten",
       "blurb": [
         "Der Vorhang hebt sich über einem Gerichtssaal, und auf der Anklagebank sitzt der Schriftsteller selbst. Keine Anklage, sondern eine Abrechnung: aus den Trümmern der modernen Welt eine Konfrontation, die bis zu dem Menschen reicht, der seine eigene Guillotine mit sich trägt.",
-        "Sein Untertitel antwortet auf den des ersten Buches: nach Die Abrechnung eines Dichters nun Die Abrechnung eines Schriftstellers."
+        "Sein Untertitel greift den des ersten Buches auf: nach Die Abrechnung eines Dichters nun Die Abrechnung eines Schriftstellers."
       ]
     }
   ],
@@ -69,11 +69,11 @@
     },
     {
       "ad": "frameby.",
-      "metin": "Ein Ausschnitt einer Stadt, das Radio dieses Augenblicks: echte Orte in Istanbul, echte Uhrzeiten, dahinter ein Radiosender, der live läuft. Auf iPhone und iPad.",
+      "metin": "Ein Ausschnitt einer Stadt, das Radio dieses Augenblicks: echte Orte in Istanbul, reale Uhrzeiten, dahinter ein Radiosender, der live läuft. Auf iPhone und iPad.",
       "href": "/en/frameby/"
     }
   ],
-  "muze": "Mit hereby. warten gemeinfreie Texte an den Orten, zu denen sie gehören, und öffnen sich nur dem, der dorthin geht. Das Museum öffnet am 21. Dezember 2026, mit Räumen in Istanbul, Paris, Dublin, Buenos Aires und Lissabon.",
+  "muze": "Mit hereby. warten gemeinfreie Texte an den Orten, zu denen sie gehören, und öffnen sich nur dem, der dorthin geht. Das Museum öffnet am 21. Dezember 2026 mit Räumen in Istanbul, Paris, Dublin, Buenos Aires und Lissabon.",
   "muzeSehir": null,
   "muzeHepsi": "Das ganze Museum (auf Englisch)",
   "iletisim": "Für Presse, Institutionen und Leser:",

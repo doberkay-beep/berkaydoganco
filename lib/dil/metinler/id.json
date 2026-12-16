@@ -6,7 +6,7 @@
   "baslik": "Berkay Doğan — penyair dan penulis Turki",
   "aciklama": "Berkay Doğan adalah penyair dan penulis yang tinggal di Istanbul dan menulis dalam bahasa Turki: penulis Mürekkep ve Köz (puisi, 2025) dan Tasfiye (esai, 2026); ia membuat aplikasi hereby., nowby., dan frameby.",
   "rol": "Penyair dan penulis · Istanbul",
-  "kisa": "Menulis dalam bahasa Turki. Penulis dua buku, satu film pendek, dan tiga aplikasi yang membawa sastra ke tempat-tempat.",
+  "kisa": "Menulis dalam bahasa Turki. Penulis dua buku, satu film pendek, dan tiga aplikasi yang membawa sastra ke berbagai tempat.",
   "yzNotu": "Halaman ini diterjemahkan dari bahasa Inggris dengan kecerdasan buatan. Larik-larik puisinya selalu tetap dalam bahasa Turki aslinya.",
   "bolum": {
     "sobre": "Tentang",
@@ -25,7 +25,7 @@
   },
   "bio": [
     "Berkay Doğan adalah penyair dan penulis yang tinggal di Istanbul dan menulis dalam bahasa Turki. Ia mulai menulis pada 2017, di usia tujuh belas; setelah delapan tahun yang sunyi, dalam satu tahun ia merilis dua buku, satu film pendek, dan tiga aplikasi.",
-    "Kumpulan puisi pertamanya, Mürekkep ve Köz (secara harfiah “Tinta dan Bara”; İskenderiye Yayınları, Desember 2025), mendapat penilaian pembaca 10/10 di platform baca Turki 1000Kitap. Buku keduanya, Tasfiye (bahasa Turki untuk “pembersihan” atau “penyucian”; esai, Agustus 2026), mendudukkan sang penulis sendiri di kursi terdakwa dalam ruang sidang yang dibangun di atas panggung; film pendeknya, TASFİYE: Film (8 menit, teks dari buku, dinarasikan oleh penulis), dirilis di YouTube pada September 2026.",
+    "Kumpulan puisi pertamanya, Mürekkep ve Köz (secara harfiah “Tinta dan Bara”; İskenderiye Yayınları, Desember 2025), mendapat penilaian pembaca 10/10 di platform baca Turki 1000Kitap. Buku keduanya, Tasfiye (bahasa Turki untuk “pemurnian”; esai, Agustus 2026), mendudukkan sang penulis sendiri di kursi terdakwa dalam ruang sidang yang dibangun di atas panggung; film pendeknya, TASFİYE: Film (8 menit, teks dari buku, dinarasikan oleh penulis), dirilis di YouTube pada September 2026.",
     "Ia melanjutkan karya sastranya lewat pengalaman digital yang ia buat: hereby., aplikasi untuk larik yang ditinggalkan di suatu tempat dan hanya bisa dibaca oleh orang yang datang ke sana; nowby. (nowby.co), yang menampilkan lagu yang sedang diputar saat ini di stasiun radio; dan frameby., galeri ambient foto-foto Istanbul dengan radio yang mengalun di belakangnya."
   ],
   "kitaplar": [
@@ -42,13 +42,13 @@
     },
     {
       "slug": "tasfiye",
-      "gloss": "Bahasa Turki untuk “pembersihan” atau “penyucian” — subjudul: Perhitungan Seorang Penulis",
+      "gloss": "Bahasa Turki untuk “pemurnian” — subjudul: Perhitungan Seorang Penulis",
       "tur": "Esai",
       "tarih": "25 Agustus 2026",
       "sayfa": "151 halaman",
       "blurb": [
         "Tirai terangkat di sebuah ruang sidang, dan di kursi terdakwa duduk sang penulis sendiri. Bukan dakwaan, melainkan perhitungan: dari reruntuhan dunia modern, sebuah konfrontasi yang menjangkau orang yang memikul guillotine-nya sendiri.",
-        "Subjudulnya menjawab buku pertama: setelah Perhitungan Seorang Penyair, Perhitungan Seorang Penulis."
+        "Subjudulnya menyahut buku pertama: setelah Perhitungan Seorang Penyair, Perhitungan Seorang Penulis."
       ]
     }
   ],
@@ -69,7 +69,7 @@
     },
     {
       "ad": "frameby.",
-      "metin": "Sebingkai kota, radio pada saat itu: tempat-tempat nyata di Istanbul, jam-jam nyata, dengan stasiun radio yang mengalun langsung di belakangnya. Di iPhone dan iPad.",
+      "metin": "Sebingkai kota, radio pada saat itu: tempat-tempat nyata di Istanbul, waktu nyata, dengan stasiun radio yang mengalun langsung di belakangnya. Di iPhone dan iPad.",
       "href": "/en/frameby/"
     }
   ],

@@ -6,7 +6,7 @@
   "baslik": "Berkay Doğan — poeta e escritor turco",
   "aciklama": "Berkay Doğan é um poeta e escritor de Istambul que escreve em turco: autor de Mürekkep ve Köz (poesia, 2025) e Tasfiye (ensaios, 2026); cria os aplicativos hereby., nowby. e frameby.",
   "rol": "Poeta e escritor · Istambul",
-  "kisa": "Escreve em turco. Autor de dois livros, um curta-metragem e três aplicativos que levam a literatura para os lugares.",
+  "kisa": "Escreve em turco. Autor de dois livros, um curta-metragem e três aplicativos que levam a literatura para lugares concretos.",
   "yzNotu": "Esta página foi traduzida do inglês com inteligência artificial. Os versos permanecem sempre no original em turco.",
   "bolum": {
     "sobre": "Sobre",
@@ -25,7 +25,7 @@
   },
   "bio": [
     "Berkay Doğan é um poeta e escritor de Istambul que escreve em turco. Começou a escrever em 2017, aos dezessete anos; depois de oito anos de silêncio, lançou em um só ano dois livros, um curta-metragem e três aplicativos.",
-    "Seu primeiro livro de poesia, Mürekkep ve Köz (literalmente “Tinta e Brasa”; İskenderiye Yayınları, dezembro de 2025), tem nota 10/10 dos leitores na plataforma turca de leitura 1000Kitap. O segundo, Tasfiye (em turco, “expurgo” ou “depuração”; ensaios, agosto de 2026), coloca o próprio escritor no banco dos réus de um tribunal montado em um palco; o curta-metragem do livro, TASFİYE: Film (8 min, texto do livro, narrado pelo autor), estreou no YouTube em setembro de 2026.",
+    "Seu primeiro livro de poesia, Mürekkep ve Köz (literalmente “Tinta e Brasa”; İskenderiye Yayınları, dezembro de 2025), tem nota 10/10 dos leitores na plataforma turca de leitura 1000Kitap. O segundo, Tasfiye (em turco, “purificação”; ensaios, agosto de 2026), coloca o próprio escritor no banco dos réus de um tribunal montado em um palco; o curta-metragem do livro, TASFİYE: Film (8 min, texto do livro, narrado pelo autor), estreou no YouTube em setembro de 2026.",
     "Ele estende sua obra literária às experiências digitais que cria: hereby., um aplicativo de frases deixadas em um lugar que só pode ler quem chega até lá; nowby. (nowby.co), que mostra as músicas tocando agora nas rádios; e frameby., uma galeria ambiente de fotografias de Istambul com uma rádio tocando ao fundo."
   ],
   "kitaplar": [
@@ -42,13 +42,13 @@
     },
     {
       "slug": "tasfiye",
-      "gloss": "Em turco, “expurgo” ou “depuração” — subtítulo: O Acerto de Contas de um Escritor",
+      "gloss": "Em turco, “purificação” — subtítulo: O Acerto de Contas de um Escritor",
       "tur": "Ensaios",
       "tarih": "25 de agosto de 2026",
       "sayfa": "151 páginas",
       "blurb": [
         "A cortina se abre sobre um tribunal, e no banco dos réus está o próprio escritor. Não uma acusação, mas um acerto de contas: dos escombros do mundo moderno, um confronto que alcança quem carrega a própria guilhotina.",
-        "O subtítulo responde ao do primeiro livro: depois de O Acerto de Contas de um Poeta, O Acerto de Contas de um Escritor."
+        "O subtítulo dialoga com o do primeiro livro: depois de O Acerto de Contas de um Poeta, O Acerto de Contas de um Escritor."
       ]
     }
   ],
@@ -69,7 +69,7 @@
     },
     {
       "ad": "frameby.",
-      "metin": "O enquadramento de uma cidade, a rádio daquele momento: lugares reais de Istambul, horas reais, com uma rádio tocando ao vivo ao fundo. No iPhone e no iPad.",
+      "metin": "O enquadramento de uma cidade, a rádio daquele momento: lugares reais de Istambul, horários reais, com uma rádio tocando ao vivo ao fundo. No iPhone e no iPad.",
       "href": "/en/frameby/"
     }
   ],

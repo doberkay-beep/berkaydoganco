@@ -7,7 +7,7 @@
   "kisa": "Escribe en turco. Autor de dos libros, un cortometraje y tres aplicaciones que llevan la literatura a los lugares.",
   "yzNotu": "Esta página fue traducida del inglés con inteligencia artificial. Los versos se mantienen siempre en el original turco.",
   "bolum": {
-    "sobre": "Sobre mí",
+    "sobre": "Sobre el autor",
     "livros": "Libros",
     "filme": "Película",
     "atelie": "Taller (by.)",
@@ -23,7 +23,7 @@
   },
   "bio": [
     "Berkay Doğan es un poeta y escritor de Estambul que escribe en turco. Empezó a escribir en 2017, a los diecisiete años; después de ocho años de silencio, publicó en un solo año dos libros, un cortometraje y tres aplicaciones.",
-    "Su primer libro de poesía, Mürekkep ve Köz (literalmente «Tinta y Brasa»; İskenderiye Yayınları, diciembre de 2025), tiene una valoración de 10/10 de los lectores en la plataforma turca de lectura 1000Kitap. El segundo, Tasfiye (en turco, «purga» o «depuración»; ensayo, agosto de 2026), sienta al propio escritor en el banquillo de un tribunal montado sobre un escenario; el cortometraje TASFİYE: Film (8 min, texto del libro, narrado por el autor) se estrenó en YouTube en septiembre de 2026.",
+    "Su primer libro de poesía, Mürekkep ve Köz (literalmente «Tinta y Brasa»; İskenderiye Yayınları, diciembre de 2025), tiene una valoración de 10/10 de los lectores en la plataforma turca de lectura 1000Kitap. El segundo, Tasfiye (en turco, «purificación»; ensayo, agosto de 2026), sienta al propio escritor en el banquillo de un tribunal montado sobre un escenario; el cortometraje TASFİYE: Film (8 min, texto del libro, narrado por el autor) se estrenó en YouTube en septiembre de 2026.",
     "Extiende su obra literaria en las experiencias digitales que crea: hereby., una aplicación de frases dejadas en un lugar que solo puede leer quien llega hasta allí; nowby. (nowby.co), que muestra las canciones que suenan ahora en las radios; y frameby., una galería ambiental de fotografías de Estambul con una radio sonando de fondo."
   ],
   "kitaplar": [
@@ -40,7 +40,7 @@
     },
     {
       "slug": "tasfiye",
-      "gloss": "En turco, «purga» o «depuración» — subtítulo: El Ajuste de Cuentas de un Escritor",
+      "gloss": "En turco, «purificación» — subtítulo: El Ajuste de Cuentas de un Escritor",
       "tur": "Ensayo",
       "tarih": "25 de agosto de 2026",
       "sayfa": "151 páginas",

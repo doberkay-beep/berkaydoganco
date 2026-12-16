@@ -9,7 +9,7 @@
   "kisa": "Türkcə yazır. İki kitabın, bir qısametrajlı filmin və ədəbiyyatı məkanlara aparan üç tətbiqin müəllifidir.",
   "yzNotu": "Bu səhifə ingilis dilindən süni intellektlə tərcümə edilib. Misralar həmişə türkcə orijinalda qalır.",
   "bolum": {
-    "sobre": "Haqqımda",
+    "sobre": "Haqqında",
     "livros": "Kitablar",
     "filme": "Film",
     "atelie": "Emalatxana (by.)",
@@ -25,7 +25,7 @@
   },
   "bio": [
     "Berkay Doğan türkcə yazan, İstanbulda yaşayan şair və yazıçıdır. 2017-ci ildə, on yeddi yaşında yazmağa başlayıb; səssiz keçən səkkiz ildən sonra bir il ərzində iki kitab, bir qısametrajlı film və üç tətbiq təqdim edib.",
-    "İlk şeir kitabı Mürekkep ve Köz (hərfi mənada “Mürəkkəb və köz”; İskenderiye Yayınları, dekabr 2025) türk oxu platforması 1000Kitap-da oxuculardan 10/10 qiymət alıb. İkinci kitabı Tasfiye (türkcə “təmizləmə” və ya “arınma”; esse, avqust 2026) yazıçının özünü səhnədə qurulmuş məhkəmə zalında müttəhim kürsüsünə oturdur; kitabın qısametrajlı filmi TASFİYE: Film (8 dəq., mətn kitabdandır, müəllif oxuyur) 2026-cı ilin sentyabrında YouTube-da yayımlanıb.",
+    "İlk şeir kitabı Mürekkep ve Köz (hərfi mənada “Mürəkkəb və köz”; İskenderiye Yayınları, dekabr 2025) türk oxu platforması 1000Kitap-da oxuculardan 10/10 qiymət alıb. İkinci kitabı Tasfiye (türkcə “arınma”; esse, avqust 2026) yazıçının özünü səhnədə qurulmuş məhkəmə zalında müttəhim kürsüsünə oturdur; kitabın qısametrajlı filmi TASFİYE: Film (8 dəq., mətn kitabdandır, müəllif oxuyur) 2026-cı ilin sentyabrında YouTube-da yayımlanıb.",
     "Ədəbi işini yaratdığı rəqəmsal təcrübələrlə davam etdirir: hereby. — bir məkanda qoyulan və yalnız ora gələnin oxuya bildiyi misralar üçün tətbiq; nowby. (nowby.co) — radiostansiyalarda bu an səslənən mahnıları göstərir; frameby. isə arxada radio çalınan, İstanbul fotoşəkillərindən ibarət ab-hava qalereyasıdır."
   ],
   "kitaplar": [
@@ -42,13 +42,13 @@
     },
     {
       "slug": "tasfiye",
-      "gloss": "Türkcə “təmizləmə” və ya “arınma” — alt başlıq: Bir yazıçının hesablaşması",
+      "gloss": "Türkcə “arınma” — alt başlıq: Bir yazıçının hesablaşması",
       "tur": "Esse",
       "tarih": "25 avqust 2026",
       "sayfa": "151 səhifə",
       "blurb": [
         "Pərdə məhkəmə zalının üzərində açılır və müttəhim kürsüsündə yazıçının özü oturur. Bu, ittiham deyil, hesablaşmadır: müasir dünyanın xarabalıqlarından öz gilyotinini daşıyan insana qədər uzanan bir üzləşmə.",
-        "Alt başlığı ilk kitaba cavab verir: Bir şairin hesablaşmasından sonra Bir yazıçının hesablaşması."
+        "Alt başlığı ilk kitabla səsləşir: Bir şairin hesablaşmasından sonra Bir yazıçının hesablaşması."
       ]
     }
   ],
@@ -69,7 +69,7 @@
     },
     {
       "ad": "frameby.",
-      "metin": "Bir şəhərin kadrı, o anın radiosu: İstanbulun real məkanları, real saatlar, arxada isə canlı səslənən bir radiostansiya. iPhone və iPad-də.",
+      "metin": "Bir şəhərin kadrı, o anın radiosu: İstanbulun real məkanları, günün real saatları, arxada isə canlı səslənən bir radiostansiya. iPhone və iPad-də.",
       "href": "/en/frameby/"
     }
   ],

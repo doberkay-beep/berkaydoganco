@@ -22,7 +22,7 @@ export const EN_BOOKS: EnBook[] = [
     slug: "tasfiye",
     title: "Tasfiye",
     subtitle: "Bir Yazarın Hesabı",
-    gloss: "Turkish for “purge” or “cleansing” — subtitle: A Writer’s Reckoning",
+    gloss: "Turkish for “purification” — subtitle: A Writer’s Reckoning",
     genre: "Essays",
     published: "25 August 2026",
     pages: 151,

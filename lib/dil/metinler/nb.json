@@ -6,7 +6,7 @@
   "baslik": "Berkay Doğan — tyrkisk poet og forfatter",
   "aciklama": "Berkay Doğan er en poet og forfatter fra Istanbul som skriver på tyrkisk: forfatter av Mürekkep ve Köz (dikt, 2025) og Tasfiye (essays, 2026); han lager appene hereby., nowby. og frameby.",
   "rol": "Poet og forfatter · Istanbul",
-  "kisa": "Han skriver på tyrkisk. Forfatter av to bøker, en kortfilm og tre apper som tar litteraturen ut til steder.",
+  "kisa": "Han skriver på tyrkisk. Forfatter av to bøker, en kortfilm og tre apper som tar litteraturen ut til konkrete steder.",
   "yzNotu": "Denne siden er oversatt fra engelsk med kunstig intelligens. Diktlinjene blir alltid stående i den tyrkiske originalen.",
   "bolum": {
     "sobre": "Om",
@@ -25,7 +25,7 @@
   },
   "bio": [
     "Berkay Doğan er en poet og forfatter fra Istanbul som skriver på tyrkisk. Han begynte å skrive i 2017, sytten år gammel; etter åtte stille år ga han i løpet av ett år ut to bøker, en kortfilm og tre apper.",
-    "Hans debutdiktsamling, Mürekkep ve Köz (ordrett «Blekk og glød»; İskenderiye Yayınları, desember 2025), har leservurderingen 10/10 på den tyrkiske leseplattformen 1000Kitap. Hans andre bok, Tasfiye (tyrkisk for «utrenskning» eller «rensing»; essays, august 2026), setter forfatteren selv på tiltalebenken i en rettssal på en scene; kortfilmen TASFİYE: Film (8 min, tekst fra boken, fortalt av forfatteren) kom ut på YouTube i september 2026.",
+    "Hans debutdiktsamling, Mürekkep ve Köz (ordrett «Blekk og glød»; İskenderiye Yayınları, desember 2025), har leservurderingen 10/10 på den tyrkiske leseplattformen 1000Kitap. Hans andre bok, Tasfiye (tyrkisk for «rensing»; essays, august 2026), setter forfatteren selv på tiltalebenken i en rettssal på en scene; kortfilmen TASFİYE: Film (8 min, tekst fra boken, fortalt av forfatteren) kom ut på YouTube i september 2026.",
     "Han fører sitt litterære arbeid videre i de digitale opplevelsene han bygger: hereby., en app for linjer som legges igjen på et sted og bare kan leses av den som kommer dit; nowby. (nowby.co), som viser sangene som spilles akkurat nå på radiostasjoner; og frameby., et stemningsgalleri med fotografier fra Istanbul og en radio som spiller i bakgrunnen."
   ],
   "kitaplar": [
@@ -42,13 +42,13 @@
     },
     {
       "slug": "tasfiye",
-      "gloss": "Tyrkisk for «utrenskning» eller «rensing» — undertittel: En forfatters oppgjør",
+      "gloss": "Tyrkisk for «rensing» — undertittel: En forfatters oppgjør",
       "tur": "Essays",
       "tarih": "25. august 2026",
       "sayfa": "151 sider",
       "blurb": [
         "Teppet går opp for en rettssal, og på tiltalebenken sitter forfatteren selv. Ikke en anklage, men et oppgjør: fra den moderne verdens ruiner en konfrontasjon som når helt inn til mennesket som bærer sin egen giljotin.",
-        "Undertittelen svarer på den første bokens: etter En poets oppgjør, En forfatters oppgjør."
+        "Undertittelen svarer til den første bokens: etter En poets oppgjør, En forfatters oppgjør."
       ]
     }
   ],

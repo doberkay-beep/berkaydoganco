@@ -9,7 +9,7 @@
   "kisa": "Piše na turskom. Autor dviju knjiga, jednog kratkog filma i triju aplikacija koje književnost nose u prostore.",
   "yzNotu": "Ova je stranica prevedena s engleskog uz pomoć umjetne inteligencije. Stihovi uvijek ostaju u turskom izvorniku.",
   "bolum": {
-    "sobre": "O meni",
+    "sobre": "O autoru",
     "livros": "Knjige",
     "filme": "Film",
     "atelie": "Radionica (by.)",
@@ -25,7 +25,7 @@
   },
   "bio": [
     "Berkay Doğan je pjesnik i pisac iz Istanbula koji piše na turskom. Počeo je pisati 2017., sa sedamnaest godina; nakon osam tihih godina, u jednoj je godini objavio dvije knjige, kratki film i tri aplikacije.",
-    "Njegova prva zbirka poezije, Mürekkep ve Köz (doslovno „Tinta i žeravica“; İskenderiye Yayınları, prosinac 2025.), ima čitateljsku ocjenu 10/10 na turskoj čitateljskoj platformi 1000Kitap. Njegova druga knjiga, Tasfiye (na turskom „čistka“ ili „pročišćenje“; eseji, kolovoz 2026.), stavlja samog pisca na optuženičku klupu u sudnici postavljenoj na pozornici; kratki film prema njoj, TASFİYE: Film (8 min, tekst iz knjige, pripovijeda autor), objavljen je na YouTubeu u rujnu 2026.",
+    "Njegova prva zbirka poezije, Mürekkep ve Köz (doslovno „Tinta i žeravica“; İskenderiye Yayınları, prosinac 2025.), ima čitateljsku ocjenu 10/10 na turskoj čitateljskoj platformi 1000Kitap. Njegova druga knjiga, Tasfiye (na turskom „pročišćenje“; eseji, kolovoz 2026.), stavlja samog pisca na optuženičku klupu u sudnici postavljenoj na pozornici; kratki film prema njoj, TASFİYE: Film (8 min, tekst iz knjige, pripovijeda autor), objavljen je na YouTubeu u rujnu 2026.",
     "Svoj književni rad nastavlja kroz digitalna iskustva koja izrađuje: hereby., aplikacija za retke ostavljene na nekom mjestu koje može pročitati samo onaj tko onamo dođe; nowby. (nowby.co), koja prikazuje pjesme što upravo sada sviraju na radijskim postajama; i frameby., ambijentalna galerija fotografija Istanbula uz koju u pozadini svira radio."
   ],
   "kitaplar": [
@@ -42,13 +42,13 @@
     },
     {
       "slug": "tasfiye",
-      "gloss": "Na turskom „čistka“ ili „pročišćenje“ — podnaslov: Piščev obračun",
+      "gloss": "Na turskom „pročišćenje“ — podnaslov: Piščev obračun",
       "tur": "Eseji",
       "tarih": "25. kolovoza 2026.",
       "sayfa": "151 stranica",
       "blurb": [
         "Zastor se diže nad sudnicom, a na optuženičkoj klupi sjedi sam pisac. Ne optužba, nego obračun: iz ruševina modernoga svijeta, suočavanje koje seže do čovjeka koji nosi vlastitu giljotinu.",
-        "Njezin podnaslov odgovara prvoj knjizi: nakon Pjesnikova obračuna, Piščev obračun."
+        "Njezin podnaslov nadovezuje se na prvu knjigu: nakon Pjesnikova obračuna, Piščev obračun."
       ]
     }
   ],
@@ -69,7 +69,7 @@
     },
     {
       "ad": "frameby.",
-      "metin": "Kadar jednoga grada, radio toga trenutka: stvarna mjesta u Istanbulu, stvarni sati, uz radijsku postaju koja u pozadini svira uživo. Na iPhoneu i iPadu.",
+      "metin": "Kadar jednoga grada, radio toga trenutka: stvarna mjesta u Istanbulu, stvarno doba dana, uz radijsku postaju koja u pozadini svira uživo. Na iPhoneu i iPadu.",
       "href": "/en/frameby/"
     }
   ],
