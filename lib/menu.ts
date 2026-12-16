@@ -135,7 +135,9 @@ export function arsivBaglantilari(lang: "tr" | "en"): Baglanti[] {
 
 /** Sayfanın dili, yoldan (layout'taki ilk boyama betiği ile aynı tablo): /en/ İngilizce, /fr/ Fransızca,
     müze ortak sayfaları kendi dillerinde (Buenos Aires İspanyolca, Paris Fransızca, Dublin İngilizce, Lisboa Portekizce). */
-export const DIL_YOLLARI: [string, string][] = [["/en/", "en"], ["/fr/", "fr"], ["/hereby/buenos-aires", "es"], ["/hereby/paris", "fr"], ["/hereby/dublin", "en"], ["/hereby/lisboa", "pt"], ["/pt/", "pt"], ["/es/", "es"]];
+const SABIT_DIL_YOLLARI: [string, string][] = [["/en/", "en"], ["/fr/", "fr"], ["/hereby/buenos-aires", "es"], ["/hereby/paris", "fr"], ["/hereby/dublin", "en"], ["/hereby/lisboa", "pt"]];
+// Dil tanıtım sayfaları (/de/, /pt-br/ …) lib/dil/metinler'den; yeni dil buraya kendiliğinden girer.
+export const DIL_YOLLARI: [string, string][] = [...SABIT_DIL_YOLLARI, ...Object.keys(DILLER).filter((k) => k !== "fr").map((k) => [`/${k}/`, HTML_LANG[k]] as [string, string])];
 export function sayfaDili(yol: string): string {
   const y = yol === "/en" ? "/en/" : yol;
   return DIL_YOLLARI.find(([o]) => y.startsWith(o))?.[1] ?? "tr";
