@@ -2,7 +2,7 @@
 import { DILLER, muzeHepsi, HTML_LANG } from "@/lib/dil/tanitim";
 import { EN_BOOKS } from "@/lib/en";
 import { KITAPLAR } from "@/lib/kitaplar";
-import { EMAIL, INSTAGRAM_URL, YOUTUBE_URL, HEREBY_APP_STORE, HEREBY_PLAY } from "@/lib/site";
+import { EMAIL, INSTAGRAM_URL, YOUTUBE_URL, HEREBY_APP_STORE, HEREBY_PLAY, KITAP_MAGAZA } from "@/lib/site";
 
 /* Dil başına tek sayfalık tanıtım (/pt/, /es/, /fr/). Menü bu sayfanın bölümlerine bağlanır (lib/dil/menu-ceviri).
    Mavi ton: lacivert yazı, sabah mavisi zemin, tek kızıl nokta. Dize ÇEVRİLMEZ: kitap satırı Türkçe aslıyla. */
@@ -69,6 +69,11 @@ export function DilTanitim({ dil }: { dil: string }) {
                       <blockquote lang="tr" dir="ltr" style={{ ...govde, fontStyle: "italic", fontSize: "1.05rem", margin: 0 }}>{a.original}</blockquote>
                       <figcaption style={{ ...etiket, marginTop: 4, fontWeight: 400 }}>{c.aslinda}</figcaption>
                     </figure>
+                  )}
+                  {KITAP_MAGAZA[b.slug] && (
+                    <p style={{ margin: "0.6rem 0 0", display: "flex", flexWrap: "wrap", columnGap: "1.2rem" }}>
+                      {KITAP_MAGAZA[b.slug].map((m) => <a key={m.url} href={m.url} lang="tr" dir="ltr" rel="noopener" style={bag}>{m.name} ↗</a>)}
+                    </p>
                   )}
                 </div>
               </article>

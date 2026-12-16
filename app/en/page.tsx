@@ -1,5 +1,6 @@
 /* eslint-disable @next/next/no-img-element */
 import type { Metadata } from "next";
+import { dilAlternatifleri } from "@/lib/dil/tanitim";
 import Link from "next/link";
 import { EMAIL, INSTAGRAM_URL, YOUTUBE_URL, SUBSTACK_URL, X_URL, SITE_URL, PERSON_ID } from "@/lib/site";
 import { BIO_KISA_EN, BIO_ORTA_EN } from "@/lib/basinKiti";
@@ -30,7 +31,7 @@ export const metadata: Metadata = {
   description: DESC,
   alternates: {
     canonical: "/en/",
-    languages: { tr: "/", en: "/en/", "x-default": "/" },
+    languages: dilAlternatifleri(), // 16 Ara 2026: 50 dille karşılıklı hreflang (dil sayfaları da bu kümeyi veriyor)
   },
   openGraph: {
     title: "Berkay Doğan — Turkish Poet & Writer",
