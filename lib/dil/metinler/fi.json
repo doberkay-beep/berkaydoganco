@@ -6,7 +6,7 @@
   "baslik": "Berkay Doğan — turkkilainen runoilija ja kirjailija",
   "aciklama": "Berkay Doğan on istanbulilainen runoilija ja kirjailija, joka kirjoittaa turkiksi: hän on kirjoittanut teokset Mürekkep ve Köz (runoja, 2025) ja Tasfiye (esseitä, 2026) ja tekee sovellukset hereby., nowby. ja frameby.",
   "rol": "Runoilija ja kirjailija · Istanbul",
-  "kisa": "Hän kirjoittaa turkiksi. Kahden kirjan, lyhytelokuvan ja kolmen sovelluksen tekijä; sovellukset vievät kirjallisuuden paikkoihin.",
+  "kisa": "Hän kirjoittaa turkiksi. Kahden kirjan, lyhytelokuvan ja kolmen sovelluksen tekijä; sovellukset vievät kirjallisuuden todellisiin paikkoihin.",
   "yzNotu": "Tämä sivu on käännetty englannista tekoälyn avulla. Runosäkeet ovat aina turkinkielisessä alkuperäisasussaan.",
   "bolum": {
     "sobre": "Tietoa",
@@ -48,7 +48,7 @@
       "sayfa": "151 sivua",
       "blurb": [
         "Esirippu nousee, ja näyttämöllä on oikeussali; syytetyn penkillä istuu kirjailija itse. Ei syytös vaan tilinteko: modernin maailman raunioista nouseva kohtaaminen, joka ulottuu ihmiseen, joka kantaa omaa giljotiiniaan.",
-        "Sen alaotsikko vastaa ensimmäisen kirjan alaotsikkoon: Runoilijan tilinteon jälkeen Kirjailijan tilinteko."
+        "Sen alaotsikko on vastine ensimmäisen kirjan alaotsikolle: Runoilijan tilinteon jälkeen Kirjailijan tilinteko."
       ]
     }
   ],
@@ -69,11 +69,11 @@
     },
     {
       "ad": "frameby.",
-      "metin": "Kehys kaupungista, sen hetken radio: todellisia paikkoja Istanbulissa, todellisia kellonaikoja, ja taustalla suorana soiva radioasema. iPhonelle ja iPadille.",
+      "metin": "Kehys kaupungista, sen hetken radio: todellisia paikkoja Istanbulissa, todellisia vuorokaudenaikoja, ja taustalla suorana soiva radioasema. iPhonelle ja iPadille.",
       "href": "/en/frameby/"
     }
   ],
-  "muze": "hereby.-sovelluksessa tekijänoikeudesta vapaat tekstit odottavat paikoissa, joihin ne kuuluvat, ja avautuvat vain sille, joka menee paikalle. Museo avautuu 21. joulukuuta 2026, ja sillä on salit Istanbulissa, Pariisissa, Dublinissa, Buenos Airesissa ja Lissabonissa.",
+  "muze": "hereby.-sovelluksessa tekijänoikeusvapaat tekstit odottavat paikoissa, joihin ne kuuluvat, ja avautuvat vain sille, joka menee paikalle. Museo avautuu 21. joulukuuta 2026, ja sillä on salit Istanbulissa, Pariisissa, Dublinissa, Buenos Airesissa ja Lissabonissa.",
   "muzeSehir": null,
   "muzeHepsi": "Koko museo (englanniksi)",
   "iletisim": "Lehdistölle, instituutioille ja lukijoille:",

@@ -6,7 +6,7 @@
   "baslik": "Berkay Doğan — poet și scriitor turc",
   "aciklama": "Berkay Doğan este un poet și scriitor din Istanbul care scrie în limba turcă: autorul volumelor Mürekkep ve Köz (poezie, 2025) și Tasfiye (eseuri, 2026); creează aplicațiile hereby., nowby. și frameby.",
   "rol": "Poet și scriitor · Istanbul",
-  "kisa": "Scrie în limba turcă. Autor a două cărți, al unui scurtmetraj și al trei aplicații care duc literatura în locuri.",
+  "kisa": "Scrie în limba turcă. Autor a două cărți, al unui scurtmetraj și al trei aplicații care duc literatura în locuri reale.",
   "yzNotu": "Această pagină a fost tradusă din engleză cu ajutorul inteligenței artificiale. Versurile rămân întotdeauna în originalul turcesc.",
   "bolum": {
     "sobre": "Despre",
@@ -48,7 +48,7 @@
       "sayfa": "151 de pagini",
       "blurb": [
         "Cortina se ridică peste o sală de judecată, iar în boxa acuzaților stă scriitorul însuși. Nu o acuzație, ci o socoteală: din ruinele lumii moderne, o confruntare care ajunge până la omul ce își poartă propria ghilotină.",
-        "Subtitlul ei îi răspunde primei cărți: după Socoteala unui poet, Socoteala unui scriitor."
+        "Subtitlul ei dialoghează cu cel al primei cărți: după Socoteala unui poet, Socoteala unui scriitor."
       ]
     }
   ],
@@ -69,7 +69,7 @@
     },
     {
       "ad": "frameby.",
-      "metin": "Cadrul unui oraș, radioul acelei clipe: locuri reale din Istanbul, ore reale, cu un post de radio care cântă live în fundal. Pe iPhone și iPad.",
+      "metin": "Cadrul unui oraș, radioul acelei clipe: locuri reale din Istanbul, momente reale ale zilei, cu un post de radio care cântă live în fundal. Pe iPhone și iPad.",
       "href": "/en/frameby/"
     }
   ],

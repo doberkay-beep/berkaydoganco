@@ -66,7 +66,7 @@ export function DilTanitim({ dil }: { dil: string }) {
                   {b.blurb.map((p) => <p key={p.slice(0, 24)} style={{ ...govde, fontSize: "1.05rem", margin: "0.8rem 0 0" }}>{p}</p>)}
                   {a.original && (
                     <figure style={{ margin: "1rem 0 0", paddingLeft: 14, borderLeft: `2px solid ${KIZIL}` }}>
-                      <blockquote lang="tr" dir="ltr" style={{ ...govde, fontStyle: "italic", fontSize: "1.05rem", margin: 0 }}>“{a.original}”</blockquote>
+                      <blockquote lang="tr" dir="ltr" style={{ ...govde, fontStyle: "italic", fontSize: "1.05rem", margin: 0 }}>{a.original}</blockquote>
                       <figcaption style={{ ...etiket, marginTop: 4, fontWeight: 400 }}>{c.aslinda}</figcaption>
                     </figure>
                   )}

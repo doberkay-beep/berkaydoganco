@@ -6,7 +6,7 @@
   "baslik": "Berkay Doğan — turecký básnik a spisovateľ",
   "aciklama": "Berkay Doğan je básnik a spisovateľ z Istanbulu, ktorý píše po turecky: autor kníh Mürekkep ve Köz (poézia, 2025) a Tasfiye (eseje, 2026); vytvára aplikácie hereby., nowby. a frameby.",
   "rol": "Básnik a spisovateľ · Istanbul",
-  "kisa": "Píše po turecky. Autor dvoch kníh, krátkeho filmu a troch aplikácií, ktoré prenášajú literatúru na miesta.",
+  "kisa": "Píše po turecky. Autor dvoch kníh, krátkeho filmu a troch aplikácií, ktoré prenášajú literatúru na konkrétne miesta.",
   "yzNotu": "Táto stránka bola preložená z angličtiny pomocou umelej inteligencie. Verše vždy zostávajú v tureckom origináli.",
   "bolum": {
     "sobre": "O autorovi",
@@ -48,7 +48,7 @@
       "sayfa": "151 strán",
       "blurb": [
         "Opona sa dvíha nad súdnou sieňou a na lavici obžalovaných sedí sám spisovateľ. Nie obvinenie, ale zúčtovanie: z trosiek moderného sveta konfrontácia, ktorá siaha až k človeku, čo nosí vlastnú gilotínu.",
-        "Jej podtitul odpovedá prvej knihe: po Básnikovom zúčtovaní prichádza Spisovateľovo zúčtovanie."
+        "Jej podtitul nadväzuje na prvú knihu: po Básnikovom zúčtovaní prichádza Spisovateľovo zúčtovanie."
       ]
     }
   ],
@@ -69,11 +69,11 @@
     },
     {
       "ad": "frameby.",
-      "metin": "Výrez mesta, rádio tej chvíle: skutočné miesta v Istanbule, skutočné hodiny a za nimi naživo hrajúca rozhlasová stanica. Na iPhone a iPad.",
+      "metin": "Výrez mesta, rádio tej chvíle: skutočné miesta v Istanbule, skutočný denný čas a za nimi naživo hrajúca rozhlasová stanica. Na iPhone a iPad.",
       "href": "/en/frameby/"
     }
   ],
-  "muze": "S hereby. čakajú texty, ktoré sú už voľným dielom, na miestach, ku ktorým patria, a otvoria sa iba tomu, kto tam príde. Múzeum sa otvára 21. decembra 2026 so sálami v Istanbule, Paríži, Dubline, Buenos Aires a Lisabone.",
+  "muze": "S hereby. čakajú texty, ktoré sú už voľným dielom, na miestach, ku ktorým patria, a sprístupnia sa iba tomu, kto tam príde. Múzeum sa otvára 21. decembra 2026 so sálami v Istanbule, Paríži, Dubline, Buenos Aires a Lisabone.",
   "muzeSehir": null,
   "muzeHepsi": "Celé múzeum (po anglicky)",
   "iletisim": "Pre médiá, inštitúcie a čitateľov:",

@@ -6,7 +6,7 @@
   "baslik": "Berkay Doğan — tyrkisk digter og forfatter",
   "aciklama": "Berkay Doğan er en digter og forfatter fra Istanbul, der skriver på tyrkisk: forfatter til Mürekkep ve Köz (digte, 2025) og Tasfiye (essays, 2026); han laver appsene hereby., nowby. og frameby.",
   "rol": "Digter og forfatter · Istanbul",
-  "kisa": "Han skriver på tyrkisk. Forfatter til to bøger, en kortfilm og tre apps, der bringer litteraturen ud på steder.",
+  "kisa": "Han skriver på tyrkisk. Forfatter til to bøger, en kortfilm og tre apps, der bringer litteraturen ud til virkelige steder.",
   "yzNotu": "Denne side er oversat fra engelsk med kunstig intelligens. Digtlinjerne forbliver altid i den tyrkiske original.",
   "bolum": {
     "sobre": "Om",
@@ -48,7 +48,7 @@
       "sayfa": "151 sider",
       "blurb": [
         "Tæppet går op for en retssal, og på anklagebænken sidder forfatteren selv. Ikke en anklage, men et opgør: fra den moderne verdens ruiner en konfrontation, der rækker helt ind til det menneske, der bærer sin egen guillotine.",
-        "Undertitlen svarer på den første bogs: efter En digters opgør kommer En forfatters opgør."
+        "Undertitlen svarer til den første bogs: efter En digters opgør kommer En forfatters opgør."
       ]
     }
   ],
@@ -59,7 +59,7 @@
   "uygulamalar": [
     {
       "ad": "hereby.",
-      "metin": "Efterlad en tanke på et sted. Linjen i dit hoved bliver, hvor du kommer forbi; kun den, der kommer dertil, kan læse den. Ingen likes, ingen følgere. Gratis i App Store og på Google Play.",
+      "metin": "Efterlad en tanke på et sted. Linjen i dit hoved bliver liggende dér, hvor du kommer forbi; kun den, der kommer dertil, kan læse den. Ingen likes, ingen følgere. Gratis i App Store og på Google Play.",
       "href": "/en/hereby/"
     },
     {
@@ -69,7 +69,7 @@
     },
     {
       "ad": "frameby.",
-      "metin": "Et udsnit af en by, radioen fra netop det øjeblik: virkelige steder i Istanbul, virkelige timer, med en radiostation, der spiller live i baggrunden. På iPhone og iPad.",
+      "metin": "Et udsnit af en by, radioen fra netop det øjeblik: virkelige steder i Istanbul, virkelige klokkeslæt, med en radiostation, der spiller live i baggrunden. På iPhone og iPad.",
       "href": "/en/frameby/"
     }
   ],

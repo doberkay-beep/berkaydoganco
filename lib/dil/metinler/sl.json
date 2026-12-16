@@ -6,7 +6,7 @@
   "baslik": "Berkay Doğan — turški pesnik in pisatelj",
   "aciklama": "Berkay Doğan je pesnik in pisatelj iz Istanbula, ki piše v turščini: avtor knjig Mürekkep ve Köz (poezija, 2025) in Tasfiye (eseji, 2026); ustvarja aplikacije hereby., nowby. in frameby.",
   "rol": "Pesnik in pisatelj · Istanbul",
-  "kisa": "Piše v turščini. Avtor dveh knjig, kratkega filma in treh aplikacij, ki literaturo prenašajo v kraje.",
+  "kisa": "Piše v turščini. Avtor dveh knjig, kratkega filma in treh aplikacij, ki literaturo prinašajo v konkretne kraje.",
   "yzNotu": "Ta stran je bila iz angleščine prevedena s pomočjo umetne inteligence. Verzi vedno ostanejo v turškem izvirniku.",
   "bolum": {
     "sobre": "O avtorju",
@@ -25,7 +25,7 @@
   },
   "bio": [
     "Berkay Doğan je pesnik in pisatelj iz Istanbula, ki piše v turščini. Pisati je začel leta 2017, pri sedemnajstih; po osmih tihih letih je v enem letu izdal dve knjigi, kratki film in tri aplikacije.",
-    "Njegova pesniška prvenka Mürekkep ve Köz (dobesedno »Črnilo in žerjavica«; İskenderiye Yayınları, december 2025) ima na turški bralni platformi 1000Kitap bralsko oceno 10/10. Njegova druga knjiga, Tasfiye (v turščini »čistka« ali »očiščenje«; eseji, avgust 2026), posadi samega pisatelja na zatožno klop v sodni dvorani, postavljeni na oder; kratki film po njej, TASFİYE: Film (8 min, besedilo iz knjige, bere avtor), je septembra 2026 izšel na platformi YouTube.",
+    "Njegov pesniški prvenec Mürekkep ve Köz (dobesedno »Črnilo in žerjavica«; İskenderiye Yayınları, december 2025) ima na turški bralni platformi 1000Kitap bralsko oceno 10/10. Njegova druga knjiga, Tasfiye (v turščini »čistka« ali »očiščenje«; eseji, avgust 2026), posadi samega pisatelja na zatožno klop v sodni dvorani, postavljeni na oder; kratki film po njej, TASFİYE: Film (8 min, besedilo iz knjige, bere avtor), je septembra 2026 izšel na platformi YouTube.",
     "Svoje literarno delo nadaljuje v digitalnih izkušnjah, ki jih ustvarja: hereby., aplikacija za vrstice, puščene na nekem kraju, ki jih lahko prebere le tisti, ki pride tja; nowby. (nowby.co), ki prikazuje skladbe, ki se prav zdaj vrtijo na radijskih postajah; in frameby., ambientalna galerija fotografij Istanbula, za katerimi igra radio."
   ],
   "kitaplar": [
@@ -48,7 +48,7 @@
       "sayfa": "151 strani",
       "blurb": [
         "Zastor se dvigne nad sodno dvorano, na zatožni klopi pa sedi pisatelj sam. Ne obtožba, temveč obračun: iz ruševin sodobnega sveta soočenje, ki seže do človeka, ki nosi lastno giljotino.",
-        "Njen podnaslov odgovarja prvi knjigi: po Obračunu pesnika še Obračun pisatelja."
+        "Njen podnaslov se odziva na podnaslov prve knjige: po Obračunu pesnika še Obračun pisatelja."
       ]
     }
   ],
@@ -69,7 +69,7 @@
     },
     {
       "ad": "frameby.",
-      "metin": "Okvir mesta, radio tistega trenutka: resnični kraji v Istanbulu, resnične ure, za njimi pa v živo igra radijska postaja. Za iPhone in iPad.",
+      "metin": "Okvir mesta, radio tistega trenutka: resnični kraji v Istanbulu, resnični dnevni časi, za njimi pa v živo igra radijska postaja. Za iPhone in iPad.",
       "href": "/en/frameby/"
     }
   ],

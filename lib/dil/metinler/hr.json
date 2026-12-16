@@ -9,7 +9,7 @@
   "kisa": "Piše na turskom. Autor dviju knjiga, jednog kratkog filma i triju aplikacija koje književnost nose u prostore.",
   "yzNotu": "Ova je stranica prevedena s engleskog uz pomoć umjetne inteligencije. Stihovi uvijek ostaju u turskom izvorniku.",
   "bolum": {
-    "sobre": "O meni",
+    "sobre": "O autoru",
     "livros": "Knjige",
     "filme": "Film",
     "atelie": "Radionica (by.)",
@@ -48,7 +48,7 @@
       "sayfa": "151 stranica",
       "blurb": [
         "Zastor se diže nad sudnicom, a na optuženičkoj klupi sjedi sam pisac. Ne optužba, nego obračun: iz ruševina modernoga svijeta, suočavanje koje seže do čovjeka koji nosi vlastitu giljotinu.",
-        "Njezin podnaslov odgovara prvoj knjizi: nakon Pjesnikova obračuna, Piščev obračun."
+        "Njezin podnaslov nadovezuje se na prvu knjigu: nakon Pjesnikova obračuna, Piščev obračun."
       ]
     }
   ],
@@ -69,7 +69,7 @@
     },
     {
       "ad": "frameby.",
-      "metin": "Kadar jednoga grada, radio toga trenutka: stvarna mjesta u Istanbulu, stvarni sati, uz radijsku postaju koja u pozadini svira uživo. Na iPhoneu i iPadu.",
+      "metin": "Kadar jednoga grada, radio toga trenutka: stvarna mjesta u Istanbulu, stvarno doba dana, uz radijsku postaju koja u pozadini svira uživo. Na iPhoneu i iPadu.",
       "href": "/en/frameby/"
     }
   ],

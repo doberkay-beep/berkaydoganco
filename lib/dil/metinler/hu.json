@@ -6,10 +6,10 @@
   "baslik": "Berkay Doğan — török költő és író",
   "aciklama": "Berkay Doğan isztambuli költő és író, aki törökül ír: a Mürekkep ve Köz (versek, 2025) és a Tasfiye (esszék, 2026) szerzője; ő készíti a hereby., a nowby. és a frameby. alkalmazást.",
   "rol": "Költő és író · Isztambul",
-  "kisa": "Törökül ír. Két könyv, egy rövidfilm és három alkalmazás szerzője; az alkalmazások helyekre viszik az irodalmat.",
+  "kisa": "Törökül ír. Két könyv, egy rövidfilm és három alkalmazás szerzője; az alkalmazások konkrét helyekre viszik el az irodalmat.",
   "yzNotu": "Ezt az oldalt mesterséges intelligenciával fordították angolból. A verssorok mindig a török eredetiben maradnak.",
   "bolum": {
-    "sobre": "Bemutatkozás",
+    "sobre": "A szerzőről",
     "livros": "Könyvek",
     "filme": "Film",
     "atelie": "Műhely (by.)",
@@ -48,7 +48,7 @@
       "sayfa": "151 oldal",
       "blurb": [
         "A függöny egy tárgyalóteremre nyílik, és a vádlottak padján maga az író ül. Nem vád, hanem számvetés: a modern világ romjaiból induló szembenézés, amely eljut ahhoz az emberhez, aki a saját nyaktilóját hordozza.",
-        "Alcíme az első könyvére felel: az Egy költő számvetése után Egy író számvetése."
+        "Alcíme az első könyv alcímére rímel: az Egy költő számvetése után Egy író számvetése."
       ]
     }
   ],
@@ -69,7 +69,7 @@
     },
     {
       "ad": "frameby.",
-      "metin": "Egy város képkivágása, annak a pillanatnak a rádiója: valódi isztambuli helyek, valódi órák, a háttérben élőben szóló rádióállomással. iPhone-on és iPaden.",
+      "metin": "Egy város képkivágása, annak a pillanatnak a rádiója: valódi isztambuli helyek, valódi napszakok, a háttérben élőben szóló rádióállomással. iPhone-on és iPaden.",
       "href": "/en/frameby/"
     }
   ],

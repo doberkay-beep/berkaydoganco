@@ -6,10 +6,10 @@
   "baslik": "Berkay Doğan — turkų poetas ir rašytojas",
   "aciklama": "Berkay Doğan — Stambule gyvenantis poetas ir rašytojas, rašantis turkiškai: knygų Mürekkep ve Köz (poezija, 2025) ir Tasfiye (esė, 2026) autorius; kuria programėles hereby., nowby. ir frameby.",
   "rol": "Poetas ir rašytojas · Stambulas",
-  "kisa": "Rašo turkiškai. Dviejų knygų, trumpametražio filmo ir trijų programėlių, nešančių literatūrą į vietas, autorius.",
+  "kisa": "Rašo turkiškai. Dviejų knygų, trumpametražio filmo ir trijų programėlių, nešančių literatūrą į konkrečias vietas, autorius.",
   "yzNotu": "Šis puslapis išverstas iš anglų kalbos pasitelkus dirbtinį intelektą. Eilėraščių eilutės visada lieka turkiškame originale.",
   "bolum": {
-    "sobre": "Apie mane",
+    "sobre": "Apie autorių",
     "livros": "Knygos",
     "filme": "Filmas",
     "atelie": "Dirbtuvės (by.)",
@@ -48,7 +48,7 @@
       "sayfa": "151 puslapis",
       "blurb": [
         "Uždanga pakyla virš teismo salės, o kaltinamųjų suole — pats rašytojas. Ne kaltinimas, o atsiskaitymas: iš modernaus pasaulio griuvėsių kylanti akistata, pasiekianti žmogų, kuris nešiojasi savo paties giljotiną.",
-        "Jos paantraštė atsiliepia pirmajai knygai: po Poeto atsiskaitymo — Rašytojo atsiskaitymas."
+        "Jos paantraštė atliepia pirmosios knygos paantraštę: po Poeto atsiskaitymo — Rašytojo atsiskaitymas."
       ]
     }
   ],
@@ -69,7 +69,7 @@
     },
     {
       "ad": "frameby.",
-      "metin": "Miesto kadras, to akimirkos radijas: tikros Stambulo vietos, tikros valandos, o už jų gyvai groja radijo stotis. iPhone ir iPad.",
+      "metin": "Miesto kadras, to akimirkos radijas: tikros Stambulo vietos, tikras paros laikas, o už jų gyvai groja radijo stotis. iPhone ir iPad.",
       "href": "/en/frameby/"
     }
   ],

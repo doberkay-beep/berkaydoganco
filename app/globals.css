@@ -255,6 +255,8 @@ g[tabindex]:focus-visible { outline: 3px solid var(--accent-2); outline-offset: 
 }
 .skip-link > span { display: none; }
 html[lang="tr"] .skip-link .atla-tr, html[lang="en"] .skip-link .atla-en, html[lang="fr"] .skip-link .atla-fr, html[lang="es"] .skip-link .atla-es { display: inline; }
+/* 50 dil: kendi atlama metni olmayan dillerde İngilizcesi görünür (yoksa bağlantı boş kalıyordu). */
+html:not([lang="tr"]):not([lang="fr"]):not([lang="es"]) .skip-link .atla-en { display: inline; }
 .skip-link:focus-visible { transform: translateY(0); outline: none; }
 
 /* Anchor hedeflerinin üstünde nefes payı (odaklanınca gizlenmesin) */
