@@ -4,7 +4,7 @@
   "baslik": "Berkay Doğan — poeta y escritor turco",
   "aciklama": "Berkay Doğan es un poeta y escritor de Estambul que escribe en turco: autor de Mürekkep ve Köz (poesía, 2025) y Tasfiye (ensayo, 2026); crea las aplicaciones hereby., nowby. y frameby.",
   "rol": "Poeta y escritor · Estambul",
-  "kisa": "Escribe en turco. Autor de dos libros, un cortometraje y tres aplicaciones que llevan la literatura a los lugares.",
+  "kisa": "Escribe en turco. Autor de dos libros, un cortometraje y tres aplicaciones que llevan la literatura a lugares reales.",
   "yzNotu": "Esta página fue traducida del inglés con inteligencia artificial. Los versos se mantienen siempre en el original turco.",
   "bolum": {
     "sobre": "Sobre el autor",
@@ -46,7 +46,7 @@
       "sayfa": "151 páginas",
       "blurb": [
         "Se levanta el telón sobre un tribunal, y en el banquillo está el propio escritor. No una acusación, sino un ajuste de cuentas: desde los escombros del mundo moderno, una confrontación que llega hasta quien carga con su propia guillotina.",
-        "El subtítulo responde al del primer libro: después de El Ajuste de Cuentas de un Poeta, El Ajuste de Cuentas de un Escritor."
+        "El subtítulo dialoga con el del primer libro: después de El Ajuste de Cuentas de un Poeta, El Ajuste de Cuentas de un Escritor."
       ]
     }
   ],
@@ -67,7 +67,7 @@
     },
     {
       "ad": "frameby.",
-      "metin": "El encuadre de una ciudad, la radio de ese momento: lugares reales de Estambul, horas reales, con una radio sonando en vivo de fondo. En iPhone y iPad.",
+      "metin": "El encuadre de una ciudad, la radio de ese momento: lugares reales de Estambul, momentos reales del día, con una radio sonando en vivo de fondo. En iPhone y iPad.",
       "href": "/en/frameby/"
     }
   ],
