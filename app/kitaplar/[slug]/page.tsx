@@ -51,6 +51,15 @@ export default async function KitapPage({ params }: { params: Promise<{ slug: st
         description: kitap.desc,
         image: `${SITE}${kitap.kapak}`,
         url: `${SITE}/kitaplar/${kitap.slug}/`,
+        publisher: {
+          "@type": "Organization",
+          name: "İskenderiye Yayınları",
+          alternateName: "İskenderiye Kitap",
+          url: "https://www.iskenderiyekitap.com/",
+          sameAs: ["https://www.wikidata.org/wiki/Q142365412"],
+        },
+        ...(kitap.datePublished ? { datePublished: kitap.datePublished } : {}),
+        ...(kitap.sameAs ? { sameAs: kitap.sameAs } : {}),
         ...(kitap.isbn ? { isbn: kitap.isbn } : {}),
         ...(kitap.sayfaSayisi ? { numberOfPages: kitap.sayfaSayisi } : {}),
         ...(kitap.fiyat
