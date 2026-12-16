@@ -1,0 +1,89 @@
+{
+  "dil": "en",
+  "ad": "English",
+  "dir": "ltr",
+  "ogLocale": "en_US",
+  "baslik": "Berkay Doğan — Turkish poet and writer",
+  "aciklama": "Berkay Doğan is an Istanbul-based poet and writer who writes in Turkish: author of Mürekkep ve Köz (poetry, 2025) and Tasfiye (essays, 2026); he builds the apps hereby., nowby. and frameby.",
+  "rol": "Poet and writer · Istanbul",
+  "kisa": "He writes in Turkish. Author of two books, a short film and three apps that carry literature into places.",
+  "yzNotu": "This page was translated from English with artificial intelligence. The verses always remain in the Turkish original.",
+  "bolum": {
+    "sobre": "About",
+    "livros": "Books",
+    "filme": "Film",
+    "atelie": "Studio (by.)",
+    "museu": "Open-Air Museum of Literature",
+    "contacto": "Contact"
+  },
+  "idler": {
+    "sobre": "about",
+    "livros": "books",
+    "atelie": "studio",
+    "museu": "museum",
+    "contacto": "contact"
+  },
+  "bio": [
+    "Berkay Doğan is a poet and writer based in Istanbul who writes in Turkish. He began writing in 2017, at seventeen; after eight quiet years, he released two books, a short film and three apps within a year.",
+    "His debut poetry collection, Mürekkep ve Köz (literally “Ink and Ember”; İskenderiye Yayınları, December 2025), holds a 10/10 reader rating on the Turkish reading platform 1000Kitap. His second book, Tasfiye (Turkish for “purge” or “cleansing”; essays, August 2026), puts the writer himself in the dock of a courtroom set on a stage; its short film, TASFİYE: Film (8 min, text from the book, narrated by the author), was released on YouTube in September 2026.",
+    "He extends his literary work through the digital experiences he builds: hereby., an app for lines left at a place and readable only by someone who comes there; nowby. (nowby.co), which shows the songs playing right now on radio stations; and frameby., an ambient gallery of Istanbul photographs with a radio playing behind them."
+  ],
+  "kitaplar": [
+    {
+      "slug": "murekkep-ve-koz",
+      "gloss": "Literally “Ink and Ember” — subtitle: A Poet’s Reckoning",
+      "tur": "Poetry",
+      "tarih": "December 2025",
+      "sayfa": "183 pages",
+      "blurb": [
+        "Berkay Doğan’s debut collection gathers more than 200 poems written out of a suffocating solitude, national chaos and existential crisis.",
+        "It holds a 10/10 reader rating on the Turkish reading platform 1000Kitap."
+      ]
+    },
+    {
+      "slug": "tasfiye",
+      "gloss": "Turkish for “purge” or “cleansing” — subtitle: A Writer’s Reckoning",
+      "tur": "Essays",
+      "tarih": "25 August 2026",
+      "sayfa": "151 pages",
+      "blurb": [
+        "The curtain rises on a courtroom, and the writer himself is in the dock. Not an accusation but a reckoning: from the wreckage of the modern world, a confrontation that reaches toward the person who carries their own guillotine.",
+        "Its subtitle answers the first book’s: after A Poet’s Reckoning, A Writer’s Reckoning."
+      ]
+    }
+  ],
+  "aslinda": "In the Turkish original",
+  "yayinevi": "Published in Turkish by İskenderiye Yayınları (Istanbul).",
+  "film": "TASFİYE: Film — an 8-minute short film, with text from the book, narrated in Turkish by the author (YouTube, September 2026).",
+  "filmBag": "Watch on YouTube",
+  "uygulamalar": [
+    {
+      "ad": "hereby.",
+      "metin": "Leave a thought in a place. The line on your mind stays where you pass; only someone who comes there can read it. No likes, no followers. Free on the App Store and Google Play.",
+      "href": "/en/hereby/"
+    },
+    {
+      "ad": "nowby.",
+      "metin": "Shows, on one screen, the songs playing right now on stations that have given permission for their broadcasts to be shared. On iPhone, iPad, Mac, Apple TV, Apple Watch and Windows.",
+      "href": "https://nowby.co"
+    },
+    {
+      "ad": "frameby.",
+      "metin": "A frame of a city, the radio of that moment: real places in Istanbul, real hours, with a radio station playing live behind it. On iPhone and iPad.",
+      "href": "/en/frameby/"
+    }
+  ],
+  "muze": "With hereby., public-domain texts wait in the places they belong to, and open only to someone who goes there. The museum opens on 21 December 2026, with rooms in Istanbul, Paris, Dublin, Buenos Aires and Lisbon.",
+  "muzeSehir": null,
+  "muzeHepsi": "The whole museum (in English)",
+  "iletisim": "For press, institutions and readers:",
+  "dahaFazla": "More in English",
+  "arayuz": {
+    "Start here": "Start here",
+    "Menu": "Menu",
+    "Close": "Close",
+    "Close menu": "Close menu",
+    "Site menu": "Site menu",
+    "Main menu": "Main menu"
+  }
+}

@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { Muhur } from "./Muhur";
 import { menuGruplari, digerDil, ustMenu, sayfaDili } from "@/lib/menu";
-import { cevir, karsilik, anaSayfa, DIL_ADLARI } from "@/lib/dil/menu-ceviri";
+import { cevir, karsilik, anaSayfa, dilAdi } from "@/lib/dil/menu-ceviri";
 import { TemaDugmesi } from "./TemaDugmesi";
 import { geceMi, temaUygula } from "@/lib/tema";
 
@@ -56,6 +56,7 @@ export function GrupluMenu({ lang, kapat }: { lang: string; kapat: () => void })
         {lang === "tr" ? <a href="/en/" lang="en" onClick={kapat}>In English</a>
           : lang === "en" ? <a href="/" lang="tr" onClick={kapat}>Türkçe</a>
           : <><a href="/en/" lang="en" onClick={kapat}>English</a> · <a href="/" lang="tr" onClick={kapat}>Türkçe</a></>}
+        {" · "}<a href="/diller/" onClick={kapat} aria-label="50 languages"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" style={{ marginInlineEnd: 6 }}><circle cx="12" cy="12" r="9.5" /><path d="M2.5 12h19M12 2.5c2.6 2.8 3.9 6 3.9 9.5s-1.3 6.7-3.9 9.5M12 2.5C9.4 5.3 8.1 8.5 8.1 12s1.3 6.7 3.9 9.5" /></svg>50</a>
       </p>
     </div>
   );
@@ -89,7 +90,7 @@ export function SiteMenu() {
         </nav>
         <div className="gz-bas-sag">
           <span className="gz-dil">
-            {ucuncu ? <><b>{DIL_ADLARI[lang] ?? lang}</b>{lang !== "en" && <a href={k.en} lang="en" hrefLang="en">English</a>}<a href={k.tr} lang="tr" hrefLang="tr">Türkçe</a></>
+            {ucuncu ? <><b>{dilAdi(lang)}</b>{lang !== "en" && <a href={k.en} lang="en" hrefLang="en">English</a>}<a href={k.tr} lang="tr" hrefLang="tr">Türkçe</a></>
               : tr ? <><b>Türkçe</b><a href={digerDil(yol)} lang="en" hrefLang="en">English</a></>
                 : <><a href={digerDil(yol)} lang="tr" hrefLang="tr">Türkçe</a><b>English</b></>}
           </span>

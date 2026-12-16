@@ -1,0 +1,89 @@
+{
+  "dil": "hu",
+  "ad": "Magyar",
+  "dir": "ltr",
+  "ogLocale": "hu_HU",
+  "baslik": "Berkay Doğan — török költő és író",
+  "aciklama": "Berkay Doğan isztambuli költő és író, aki törökül ír: a Mürekkep ve Köz (versek, 2025) és a Tasfiye (esszék, 2026) szerzője; ő készíti a hereby., a nowby. és a frameby. alkalmazást.",
+  "rol": "Költő és író · Isztambul",
+  "kisa": "Törökül ír. Két könyv, egy rövidfilm és három alkalmazás szerzője; az alkalmazások helyekre viszik az irodalmat.",
+  "yzNotu": "Ezt az oldalt mesterséges intelligenciával fordították angolból. A verssorok mindig a török eredetiben maradnak.",
+  "bolum": {
+    "sobre": "Bemutatkozás",
+    "livros": "Könyvek",
+    "filme": "Film",
+    "atelie": "Műhely (by.)",
+    "museu": "Szabadtéri Irodalmi Múzeum",
+    "contacto": "Kapcsolat"
+  },
+  "idler": {
+    "sobre": "about",
+    "livros": "books",
+    "atelie": "studio",
+    "museu": "museum",
+    "contacto": "contact"
+  },
+  "bio": [
+    "Berkay Doğan isztambuli költő és író, aki törökül ír. 2017-ben, tizenhét évesen kezdett írni; nyolc csendes év után egyetlen év alatt két könyvet, egy rövidfilmet és három alkalmazást adott ki.",
+    "Első verseskötete, a Mürekkep ve Köz (szó szerint „Tinta és parázs”; İskenderiye Yayınları, 2025. december) 10/10-es olvasói értékelést kapott az 1000Kitap török olvasói platformon. Második könyve, a Tasfiye (törökül „tisztogatás” vagy „megtisztulás”; esszék, 2026. augusztus) magát az írót ülteti a vádlottak padjára egy színpadra épített tárgyalóteremben; a belőle készült rövidfilm, a TASFİYE: Film (8 perc, szöveg a könyvből, a szerző előadásában) 2026 szeptemberében jelent meg a YouTube-on.",
+    "Irodalmi munkáját az általa készített digitális élményekben folytatja: a hereby. olyan alkalmazás, amelyben egy helyen hagyott sorokat csak az olvashat el, aki odamegy; a nowby. (nowby.co) a rádióállomásokon éppen most szóló dalokat mutatja; a frameby. pedig isztambuli fényképek hangulatgalériája, a háttérben szóló rádióval."
+  ],
+  "kitaplar": [
+    {
+      "slug": "murekkep-ve-koz",
+      "gloss": "Szó szerint „Tinta és parázs” — alcím: Egy költő számvetése",
+      "tur": "Versek",
+      "tarih": "2025. december",
+      "sayfa": "183 oldal",
+      "blurb": [
+        "Berkay Doğan első kötete több mint 200 verset gyűjt egybe, amelyek fojtogató magányból, egy ország káoszából és egzisztenciális válságból születtek.",
+        "10/10-es olvasói értékelést kapott az 1000Kitap török olvasói platformon."
+      ]
+    },
+    {
+      "slug": "tasfiye",
+      "gloss": "Törökül „tisztogatás” vagy „megtisztulás” — alcím: Egy író számvetése",
+      "tur": "Esszék",
+      "tarih": "2026. augusztus 25.",
+      "sayfa": "151 oldal",
+      "blurb": [
+        "A függöny egy tárgyalóteremre nyílik, és a vádlottak padján maga az író ül. Nem vád, hanem számvetés: a modern világ romjaiból induló szembenézés, amely eljut ahhoz az emberhez, aki a saját nyaktilóját hordozza.",
+        "Alcíme az első könyvére felel: az Egy költő számvetése után Egy író számvetése."
+      ]
+    }
+  ],
+  "aslinda": "A török eredetiben",
+  "yayinevi": "Törökül az İskenderiye Yayınları adta ki őket (Isztambul).",
+  "film": "TASFİYE: Film — 8 perces rövidfilm a könyv szövegével, a szerző török nyelvű előadásában (YouTube, 2026. szeptember).",
+  "filmBag": "Megnézem a YouTube-on",
+  "uygulamalar": [
+    {
+      "ad": "hereby.",
+      "metin": "Hagyj egy gondolatot egy helyen. A sor, ami a fejedben jár, ott marad, ahol elhaladsz; csak az olvashatja el, aki odamegy. Nincs lájk, nincs követő. Ingyenes az App Store-ban és a Google Playen.",
+      "href": "/en/hereby/"
+    },
+    {
+      "ad": "nowby.",
+      "metin": "Egyetlen képernyőn mutatja az éppen most szóló dalokat azokon az állomásokon, amelyek engedélyt adtak adásuk megosztására. iPhone-on, iPaden, Macen, Apple TV-n, Apple Watchon és Windowson.",
+      "href": "https://nowby.co"
+    },
+    {
+      "ad": "frameby.",
+      "metin": "Egy város képkivágása, annak a pillanatnak a rádiója: valódi isztambuli helyek, valódi órák, a háttérben élőben szóló rádióállomással. iPhone-on és iPaden.",
+      "href": "/en/frameby/"
+    }
+  ],
+  "muze": "A hereby. segítségével közkincsnek számító szövegek várnak azokon a helyeken, ahová tartoznak, és csak annak nyílnak meg, aki odamegy. A múzeum 2026. december 21-én nyílik meg, termekkel Isztambulban, Párizsban, Dublinban, Buenos Airesben és Lisszabonban.",
+  "muzeSehir": null,
+  "muzeHepsi": "Az egész múzeum (angolul)",
+  "iletisim": "Sajtónak, intézményeknek és olvasóknak:",
+  "dahaFazla": "Bővebben angolul",
+  "arayuz": {
+    "Start here": "Kezdd itt",
+    "Menu": "Menü",
+    "Close": "Bezárás",
+    "Close menu": "Menü bezárása",
+    "Site menu": "Oldalmenü",
+    "Main menu": "Főmenü"
+  }
+}

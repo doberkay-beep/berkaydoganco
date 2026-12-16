@@ -1,0 +1,89 @@
+{
+  "dil": "ca",
+  "ad": "Català",
+  "dir": "ltr",
+  "ogLocale": "ca_ES",
+  "baslik": "Berkay Doğan — poeta i escriptor turc",
+  "aciklama": "Berkay Doğan és un poeta i escriptor d'Istanbul que escriu en turc: autor de Mürekkep ve Köz (poesia, 2025) i Tasfiye (assaig, 2026); crea les aplicacions hereby., nowby. i frameby.",
+  "rol": "Poeta i escriptor · Istanbul",
+  "kisa": "Escriu en turc. Autor de dos llibres, un curtmetratge i tres aplicacions que porten la literatura als llocs.",
+  "yzNotu": "Aquesta pàgina s'ha traduït de l'anglès amb intel·ligència artificial. Els versos sempre es mantenen en l'original turc.",
+  "bolum": {
+    "sobre": "Sobre mi",
+    "livros": "Llibres",
+    "filme": "Pel·lícula",
+    "atelie": "Taller (by.)",
+    "museu": "Museu de Literatura a l'Aire Lliure",
+    "contacto": "Contacte"
+  },
+  "idler": {
+    "sobre": "about",
+    "livros": "books",
+    "atelie": "studio",
+    "museu": "museum",
+    "contacto": "contact"
+  },
+  "bio": [
+    "Berkay Doğan és un poeta i escriptor d'Istanbul que escriu en turc. Va començar a escriure el 2017, als disset anys; després de vuit anys de silenci, en un sol any va publicar dos llibres, un curtmetratge i tres aplicacions.",
+    "El seu primer poemari, Mürekkep ve Köz (literalment «Tinta i brasa»; İskenderiye Yayınları, desembre de 2025), té una valoració de 10/10 dels lectors a la plataforma turca de lectura 1000Kitap. El seu segon llibre, Tasfiye (en turc, «purga» o «depuració»; assaig, agost de 2026), asseu el mateix escriptor al banc dels acusats d'un tribunal muntat sobre un escenari; el curtmetratge que se'n deriva, TASFİYE: Film (8 min, text del llibre, narrat per l'autor), es va estrenar a YouTube el setembre de 2026.",
+    "Prolonga la seva obra literària en les experiències digitals que crea: hereby., una aplicació de frases deixades en un lloc que només pot llegir qui hi arriba; nowby. (nowby.co), que mostra les cançons que sonen ara mateix a les ràdios; i frameby., una galeria ambiental de fotografies d'Istanbul amb una ràdio que sona al darrere."
+  ],
+  "kitaplar": [
+    {
+      "slug": "murekkep-ve-koz",
+      "gloss": "Literalment «Tinta i brasa» — subtítol: El rendiment de comptes d'un poeta",
+      "tur": "Poesia",
+      "tarih": "desembre de 2025",
+      "sayfa": "183 pàgines",
+      "blurb": [
+        "El primer llibre de Berkay Doğan reuneix més de 200 poemes escrits des d'una solitud asfixiant, el caos d'un país i una crisi existencial.",
+        "Té una valoració de 10/10 dels lectors a la plataforma turca de lectura 1000Kitap."
+      ]
+    },
+    {
+      "slug": "tasfiye",
+      "gloss": "En turc, «purga» o «depuració» — subtítol: El rendiment de comptes d'un escriptor",
+      "tur": "Assaig",
+      "tarih": "25 d'agost de 2026",
+      "sayfa": "151 pàgines",
+      "blurb": [
+        "S'aixeca el teló sobre un tribunal, i al banc dels acusats hi ha el mateix escriptor. No una acusació, sinó un rendiment de comptes: des de les runes del món modern, una confrontació que arriba fins a qui carrega la seva pròpia guillotina.",
+        "El subtítol respon al del primer llibre: després d'El rendiment de comptes d'un poeta, El rendiment de comptes d'un escriptor."
+      ]
+    }
+  ],
+  "aslinda": "En l'original turc",
+  "yayinevi": "Publicats en turc per İskenderiye Yayınları (Istanbul).",
+  "film": "TASFİYE: Film — un curtmetratge de 8 minuts, amb text del llibre i narrat en turc per l'autor (YouTube, setembre de 2026).",
+  "filmBag": "Mira-la a YouTube",
+  "uygulamalar": [
+    {
+      "ad": "hereby.",
+      "metin": "Deixa un pensament en un lloc. La frase que tens al cap es queda allà on passes; només la pot llegir qui hi arribi. Sense m'agrada, sense seguidors. Gratuïta a l'App Store i a Google Play.",
+      "href": "/en/hereby/"
+    },
+    {
+      "ad": "nowby.",
+      "metin": "Mostra, en una sola pantalla, les cançons que sonen ara mateix a les emissores que han donat permís per compartir les seves emissions. A l'iPhone, iPad, Mac, Apple TV, Apple Watch i Windows.",
+      "href": "https://nowby.co"
+    },
+    {
+      "ad": "frameby.",
+      "metin": "L'enquadrament d'una ciutat, la ràdio d'aquell moment: llocs reals d'Istanbul, hores reals, amb una emissora que sona en directe al darrere. A l'iPhone i l'iPad.",
+      "href": "/en/frameby/"
+    }
+  ],
+  "muze": "Amb hereby., textos de domini públic esperen als llocs on pertanyen, i només s'obren a qui hi va. El museu obre el 21 de desembre de 2026, amb sales a Istanbul, París, Dublín, Buenos Aires i Lisboa.",
+  "muzeSehir": null,
+  "muzeHepsi": "Tot el museu (en anglès)",
+  "iletisim": "Per a la premsa, les institucions i els lectors:",
+  "dahaFazla": "Més en anglès",
+  "arayuz": {
+    "Start here": "Comença aquí",
+    "Menu": "Menú",
+    "Close": "Tanca",
+    "Close menu": "Tanca el menú",
+    "Site menu": "Menú del lloc",
+    "Main menu": "Menú principal"
+  }
+}

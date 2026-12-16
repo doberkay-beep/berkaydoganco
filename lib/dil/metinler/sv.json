@@ -1,0 +1,89 @@
+{
+  "dil": "sv",
+  "ad": "Svenska",
+  "dir": "ltr",
+  "ogLocale": "sv_SE",
+  "baslik": "Berkay Doğan — turkisk poet och författare",
+  "aciklama": "Berkay Doğan är en poet och författare från Istanbul som skriver på turkiska: författare till Mürekkep ve Köz (poesi, 2025) och Tasfiye (essäer, 2026); han bygger apparna hereby., nowby. och frameby.",
+  "rol": "Poet och författare · Istanbul",
+  "kisa": "Han skriver på turkiska. Författare till två böcker, en kortfilm och tre appar som för ut litteraturen till platser.",
+  "yzNotu": "Den här sidan har översatts från engelska med artificiell intelligens. Diktraderna finns alltid kvar i det turkiska originalet.",
+  "bolum": {
+    "sobre": "Om",
+    "livros": "Böcker",
+    "filme": "Film",
+    "atelie": "Ateljé (by.)",
+    "museu": "Litteraturens friluftsmuseum",
+    "contacto": "Kontakt"
+  },
+  "idler": {
+    "sobre": "about",
+    "livros": "books",
+    "atelie": "studio",
+    "museu": "museum",
+    "contacto": "contact"
+  },
+  "bio": [
+    "Berkay Doğan är en poet och författare från Istanbul som skriver på turkiska. Han började skriva 2017, som sjuttonåring; efter åtta tysta år gav han inom ett år ut två böcker, en kortfilm och tre appar.",
+    "Hans debutdiktsamling, Mürekkep ve Köz (ordagrant ”Bläck och glöd”; İskenderiye Yayınları, december 2025), har betyget 10/10 från läsarna på den turkiska läsplattformen 1000Kitap. Hans andra bok, Tasfiye (turkiska för ”utrensning” eller ”rening”; essäer, augusti 2026), sätter författaren själv på de anklagades bänk i en rättssal på en scen; kortfilmen TASFİYE: Film (8 min, text ur boken, berättad av författaren) släpptes på YouTube i september 2026.",
+    "Han för sitt litterära arbete vidare i de digitala upplevelser han bygger: hereby., en app för rader som lämnas på en plats och bara kan läsas av den som kommer dit; nowby. (nowby.co), som visar låtarna som spelas just nu på radiostationer; och frameby., ett stämningsgalleri med fotografier från Istanbul och en radio som spelar i bakgrunden."
+  ],
+  "kitaplar": [
+    {
+      "slug": "murekkep-ve-koz",
+      "gloss": "Ordagrant ”Bläck och glöd” — undertitel: En poets uppgörelse",
+      "tur": "Poesi",
+      "tarih": "december 2025",
+      "sayfa": "183 sidor",
+      "blurb": [
+        "Berkay Doğans debutsamling samlar mer än 200 dikter skrivna ur en kvävande ensamhet, ett nationellt kaos och en existentiell kris.",
+        "Den har betyget 10/10 från läsarna på den turkiska läsplattformen 1000Kitap."
+      ]
+    },
+    {
+      "slug": "tasfiye",
+      "gloss": "Turkiska för ”utrensning” eller ”rening” — undertitel: En författares uppgörelse",
+      "tur": "Essäer",
+      "tarih": "25 augusti 2026",
+      "sayfa": "151 sidor",
+      "blurb": [
+        "Ridån går upp över en rättssal, och på de anklagades bänk sitter författaren själv. Inte en anklagelse utan en uppgörelse: ur den moderna världens spillror en konfrontation som når ända fram till människan som bär sin egen giljotin.",
+        "Undertiteln svarar på den första bokens: efter En poets uppgörelse, En författares uppgörelse."
+      ]
+    }
+  ],
+  "aslinda": "I det turkiska originalet",
+  "yayinevi": "Utgivna på turkiska av İskenderiye Yayınları (Istanbul).",
+  "film": "TASFİYE: Film — en kortfilm på 8 minuter, med text ur boken, berättad på turkiska av författaren (YouTube, september 2026).",
+  "filmBag": "Se på YouTube",
+  "uygulamalar": [
+    {
+      "ad": "hereby.",
+      "metin": "Lämna en tanke på en plats. Raden du har i huvudet stannar där du passerar; bara den som kommer dit kan läsa den. Inga likes, inga följare. Gratis i App Store och på Google Play.",
+      "href": "/en/hereby/"
+    },
+    {
+      "ad": "nowby.",
+      "metin": "Visar på en enda skärm låtarna som spelas just nu på stationer som har gett tillstånd att dela sina sändningar. På iPhone, iPad, Mac, Apple TV, Apple Watch och Windows.",
+      "href": "https://nowby.co"
+    },
+    {
+      "ad": "frameby.",
+      "metin": "En bild av en stad, radion i just det ögonblicket: verkliga platser i Istanbul, verkliga timmar, med en radiostation som spelar live i bakgrunden. På iPhone och iPad.",
+      "href": "/en/frameby/"
+    }
+  ],
+  "muze": "Med hereby. väntar upphovsrättsfria texter på de platser där de hör hemma, och öppnas bara för den som går dit. Museet öppnar den 21 december 2026, med salar i Istanbul, Paris, Dublin, Buenos Aires och Lissabon.",
+  "muzeSehir": null,
+  "muzeHepsi": "Hela museet (på engelska)",
+  "iletisim": "För press, institutioner och läsare:",
+  "dahaFazla": "Mer på engelska",
+  "arayuz": {
+    "Start here": "Börja här",
+    "Menu": "Meny",
+    "Close": "Stäng",
+    "Close menu": "Stäng menyn",
+    "Site menu": "Webbplatsmeny",
+    "Main menu": "Huvudmeny"
+  }
+}

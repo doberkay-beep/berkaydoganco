@@ -1,0 +1,89 @@
+{
+  "dil": "id",
+  "ad": "Bahasa Indonesia",
+  "dir": "ltr",
+  "ogLocale": "id_ID",
+  "baslik": "Berkay Doğan — penyair dan penulis Turki",
+  "aciklama": "Berkay Doğan adalah penyair dan penulis yang tinggal di Istanbul dan menulis dalam bahasa Turki: penulis Mürekkep ve Köz (puisi, 2025) dan Tasfiye (esai, 2026); ia membuat aplikasi hereby., nowby., dan frameby.",
+  "rol": "Penyair dan penulis · Istanbul",
+  "kisa": "Menulis dalam bahasa Turki. Penulis dua buku, satu film pendek, dan tiga aplikasi yang membawa sastra ke tempat-tempat.",
+  "yzNotu": "Halaman ini diterjemahkan dari bahasa Inggris dengan kecerdasan buatan. Larik-larik puisinya selalu tetap dalam bahasa Turki aslinya.",
+  "bolum": {
+    "sobre": "Tentang",
+    "livros": "Buku",
+    "filme": "Film",
+    "atelie": "Studio (by.)",
+    "museu": "Museum Sastra Terbuka",
+    "contacto": "Kontak"
+  },
+  "idler": {
+    "sobre": "about",
+    "livros": "books",
+    "atelie": "studio",
+    "museu": "museum",
+    "contacto": "contact"
+  },
+  "bio": [
+    "Berkay Doğan adalah penyair dan penulis yang tinggal di Istanbul dan menulis dalam bahasa Turki. Ia mulai menulis pada 2017, di usia tujuh belas; setelah delapan tahun yang sunyi, dalam satu tahun ia merilis dua buku, satu film pendek, dan tiga aplikasi.",
+    "Kumpulan puisi pertamanya, Mürekkep ve Köz (secara harfiah “Tinta dan Bara”; İskenderiye Yayınları, Desember 2025), mendapat penilaian pembaca 10/10 di platform baca Turki 1000Kitap. Buku keduanya, Tasfiye (bahasa Turki untuk “pembersihan” atau “penyucian”; esai, Agustus 2026), mendudukkan sang penulis sendiri di kursi terdakwa dalam ruang sidang yang dibangun di atas panggung; film pendeknya, TASFİYE: Film (8 menit, teks dari buku, dinarasikan oleh penulis), dirilis di YouTube pada September 2026.",
+    "Ia melanjutkan karya sastranya lewat pengalaman digital yang ia buat: hereby., aplikasi untuk larik yang ditinggalkan di suatu tempat dan hanya bisa dibaca oleh orang yang datang ke sana; nowby. (nowby.co), yang menampilkan lagu yang sedang diputar saat ini di stasiun radio; dan frameby., galeri ambient foto-foto Istanbul dengan radio yang mengalun di belakangnya."
+  ],
+  "kitaplar": [
+    {
+      "slug": "murekkep-ve-koz",
+      "gloss": "Secara harfiah “Tinta dan Bara” — subjudul: Perhitungan Seorang Penyair",
+      "tur": "Puisi",
+      "tarih": "Desember 2025",
+      "sayfa": "183 halaman",
+      "blurb": [
+        "Buku pertama Berkay Doğan menghimpun lebih dari 200 puisi yang ditulis dari kesepian yang menyesakkan, kekacauan negeri, dan krisis eksistensial.",
+        "Buku ini mendapat penilaian pembaca 10/10 di platform baca Turki 1000Kitap."
+      ]
+    },
+    {
+      "slug": "tasfiye",
+      "gloss": "Bahasa Turki untuk “pembersihan” atau “penyucian” — subjudul: Perhitungan Seorang Penulis",
+      "tur": "Esai",
+      "tarih": "25 Agustus 2026",
+      "sayfa": "151 halaman",
+      "blurb": [
+        "Tirai terangkat di sebuah ruang sidang, dan di kursi terdakwa duduk sang penulis sendiri. Bukan dakwaan, melainkan perhitungan: dari reruntuhan dunia modern, sebuah konfrontasi yang menjangkau orang yang memikul guillotine-nya sendiri.",
+        "Subjudulnya menjawab buku pertama: setelah Perhitungan Seorang Penyair, Perhitungan Seorang Penulis."
+      ]
+    }
+  ],
+  "aslinda": "Dalam bahasa Turki aslinya",
+  "yayinevi": "Diterbitkan dalam bahasa Turki oleh İskenderiye Yayınları (Istanbul).",
+  "film": "TASFİYE: Film — film pendek 8 menit, dengan teks dari buku, dinarasikan dalam bahasa Turki oleh penulis (YouTube, September 2026).",
+  "filmBag": "Tonton di YouTube",
+  "uygulamalar": [
+    {
+      "ad": "hereby.",
+      "metin": "Tinggalkan sebuah pikiran di suatu tempat. Larik yang ada di benak Anda tetap tinggal di tempat yang Anda lewati; hanya orang yang datang ke sana yang bisa membacanya. Tanpa suka, tanpa pengikut. Gratis di App Store dan Google Play.",
+      "href": "/en/hereby/"
+    },
+    {
+      "ad": "nowby.",
+      "metin": "Menampilkan dalam satu layar lagu-lagu yang sedang diputar saat ini di stasiun yang telah mengizinkan siarannya dibagikan. Di iPhone, iPad, Mac, Apple TV, Apple Watch, dan Windows.",
+      "href": "https://nowby.co"
+    },
+    {
+      "ad": "frameby.",
+      "metin": "Sebingkai kota, radio pada saat itu: tempat-tempat nyata di Istanbul, jam-jam nyata, dengan stasiun radio yang mengalun langsung di belakangnya. Di iPhone dan iPad.",
+      "href": "/en/frameby/"
+    }
+  ],
+  "muze": "Dengan hereby., teks-teks domain publik menunggu di tempat asalnya, dan hanya terbuka bagi orang yang datang ke sana. Museum ini dibuka pada 21 Desember 2026, dengan ruang-ruang di Istanbul, Paris, Dublin, Buenos Aires, dan Lisboa.",
+  "muzeSehir": null,
+  "muzeHepsi": "Seluruh museum (dalam bahasa Inggris)",
+  "iletisim": "Untuk pers, lembaga, dan pembaca:",
+  "dahaFazla": "Selengkapnya dalam bahasa Inggris",
+  "arayuz": {
+    "Start here": "Mulai di sini",
+    "Menu": "Menu",
+    "Close": "Tutup",
+    "Close menu": "Tutup menu",
+    "Site menu": "Menu situs",
+    "Main menu": "Menu utama"
+  }
+}

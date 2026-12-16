@@ -1,0 +1,101 @@
+// OTOMATİK: lib/dil/metinler/dizin.py üretir, elle düzenleme.
+import type { Tanitim } from "../tanitim";
+import d_ar from "./ar.json";
+import d_az from "./az.json";
+import d_bg from "./bg.json";
+import d_bn from "./bn.json";
+import d_ca from "./ca.json";
+import d_cs from "./cs.json";
+import d_da from "./da.json";
+import d_de from "./de.json";
+import d_el from "./el.json";
+import d_es from "./es.json";
+import d_fa from "./fa.json";
+import d_fi from "./fi.json";
+import d_fr from "./fr.json";
+import d_gu from "./gu.json";
+import d_he from "./he.json";
+import d_hi from "./hi.json";
+import d_hr from "./hr.json";
+import d_hu from "./hu.json";
+import d_id from "./id.json";
+import d_it from "./it.json";
+import d_ja from "./ja.json";
+import d_kk from "./kk.json";
+import d_kn from "./kn.json";
+import d_ko from "./ko.json";
+import d_lt from "./lt.json";
+import d_ml from "./ml.json";
+import d_mr from "./mr.json";
+import d_ms from "./ms.json";
+import d_nb from "./nb.json";
+import d_nl from "./nl.json";
+import d_or from "./or.json";
+import d_pa from "./pa.json";
+import d_pl from "./pl.json";
+import d_pt from "./pt.json";
+import d_pt_br from "./pt-br.json";
+import d_ro from "./ro.json";
+import d_ru from "./ru.json";
+import d_sk from "./sk.json";
+import d_sl from "./sl.json";
+import d_sv from "./sv.json";
+import d_ta from "./ta.json";
+import d_te from "./te.json";
+import d_th from "./th.json";
+import d_uk from "./uk.json";
+import d_ur from "./ur.json";
+import d_vi from "./vi.json";
+import d_zh_hans from "./zh-hans.json";
+import d_zh_hant from "./zh-hant.json";
+export const METINLER: Record<string, Tanitim> = {
+  "ar": d_ar as Tanitim,
+  "az": d_az as Tanitim,
+  "bg": d_bg as Tanitim,
+  "bn": d_bn as Tanitim,
+  "ca": d_ca as Tanitim,
+  "cs": d_cs as Tanitim,
+  "da": d_da as Tanitim,
+  "de": d_de as Tanitim,
+  "el": d_el as Tanitim,
+  "es": d_es as Tanitim,
+  "fa": d_fa as Tanitim,
+  "fi": d_fi as Tanitim,
+  "fr": d_fr as Tanitim,
+  "gu": d_gu as Tanitim,
+  "he": d_he as Tanitim,
+  "hi": d_hi as Tanitim,
+  "hr": d_hr as Tanitim,
+  "hu": d_hu as Tanitim,
+  "id": d_id as Tanitim,
+  "it": d_it as Tanitim,
+  "ja": d_ja as Tanitim,
+  "kk": d_kk as Tanitim,
+  "kn": d_kn as Tanitim,
+  "ko": d_ko as Tanitim,
+  "lt": d_lt as Tanitim,
+  "ml": d_ml as Tanitim,
+  "mr": d_mr as Tanitim,
+  "ms": d_ms as Tanitim,
+  "nb": d_nb as Tanitim,
+  "nl": d_nl as Tanitim,
+  "or": d_or as Tanitim,
+  "pa": d_pa as Tanitim,
+  "pl": d_pl as Tanitim,
+  "pt": d_pt as Tanitim,
+  "pt-br": d_pt_br as Tanitim,
+  "ro": d_ro as Tanitim,
+  "ru": d_ru as Tanitim,
+  "sk": d_sk as Tanitim,
+  "sl": d_sl as Tanitim,
+  "sv": d_sv as Tanitim,
+  "ta": d_ta as Tanitim,
+  "te": d_te as Tanitim,
+  "th": d_th as Tanitim,
+  "uk": d_uk as Tanitim,
+  "ur": d_ur as Tanitim,
+  "vi": d_vi as Tanitim,
+  "zh-hans": d_zh_hans as Tanitim,
+  "zh-hant": d_zh_hant as Tanitim,
+};
+export const HTML_LANG: Record<string, string> = {"ar": "ar", "az": "az", "bg": "bg", "bn": "bn", "ca": "ca", "cs": "cs", "da": "da", "de": "de", "el": "el", "es": "es", "fa": "fa", "fi": "fi", "fr": "fr", "gu": "gu", "he": "he", "hi": "hi", "hr": "hr", "hu": "hu", "id": "id", "it": "it", "ja": "ja", "kk": "kk", "kn": "kn", "ko": "ko", "lt": "lt", "ml": "ml", "mr": "mr", "ms": "ms", "nb": "nb", "nl": "nl", "or": "or", "pa": "pa", "pl": "pl", "pt": "pt", "pt-br": "pt-BR", "ro": "ro", "ru": "ru", "sk": "sk", "sl": "sl", "sv": "sv", "ta": "ta", "te": "te", "th": "th", "uk": "uk", "ur": "ur", "vi": "vi", "zh-hans": "zh-Hans", "zh-hant": "zh-Hant"};

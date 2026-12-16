@@ -1,6 +1,6 @@
 import { ETKINLIKLER } from "@/lib/etkinlikler";
 import { cevir } from "@/lib/dil/menu-ceviri";
-import { DILLER } from "@/lib/dil/tanitim";
+import { tanitimBul, DILLER, HTML_LANG } from "@/lib/dil/tanitim";
 
 /** Bir sayfanın öteki dildeki karşılığı; karşılığı yoksa öteki dilin ana sayfası. */
 const ESLER: [tr: string, en: string][] = [
@@ -43,7 +43,7 @@ export function menuGruplari(lang: string): Grup[] {
   const gruplar = menuGruplariTrEn(lang === "tr" ? "tr" : "en");
   if (lang === "tr" || lang === "en") return gruplar;
   // Kendi tanıtım sayfası olan diller (/pt/, /es/, /fr/): menü o sayfanın bölümlerine gider; geri kalanı "İngilizce" satırında.
-  const t = DILLER[lang as keyof typeof DILLER];
+  const t = tanitimBul(lang);
   if (t) {
     const k = `/${t.dil}/#`;
     return [{
@@ -134,7 +134,9 @@ export function arsivBaglantilari(lang: "tr" | "en"): Baglanti[] {
 
 /** Sayfanın dili, yoldan (layout'taki ilk boyama betiği ile aynı tablo): /en/ İngilizce, /fr/ Fransızca,
     müze ortak sayfaları kendi dillerinde (Buenos Aires İspanyolca, Paris Fransızca, Dublin İngilizce). */
-export const DIL_YOLLARI: [string, string][] = [["/en/", "en"], ["/fr/", "fr"], ["/hereby/buenos-aires", "es"], ["/hereby/paris", "fr"], ["/hereby/dublin", "en"], ["/hereby/lisboa", "pt"], ["/pt/", "pt"], ["/es/", "es"]];
+const SABIT_DIL_YOLLARI: [string, string][] = [["/en/", "en"], ["/fr/", "fr"], ["/hereby/buenos-aires", "es"], ["/hereby/paris", "fr"], ["/hereby/dublin", "en"], ["/hereby/lisboa", "pt"]];
+// Dil tanıtım sayfaları (/de/, /pt-br/ …) lib/dil/metinler'den; yeni dil buraya kendiliğinden girer.
+export const DIL_YOLLARI: [string, string][] = [...SABIT_DIL_YOLLARI, ...Object.keys(DILLER).filter((k) => k !== "fr").map((k) => [`/${k}/`, HTML_LANG[k]] as [string, string])];
 export function sayfaDili(yol: string): string {
   const y = yol === "/en" ? "/en/" : yol;
   return DIL_YOLLARI.find(([o]) => y.startsWith(o))?.[1] ?? "tr";

@@ -1,0 +1,89 @@
+{
+  "dil": "sk",
+  "ad": "Slovenčina",
+  "dir": "ltr",
+  "ogLocale": "sk_SK",
+  "baslik": "Berkay Doğan — turecký básnik a spisovateľ",
+  "aciklama": "Berkay Doğan je básnik a spisovateľ z Istanbulu, ktorý píše po turecky: autor kníh Mürekkep ve Köz (poézia, 2025) a Tasfiye (eseje, 2026); vytvára aplikácie hereby., nowby. a frameby.",
+  "rol": "Básnik a spisovateľ · Istanbul",
+  "kisa": "Píše po turecky. Autor dvoch kníh, krátkeho filmu a troch aplikácií, ktoré prenášajú literatúru na miesta.",
+  "yzNotu": "Táto stránka bola preložená z angličtiny pomocou umelej inteligencie. Verše vždy zostávajú v tureckom origináli.",
+  "bolum": {
+    "sobre": "O autorovi",
+    "livros": "Knihy",
+    "filme": "Film",
+    "atelie": "Dielňa (by.)",
+    "museu": "Múzeum literatúry pod holým nebom",
+    "contacto": "Kontakt"
+  },
+  "idler": {
+    "sobre": "about",
+    "livros": "books",
+    "atelie": "studio",
+    "museu": "museum",
+    "contacto": "contact"
+  },
+  "bio": [
+    "Berkay Doğan je básnik a spisovateľ z Istanbulu, ktorý píše po turecky. Začal písať v roku 2017 ako sedemnásťročný; po ôsmich tichých rokoch vydal v priebehu jedného roka dve knihy, krátky film a tri aplikácie.",
+    "Jeho debutová básnická zbierka Mürekkep ve Köz (doslova „Atrament a žeravé uhlie“; İskenderiye Yayınları, december 2025) má na tureckej čitateľskej platforme 1000Kitap hodnotenie čitateľov 10/10. Jeho druhá kniha, Tasfiye (po turecky „čistka“ alebo „očista“; eseje, august 2026), posadí samotného spisovateľa na lavicu obžalovaných v súdnej sieni postavenej na javisku; krátky film podľa nej, TASFİYE: Film (8 min, text z knihy, číta autor), vyšiel na YouTube v septembri 2026.",
+    "Svoje literárne dielo rozširuje v digitálnych zážitkoch, ktoré vytvára: hereby., aplikácia pre riadky zanechané na mieste, ktoré si môže prečítať iba ten, kto tam príde; nowby. (nowby.co), ktorá ukazuje piesne, čo práve teraz hrajú v rozhlasových staniciach; a frameby., atmosférická galéria fotografií Istanbulu, za ktorými hrá rádio."
+  ],
+  "kitaplar": [
+    {
+      "slug": "murekkep-ve-koz",
+      "gloss": "Doslova „Atrament a žeravé uhlie“ — podtitul: Básnikovo zúčtovanie",
+      "tur": "Poézia",
+      "tarih": "december 2025",
+      "sayfa": "183 strán",
+      "blurb": [
+        "Debut, ktorým sa predstavil Berkay Doğan, zhromažďuje viac ako 200 básní napísaných z dusivej samoty, chaosu v krajine a existenciálnej krízy.",
+        "Na tureckej čitateľskej platforme 1000Kitap má hodnotenie čitateľov 10/10."
+      ]
+    },
+    {
+      "slug": "tasfiye",
+      "gloss": "Po turecky „čistka“ alebo „očista“ — podtitul: Spisovateľovo zúčtovanie",
+      "tur": "Eseje",
+      "tarih": "25. augusta 2026",
+      "sayfa": "151 strán",
+      "blurb": [
+        "Opona sa dvíha nad súdnou sieňou a na lavici obžalovaných sedí sám spisovateľ. Nie obvinenie, ale zúčtovanie: z trosiek moderného sveta konfrontácia, ktorá siaha až k človeku, čo nosí vlastnú gilotínu.",
+        "Jej podtitul odpovedá prvej knihe: po Básnikovom zúčtovaní prichádza Spisovateľovo zúčtovanie."
+      ]
+    }
+  ],
+  "aslinda": "V tureckom origináli",
+  "yayinevi": "Po turecky vyšli vo vydavateľstve İskenderiye Yayınları (Istanbul).",
+  "film": "TASFİYE: Film — 8-minútový krátky film s textom z knihy, ktorý po turecky číta autor (YouTube, september 2026).",
+  "filmBag": "Pozrieť na YouTube",
+  "uygulamalar": [
+    {
+      "ad": "hereby.",
+      "metin": "Nechajte myšlienku na nejakom mieste. Riadok, ktorý máte na mysli, zostane tam, kade prechádzate; prečítať si ho môže iba ten, kto tam príde. Žiadne lajky, žiadni sledovatelia. Zadarmo v App Store a Google Play.",
+      "href": "/en/hereby/"
+    },
+    {
+      "ad": "nowby.",
+      "metin": "Na jednej obrazovke ukazuje piesne, ktoré práve teraz hrajú stanice, čo povolili zdieľanie svojho vysielania. Na iPhone, iPad, Mac, Apple TV, Apple Watch a Windows.",
+      "href": "https://nowby.co"
+    },
+    {
+      "ad": "frameby.",
+      "metin": "Výrez mesta, rádio tej chvíle: skutočné miesta v Istanbule, skutočné hodiny a za nimi naživo hrajúca rozhlasová stanica. Na iPhone a iPad.",
+      "href": "/en/frameby/"
+    }
+  ],
+  "muze": "S hereby. čakajú texty, ktoré sú už voľným dielom, na miestach, ku ktorým patria, a otvoria sa iba tomu, kto tam príde. Múzeum sa otvára 21. decembra 2026 so sálami v Istanbule, Paríži, Dubline, Buenos Aires a Lisabone.",
+  "muzeSehir": null,
+  "muzeHepsi": "Celé múzeum (po anglicky)",
+  "iletisim": "Pre médiá, inštitúcie a čitateľov:",
+  "dahaFazla": "Viac po anglicky",
+  "arayuz": {
+    "Start here": "Začnite tu",
+    "Menu": "Menu",
+    "Close": "Zavrieť",
+    "Close menu": "Zavrieť menu",
+    "Site menu": "Menu stránky",
+    "Main menu": "Hlavné menu"
+  }
+}

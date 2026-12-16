@@ -1,16 +1,9 @@
 import type { Metadata } from "next";
 import { DilTanitim } from "@/components/DilTanitim";
-import { DILLER } from "@/lib/dil/tanitim";
-import { SITE_URL } from "@/lib/site";
+import { DILLER, dilMetadata } from "@/lib/dil/tanitim";
 
-const c = DILLER["es"];
-
-export const metadata: Metadata = {
-  title: { absolute: c.baslik },
-  description: c.aciklama,
-  alternates: { canonical: "/es/", languages: { tr: "/", en: "/en/", pt: "/pt/", es: "/es/", fr: "/fr/", "x-default": "/" } },
-  openGraph: { title: c.baslik, description: c.aciklama, url: `${SITE_URL}/es/`, siteName: "berkaydogan.co", locale: c.ogLocale, type: "profile", images: [{ url: "/images/portre.jpg" }] },
-};
+// OTOMATİK: lib/dil/metinler/dizin.py üretir. Metin: lib/dil/metinler/es.json
+export const metadata: Metadata = dilMetadata(DILLER["es"]);
 
 export default function Page() {
   return <DilTanitim dil="es" />;
