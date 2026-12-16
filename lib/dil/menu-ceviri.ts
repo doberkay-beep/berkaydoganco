@@ -50,3 +50,8 @@ export function karsilik(yol: string): { tr: string; en: string } {
   const k = KARSILIK.find(([o]) => yol.startsWith(o));
   return k ? { tr: k[1], en: k[2] } : { tr: "/", en: "/en/" };
 }
+
+/** Marka bağlantısı (sol üstteki ad): kendi tanıtım sayfası olan dilde o sayfa, yoksa İngilizce. */
+export function anaSayfa(lang: string): string {
+  return lang === "tr" ? "/" : ["pt", "es", "fr"].includes(lang) ? `/${lang}/` : "/en/";
+}

@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { Muhur } from "./Muhur";
 import { menuGruplari, digerDil, ustMenu, sayfaDili } from "@/lib/menu";
-import { cevir, karsilik, DIL_ADLARI } from "@/lib/dil/menu-ceviri";
+import { cevir, karsilik, anaSayfa, DIL_ADLARI } from "@/lib/dil/menu-ceviri";
 import { TemaDugmesi } from "./TemaDugmesi";
 import { geceMi, temaUygula } from "@/lib/tema";
 
@@ -35,7 +35,7 @@ export function GrupluMenu({ lang, kapat }: { lang: string; kapat: () => void })
   return (
     <div className="sm-menu" role="dialog" aria-modal="true" aria-label={lang === "tr" ? "Menü" : cevir(lang, "Menu")}>
       <div className="sm-menu-ust">
-        <Link href={lang === "tr" ? "/" : "/en/"} onClick={kapat} className="sm-marka"><Muhur size={22} />Berkay Doğan</Link>
+        <Link href={anaSayfa(lang)} onClick={kapat} className="sm-marka"><Muhur size={22} />Berkay Doğan</Link>
         <button ref={kapatDugme} className="sm-kapat" onClick={kapat} aria-label={lang === "tr" ? "Menüyü kapat" : cevir(lang, "Close menu")}>{lang === "tr" ? "Kapat" : cevir(lang, "Close")}</button>
       </div>
       <nav className="sm-gruplar" aria-label={lang === "tr" ? "Site menüsü" : cevir(lang, "Site menu")}>
@@ -83,7 +83,7 @@ export function SiteMenu() {
   return (
     <>
       <header className="gz-bas">
-        <Link href={tr ? "/" : ucuncu ? k.en : "/en/"} className="gz-bas-ad">Berkay Doğan</Link>
+        <Link href={ucuncu ? anaSayfa(lang) : tr ? "/" : "/en/"} className="gz-bas-ad">Berkay Doğan</Link>
         <nav className="gz-bas-menu" aria-label={tr ? "Ana menü" : cevir(lang, "Main menu")}>
           {ana.map(([href, ad]) => <a key={href} href={href}>{ad}</a>)}
         </nav>
@@ -93,7 +93,7 @@ export function SiteMenu() {
               : tr ? <><b>Türkçe</b><a href={digerDil(yol)} lang="en" hrefLang="en">English</a></>
                 : <><a href={digerDil(yol)} lang="tr" hrefLang="tr">Türkçe</a><b>English</b></>}
           </span>
-          {!geceMi(yol) && <TemaDugmesi lang={tr ? "tr" : "en"} className="tema-dugme gz-tema" />}
+          {!geceMi(yol) && !ucuncu && <TemaDugmesi lang={tr ? "tr" : "en"} className="tema-dugme gz-tema" />}
           <button className="gz-menu-ac" onClick={() => setAcik(true)} aria-expanded={acik} aria-haspopup="dialog">{tr ? "Menü" : cevir(lang, "Menu")}</button>
         </div>
       </header>

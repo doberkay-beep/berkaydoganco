@@ -1,5 +1,6 @@
 import { ETKINLIKLER } from "@/lib/etkinlikler";
 import { cevir } from "@/lib/dil/menu-ceviri";
+import { DILLER } from "@/lib/dil/tanitim";
 
 /** Bir sayfanın öteki dildeki karşılığı; karşılığı yoksa öteki dilin ana sayfası. */
 const ESLER: [tr: string, en: string][] = [
@@ -41,6 +42,23 @@ export type Grup = { baslik: string; ana?: boolean; linkler: Baglanti[] };
 export function menuGruplari(lang: string): Grup[] {
   const gruplar = menuGruplariTrEn(lang === "tr" ? "tr" : "en");
   if (lang === "tr" || lang === "en") return gruplar;
+  // Kendi tanıtım sayfası olan diller (/pt/, /es/, /fr/): menü o sayfanın bölümlerine gider; geri kalanı "İngilizce" satırında.
+  const t = DILLER[lang as keyof typeof DILLER];
+  if (t) {
+    const k = `/${t.dil}/#`;
+    return [{
+      baslik: cevir(lang, "Start here"),
+      ana: true,
+      linkler: [
+        [`${k}${t.idler.livros}`, t.bolum.livros],
+        [`${k}${t.idler.atelie}`, t.bolum.atelie],
+        [`${k}${t.idler.museu}`, t.bolum.museu, true],
+        [`${k}${t.idler.sobre}`, t.bolum.sobre],
+        [`${k}${t.idler.contacto}`, t.bolum.contacto],
+        ["/en/", t.dahaFazla, true],
+      ],
+    }];
+  }
   // Öteki diller: İngilizce menü, etiketler o dile çevrilmiş (lib/dil/menu-ceviri).
   return gruplar.map((g) => ({ ...g, baslik: cevir(lang, g.baslik), linkler: g.linkler.map(([h, a, t]) => [h, cevir(lang, a), t] as Baglanti) }));
 }
@@ -116,7 +134,7 @@ export function arsivBaglantilari(lang: "tr" | "en"): Baglanti[] {
 
 /** Sayfanın dili, yoldan (layout'taki ilk boyama betiği ile aynı tablo): /en/ İngilizce, /fr/ Fransızca,
     müze ortak sayfaları kendi dillerinde (Buenos Aires İspanyolca, Paris Fransızca, Dublin İngilizce). */
-export const DIL_YOLLARI: [string, string][] = [["/en/", "en"], ["/fr/", "fr"], ["/hereby/buenos-aires", "es"], ["/hereby/paris", "fr"], ["/hereby/dublin", "en"], ["/hereby/lisboa", "pt"]];
+export const DIL_YOLLARI: [string, string][] = [["/en/", "en"], ["/fr/", "fr"], ["/hereby/buenos-aires", "es"], ["/hereby/paris", "fr"], ["/hereby/dublin", "en"], ["/hereby/lisboa", "pt"], ["/pt/", "pt"], ["/es/", "es"]];
 export function sayfaDili(yol: string): string {
   const y = yol === "/en" ? "/en/" : yol;
   return DIL_YOLLARI.find(([o]) => y.startsWith(o))?.[1] ?? "tr";
