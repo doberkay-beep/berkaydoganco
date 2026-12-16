@@ -1,4 +1,6 @@
 import { ETKINLIKLER } from "@/lib/etkinlikler";
+import { cevir } from "@/lib/dil/menu-ceviri";
+import { DILLER } from "@/lib/dil/tanitim";
 
 /** Bir sayfanın öteki dildeki karşılığı; karşılığı yoksa öteki dilin ana sayfası. */
 const ESLER: [tr: string, en: string][] = [
@@ -37,7 +39,31 @@ export function digerDil(yol: string): string {
 export type Baglanti = [href: string, ad: string, tur?: true | "ara"];
 export type Grup = { baslik: string; ana?: boolean; linkler: Baglanti[] };
 
-export function menuGruplari(lang: "tr" | "en"): Grup[] {
+export function menuGruplari(lang: string): Grup[] {
+  const gruplar = menuGruplariTrEn(lang === "tr" ? "tr" : "en");
+  if (lang === "tr" || lang === "en") return gruplar;
+  // Kendi tanıtım sayfası olan diller (/pt/, /es/, /fr/): menü o sayfanın bölümlerine gider; geri kalanı "İngilizce" satırında.
+  const t = DILLER[lang as keyof typeof DILLER];
+  if (t) {
+    const k = `/${t.dil}/#`;
+    return [{
+      baslik: cevir(lang, "Start here"),
+      ana: true,
+      linkler: [
+        [`${k}${t.idler.livros}`, t.bolum.livros],
+        [`${k}${t.idler.atelie}`, t.bolum.atelie],
+        [`${k}${t.idler.museu}`, t.bolum.museu, true],
+        [`${k}${t.idler.sobre}`, t.bolum.sobre],
+        [`${k}${t.idler.contacto}`, t.bolum.contacto],
+        ["/en/", t.dahaFazla, true],
+      ],
+    }];
+  }
+  // Öteki diller: İngilizce menü, etiketler o dile çevrilmiş (lib/dil/menu-ceviri).
+  return gruplar.map((g) => ({ ...g, baslik: cevir(lang, g.baslik), linkler: g.linkler.map(([h, a, t]) => [h, cevir(lang, a), t] as Baglanti) }));
+}
+
+function menuGruplariTrEn(lang: "tr" | "en"): Grup[] {
   const tr = lang === "tr";
   return [
     {
@@ -94,7 +120,7 @@ export function menuGruplari(lang: "tr" | "en"): Grup[] {
 }
 
 /** Üst çubuktaki beş başlık: ilk grubun alt satırları hariç. */
-export function ustMenu(lang: "tr" | "en"): [string, string][] {
+export function ustMenu(lang: string): [string, string][] {
   return menuGruplari(lang)[0].linkler.filter(([, , tur]) => !tur).map(([h, a]) => [h, a]);
 }
 

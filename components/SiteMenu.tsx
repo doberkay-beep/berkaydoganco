@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { Muhur } from "./Muhur";
 import { menuGruplari, digerDil, ustMenu, sayfaDili } from "@/lib/menu";
+import { cevir, karsilik, anaSayfa, DIL_ADLARI } from "@/lib/dil/menu-ceviri";
 import { TemaDugmesi } from "./TemaDugmesi";
 import { geceMi, temaUygula } from "@/lib/tema";
 
@@ -15,7 +16,7 @@ import { geceMi, temaUygula } from "@/lib/tema";
    (globals.css: body:has(.cg-nav) .sm-bar). */
 
 /** Tam ekran gruplu menü. Esc ile kapanır, açıkken sayfa kaymaz. */
-export function GrupluMenu({ lang, kapat }: { lang: "tr" | "en"; kapat: () => void }) {
+export function GrupluMenu({ lang, kapat }: { lang: string; kapat: () => void }) {
   const kapatDugme = useRef<HTMLButtonElement | null>(null);
   // Klavye: açılınca odak Kapat'a, kapanınca menüyü açan düğmeye döner.
   useEffect(() => {
@@ -32,12 +33,12 @@ export function GrupluMenu({ lang, kapat }: { lang: "tr" | "en"; kapat: () => vo
   }, [kapat]);
 
   return (
-    <div className="sm-menu" role="dialog" aria-modal="true" aria-label={lang === "tr" ? "Menü" : "Menu"}>
+    <div className="sm-menu" role="dialog" aria-modal="true" aria-label={lang === "tr" ? "Menü" : cevir(lang, "Menu")}>
       <div className="sm-menu-ust">
-        <Link href={lang === "tr" ? "/" : "/en/"} onClick={kapat} className="sm-marka"><Muhur size={22} />Berkay Doğan</Link>
-        <button ref={kapatDugme} className="sm-kapat" onClick={kapat} aria-label={lang === "tr" ? "Menüyü kapat" : "Close menu"}>{lang === "tr" ? "Kapat" : "Close"}</button>
+        <Link href={anaSayfa(lang)} onClick={kapat} className="sm-marka"><Muhur size={22} />Berkay Doğan</Link>
+        <button ref={kapatDugme} className="sm-kapat" onClick={kapat} aria-label={lang === "tr" ? "Menüyü kapat" : cevir(lang, "Close menu")}>{lang === "tr" ? "Kapat" : cevir(lang, "Close")}</button>
       </div>
-      <nav className="sm-gruplar" aria-label={lang === "tr" ? "Site menüsü" : "Site menu"}>
+      <nav className="sm-gruplar" aria-label={lang === "tr" ? "Site menüsü" : cevir(lang, "Site menu")}>
         {menuGruplari(lang).map((g, gi) => (
           <div key={g.baslik} className={g.ana ? "sm-grup sm-ana" : "sm-grup"}>
             <p className="sm-grup-baslik">[{String(gi + 1).padStart(2, "0")}] {g.baslik}</p>
@@ -52,7 +53,9 @@ export function GrupluMenu({ lang, kapat }: { lang: "tr" | "en"; kapat: () => vo
         ))}
       </nav>
       <p className="sm-dil">
-        {lang === "tr" ? <a href="/en/" lang="en" onClick={kapat}>In English</a> : <a href="/" lang="tr" onClick={kapat}>Türkçe</a>}
+        {lang === "tr" ? <a href="/en/" lang="en" onClick={kapat}>In English</a>
+          : lang === "en" ? <a href="/" lang="tr" onClick={kapat}>Türkçe</a>
+          : <><a href="/en/" lang="en" onClick={kapat}>English</a> · <a href="/" lang="tr" onClick={kapat}>Türkçe</a></>}
       </p>
     </div>
   );
@@ -72,23 +75,26 @@ export function SiteMenu() {
     temaUygula(yol);
   }, [yol]);
   if (GIZLI.some((g) => yol.startsWith(g))) return null;
-  const lang = yol.startsWith("/en") ? "en" : "tr";
+  const lang = sayfaDili(yol);
   const tr = lang === "tr";
+  const ucuncu = lang !== "tr" && !yol.startsWith("/en"); // müze şehir sayfaları gibi tek dilli sayfalar (Dublin İngilizce dahil)
   const ana = ustMenu(lang);
+  const k = karsilik(yol);
   return (
     <>
       <header className="gz-bas">
-        <Link href={tr ? "/" : "/en/"} className="gz-bas-ad">Berkay Doğan</Link>
-        <nav className="gz-bas-menu" aria-label={tr ? "Ana menü" : "Main menu"}>
+        <Link href={ucuncu ? anaSayfa(lang) : tr ? "/" : "/en/"} className="gz-bas-ad">Berkay Doğan</Link>
+        <nav className="gz-bas-menu" aria-label={tr ? "Ana menü" : cevir(lang, "Main menu")}>
           {ana.map(([href, ad]) => <a key={href} href={href}>{ad}</a>)}
         </nav>
         <div className="gz-bas-sag">
           <span className="gz-dil">
-            {tr ? <><b>Türkçe</b><a href={digerDil(yol)} lang="en" hrefLang="en">English</a></>
+            {ucuncu ? <><b>{DIL_ADLARI[lang] ?? lang}</b>{lang !== "en" && <a href={k.en} lang="en" hrefLang="en">English</a>}<a href={k.tr} lang="tr" hrefLang="tr">Türkçe</a></>
+              : tr ? <><b>Türkçe</b><a href={digerDil(yol)} lang="en" hrefLang="en">English</a></>
                 : <><a href={digerDil(yol)} lang="tr" hrefLang="tr">Türkçe</a><b>English</b></>}
           </span>
-          {!geceMi(yol) && <TemaDugmesi lang={lang} className="tema-dugme gz-tema" />}
-          <button className="gz-menu-ac" onClick={() => setAcik(true)} aria-expanded={acik} aria-haspopup="dialog">{tr ? "Menü" : "Menu"}</button>
+          {!geceMi(yol) && !ucuncu && <TemaDugmesi lang={tr ? "tr" : "en"} className="tema-dugme gz-tema" />}
+          <button className="gz-menu-ac" onClick={() => setAcik(true)} aria-expanded={acik} aria-haspopup="dialog">{tr ? "Menü" : cevir(lang, "Menu")}</button>
         </div>
       </header>
       {acik && <GrupluMenu lang={lang} kapat={() => setAcik(false)} />}
