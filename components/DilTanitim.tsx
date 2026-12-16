@@ -72,7 +72,7 @@ export function DilTanitim({ dil }: { dil: string }) {
                   )}
                   {KITAP_MAGAZA[b.slug] && (
                     <p style={{ margin: "0.6rem 0 0", display: "flex", flexWrap: "wrap", columnGap: "1.2rem" }}>
-                      {KITAP_MAGAZA[b.slug].map((m) => <a key={m.url} href={m.url} lang="tr" dir="ltr" style={bag}>{m.name} ↗</a>)}
+                      {KITAP_MAGAZA[b.slug].map((m) => <a key={m.url} href={m.url} lang="tr" dir="ltr" rel="noopener" style={bag}>{m.name} ↗</a>)}
                     </p>
                   )}
                 </div>

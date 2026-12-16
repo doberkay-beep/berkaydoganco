@@ -40,14 +40,22 @@ export const VALSANAT_URL = "https://online.fliphtml5.com/jqzww/ezec/#p=1";
 export const TASFIYE_URL =
   "https://www.trendyol.com/pd/iskenderiye-kitap/tasfiye-berkay-dogan-p-1189808209?boutiqueId=61&merchantId=130994";
 
-/* 50 dil sayfaları: kitabın alınabileceği yerler (yalnız mağaza adı; çeviri gerektirmez).
-   16 Ara 2026: yayınevi sayfaları 200 döndü. Amazon bağlantısı Berkay'dan gelince eklenecek. */
+/* 50 dil sayfaları: kitabın alınabileceği yerler. Etiket = mağaza adı ya da alan adı (çeviri gerektirmez).
+   Önce yurt dışına gönderenler. 16 Ara 2026: Amazon, kitap.nl, dunyadakitap.com bağlantılarını Berkay verdi
+   (dunyadakitap sitesinde "Amerika ve Tüm Avrupa Ülkelerine" kargo yazıyor); yayınevi ve kitap.nl 200 döndü,
+   Amazon otomatik isteğe 5xx veriyor (bot engeli), bağlantılar Berkay'ın tarayıcısından. */
 export const KITAP_MAGAZA: Record<string, { name: string; url: string }[]> = {
   "murekkep-ve-koz": [
+    { name: "dunyadakitap.com", url: "https://dunyadakitap.com/products/murekkep-ve-koz-bir-sairin-hesabi-iskenderiye-yayinlari-ince-kapak" },
+    { name: "amazon.ca", url: "https://www.amazon.ca/dp/6259620322" },
+    { name: "amazon.com.mx", url: "https://www.amazon.com.mx/dp/6259620322" },
+    { name: "amazon.com.tr", url: "https://www.amazon.com.tr/dp/6259620322" },
+    { name: "kitap.nl", url: "https://www.kitap.nl/murekkep-ve-koz.htm" },
     { name: "İskenderiye Kitap", url: "https://www.iskenderiyekitap.com/urun/murekkep-ve-koz-bir-sairin-hesabi-berkay-dogan-9786259620329" },
     { name: "Trendyol", url: TRENDYOL_URL },
   ],
   tasfiye: [
+    { name: "dunyadakitap.com", url: "https://dunyadakitap.com/products/tasfiye-i%CC%87skenderiye-yayinlari-ciltsiz" },
     { name: "İskenderiye Kitap", url: "https://www.iskenderiyekitap.com/urun/tasfiye-berkay-dogan-9786259031248" },
     { name: "Trendyol", url: TASFIYE_URL },
   ],
