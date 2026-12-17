@@ -75,6 +75,8 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <script dangerouslySetInnerHTML={{ __html: TEMA_BETIGI }} />
         {/* Statik dışa aktarımda kök düzen tek; /en/ sayfalarının dili ilk boyamadan önce düzeltilir. */}
         <script dangerouslySetInnerHTML={{ __html: DIL_BETIGI }} />
+        {/* Mastodon profil doğrulaması (17 Ara 2026): profildeki site bağlantısı bu etiketi görünce yeşil tik verir. */}
+        <link rel="me" href="https://mastodon.social/@Berkaydogan" />
       </head>
       <body>
         {/* Atlama bağlantısı sayfanın dilinde: dört metin de HTML'de, CSS yalnız <html lang>'e uyanı gösterir (globals.css). */}
