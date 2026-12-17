@@ -27,14 +27,14 @@ const DESC =
   "Berkay Doğan is an Istanbul-based Turkish poet and writer: author of Mürekkep ve Köz (poetry, 2025) and Tasfiye (essays, 2026); he builds the apps hereby., nowby. and frameby. Biography, books, press kit and contact in English.";
 
 export const metadata: Metadata = {
-  title: { absolute: "Berkay Doğan — Turkish Poet & Writer (in English)" },
+  title: { absolute: "Berkay Doğan — Turkish Poet & Writer, Istanbul" },
   description: DESC,
   alternates: {
     canonical: "/en/",
     languages: dilAlternatifleri(), // 16 Ara 2026: 50 dille karşılıklı hreflang (dil sayfaları da bu kümeyi veriyor)
   },
   openGraph: {
-    title: "Berkay Doğan — Turkish Poet & Writer",
+    title: "Berkay Doğan — Turkish Poet & Writer, Istanbul",
     description: DESC,
     url: `${SITE_URL}/en/`,
     siteName: "berkaydogan.co",
@@ -44,7 +44,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Berkay Doğan — Turkish Poet & Writer",
+    title: "Berkay Doğan — Turkish Poet & Writer, Istanbul",
     description: "Books: Mürekkep ve Köz (poetry) and Tasfiye (essays). Press kit in English.",
   },
 };

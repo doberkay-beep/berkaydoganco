@@ -7,11 +7,11 @@ import { Masada } from "@/components/Masada";
 import { VARSAYILAN_OG } from "@/lib/ogVarsayilan";
 
 export const metadata: Metadata = {
-  title: { absolute: "Kitaplar — Berkay Doğan" },
+  title: { absolute: "Berkay Doğan'ın kitapları: Tasfiye ve Mürekkep ve Köz" },
   description: "Berkay Doğan'ın kitapları: Tasfiye (deneme, 2026) ve Mürekkep ve Köz (şiir, 2025).",
   alternates: { canonical: "/kitaplar" },
   openGraph: {
-    title: "Kitaplar — Berkay Doğan",
+    title: "Berkay Doğan'ın kitapları: Tasfiye ve Mürekkep ve Köz",
     description: "Tasfiye (deneme) ve Mürekkep ve Köz (şiir).",
     url: "https://www.berkaydogan.co/kitaplar",
     type: "website",

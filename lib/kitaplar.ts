@@ -26,7 +26,10 @@ export type Kitap = {
   datePublished: string;
   tur: string;
   fiyat: string | null;  // TRY — schema Offer için
-  desc: string;          // meta description — arka kapağın ilk cümlesi
+  desc: string;          // arka kapağın ilk cümlesi (OG kartı, Book şeması)
+  aramaBaslik?: string;  // arama sonucu başlığı (17 Ara 2026)
+  aramaAciklama?: string; // arama sonucu açıklaması: arka kapak cümlesi + künye
+  sameAs?: string[];     // Book şeması: aynı kitabın dış kayıtları (17 Ara 2026, hepsi açılıp doğrulandı)
   video?: { id: string; baslik: string; ust: string; alt: string; poster: string }; // kitap sayfasındaki YouTube bloğu
 };
 
@@ -90,6 +93,14 @@ export const KITAPLAR: Kitap[] = [
     sayfaSayisi: 151,
     datePublished: "2026-08-25",
     desc: "Perde açılıyor: Sahnede bir mahkeme, sanık koltuğunda yazarın kendisi.",
+    aramaBaslik: "Tasfiye: Bir Yazarın Hesabı — Berkay Doğan'ın kitabı",
+    aramaAciklama: "Perde açılıyor: Sahnede bir mahkeme, sanık koltuğunda yazarın kendisi. Bu bir suçlama değil, bir hesap. Deneme, İskenderiye Yayınları, 2026.",
+    sameAs: [
+      "https://www.wikidata.org/wiki/Q141592790",
+      "https://www.iskenderiyekitap.com/urun/tasfiye-berkay-dogan-9786259031248",
+      "https://1000kitap.com/kitap/tasfiye--552021",
+      "https://www.kitapyurdu.com/kitap/tasfiye/765322.html",
+    ],
     kunye: [
       { k: "Tür", v: "Deneme" },
       { k: "Yayınevi", v: "İskenderiye Yayınları" },
@@ -142,6 +153,14 @@ export const KITAPLAR: Kitap[] = [
     sayfaSayisi: 183,
     datePublished: "2025-12",
     desc: "Bu kitap, kelimelerin değil; küllerinden yeniden doğmayı seçmiş bir ruhun sesidir.",
+    aramaBaslik: "Mürekkep ve Köz — Berkay Doğan'ın şiir kitabı",
+    aramaAciklama: "Bu kitap, kelimelerin değil; küllerinden yeniden doğmayı seçmiş bir ruhun sesidir. 200'den fazla şiir. İskenderiye Yayınları, 2025.",
+    sameAs: [
+      "https://www.wikidata.org/wiki/Q141592819",
+      "https://www.iskenderiyekitap.com/urun/murekkep-ve-koz-bir-sairin-hesabi-berkay-dogan-9786259620329",
+      "https://1000kitap.com/kitap/murekkep-ve-koz--522329",
+      "https://www.kitapyurdu.com/kitap/murekkep-ve-koz/740626.html",
+    ],
     epigraf: "Yazmak, varoluşun en sessiz itirafıdır.",
     kunye: [
       { k: "Tür", v: "Şiir" },
