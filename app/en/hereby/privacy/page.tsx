@@ -54,6 +54,16 @@ export default function PrivacyPage() {
       <p><strong>Transfer:</strong> data is stored on servers in Germany (European Union) using Supabase infrastructure for hosting and Hetzner infrastructure for encrypted backups, which means it is transferred abroad. The photo review notification is delivered through the ntfy.sh service and contains only the photo's link. Beyond this, data is not shared with any other third party, except with competent authorities where legally required.</p>
       <p><strong>Retention:</strong> your traces and replies are kept until you delete them or they are removed for breaking the rules. When you choose Delete my data, everything is permanently deleted along with your anonymous identity. Encrypted backups are kept for 30 days; deleted data leaves the backups within 30 days at most.</p>
       <p><strong>Your rights (Art. 11):</strong> you have the right to learn whether your data is processed, to request information, to learn the purpose of processing, to know who it is transferred to, to request correction or deletion, to object, and to claim compensation for any damage. Write to hello@berkaydogan.co; you will receive a reply within 30 days at the latest. Because Hereby works with anonymous identities, you may need to tell us which trace your request is about.</p>
+      <h2 style={h2}>For users in the European Economic Area, the UK and Switzerland (GDPR)</h2>
+      <p><em>Data controller:</em> Berkay Doğan, Istanbul, Türkiye (contact: hello@berkaydogan.co).</p>
+      <p><em>Legal basis.</em> We rely on these grounds under Article 6 GDPR:</p>
+      <p>Providing Hereby: your anonymous identity, the traces, replies and writtenby. lines you leave and their location, "Leave it for someone" links. Basis: performance of a contract (Art. 6(1)(b)).</p>
+      <p>Keeping Hereby safe and running: report and block records, photo review, encrypted backups. Basis: our legitimate interest in a safe, reliable service (Art. 6(1)(f)).</p>
+      <p>Features you turn on yourself: nearby notifications (background location), your pen name, photos you add, print permission for writtenby. Basis: your consent (Art. 6(1)(a)). You can withdraw it at any time in the app, by turning the setting off, removing the pen name, deleting the photo or revoking print permission; this doesn't affect what happened before.</p>
+      <p><em>Transfers.</em> Hereby's data, including the encrypted nightly backups, is stored only in Germany (EU).</p>
+      <p><em>Your rights.</em> You have the right to access your data, get a copy in a portable format, have it corrected or deleted, restrict or object to its processing, and withdraw consent. Write to hello@berkaydogan.co; we reply within one month. Because Hereby uses anonymous identities, you may need to tell us which trace your request is about.</p>
+      <p><em>Complaints.</em> You also have the right to lodge a complaint with a data protection authority, in particular in the country where you live, work or where you think the problem occurred.</p>
+      <p><em>No automated decisions.</em> Hereby makes no decisions about you based solely on automated processing, and does no profiling.</p>
     </HerebySayfa>
   );
 }

@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 
 export default function PrivacyPage() {
   return (
-    <NowbyYasal en baslik="Privacy policy" guncelleme="November 29, 2026">
+    <NowbyYasal en baslik="Privacy policy" guncelleme="December 18, 2026">
       <p>nowby. is developed by Berkay Doğan. This page explains what information the nowby. apps on iPhone, iPad, Mac, Apple TV, Apple Watch, Android and Windows, and the nowby. Alexa skill, use and why.</p>
       <h2 style={h2}>No account</h2>
       <p>nowby. doesn't ask you to sign up. Your name, email, phone number or location is never collected.</p>
@@ -44,6 +44,16 @@ export default function PrivacyPage() {
       <p>Station notes, listening records, memory-code backups and reports are stored on Supabase servers in Japan (Tokyo); the song-notification list and notification token are stored on a Hetzner server in Germany (Falkenstein); the nowby.co website runs on Vercel.</p>
       <h2 style={h2}>Your rights</h2>
       <p>The data controller is Berkay Doğan. You can ask what data is processed, request a copy, correction or deletion, or object to processing at any time by writing to hello@berkaydogan.co. Data is processed to provide the service and to review content that breaks the rules; it is never used for advertising, profiling or marketing.</p>
+      <h2 style={h2}>For users in the European Economic Area, the UK and Switzerland (GDPR)</h2>
+      <p><em>Data controller:</em> Berkay Doğan, Istanbul, Türkiye (contact: hello@berkaydogan.co).</p>
+      <p><em>Legal basis.</em> We rely on these grounds under Article 6 GDPR:</p>
+      <p>Playing stations, showing songs, search, station notes, suggestions and reports. Basis: performance of a contract (Art. 6(1)(b)).</p>
+      <p>Listening counts and the random number used on nowby.co to filter repeats. Basis: our legitimate interest in telling stations how often they are listened to (Art. 6(1)(f)). No one is identified by them.</p>
+      <p>Song notifications and the memory-code backup. Basis: your consent (Art. 6(1)(a)). Turn notifications off, or send us your memory code, to withdraw it at any time.</p>
+      <p><em>Transfers.</em> Station notes, listening records, memory-code backups and reports are stored in Japan, a country the European Commission has recognised as providing adequate protection. The song-notification list is stored in Germany (EU). The nowby.co website runs on Vercel in the United States; Vercel is certified under the EU-U.S. Data Privacy Framework, including its UK Extension and the Swiss-U.S. framework.</p>
+      <p><em>Your rights.</em> You have the right to access your data, get a copy in a portable format, have it corrected or deleted, restrict or object to its processing, and withdraw consent. Write to hello@berkaydogan.co; we reply within one month.</p>
+      <p><em>Complaints.</em> You also have the right to lodge a complaint with a data protection authority, in particular in the country where you live, work or where you think the problem occurred.</p>
+      <p><em>No automated decisions.</em> nowby. makes no decisions about you based solely on automated processing, and does no profiling.</p>
     </NowbyYasal>
   );
 }
