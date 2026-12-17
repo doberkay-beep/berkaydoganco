@@ -8,11 +8,11 @@ import { BreadcrumbSchema } from "@/components/Schema";
 import { VARSAYILAN_OG } from "@/lib/ogVarsayilan";
 
 export const metadata: Metadata = {
-  title: { absolute: "Öğrenciler ve Öğretmenler İçin — Berkay Doğan" },
+  title: { absolute: "Okula yazar davet etme: ücretsiz söyleşi — Berkay Doğan" },
   description: "Okulda ücretsiz yazar söyleşisi, röportaj ödevi için yazarla görüşme, edebiyat dersi etkinlikleri için öğretmen kiti ve Sesin Duyulsun yazma çağrısı.",
   alternates: { canonical: "/ogrenciler" },
   openGraph: {
-    title: "Öğrenciler ve Öğretmenler İçin — Berkay Doğan",
+    title: "Okula yazar davet etme: ücretsiz söyleşi — Berkay Doğan",
     description: "Ücretsiz yazar söyleşisi, röportaj ödevi, öğretmen kiti ve Sesin Duyulsun yazma çağrısı.",
     url: "https://www.berkaydogan.co/ogrenciler",
     type: "website",
