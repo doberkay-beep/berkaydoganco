@@ -56,7 +56,7 @@ export const SEHIRLER: Record<"buenos-aires" | "paris" | "dublin" | "lisboa", Se
     kilit: "Solo se abre en el lugar",
     harita: "Abrir en Mapas",
     ortakBaslik: "El primer socio",
-    ortakMetin: "El 24 de noviembre de 2026, la Casa de Carriego fue la primera institución en decir que sí al museo. Al día siguiente abrimos juntos estas dos huellas, las primeras dejadas con una institución. Después llegaron París y Dublín.",
+    ortakMetin: "El 24 de noviembre de 2026, la Casa de Carriego fue la primera institución en decir que sí al museo. Al día siguiente abrimos juntos estas dos huellas, las primeras dejadas con una institución. Después llegaron París, Dublín y Lisboa.",
     ziyaretBaslik: "Cómo visitar",
     ziyaret: [
       "Descargá hereby. y buscá Buenos Aires en el mapa; vas a ver la distancia hasta cada obra.",
