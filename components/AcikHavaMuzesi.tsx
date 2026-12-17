@@ -22,7 +22,7 @@ const etiket: React.CSSProperties = { fontFamily: "var(--font-etiket), system-ui
 
 type Dil = "tr" | "en" | "fr";
 type Eser = { yer: string; yerEn?: string; yerFr?: string; eser: string; lat: number; lon: number };
-type Salon = { yazar: string; yillar: string; aciklama: Record<Dil, string>; eserler: Eser[]; ortak?: Record<Dil, string>; sayfa?: { href: string; ad: Record<Dil, string> } };
+type Salon = { yazar: string; yillar: string; yillarDil?: Partial<Record<Dil, string>>; aciklama: Record<Dil, string>; eserler: Eser[]; ortak?: Record<Dil, string>; sayfa?: { href: string; ad: Record<Dil, string> } };
 type Kanat = { ad: Record<Dil, string>; alt: Record<Dil, string>; salonlar: Salon[] };
 
 const KANATLAR: Kanat[] = [
@@ -133,7 +133,7 @@ const KANATLAR: Kanat[] = [
       },
       {
         yazar: "Eça de Queiroz",
-        yillar: "Lisboa",
+        yillar: "Lizbon", yillarDil: { en: "Lisbon", fr: "Lisbonne" },
         aciklama: {
           tr: "Os Maias’ın ilk cümlesi, Ramalhete’ye ilham verdiği düşünülen evin, Solar dos Sabugosas’ın önünde. Portekizce aslıyla, 1888 baskısının yazımıyla.",
           en: "The first sentence of Os Maias, in front of the Solar dos Sabugosas, the house believed to have inspired the Ramalhete. In the original Portuguese, spelled as in the 1888 edition.",
@@ -153,7 +153,7 @@ const KANATLAR: Kanat[] = [
     salonlar: [
       {
         yazar: "Lee Keun Ho",
-        yillar: "Seul · İstanbul",
+        yillar: "Seul · İstanbul", yillarDil: { en: "Seoul · Istanbul", fr: "Séoul · Istanbul" },
         aciklama: {
           tr: "Koreli şair Lee Keun Ho’nun bir dizesi Bakırköy’de bir peronda, Korece aslı ve Türkçesiyle. Karşılığında İstanbul’dan bir dize Seul’de, Dosan Parkı’nda bekliyor.",
           en: "A line by the Korean poet Lee Keun Ho waits on a platform in Bakırköy, in Korean and Turkish. In return, a line from Istanbul waits in Seoul, in Dosan Park.",
@@ -313,7 +313,7 @@ export function AcikHavaMuzesi({ dil }: { dil: Dil }) {
           <p style={{ ...serif, fontStyle: "italic", opacity: 0.7, margin: "0.35rem 0 0" }}>{k.alt[dil]}</p>
           {k.salonlar.map((s) => (
             <div key={s.yazar} style={{ marginTop: "1.8rem" }}>
-              <p style={{ ...etiket, marginBottom: "0.4rem" }}>{s.yillar} · {m.canli}</p>
+              <p style={{ ...etiket, marginBottom: "0.4rem" }}>{s.yillarDil?.[dil] ?? s.yillar} · {m.canli}</p>
               <h3 style={{ ...manset, fontSize: "clamp(1.6rem, 4vw, 2.2rem)", lineHeight: 1.1, margin: 0, letterSpacing: "-0.02em" }}>{s.yazar}</h3>
               <p style={{ maxWidth: 680, opacity: 0.75, lineHeight: 1.55, margin: "0.5rem 0 0.4rem" }}>{s.aciklama[dil]}</p>
               {s.ortak ? <p style={{ ...serif, fontStyle: "italic", color: TURKUAZ, margin: "0 0 0.9rem" }}>{s.ortak[dil]}</p> : <div style={{ height: "0.5rem" }} />}
