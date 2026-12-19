@@ -249,6 +249,13 @@ const METIN = {
   },
 } as const;
 
+/* Gece yarısı köprüsü (Berkay 17 Ara kararı: geçmiş zaman "opened", FR "la nuit du Nouvel An"; iki dil de nowby.co/en/midnight'e gider; TR'de yok). */
+const GECE_YARISI = "https://nowby.co/en/midnight";
+const KOPRU: Partial<Record<Dil, string>> = {
+  en: "The museum opened on the longest night of the year, December 21; see what plays at midnight in every time zone on New Year’s Eve",
+  fr: "Le musée a ouvert la nuit la plus longue de l’année, le 21 décembre ; découvrez ce qui passe à minuit dans chaque fuseau horaire la nuit du Nouvel An",
+};
+
 const ILKELER: Record<Dil, { b: string; a: string }[]> = {
   tr: [
     { b: "Yalnız yayımlanmış söz", a: "Her eser yayımlanmış bir baskıdan harfi harfine alınır ve ikinci bir kaynakla karşılaştırılır. Atfedilen ya da uydurma söz yok." },
@@ -369,6 +376,14 @@ export function AcikHavaMuzesi({ dil }: { dil: Dil }) {
           <Link href={dil === "tr" ? "/hereby" : "/en/hereby"} style={{ display: "inline-flex", alignItems: "center", height: 56, padding: "0 24px", borderRadius: 999, border: "1px solid rgba(234,242,249,.3)", color: KAGIT, fontFamily: "var(--font-etiket), system-ui, sans-serif", fontSize: 15, fontWeight: 600, textDecoration: "none" }}>{m.nedir}</Link>
         </p>
       </section>
+
+      {KOPRU[dil] && (
+        <section style={{ maxWidth: 760, margin: "0 auto", padding: `3rem ${kenar} 0` }}>
+          <p style={govde}>
+            {KOPRU[dil]} → <a href={GECE_YARISI} target="_blank" rel="noopener noreferrer" style={{ color: "inherit", textDecoration: "underline", textUnderlineOffset: 4 }}>nowby.co/en/midnight</a>
+          </p>
+        </section>
+      )}
 
       <footer style={{ maxWidth: 760, margin: "0 auto", padding: `3.5rem ${kenar} 4rem`, textAlign: "center", opacity: 0.6, fontSize: "0.9rem", lineHeight: 1.6 }}>
         <p>{m.alt1}</p>
