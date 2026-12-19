@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 
 export default function GizlilikPage() {
   return (
-    <HerebySayfa ust="Hereby" baslik="Gizlilik politikası" guncelleme="18 Aralık 2026">
+    <HerebySayfa ust="Hereby" baslik="Gizlilik politikası" guncelleme="19 Aralık 2026">
       <p>Hereby'yi Berkay Doğan geliştirir. Bu sayfa, uygulamanın hangi bilgileri neden kullandığını açıklar.</p>
       <h2 style={h2}>Hesap</h2>
       <p>Hereby kayıt istemez. Uygulama açıldığında telefonuna özel, anonim bir kimlik oluşturulur. Adın, e-postan ya da telefon numaran alınmaz. iPhone'da bu kimlik telefonunun Anahtar Zinciri'nde saklanır; uygulamayı silip yeniden kursan da izlerin seninle kalır. Android'de kimlik, uygulamanın telefondaki kendi alanında saklanır.</p>
@@ -20,7 +20,7 @@ export default function GizlilikPage() {
       <h2 style={h2}>Yakınlık bildirimi (isteğe bağlı, iPhone)</h2>
       <p>Bu ayar şimdilik yalnız iPhone'da var; Android sürümü konumunu arka planda kullanmaz. "Yakınında bir iz olunca haber ver" ayarı kapalı gelir. Açarsan, konumun arka planda ve yalnızca önemli yer değişikliklerinde (yaklaşık 500 metrede bir) kullanılır: uygulama sunucuya yakınında açılabilir bir iz olup olmadığını sorar ve varsa sana bildirim gönderir. Bu sorgularda konumun saklanmaz. Ayarı istediğin zaman kapatabilirsin.</p>
       <h2 style={h2}>Mahlas (isteğe bağlı)</h2>
-      <p>İstersen bir mahlas seçip izlerini onunla imzalayabilirsin; her izde ayrıca sorulur. Mahlas yalnızca imzaladığın izlerde, o izi okuyan kişilere görünür; mahlastan bir kişinin bütün izlerine ulaşılamaz. Mahlası kaldırdığında geçmiş imzaların da adsız olur.</p>
+      <p>İstersen bir mahlas seçip izlerini onunla imzalayabilirsin; her izde ayrıca sorulur. Mahlas yalnızca imzaladığın izlerde, o izi okuyan kişilere görünür; mahlasla arama yapılamaz. İmzalı izlerinden birini yerinde okuyan kişi, öteki imzalı izlerinin yaklaşık yerlerini (yaklaşık 150 metre) haritada görebilir; metinleri gösterilmez, son 48 saatte bıraktıkların gösterilmez. Bunu Hesap ve gizlilik'ten kapatabilirsin. Mahlası kaldırdığında geçmiş imzaların da adsız olur.</p>
       <h2 style={h2}>Kendine izler ve zaman kapsülleri</h2>
       <p>"Yalnız bana" seçeneğiyle bıraktığın izler yalnızca sana görünür; o yere döndüğünde hatırlatabilmek için bu izlerin tam noktası saklanır ve başka hiçbir kullanıcıya gösterilmez. Hatırlatma, yalnızca yakınlık bildirimini açtıysan ve telefonun izin verdiyse çalışır; bu kontrol telefonunda yapılır, konumun sunucuya gönderilmez. Zaman kapsülleri açılış tarihine kadar kimse tarafından okunamaz.</p>
       <h2 style={h2}>Bıraktığın izler ve cevaplar</h2>
