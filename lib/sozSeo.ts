@@ -1,6 +1,6 @@
 import type { Soz } from "./sozler";
 import { KITAPLAR, type Kitap } from "./kitaplar";
-import { TEMA_ADI } from "./sozler";
+import { TEMA_ADI, DERGI } from "./sozler";
 
 /* Söz sayfaları için SEO yardımcıları (başlık, açıklama, kaynak künyesi).
    KURAL: söz metnine dokunulmaz — yalnızca baştan, kelime/cümle sınırında
@@ -8,7 +8,7 @@ import { TEMA_ADI } from "./sozler";
 
 export const YAYINEVI = "İskenderiye Yayınları";
 
-const KITAP_SLUG: Record<Soz["k"], string> = {
+const KITAP_SLUG: Record<"mvk" | "tas", string> = {
   mvk: "murekkep-ve-koz",
   tas: "tasfiye",
 };
@@ -21,8 +21,15 @@ export type SozKaynak = {
   yil: string;        // "2025"
 };
 
-export function sozKaynak(soz: Soz): SozKaynak {
-  const kitap = KITAPLAR.find((x) => x.slug === KITAP_SLUG[soz.k])!;
+// Dergide yayımlanan söz mü? (kitap künyesi yerine dergi künyesi kullanılır)
+export function sozDergi(soz: Soz) {
+  return soz.k === "haki" ? DERGI.haki : null;
+}
+
+// Yalnız kitap sözleri için; dergi sözünde null döner.
+export function sozKaynak(soz: Soz): SozKaynak | null {
+  if (soz.k === "haki") return null;
+  const kitap = KITAPLAR.find((x) => x.slug === KITAP_SLUG[soz.k as "mvk" | "tas"])!;
   return {
     kitap,
     sayfa: `/kitaplar/${kitap.slug}`,
@@ -65,7 +72,10 @@ export function sozTitle(soz: Soz): string {
 // meta description — söz + kaynak künyesi (+ yer kalırsa tema).
 export function sozDescription(soz: Soz): string {
   const k = sozKaynak(soz);
-  const kaynak = `Berkay Doğan'ın ${k.kitap.ad} (${k.tur}, ${k.yil}) kitabından${soz.p ? `, s. ${soz.p}` : ""}.`;
+  const dergi = sozDergi(soz);
+  const kaynak = !k && dergi
+    ? `Berkay Doğan'ın “${dergi.siir}” şiirinden; ${dergi.ad}, ${dergi.sayi} (${dergi.yil})${soz.p ? `, s. ${soz.p}` : ""}.`
+    : !k ? "" : `Berkay Doğan'ın ${k.kitap.ad} (${k.tur}, ${k.yil}) kitabından${soz.p ? `, s. ${soz.p}` : ""}.`;
   let d = `“${soz.s}” ${kaynak}`;
   const temalar = soz.t.map((t) => TEMA_ADI[t]?.toLocaleLowerCase("tr")).filter((x): x is string => !!x);
   const liste = temalar.length > 1 ? `${temalar.slice(0, -1).join(", ")} ve ${temalar[temalar.length - 1]}` : temalar[0];

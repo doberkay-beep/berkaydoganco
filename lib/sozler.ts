@@ -1,6 +1,8 @@
-/* SÖZ KORPUSU — 202 söz, tamamı Berkay'ın YAYIMLANMIŞ satırları.
-   Kaynaklar: mvk = Mürekkep ve Köz (şiir), tas = Tasfiye (deneme).
-   p = kitap sayfası (arka kapak / tanıtım metinlerinde yok).
+/* SÖZ KORPUSU — 207 söz, tamamı Berkay'ın YAYIMLANMIŞ satırları.
+   Kaynaklar: mvk = Mürekkep ve Köz (şiir), tas = Tasfiye (deneme),
+   haki = Hâkî Dergisi Sayı 02 "Pesimist Kış" (Aralık 2026), şiir
+   "Kederimi Kabullenmek İstemiyorum" (dergi PDF'i s. 16).
+   p = kitap/dergi sayfası (arka kapak / tanıtım metinlerinde yok).
    Temalar: yikim, umut, yalnizlik, ask, sehir, yuzlesme, ozgurluk,
    kimlik, zaman, karanlik, hayat, sanat.
    KURAL: buraya üretilmiş/uydurma dize asla girmez; her satır baskı
@@ -9,7 +11,7 @@
 
 export type Soz = {
   s: string;
-  k: "mvk" | "tas";
+  k: "mvk" | "tas" | "haki";
   p?: number;
   t: string[];
 };
@@ -224,7 +226,26 @@ export const SOZLER: Soz[] = [
   { s: "Kendin olmak için, önce herkesin senden beklediği kişi olmayı reddetmen gerekir.", k: "tas", p: 127, t: ["kimlik", "ozgurluk"] },
   { s: "Kimlik, bir çapa değil, bir yelkendir.", k: "tas", p: 130, t: ["kimlik", "ozgurluk"] },
   { s: "Kendi hayatını yazmak, başkasının kurgusuna figüran olmaktan çok daha sancılı, çok daha zor ama çok daha onurludur.", k: "tas", p: 143, t: ["kimlik", "sanat"] },
+
+  // ---------- HÂKÎ DERGİSİ · Sayı 02 · "Kederimi Kabullenmek İstemiyorum" ----------
+  { s: "Ben o kederi paramparça edip, mürekkebime katar, közümde eritirim.", k: "haki", p: 16, t: ["sanat", "yikim"] },
+  { s: "Eğer bir yangın çıkacaksa, o yangını kendi ellerimle ben başlatırım!", k: "haki", p: 16, t: ["yikim", "ozgurluk"] },
+  { s: "Bir makinenin soğuk metali gibi hissetmek istemiyorum artık kalbimi.", k: "haki", p: 16, t: ["kimlik", "hayat"] },
+  { s: "Kederimi kabullenmiyorum, ona boyun eğmiyorum!", k: "haki", p: 16, t: ["yuzlesme", "ozgurluk"] },
+  { s: "Bu kederi kabullenmek, o sıradanlığa teslim olmaktır biliyorum.", k: "haki", p: 16, t: ["yuzlesme", "hayat"] },
 ];
+
+/* Dergide yayımlanan şiirlerin künyesi (kitap dışı kaynaklar) */
+export const DERGI: Record<"haki", { ad: string; sayi: string; tarih: string; yil: string; siir: string; url: string }> = {
+  haki: {
+    ad: "Hâkî Dergisi",
+    sayi: "Sayı 02 · Pesimist Kış",
+    tarih: "2026-12",
+    yil: "2026",
+    siir: "Kederimi Kabullenmek İstemiyorum",
+    url: "https://hakidergisi.com/dergi-okuma/?sayi=sayi_02_pesimist_kis",
+  },
+};
 
 /* Düz liste: günün közü ve takvim buradan okur */
 export const TUM_SOZLER: string[] = SOZLER.map((x) => x.s);
@@ -243,9 +264,10 @@ export function sozSlug(s: string): string {
   return temiz.split(/\s+/).filter(Boolean).slice(0, 7).join("-").slice(0, 64).replace(/-+$/, "");
 }
 
-export const KITAP_ADI: Record<"mvk" | "tas", string> = {
+export const KITAP_ADI: Record<Soz["k"], string> = {
   mvk: "Mürekkep ve Köz",
   tas: "Tasfiye",
+  haki: "Hâkî Dergisi",
 };
 
 export const TEMA_ADI: Record<string, string> = {

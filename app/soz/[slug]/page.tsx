@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { SOZLER, sozSlug, sozBul, KITAP_ADI, TEMA_ADI, ilgiliSozler } from "@/lib/sozler";
 import { SozAksiyon } from "@/components/SozAksiyon";
 import { AUTHOR_REF } from "@/lib/site";
-import { sozKaynak, sozAnahtar, sozTitle, sozDescription, YAYINEVI } from "@/lib/sozSeo";
+import { sozKaynak, sozDergi, sozAnahtar, sozTitle, sozDescription, YAYINEVI } from "@/lib/sozSeo";
 
 export const dynamic = "force-static";
 
@@ -50,7 +50,9 @@ export default async function SozPage({ params }: { params: Promise<{ slug: stri
   const ilgili = ilgiliSozler(soz, 6);
   const kaynakMetni = `${KITAP_ADI[soz.k]}${soz.p ? `, s. ${soz.p}` : ""}`;
   const kaynak = sozKaynak(soz);
-  const kitapSayfa = kaynak.sayfa;
+  const dergi = sozDergi(soz);
+  const kitapSayfa = kaynak?.sayfa ?? "";
+  const alintiUrl = kaynak ? `${SITE}${kitapSayfa}/` : dergi!.url;
   const sayfaUrl = `${SITE}/soz/${slug}/`;
   const gitKanal = soz.k === "mvk" ? "mvk-trendyol" : "trendyol";
 
@@ -65,7 +67,18 @@ export default async function SozPage({ params }: { params: Promise<{ slug: stri
     url: sayfaUrl,
     mainEntityOfPage: sayfaUrl,
     keywords: soz.t.map((t) => TEMA_ADI[t]).join(", "),
-    isPartOf: {
+    isPartOf: !kaynak ? {
+      "@type": "CreativeWork",
+      name: dergi!.siir,
+      author: AUTHOR_REF,
+      inLanguage: "tr",
+      isPartOf: {
+        "@type": "PublicationIssue",
+        name: `${dergi!.ad}, ${dergi!.sayi}`,
+        datePublished: dergi!.tarih,
+        url: dergi!.url,
+      },
+    } : {
       "@type": "Book",
       "@id": `${SITE}${kitapSayfa}/#book`,
       name: kaynak.tamAd,
@@ -104,18 +117,25 @@ export default async function SozPage({ params }: { params: Promise<{ slug: stri
 
       <article style={{ flex: 1, display: "flex", flexDirection: "column", justifyContent: "center", padding: "3rem 0" }}>
         <span aria-hidden="true" style={{ display: "block", width: "84px", height: "3px", background: "var(--accent)", marginBottom: "2rem" }} />
-        <blockquote cite={`${SITE}${kitapSayfa}/`} style={{ margin: 0 }}>
+        <blockquote cite={alintiUrl} style={{ margin: 0 }}>
           <h1 style={{ margin: 0, fontFamily: "var(--font-serif)", fontStyle: "italic", fontWeight: 300, fontSize: soz.s.length > 100 ? "clamp(1.5rem, 4vw, 2.3rem)" : "clamp(1.9rem, 5.5vw, 3.2rem)", lineHeight: 1.4, letterSpacing: "normal", color: "var(--ink)", textWrap: "balance" as never }}>
             &ldquo;{soz.s}&rdquo;
           </h1>
         </blockquote>
         <p style={{ ...mono, color: "var(--accent-2)", marginTop: "1.75rem" }}>— Berkay Doğan</p>
+        {kaynak ? (
         <p style={{ marginTop: "0.5rem", fontSize: "0.9rem", lineHeight: 1.6, color: "var(--muted)", maxWidth: "52ch" }}>
           Berkay Doğan&apos;ın{" "}
           <Link href={kitapSayfa} style={{ color: "var(--ink)", borderBottom: "1px solid var(--accent)" }}>{kaynak.tamAd}</Link>{" "}
           ({kaynak.tur}, {YAYINEVI}, {kaynak.yil}) kitabından{soz.p ? `, s. ${soz.p}` : ""}.{" "}
           <Link href={kitapSayfa} style={{ ...mono, fontSize: "0.62rem", color: "var(--accent-2)", whiteSpace: "nowrap" }}>Kitap sayfası</Link>
         </p>
+        ) : (
+        <p style={{ marginTop: "0.5rem", fontSize: "0.9rem", lineHeight: 1.6, color: "var(--muted)", maxWidth: "52ch" }}>
+          Berkay Doğan&apos;ın &ldquo;{dergi!.siir}&rdquo; şiirinden;{" "}
+          <a href={dergi!.url} rel="noopener" style={{ color: "var(--ink)", borderBottom: "1px solid var(--accent)" }}>{dergi!.ad}</a>, {dergi!.sayi} ({dergi!.yil}){soz.p ? `, s. ${soz.p}` : ""}.
+        </p>
+        )}
 
         <div style={{ display: "flex", gap: "0.5rem", flexWrap: "wrap", marginTop: "1.5rem" }}>
           {soz.t.map((tema) => (
@@ -129,10 +149,10 @@ export default async function SozPage({ params }: { params: Promise<{ slug: stri
           <SozAksiyon soz={soz.s} kaynak={kaynakMetni} />
         </div>
 
-        <a href={`/git/${gitKanal}/`} rel="noopener" style={{ display: "inline-flex", alignSelf: "flex-start", alignItems: "center", gap: "0.6rem", marginTop: "2rem", padding: "1rem 1.3rem", border: "1px solid var(--line)", borderRadius: "12px", background: "var(--bg-2)" }}>
+        {kaynak && <a href={`/git/${gitKanal}/`} rel="noopener" style={{ display: "inline-flex", alignSelf: "flex-start", alignItems: "center", gap: "0.6rem", marginTop: "2rem", padding: "1rem 1.3rem", border: "1px solid var(--line)", borderRadius: "12px", background: "var(--bg-2)" }}>
           <span style={{ fontFamily: "var(--font-serif)", fontStyle: "italic", fontSize: "0.98rem", color: "var(--ink)" }}>Bu söz {KITAP_ADI[soz.k]}&apos;den — kitabı al</span>
 
-        </a>
+        </a>}
       </article>
 
       {ilgili.length > 0 && (
