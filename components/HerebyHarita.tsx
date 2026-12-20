@@ -1,8 +1,8 @@
 "use client";
 
 /* hereby. haritası — 19 Kas 2026 (Berkay: "sadece harita olmalı").
-   Yalnız ışıklar: hereby sunucusundaki harita_isiklari() ~300 m ızgaraya yuvarlanmış konum ve
-   o hücredeki iz sayısını verir. Metin, yazar, semt, tarih yok; gizli, özel ve hediye izler hariç.
+   Yalnız ışıklar: hereby sunucusundaki harita_isiklari() yazar izlerini ~300 m ızgarada, kullanıcı izlerini
+   (20 Ara 2026'dan beri) ~25 km bölgede ve en az 5 kişi varsa verir; sayı gösterilmez. Metin, yazar, semt, tarih yok; gizli, özel ve hediye izler hariç.
    Okumak için oraya gitmek gerekir: harita yalnız merak uyandırır. */
 
 import { useEffect, useRef, useState } from "react";
@@ -19,7 +19,6 @@ function stilAdresi(): string {
 
 export default function HerebyHarita({ en }: { en: boolean }) {
   const kap = useRef<HTMLDivElement>(null);
-  const [toplam, setToplam] = useState<number | null>(null);
 
   useEffect(() => {
     let iptal = false;
@@ -37,7 +36,6 @@ export default function HerebyHarita({ en }: { en: boolean }) {
       ]);
       if (iptal || !kap.current) return;
       const isiklar: Isik[] = Array.isArray(yanit) ? yanit : [];
-      setToplam(isiklar.reduce((t, i) => t + (i.sayi || 0), 0));
 
       const veri = {
         type: "FeatureCollection" as const,
@@ -111,14 +109,9 @@ export default function HerebyHarita({ en }: { en: boolean }) {
         style={{ width: "100%", height: "min(560px, 70vh)", borderRadius: "22px", overflow: "hidden", border: "1px solid var(--glass-border)", background: "var(--glass-bg)" }}
       />
       <p style={{ marginTop: "0.9rem", fontSize: "0.95rem", color: "var(--muted)", lineHeight: 1.6 }}>
-        {toplam !== null && toplam > 0 && (
-          <>
-            {en ? `${toplam} lines are waiting. ` : `${toplam} satır bekliyor. `}
-          </>
-        )}
         {en
-          ? "Each light is a place, not an exact spot; what is written there can only be read by going there."
-          : "Her ışık bir semt köşesi, tam nokta değil; orada ne yazdığını yalnız oraya giden okuyabilir."}
+          ? "Author traces mark a street corner; other lights mark a wide area, never an exact spot. What is written there can only be read by going there."
+          : "Yazar izleri bir sokak köşesini, öteki ışıklar geniş bir bölgeyi gösterir; hiçbiri tam nokta değil. Orada ne yazdığını yalnız oraya giden okuyabilir."}
       </p>
     </div>
   );
