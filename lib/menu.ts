@@ -106,6 +106,7 @@ function menuGruplariTrEn(lang: "tr" | "en"): Grup[] {
       baslik: tr ? "Uygulamalar" : "Apps",
       linkler: [
         [tr ? "/hereby/" : "/en/hereby/", "hereby."],
+        [tr ? "/hereby/muze/" : "/en/hereby/museum/", tr ? "Açık Hava Edebiyat Müzesi" : "Open-Air Museum of Literature", true],
         [tr ? "/gidis/" : "/en/departures/", tr ? "Gidiş zinciri" : "Departure chain", true],
         [tr ? "/yuruyus/galata-taksim/" : "/en/walk/galata-taksim/", tr ? "Galata'dan Taksim'e" : "Galata to Taksim", true],
         [tr ? "/nowby/" : "/en/nowby/", "nowby."],
@@ -133,7 +134,7 @@ export function arsivBaglantilari(lang: "tr" | "en"): Baglanti[] {
 }
 
 /** Sayfanın dili, yoldan (layout'taki ilk boyama betiği ile aynı tablo): /en/ İngilizce, /fr/ Fransızca,
-    müze ortak sayfaları kendi dillerinde (Buenos Aires İspanyolca, Paris Fransızca, Dublin İngilizce). */
+    müze ortak sayfaları kendi dillerinde (Buenos Aires İspanyolca, Paris Fransızca, Dublin İngilizce, Lisboa Portekizce). */
 const SABIT_DIL_YOLLARI: [string, string][] = [["/en/", "en"], ["/fr/", "fr"], ["/hereby/buenos-aires", "es"], ["/hereby/paris", "fr"], ["/hereby/dublin", "en"], ["/hereby/lisboa", "pt"]];
 // Dil tanıtım sayfaları (/de/, /pt-br/ …) lib/dil/metinler'den; yeni dil buraya kendiliğinden girer.
 export const DIL_YOLLARI: [string, string][] = [...SABIT_DIL_YOLLARI, ...Object.keys(DILLER).filter((k) => k !== "fr").map((k) => [`/${k}/`, HTML_LANG[k]] as [string, string])];

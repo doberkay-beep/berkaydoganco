@@ -1,16 +1,14 @@
 import type { Metadata } from "next";
-import { MuzeGeriSayim } from "@/components/MuzeGeriSayim";
+import { MuzeSehir } from "@/components/MuzeSehir";
 
-// Açılış öncesi geri sayım; 21 Ara 17:39'da müze dalı birleşince asıl sayfa bunun yerine geçer.
 export const metadata: Metadata = {
   itunes: { appId: "6825787016" },
   title: { absolute: "Buenos Aires · Museo de Literatura al Aire Libre — hereby." },
-  description: "Dos poemas esperan en las calles donde nacieron. El museo abre el 21 de diciembre de 2026.",
-  robots: { index: false, follow: true },
+  description: "Carriego en la puerta de su casa en Palermo, Storni en la calle Florida: dos poemas esperan en el lugar donde nacieron. Junto con la Biblioteca Evaristo Carriego.",
   alternates: { canonical: "/hereby/buenos-aires" },
-  openGraph: { title: "Buenos Aires · Museo de Literatura al Aire Libre — hereby.", description: "Dos poemas esperan en las calles donde nacieron. El museo abre el 21 de diciembre de 2026.", locale: "es_AR" },
+  openGraph: { title: "Buenos Aires · Museo de Literatura al Aire Libre — hereby.", description: "Carriego en la puerta de su casa en Palermo, Storni en la calle Florida: dos poemas esperan en el lugar donde nacieron. Junto con la Biblioteca Evaristo Carriego.", locale: "es_AR", images: [{ url: "/hereby/buenos-aires-og.jpg", width: 1200, height: 630 }] },
 };
 
 export default function Page() {
-  return <MuzeGeriSayim sayfa="buenos-aires" />;
+  return <MuzeSehir sehir="buenos-aires" />;
 }

@@ -21,7 +21,7 @@ type Metin = {
   ust: string; baslik: [string, string, string]; alt: string; imza: string;
   beta: string; play: string; bant: { alt: string; dugme: string; kapat: string };
   ekranEtiket: string; ekranlar: string[];
-  betaKonu: string; yakinda: string; basin: string;
+  betaKonu: string; yakinda: string; basin: string; muze: string; muzeHref: string;
   manifestoEtiket: string; manifesto: string[];
   adimEtiket: string; adimlar: { b: string; m: string; g: string; alt: string }[];
   ozellikEtiket: string; ozellikBaslik: string; ozellikler: { s: string; b: string; m: string }[];
@@ -41,7 +41,7 @@ export const HEREBY_TR: Metin = {
   bant: { alt: "Ücretsiz · Google Play", dugme: "Yükle", kapat: "Kapat" },
   ekranEtiket: "Ekran görüntüleri",
   ekranlar: ["Harita: yakınındaki izler", "Açık Hava Edebiyat Müzesi", "Yazarın izi", "Şarkı ve fotoğraf", "Satır kartı"],
-  betaKonu: "Hereby beta", yakinda: "Ücretsiz · Reklamsız · Üyelik yok", basin: "Webrazzi'de yer aldı",
+  betaKonu: "Hereby beta", yakinda: "Ücretsiz · Reklamsız · Üyelik yok", basin: "Webrazzi'de yer aldı", muze: "Açık Hava Edebiyat Müzesi →", muzeHref: "/hereby/muze/",
   manifestoEtiket: "Manifesto",
   manifesto: ["İnsanlar düşünmeyi unuttu.", "Bazen düşünürken içinden geçirirsin ve o düşünceni ancak o yere yeniden gittiğinde hatırlarsın.", "Değerli olanı hatırlamak önemlidir.", "Hereby bir ayna olsun."],
   adimEtiket: "Nasıl çalışır",
@@ -94,7 +94,7 @@ export const HEREBY_EN: Metin = {
   bant: { alt: "Free · Google Play", dugme: "Install", kapat: "Close" },
   ekranEtiket: "Screenshots",
   ekranlar: ["Map: traces near you", "Open-Air Museum of Literature", "A writer's trace", "Song and photo", "Line card"],
-  betaKonu: "Hereby beta", yakinda: "Free · No ads · No sign-up", basin: "Featured on Webrazzi",
+  betaKonu: "Hereby beta", yakinda: "Free · No ads · No sign-up", basin: "Featured on Webrazzi", muze: "Open-Air Museum of Literature →", muzeHref: "/en/hereby/museum/",
   manifestoEtiket: "Manifesto",
   manifesto: ["People have forgotten how to think.", "Sometimes a thought passes through you, and you only remember it when you return to that place.", "Remembering what is precious matters.", "Let Hereby be a mirror."],
   adimEtiket: "How it works",
@@ -191,6 +191,10 @@ export function HerebyTanitim({ m }: { m: Metin }) {
         {/* Basın: 12 Kas 2026 Webrazzi girişim incelemesi (lib/basinda.ts ile aynı bağlantı) */}
         <p style={{ marginTop: "1.1rem", fontSize: "0.92rem", position: "relative" }}>
           <a href={WEBRAZZI} target="_blank" rel="noopener noreferrer" style={{ color: VURGU, textDecoration: "underline", textUnderlineOffset: "4px" }}>{m.basin}</a>
+        </p>
+        {/* 13 Ara 2026: Açık Hava Edebiyat Müzesi (21 Ara açılışı) */}
+        <p style={{ marginTop: "0.6rem", fontSize: "0.92rem", position: "relative" }}>
+          <Link href={m.muzeHref} style={{ color: VURGU, textDecoration: "underline", textUnderlineOffset: "4px" }}>{m.muze}</Link>
         </p>
       </section>
 

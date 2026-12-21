@@ -64,6 +64,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${SITE}/yuruyus/galata-taksim/`, changeFrequency: "monthly" as const, priority: 0.6, alternates: { languages: { tr: `${SITE}/yuruyus/galata-taksim/`, en: `${SITE}/en/walk/galata-taksim/` } } },
     { url: `${SITE}/en/walk/galata-taksim/`, changeFrequency: "monthly" as const, priority: 0.4, alternates: { languages: { tr: `${SITE}/yuruyus/galata-taksim/`, en: `${SITE}/en/walk/galata-taksim/` } } },
     { url: `${SITE}/en/hereby/writers/`, changeFrequency: "monthly" as const, priority: 0.5 },
+    // 13 Ara 2026: Açık Hava Edebiyat Müzesi (21 Ara açılışı) üç dilde.
+    { url: `${SITE}/hereby/muze/`, changeFrequency: "weekly" as const, priority: 0.7, alternates: { languages: { tr: `${SITE}/hereby/muze/`, en: `${SITE}/en/hereby/museum/`, fr: `${SITE}/fr/hereby/musee/` } } },
+    { url: `${SITE}/en/hereby/museum/`, changeFrequency: "weekly" as const, priority: 0.5, alternates: { languages: { tr: `${SITE}/hereby/muze/`, en: `${SITE}/en/hereby/museum/`, fr: `${SITE}/fr/hereby/musee/` } } },
+    { url: `${SITE}/fr/hereby/musee/`, changeFrequency: "weekly" as const, priority: 0.4, alternates: { languages: { tr: `${SITE}/hereby/muze/`, en: `${SITE}/en/hereby/museum/`, fr: `${SITE}/fr/hereby/musee/` } } },
+    { url: `${SITE}/hereby/buenos-aires/`, changeFrequency: "monthly" as const, priority: 0.4 },
+    { url: `${SITE}/hereby/paris/`, changeFrequency: "monthly" as const, priority: 0.4 },
+    { url: `${SITE}/hereby/dublin/`, changeFrequency: "monthly" as const, priority: 0.4 },
+    { url: `${SITE}/hereby/lisboa/`, changeFrequency: "monthly" as const, priority: 0.4 },
     {
       url: `${SITE}/writtenby/`,
       changeFrequency: "monthly" as const,

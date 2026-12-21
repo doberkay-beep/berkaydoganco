@@ -64,7 +64,7 @@ export const metadata: Metadata = {
 };
 
 /* Statik dışa aktarımda kök düzen tek: sayfanın dili ilk boyamadan önce yoldan düzeltilir.
-   /en/ İngilizce; müze ortak sayfaları kendi dillerinde (Buenos Aires İspanyolca, Paris Fransızca, Dublin İngilizce). */
+   /en/ İngilizce; müze ortak sayfaları kendi dillerinde (Buenos Aires İspanyolca, Paris Fransızca, Dublin İngilizce, Lisboa Portekizce). */
 const DIL_BETIGI = `(function(){var p=location.pathname;if(p==="/en")p="/en/";var d=${JSON.stringify(DIL_YOLLARI)};for(var i=0;i<d.length;i++){if(p.indexOf(d[i][0])===0){document.documentElement.lang=d[i][1];return}}})()`;
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {

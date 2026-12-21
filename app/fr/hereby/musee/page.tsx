@@ -1,16 +1,19 @@
 import type { Metadata } from "next";
-import { MuzeGeriSayim } from "@/components/MuzeGeriSayim";
+import { AcikHavaMuzesi } from "@/components/AcikHavaMuzesi";
 
-// Açılış öncesi geri sayım; 21 Ara 17:39'da müze dalı birleşince asıl sayfa bunun yerine geçer.
 export const metadata: Metadata = {
   itunes: { appId: "6825787016" },
   title: { absolute: "Musée de littérature en plein air — hereby." },
-  description: "Un musée sans murs. Ouverture le 21 décembre 2026, au coucher du soleil à Istanbul.",
-  robots: { index: false, follow: true },
-  alternates: { canonical: "/fr/hereby/musee" },
-  openGraph: { title: "Musée de littérature en plein air — hereby.", description: "Un musée sans murs. Ouverture le 21 décembre 2026, au coucher du soleil à Istanbul.", locale: "fr_FR" },
+  description: "Un musée sans murs : les mots d’Orhan Veli, Sait Faik, Tevfik Fikret, Carriego, Storni, Victor Hugo et James Joyce, là où ils ont été écrits. Pas de billet, pas d’horaires ; une seule règle, aller jusqu’à l’œuvre.",
+  alternates: { canonical: "/fr/hereby/musee", languages: { tr: "/hereby/muze", en: "/en/hereby/museum" } },
+  openGraph: {
+    title: "Musée de littérature en plein air — hereby.",
+    description: "Les œuvres sont accrochées là où elles ont été écrites. Pour les lire, il faut y aller.",
+    images: [{ url: "/hereby/muze-og-fr.jpg", width: 1200, height: 630 }],
+    locale: "fr_FR",
+  },
 };
 
-export default function Page() {
-  return <MuzeGeriSayim sayfa="fr" />;
+export default function MuseePage() {
+  return <AcikHavaMuzesi dil="fr" />;
 }

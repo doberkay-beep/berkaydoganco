@@ -1,16 +1,18 @@
 import type { Metadata } from "next";
-import { MuzeGeriSayim } from "@/components/MuzeGeriSayim";
+import { AcikHavaMuzesi } from "@/components/AcikHavaMuzesi";
 
-// Açılış öncesi geri sayım; 21 Ara 17:39'da müze dalı birleşince asıl sayfa bunun yerine geçer.
 export const metadata: Metadata = {
   itunes: { appId: "6825787016" },
   title: { absolute: "Açık Hava Edebiyat Müzesi — hereby." },
-  description: "Duvarı olmayan bir müze. 21 Aralık 2026, 17.39'da İstanbul'da gün batımında açılıyor.",
-  robots: { index: false, follow: true },
-  alternates: { canonical: "/hereby/muze" },
-  openGraph: { title: "Açık Hava Edebiyat Müzesi — hereby.", description: "Duvarı olmayan bir müze. 21 Aralık 2026, 17.39'da İstanbul'da gün batımında açılıyor.", locale: "tr_TR" },
+  description: "Duvarı olmayan bir müze: Orhan Veli, Sait Faik, Tevfik Fikret, Carriego, Storni, Victor Hugo ve James Joyce'un sözleri, yazıldıkları yerde. Bilet yok, saat yok; tek kural esere gitmek.",
+  alternates: { canonical: "/hereby/muze", languages: { en: "/en/hereby/museum", fr: "/fr/hereby/musee" } },
+  openGraph: {
+    title: "Açık Hava Edebiyat Müzesi — hereby.",
+    description: "Eserler, yazıldıkları yerde asılı. Okumak için oraya gitmen gerek.",
+    images: [{ url: "/hereby/muze-og-tr.jpg", width: 1200, height: 630 }],
+  },
 };
 
-export default function Page() {
-  return <MuzeGeriSayim sayfa="tr" />;
+export default function MuzePage() {
+  return <AcikHavaMuzesi dil="tr" />;
 }
