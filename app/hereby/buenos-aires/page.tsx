@@ -6,7 +6,7 @@ export const metadata: Metadata = {
   title: { absolute: "Buenos Aires · Museo de Literatura al Aire Libre — hereby." },
   description: "Carriego en la puerta de su casa en Palermo, Storni en la calle Florida: dos poemas esperan en el lugar donde nacieron. Junto con la Biblioteca Evaristo Carriego.",
   alternates: { canonical: "/hereby/buenos-aires" },
-  openGraph: { title: "Buenos Aires · Museo de Literatura al Aire Libre — hereby.", description: "Carriego en la puerta de su casa en Palermo, Storni en la calle Florida: dos poemas esperan en el lugar donde nacieron. Junto con la Biblioteca Evaristo Carriego.", locale: "es_AR", images: [{ url: "/hereby/buenos-aires-og.jpg", width: 1200, height: 630 }] },
+  openGraph: { title: "Buenos Aires · Museo de Literatura al Aire Libre — hereby.", description: "Carriego en la puerta de su casa en Palermo, Storni en la calle Florida: dos poemas esperan en el lugar donde nacieron. Junto con la Biblioteca Evaristo Carriego.", locale: "es_AR" },
 };
 
 export default function Page() {

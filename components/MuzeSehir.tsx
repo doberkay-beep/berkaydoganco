@@ -10,8 +10,8 @@ import { HEREBY_APP_STORE, HEREBY_PLAY } from "@/lib/site";
 type Sehir = {
   dil: "es" | "fr" | "en" | "pt";
   ad: string;
-  video: string;
-  kapak: string;
+  video?: string;
+  kapak?: string;
   tema: { zemin: string; yazi: string; soluk: string; cizgi: string; vurgu: string; golge: string };
   ust: string;
   giris1: string;
@@ -40,8 +40,7 @@ export const SEHIRLER: Record<"buenos-aires" | "paris" | "dublin" | "lisboa", Se
   "buenos-aires": {
     dil: "es",
     ad: "Buenos Aires",
-    video: "/hereby/buenos-aires.mp4",
-    kapak: "/hereby/buenos-aires-kapak.jpg",
+    // 21 Ara: Casa de Carriego (Martina) — yapay zekâ kapısı gerçek kapı değil; gerçek fotoğraflar gelene kadar görsel yok
     tema: { zemin: "radial-gradient(120% 70% at 50% 0%, #16304f 0%, #0B1A2E 60%)", yazi: "#EAF2F9", soluk: "rgba(234,242,249,.72)", cizgi: "rgba(234,242,249,.16)", vurgu: "#3FB8C0", golge: "0 30px 90px rgba(0,0,0,.45)" },
     ust: "Museo de Literatura al Aire Libre · por hereby.",
     giris1: "Dos poemas esperan en las calles donde nacieron. Sin entrada, sin horarios. Una sola regla: hay que ir hasta la obra.",
@@ -218,11 +217,13 @@ export function MuzeSehir({ sehir }: { sehir: keyof typeof SEHIRLER }) {
             <p style={{ ...govde, marginTop: "0.8rem", color: t.soluk }}>{c.giris2}</p>
             <p style={{ ...serif, fontStyle: "italic", color: t.vurgu, marginTop: "1.2rem", fontSize: "1.1rem" }}>{c.ortak}</p>
           </div>
-          <figure style={{ margin: 0, justifySelf: "center", width: "min(100%, 340px)" }}>
+{c.video && (
+                    <figure style={{ margin: 0, justifySelf: "center", width: "min(100%, 340px)" }}>
             <video src={c.video} poster={c.kapak} controls playsInline preload="none" muted aria-label={`${c.ad} · ${c.yzEtiket}`}
               style={{ width: "100%", aspectRatio: "9 / 16", display: "block", background: "#000", boxShadow: t.golge }} />
             <figcaption style={{ ...etiket, fontSize: "0.875rem", fontWeight: 500, marginTop: "0.6rem", textAlign: "center" }}>{c.yzEtiket}</figcaption>
           </figure>
+          )}
         </section>
 
         <section style={bolum("2.4rem")} aria-labelledby="ms-eserler">
