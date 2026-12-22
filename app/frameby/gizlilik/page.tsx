@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 
 export default function Sayfa() {
   return (
-    <FramebyYasalSayfa baslik="Gizlilik politikası" guncelleme="29 Kasım 2026">
+    <FramebyYasalSayfa baslik="Gizlilik politikası" guncelleme="22 Aralık 2026">
       <p>frameby’ı Berkay Doğan geliştirir. Bu sayfa, uygulamanın hangi bilgileri neden kullandığını açıklar. Kısaca: frameby senden hiçbir kişisel bilgi toplamaz.</p>
       <h2 style={h2}>Hesap yok</h2>
       <p>frameby kayıt istemez. Ad, e-posta, telefon numarası ya da konum alınmaz. Uygulama sana özel bir kimlik de oluşturmaz.</p>
@@ -21,6 +21,8 @@ export default function Sayfa() {
       <p>Karelerin İstanbul'un havasına uyması için uygulama, İstanbul'un havasını Open-Meteo'dan alır. Bu istekte yalnızca İstanbul'un sabit koordinatı gider; senin konumun ya da başka bir bilgin gönderilmez.</p>
       <h2 style={h2}>frameby+ aboneliği</h2>
       <p>Abonelik Apple ya da Google Play üzerinden alınır ve yönetilir. Ödeme bilgilerin Apple’da ya da Google Play’de kalır; biz yalnızca aboneliğin geçerli olup olmadığını görürüz. Apple’ın gizlilik politikası için: apple.com/legal/privacy.</p>
+      <h2 style={h2}>"Kitabı al" bağlantısı</h2>
+      <p>Günün bir karesinde Berkay Doğan’ın kitaplarından bir dize görünür. Yanındaki "Kitabı al" bağlantısı, kitabın Kitapyurdu sayfasını berkaydogan.co üzerinden açar. berkaydogan.co, bu bağlantıya kaç kez dokunulduğunu yalnız uygulama ve kitap adıyla sayar; seni, cihazını ya da hangi dizeyi okuduğunu bilmez. frameby bunun için hiçbir şey göndermez; sayım, bağlantı tarayıcında açılınca sitede yapılır. Kitapyurdu’nda olanlar Kitapyurdu’nun kendi gizlilik politikasına tabidir.</p>
       <h2 style={h2}>Reklam, ölçüm ve takip yok</h2>
       <p>frameby reklam göstermez, kullanımını ölçen bir araç içermez, seni başka uygulamalar ya da siteler arasında takip etmez ve hiçbir veriyi satmaz.</p>
       <h2 style={h2}>KVKK kapsamında aydınlatma</h2>
