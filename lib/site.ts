@@ -62,6 +62,22 @@ export const KITAP_MAGAZA: Record<string, { name: string; url: string }[]> = {
   ],
 };
 
+/* Uygulamalardan gelen, dili Türkçe olmayan okura gösterilen satıcılar (components/KitapKoprusu.tsx).
+   23 Ara 2026'da açılıp bakıldı: dunyadakitap (iki kitap) ve kitap.nl (yalnız Mürekkep ve Köz) stokta,
+   gönderim bölgeleri kendi sitelerinden. Amazon bağlantıları Berkay'dan (16 Ara), otomatik denetlenemiyor.
+   kitap.nl/tasfiye.htm BAŞKA bir kitap; ekleme. */
+export const YURT_DISI_SATICI: Record<string, { name: string; url: string; nerede: string }[]> = {
+  "murekkep-ve-koz": [
+    { name: "Dünyada Kitap", url: KITAP_MAGAZA["murekkep-ve-koz"][0].url, nerede: "Worldwide" },
+    { name: "kitap.nl", url: "https://www.kitap.nl/murekkep-ve-koz.htm", nerede: "Europe" },
+    { name: "Amazon Canada", url: "https://www.amazon.ca/dp/6259620322", nerede: "Canada" },
+    { name: "Amazon Mexico", url: "https://www.amazon.com.mx/dp/6259620322", nerede: "Mexico" },
+  ],
+  tasfiye: [
+    { name: "Dünyada Kitap", url: KITAP_MAGAZA.tasfiye[0].url, nerede: "Worldwide" },
+  ],
+};
+
 /* ---- Dilden bağımsız paylaşılan veri ---- */
 export const RETAILERS: { name: string; url: string }[] = [
   { name: "Trendyol", url: TRENDYOL_URL },
