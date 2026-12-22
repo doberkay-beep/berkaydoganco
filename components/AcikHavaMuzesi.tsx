@@ -107,9 +107,9 @@ const KANATLAR: Kanat[] = [
         yazar: "Victor Hugo",
         yillar: "Paris",
         aciklama: {
-          tr: "Notre-Dame de Paris’in katedrale ayrılmış bölümünden bir cümle, tam karşısında, ön meydanda. Fransızca aslıyla; Paris’te gün batarken açılır.",
-          en: "A sentence from the part of Notre-Dame de Paris devoted to the cathedral itself, right in front of it, on the parvis. In the original French; it opens at sunset in Paris.",
-          fr: "Une phrase de la partie de Notre-Dame de Paris consacrée à la cathédrale elle-même, juste en face, sur le parvis. En français original ; elle s’ouvre au coucher du soleil à Paris.",
+          tr: "Notre-Dame de Paris’in katedrale ayrılmış bölümünden bir cümle, tam karşısında, ön meydanda. Fransızca aslıyla; 21 Aralık’ta gün batarken açıldı.",
+          en: "A sentence from the part of Notre-Dame de Paris devoted to the cathedral itself, right in front of it, on the parvis. In the original French; it opened at sunset on 21 December.",
+          fr: "Une phrase de la partie de Notre-Dame de Paris consacrée à la cathédrale elle-même, juste en face, sur le parvis. En français original ; elle s’est ouverte au coucher du soleil, le 21 décembre.",
         },
         ortak: { tr: "Maison de Victor Hugo ile birlikte", en: "Together with the Maison de Victor Hugo", fr: "Avec la Maison de Victor Hugo" },
         sayfa: { href: "/hereby/paris", ad: { tr: "Fransızca salon sayfası", en: "Page of the room in French", fr: "La page de la salle" } },
