@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 
 export default function GizlilikPage() {
   return (
-    <NowbyYasal baslik="Gizlilik politikası" guncelleme="18 Aralık 2026">
+    <NowbyYasal baslik="Gizlilik politikası" guncelleme="22 Aralık 2026">
       <p>nowby'ı Berkay Doğan geliştirir. Bu sayfa; iPhone, iPad, Mac, Apple TV, Apple Watch, Android ve Windows'taki nowby. uygulamalarının ve Alexa becerisinin hangi bilgileri neden kullandığını açıklar.</p>
       <h2 style={h2}>Hesap yok</h2>
       <p>nowby. kayıt istemez. Adın, e-postan, telefon numaran ya da konumun alınmaz. (Radyo sahiplerinin başvuru formu bunun tek istisnasıdır; aşağıda "Radyo başvurusu" bölümüne bak.)</p>
@@ -41,7 +41,7 @@ export default function GizlilikPage() {
       <h2 style={h2}>Reklam, üçüncü taraf analitik ve takip yok</h2>
       <p>nowby. reklam göstermez, üçüncü taraf analitik ya da reklam aracı kullanmaz, seni başka uygulamalar ya da siteler arasında takip etmez ve verini satmaz. nowby. şarkıları ve dinlemeleri sayar, insanları değil.</p>
       <h2 style={h2}>"Kitabı al" bağlantısı</h2>
-      <p>Frekans Falı'ndaki "Kitabı al" bağlantısı, dizenin geldiği kitabın Kitapyurdu sayfasını berkaydogan.co üzerinden açar. berkaydogan.co, bu bağlantıya kaç kez dokunulduğunu yalnız uygulama ve kitap adıyla sayar; seni, cihazını ya da hangi dizeyi okuduğunu bilmez. nowby. bunun için hiçbir şey göndermez; sayım, bağlantı tarayıcında açılınca sitede yapılır. Kitapyurdu'nda olanlar Kitapyurdu'nun kendi gizlilik politikasına tabidir.</p>
+      <p>Menüdeki Kitaplar sayfasında ve Frekans Falı'nda bulunan "Kitabı al" bağlantısı, kitabın Kitapyurdu sayfasını berkaydogan.co üzerinden açar. berkaydogan.co, bu bağlantıya kaç kez dokunulduğunu yalnız uygulama ve kitap adıyla sayar; seni, cihazını ya da hangi dizeyi okuduğunu bilmez. nowby. bunun için hiçbir şey göndermez; sayım, bağlantı tarayıcında açılınca sitede yapılır. Kitapyurdu'nda olanlar Kitapyurdu'nun kendi gizlilik politikasına tabidir.</p>
       <h2 style={h2}>Verilerin nerede?</h2>
       <p>Radyo notları, dinleme kayıtları, hafıza kodu yedekleri, bildirimler ve radyo başvuruları Supabase altyapısıyla Japonya'da (Tokyo) bulunan sunucularda; şarkı bildirimleri listesi ve bildirim jetonu Almanya'da (Falkenstein) bulunan Hetzner sunucusunda; nowby.co sitesi Vercel altyapısında saklanır.</p>
       <h2 style={h2}>KVKK kapsamında aydınlatma</h2>

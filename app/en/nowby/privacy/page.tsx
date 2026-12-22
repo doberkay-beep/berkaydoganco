@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 
 export default function PrivacyPage() {
   return (
-    <NowbyYasal en baslik="Privacy policy" guncelleme="December 18, 2026">
+    <NowbyYasal en baslik="Privacy policy" guncelleme="December 22, 2026">
       <p>nowby. is developed by Berkay Doğan. This page explains what information the nowby. apps on iPhone, iPad, Mac, Apple TV, Apple Watch, Android and Windows, and the nowby. Alexa skill, use and why.</p>
       <h2 style={h2}>No account</h2>
       <p>nowby. doesn't ask you to sign up. Your name, email, phone number or location is never collected. (The application form for station owners is the only exception; see "Station applications" below.)</p>
@@ -41,7 +41,7 @@ export default function PrivacyPage() {
       <h2 style={h2}>No ads, third-party analytics or tracking</h2>
       <p>nowby. shows no ads, uses no third-party analytics or advertising tools, doesn't track you across other apps or websites, and doesn't sell your data. nowby. counts songs and listens, not people.</p>
       <h2 style={h2}>The "Get the book" link</h2>
-      <p>The "Get the book" link in Frequency Fortune opens the Kitapyurdu page of the book the line comes from, by way of berkaydogan.co. berkaydogan.co counts how many times the link is tapped, only by app and book; it doesn't know who you are, which device you use or which line you read. nowby. sends nothing for this; the count happens on the site when the link opens in your browser. What happens on Kitapyurdu is covered by Kitapyurdu's own privacy policy.</p>
+      <p>The "Get the book" link, found in Frequency Fortune and on the Books page (shown when the app is in Turkish), opens the book's Kitapyurdu page by way of berkaydogan.co. berkaydogan.co counts how many times the link is tapped, only by app and book; it doesn't know who you are, which device you use or which line you read. nowby. sends nothing for this; the count happens on the site when the link opens in your browser. What happens on Kitapyurdu is covered by Kitapyurdu's own privacy policy.</p>
       <h2 style={h2}>Where is the data?</h2>
       <p>Station notes, listening records, memory-code backups, reports and station applications are stored on Supabase servers in Japan (Tokyo); the song-notification list and notification token are stored on a Hetzner server in Germany (Falkenstein); the nowby.co website runs on Vercel.</p>
       <h2 style={h2}>Your rights</h2>
