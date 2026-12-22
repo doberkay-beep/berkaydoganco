@@ -1,5 +1,5 @@
 import type { AtolyeMetin } from "./AtolyeSayfa";
-import { HEREBY_APP_STORE, HEREBY_PLAY, NOWBY_APP_STORE, NOWBY_MS_STORE, FRAMEBY_APP_STORE } from "@/lib/site";
+import { HEREBY_APP_STORE, HEREBY_PLAY, NOWBY_APP_STORE, NOWBY_MS_STORE, NOWBY_PLAY, FRAMEBY_APP_STORE, FRAMEBY_PLAY } from "@/lib/site";
 
 /* by. sayfasının metinleri. Uygulama metinleri onaylı kaynaklardan:
    adımlar HerebyTanitim / WrittenbySayfa'dan, cihaz satırları NowbySayfa'dan, ilkeler "Dört soru"dan ve writtenby sayfasından. */
@@ -17,11 +17,11 @@ export const ATOLYE_TR: AtolyeMetin = {
     { id: "nowby", ad: "nowby", islev: "radyolarda şu an çalan şarkılar", soru: "Ne zaman?", href: "/nowby/", tur: "telefon", gorsel: "/by/cihaz/iphone.jpg", gorselAlt: "nowby. ekranı",
       cumle: "Radyolarda şu an ne çalıyor? Yayınlarını paylaşmamıza izin veren radyolar tek ekranda, canlı.",
       platform: "iPhone · iPad · Mac · Apple TV · Apple Watch · CarPlay · Android · Windows",
-      rozetler: [{ magaza: "app-store", href: NOWBY_APP_STORE }, { magaza: "microsoft-store", href: NOWBY_MS_STORE }] },
+      rozetler: [{ magaza: "app-store", href: NOWBY_APP_STORE }, { magaza: "google-play", href: NOWBY_PLAY }, { magaza: "microsoft-store", href: NOWBY_MS_STORE }] },
     { id: "frameby", ad: "frameby", islev: "şehir kareleri, canlı radyo", soru: "Hangi kare?", href: "/frameby/", tur: "kare", gorsel: "/frameby/kareler/iph-20240418-051.jpg", gorselAlt: "frameby. karesi: Arnavutköy",
       cumle: "Bir şehrin karesi, o anın radyosu. İstanbul'dan gerçek yerler, gerçek saatler; arkada bir radyo canlı çalar.",
-      platform: "iPhone · iPad",
-      rozetler: [{ magaza: "app-store", href: FRAMEBY_APP_STORE }] },
+      platform: "iPhone · iPad · Mac · Apple TV · Android · Google TV",
+      rozetler: [{ magaza: "app-store", href: FRAMEBY_APP_STORE }, { magaza: "google-play", href: FRAMEBY_PLAY }] },
     { id: "writtenby", ad: "writtenby", islev: "bir şehrin yazdığı kitap", soru: "Kim?", href: "/writtenby/", tur: "telefon", gorsel: "/by/writtenby-koyu.jpg", gorselAlt: "writtenby. ekranı",
       cumle: "Bir şehrin yazdığı kitap. Her gün herkese aynı soru; bulunduğun yerden tek bir satır.",
       platform: "iPhone", icinde: "hereby.'nin içinde" },
@@ -77,8 +77,8 @@ export const ATOLYE_TR: AtolyeMetin = {
       m: "Ekranında yavaşça akan zaman kareleri: İstanbul'dan gerçek yerler, gerçek saatler. Her kare dört dakika kalır; arkada bir radyo canlı çalar. Günde on iki kare, sonra gün baştan.",
       ilke: "Bak, dinle, geç.",
       durum: [
-        { c: "iPhone · iPad", d: "App Store'da", href: "https://apps.apple.com/app/frameby/id6839284183" },
-        { c: "Apple TV", d: "İncelemede" },
+        { c: "iPhone · iPad · Mac · Apple TV", d: "App Store'da", href: "https://apps.apple.com/app/frameby/id6839284183" },
+        { c: "Android · Google TV", d: "Google Play'de", href: "https://play.google.com/store/apps/details?id=co.berkaydogan.frameby" },
       ],
       adimlar: [
         { b: "Dört dakikada bir kare.", s: "Kare gelir, durur, yavaşça bir sonrakine çözülür. Kaydırmak yok, beğenmek yok; pencereden bakar gibi." },
@@ -135,11 +135,11 @@ export const ATOLYE_EN: AtolyeMetin = {
     { id: "nowby", ad: "nowby", islev: "what radios are playing now", soru: "When?", href: "/en/nowby/", tur: "telefon", gorsel: "/by/cihaz/iphone-en.jpg", gorselAlt: "nowby. screen",
       cumle: "What is playing on the radio right now? Stations that gave us permission to share their broadcasts, on one screen, live.",
       platform: "iPhone · iPad · Mac · Apple TV · Apple Watch · CarPlay · Android · Windows",
-      rozetler: [{ magaza: "app-store", href: NOWBY_APP_STORE }, { magaza: "microsoft-store", href: NOWBY_MS_STORE }] },
+      rozetler: [{ magaza: "app-store", href: NOWBY_APP_STORE }, { magaza: "google-play", href: NOWBY_PLAY }, { magaza: "microsoft-store", href: NOWBY_MS_STORE }] },
     { id: "frameby", ad: "frameby", islev: "city frames, live radio", soru: "Which frame?", href: "/en/frameby/", tur: "kare", gorsel: "/frameby/kareler/iph-20240418-051.jpg", gorselAlt: "A frameby. frame: Arnavutköy",
       cumle: "A frame of a city, the radio of that moment. Real places in Istanbul, real hours, with a radio station playing live behind it.",
-      platform: "iPhone · iPad",
-      rozetler: [{ magaza: "app-store", href: FRAMEBY_APP_STORE }] },
+      platform: "iPhone · iPad · Mac · Apple TV · Android · Google TV",
+      rozetler: [{ magaza: "app-store", href: FRAMEBY_APP_STORE }, { magaza: "google-play", href: FRAMEBY_PLAY }] },
     { id: "writtenby", ad: "writtenby", islev: "a book written by a city", soru: "Who?", href: "/en/writtenby/", tur: "telefon", gorsel: "/by/writtenby-koyu-en.jpg", gorselAlt: "writtenby. screen",
       cumle: "A book written by a city. Every day, the same question for everyone; one line from where you stand.",
       platform: "iPhone", icinde: "Inside hereby." },
@@ -195,8 +195,8 @@ export const ATOLYE_EN: AtolyeMetin = {
       m: "Time frames that drift slowly across your screen: real places in Istanbul, real hours. Each frame stays four minutes while a radio station plays live behind it. Twelve frames a day, then the day begins again.",
       ilke: "Look, listen, let it pass.",
       durum: [
-        { c: "iPhone · iPad", d: "On the App Store", href: "https://apps.apple.com/app/frameby/id6839284183" },
-        { c: "Apple TV", d: "In review" },
+        { c: "iPhone · iPad · Mac · Apple TV", d: "On the App Store", href: "https://apps.apple.com/app/frameby/id6839284183" },
+        { c: "Android · Google TV", d: "On Google Play", href: "https://play.google.com/store/apps/details?id=co.berkaydogan.frameby" },
       ],
       adimlar: [
         { b: "One frame every four minutes.", s: "A frame arrives, stays, and slowly dissolves into the next. No scrolling, no liking; like looking out of a window." },

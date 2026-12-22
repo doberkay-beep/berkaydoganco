@@ -88,7 +88,19 @@
         {
           "type": "header",
           "key": "user-agent",
-          "value": "(?i).*(iphone|ipad|ipod).*"
+          "value": "(?i).*android.*"
+        }
+      ],
+      "destination": "https://play.google.com/store/apps/details?id=co.berkaydogan.frameby",
+      "permanent": false
+    },
+    {
+      "source": "/frameby/indir",
+      "has": [
+        {
+          "type": "header",
+          "key": "user-agent",
+          "value": "(?i).*(iphone|ipad|ipod|macintosh).*"
         }
       ],
       "destination": "https://apps.apple.com/app/frameby/id6839284183",
@@ -100,7 +112,19 @@
         {
           "type": "header",
           "key": "user-agent",
-          "value": "(?i).*(iphone|ipad|ipod).*"
+          "value": "(?i).*android.*"
+        }
+      ],
+      "destination": "https://play.google.com/store/apps/details?id=co.berkaydogan.frameby",
+      "permanent": false
+    },
+    {
+      "source": "/frameby/indir/",
+      "has": [
+        {
+          "type": "header",
+          "key": "user-agent",
+          "value": "(?i).*(iphone|ipad|ipod|macintosh).*"
         }
       ],
       "destination": "https://apps.apple.com/app/frameby/id6839284183",

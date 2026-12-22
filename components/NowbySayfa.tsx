@@ -19,6 +19,7 @@ type Madde = { b: string; s: string; yer?: string };
 export type NowbyMetin = {
   dil: "tr" | "en";
   alt: string; giris: string; durum: string; yakinda: string; dinle: string; indir: string; indirMs: string;
+  film?: { src: string; kapak: string; aciklama: string; etiket: string; baslik: string; metin: string; not: string };
   cihazlarAlt: string; ekranEtiket: string; ekranBaslik: string; ekranGiris: string; ekranlar: (Madde & { c: string; d?: string })[];
   radyoEtiket: string; radyoBaslik: string; radyoMetin: string; radyoIzin: string; radyoRozet: string;
   arabaEtiket: string; arabaBaslik: string; arabaMetin: string; arabaAlt1: string; arabaAlt2: string; arabaNot: string;
@@ -38,7 +39,7 @@ export const NOWBY_TR: NowbyMetin = {
   dinle: "nowby.co: radyoda şu an ne çalıyor",
   indir: "App Store'dan indir",
   indirMs: "Microsoft Store'dan indir",
-  cihazlarAlt: "nowby. beş cihazda aynı anda: Apple TV, MacBook, iPad, iPhone ve Apple Watch. Hepsinde aynı radyo, aynı şarkı.",
+  cihazlarAlt: "nowby. dört ekranda: Apple TV, MacBook, iPad ve iPhone. Radyolarda şu an çalan şarkılar.",
   ekranEtiket: "Her ekranda",
   ekranBaslik: "Her ekranda aynı frekans.",
   ekranGiris: "nowby. artık cebinde, masanda, bileğinde ve salonunda. Uygulamalar ücretsiz, reklamsız ve hesap istemez; favorilerin iCloud ile bütün Apple cihazlarında seninle gelir.",
@@ -89,6 +90,14 @@ export const NOWBY_TR: NowbyMetin = {
 
 export const NOWBY_EN: NowbyMetin = {
   dil: "en",
+  film: {
+    src: "/nowby/film-en.mp4", kapak: "/nowby/film-en-kapak.jpg",
+    aciklama: "A glass of tea by a rainy kitchen window at night, with the words: It's 2 a.m. here. Somewhere, it just turned midnight. Then a phone screen: Chase midnight is chosen in the nowby app, and the radio moves to a station in Italy. No speech.",
+    etiket: "Chase midnight",
+    baslik: "Where is it midnight right now?",
+    metin: "Ask nowby. on your iPhone. It finds a place where midnight has just passed and takes you to a radio station there. One night, at 2 a.m. in Istanbul, that place was Italy.",
+    not: "The opening scene is made with AI. The app screen is a real recording.",
+  },
   alt: "What is playing on the radio right now?",
   giris: "nowby. shows what stations are playing this very minute and lets you listen with one tap. On iPhone, iPad, Mac, Apple TV, Apple Watch, Android and Windows; free, no ads, no account.",
   durum: "On the App Store: iPhone, iPad, Mac, Apple TV, Apple Watch, CarPlay",
@@ -96,7 +105,7 @@ export const NOWBY_EN: NowbyMetin = {
   dinle: "nowby.co: what's playing right now",
   indir: "Download on the App Store",
   indirMs: "Get it on the Microsoft Store",
-  cihazlarAlt: "nowby. on five devices: Apple TV, MacBook, iPad, iPhone and Apple Watch, each showing what a station is playing right now.",
+  cihazlarAlt: "nowby. on four screens: Apple TV, MacBook, iPad and iPhone, showing what stations are playing right now.",
   ekranEtiket: "On every screen",
   ekranBaslik: "The same frequency, on every screen.",
   ekranGiris: "nowby. is in your pocket, on your desk, on your wrist and in your living room. The apps are free, have no ads and need no account; your favorites follow you across Apple devices through iCloud.",
@@ -191,8 +200,22 @@ export function NowbySayfa({ m }: { m: NowbyMetin }) {
       {/* LANSMAN SAHNESİ */}
       <section style={{ maxWidth: "1280px", margin: "0 auto", padding: "0 clamp(0.75rem, 3vw, 2rem)" }}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={m.dil === "en" ? "/nowby/cihazlar-en.png" : "/nowby/cihazlar.png"} alt={m.cihazlarAlt} width={2400} height={1240} style={{ width: "100%", height: "auto", display: "block" }} />
+        <img src={m.dil === "en" ? "/nowby/cihazlar-2-en.webp" : "/nowby/cihazlar-2.webp"} alt={m.cihazlarAlt} width={2400} height={1240} style={{ width: "100%", height: "auto", display: "block" }} />
       </section>
+
+      {/* FİLM: "Gece yarısını kovala" (23 Ara 2026). Yapay zekâ sahnesi etiketli; radyo yayını sesi yok. */}
+      {m.film && (
+        <section className="nb-film" style={bolum} aria-labelledby="nb-film-baslik">
+          <style>{`.nb-film{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:clamp(1.8rem,6vw,5rem);align-items:center}.nb-film video{width:100%;aspect-ratio:9/16;display:block;background:#0B1A2E;border-radius:24px}@media(max-width:760px){.nb-film{grid-template-columns:1fr;text-align:center}.nb-film video{max-width:320px;margin:0 auto}.nb-film-yazi{order:-1}}`}</style>
+          <video src={m.film.src} poster={m.film.kapak} controls playsInline preload="none" aria-label={m.film.aciklama} />
+          <div className="nb-film-yazi">
+            <p style={{ ...mono, opacity: 0.6 }}>{m.film.etiket}</p>
+            <h2 id="nb-film-baslik" style={{ ...serif, fontWeight: 400, fontSize: "clamp(2rem, 5.4vw, 3.4rem)", lineHeight: 1.1, marginTop: "0.8rem", textWrap: "balance" }}>{m.film.baslik}</h2>
+            <p style={{ marginTop: "1rem", lineHeight: 1.65, opacity: 0.85 }}>{m.film.metin}</p>
+            <p style={{ marginTop: "1rem", lineHeight: 1.55, opacity: 0.7, fontSize: "0.9rem" }}>{m.film.not}</p>
+          </div>
+        </section>
+      )}
 
       {/* HER EKRANDA */}
       <section style={bolum}>

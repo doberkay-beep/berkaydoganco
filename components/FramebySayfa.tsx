@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { DESTEK_EMAIL, FRAMEBY_APP_STORE } from "@/lib/site";
+import { DESTEK_EMAIL, FRAMEBY_APP_STORE, FRAMEBY_PLAY } from "@/lib/site";
 import { MagazaRozetleri } from "@/components/MagazaRozetleri";
 
 /* frameby. — by. atölyesinin üçüncü işi: ekranda yavaşça akan zaman kareleri, arkada o anın canlı radyosu.
@@ -34,7 +34,7 @@ export const FRAMEBY_TR: FramebyMetin = {
   dil: "tr",
   alt: "Bir şehrin karesi, o anın radyosu.",
   giris: "Ekranında yavaşça akan zaman kareleri: İstanbul'dan gerçek yerler, gerçek saatler. Her kare dört dakika kalır; arkada bir radyo canlı çalar. Günde on iki kare, sonra gün baştan.",
-  durum: "App Store'da: iPhone, iPad, Mac ve Apple TV.",
+  durum: "App Store'da: iPhone, iPad, Mac ve Apple TV. Google Play'de: Android ve Google TV.",
   magaza: "frameby. · App Store",
   sahne: { id: "iph-20240418-051", yer: "Arnavutköy", saat: "15:44", radyo: "Radio Paradise Mellow", alt: "frameby. Apple TV'de: Arnavutköy'de kızıl bir tekne, köşede yer, saat ve canlı çalan radyo" },
   nasilEtiket: "Nasıl çalışır",
@@ -79,7 +79,7 @@ export const FRAMEBY_EN: FramebyMetin = {
   dil: "en",
   alt: "A frame of a city, the radio of that moment.",
   giris: "Time frames that drift slowly across your screen: real places in Istanbul, real hours. Each frame stays four minutes while a radio station plays live behind it. Twelve frames a day, then the day begins again.",
-  durum: "On the App Store for iPhone, iPad, Mac and Apple TV.",
+  durum: "On the App Store for iPhone, iPad, Mac and Apple TV. On Google Play for Android and Google TV.",
   magaza: "frameby. on the App Store",
   sahne: { id: "iph-20240418-051", yer: "Arnavutköy", saat: "15:44", radyo: "Radio Paradise Mellow", alt: "frameby. on Apple TV: a red boat in Arnavutköy, with the place, the time and the live station in the corner" },
   nasilEtiket: "How it works",
@@ -168,7 +168,7 @@ export function FramebySayfa({ m }: { m: FramebyMetin }) {
         <p style={{ ...serif, fontSize: "clamp(1.1rem, 2.4vw, 1.4rem)", lineHeight: 1.55, margin: "1.3rem auto 0", maxWidth: "660px", opacity: 0.85 }}>{m.giris}</p>
         <p style={{ ...mono, color: VURGU, marginTop: "1.6rem" }}>{m.durum}</p>
         <div style={{ marginTop: "1.4rem" }}>
-          <MagazaRozetleri dil={m.dil === "en" ? "en" : "tr"} rozetler={[{ magaza: "app-store", href: FRAMEBY_APP_STORE }]} />
+          <MagazaRozetleri dil={m.dil === "en" ? "en" : "tr"} rozetler={[{ magaza: "app-store", href: FRAMEBY_APP_STORE }, { magaza: "google-play", href: FRAMEBY_PLAY }]} />
         </div>
       </section>
 

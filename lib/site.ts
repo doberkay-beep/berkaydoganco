@@ -33,6 +33,7 @@ export const NOWBY_MS_STORE = "https://apps.microsoft.com/detail/9PFGNB14G620";
 export const NOWBY_PLAY = "https://play.google.com/store/apps/details?id=co.nowby.app";
 // frameby. App Store'da (iPhone, iPad, Mac, Apple TV; 17 Ara 2026). Android kapalı testte.
 export const FRAMEBY_APP_STORE = "https://apps.apple.com/app/frameby/id6839284183";
+export const FRAMEBY_PLAY = "https://play.google.com/store/apps/details?id=co.berkaydogan.frameby";
 export const GOODREADS_URL = "https://www.goodreads.com/book/show/252900764-m-rekkep-ve-k-z";
 export const VALSANAT_URL = "https://online.fliphtml5.com/jqzww/ezec/#p=1";
 
