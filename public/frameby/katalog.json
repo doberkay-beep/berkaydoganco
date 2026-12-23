@@ -1,6 +1,6 @@
 {
  "surum": 1,
- "guncelleme": "2026-12-23T21:20",
+ "guncelleme": "2026-12-23T21:30",
  "gorselKoku": "/frameby/kareler/",
  "ozelKoku": "/api/frameby/kare/",
  "anahtarAdresi": "/api/frameby/anahtar/",
@@ -2364,7 +2364,7 @@
   {
    "id": "zurih",
    "sehir": "Zürih",
-   "sehirEn": "Zurich",
+   "sehirEn": "Zürich",
    "saatDilimi": "Europe/Zurich",
    "radyolar": [
     "radio-swiss-jazz"
@@ -2410,7 +2410,7 @@
      "saat": "1897",
      "radyo": "radio-swiss-jazz",
      "katman": "arsiv",
-     "fotografci": "Fotoğrafçısı bilinmiyor (Photochrom)",
+     "fotografci": "Photochrom",
      "lisans": "Kamu malı (Zentralbibliothek Zürich)",
      "kaynak": "https://commons.wikimedia.org/wiki/File:Z%C3%BCrich._Schipfe_bei_Mondschein_-_Photochrom_-_ZB_Z%C3%BCrich_400008246.jpg"
     },
@@ -2421,7 +2421,7 @@
      "saat": "1897",
      "radyo": "radio-swiss-jazz",
      "katman": "arsiv",
-     "fotografci": "Fotoğrafçısı bilinmiyor (Photochrom)",
+     "fotografci": "Photochrom",
      "lisans": "Kamu malı (Zentralbibliothek Zürich)",
      "kaynak": "https://commons.wikimedia.org/wiki/File:Z%C3%BCrich._Alpenquai_-_Photochrom_-_ZB_Z%C3%BCrich_400006685.jpg"
     },
@@ -2520,7 +2520,7 @@
      "saat": "1880–1910",
      "radyo": "plantland-radio",
      "katman": "arsiv",
-     "fotografci": "Vilhelm Tryde (yayıncı)",
+     "fotografci": "Vilhelm Tryde",
      "lisans": "CC0 (Rijksmuseum)",
      "kaynak": "https://commons.wikimedia.org/wiki/File:Gezicht_op_de_Knippelsbro_brug_in_Kopenhagen,_RP-F-F18144.jpg"
     },
@@ -2531,7 +2531,7 @@
      "saat": "1880–1910",
      "radyo": "plantland-radio",
      "katman": "arsiv",
-     "fotografci": "Vilhelm Tryde (yayıncı)",
+     "fotografci": "Vilhelm Tryde",
      "lisans": "CC0 (Rijksmuseum)",
      "kaynak": "https://commons.wikimedia.org/wiki/File:Gezicht_op_het_Nieuwe_Koningsplein_en_een_kleine_aanmeerhaven_in_Kopenhagen,_RP-F-F18137.jpg"
     },
@@ -2542,7 +2542,7 @@
      "saat": "1880–1910",
      "radyo": "plantland-radio",
      "katman": "arsiv",
-     "fotografci": "Vilhelm Tryde (yayıncı)",
+     "fotografci": "Vilhelm Tryde",
      "lisans": "CC0 (Rijksmuseum)",
      "kaynak": "https://commons.wikimedia.org/wiki/File:Gezicht_op_de_rede_van_Kopenhagen,_RP-F-F18136.jpg"
     },
@@ -2553,7 +2553,7 @@
      "saat": "1880–1910",
      "radyo": "plantland-radio",
      "katman": "arsiv",
-     "fotografci": "Vilhelm Tryde (yayıncı)",
+     "fotografci": "Vilhelm Tryde",
      "lisans": "CC0 (Rijksmuseum)",
      "kaynak": "https://commons.wikimedia.org/wiki/File:Gezicht_op_de_K%C3%B8bmagergade_en_de_Rundetaarn_in_Kopenhagen,_RP-F-F18141.jpg"
     },
@@ -2564,7 +2564,7 @@
      "saat": "1895–1910",
      "radyo": "plantland-radio",
      "katman": "arsiv",
-     "fotografci": "Fotoğrafçısı bilinmiyor",
+     "fotografci": "Rijksmuseum",
      "lisans": "CC0 (Rijksmuseum)",
      "kaynak": "https://commons.wikimedia.org/wiki/File:Zwanenvijver_in_Kopenhagen,_RP-F-F18145-B.jpg"
     },
