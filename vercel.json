@@ -1,6 +1,16 @@
 {
   "redirects": [
     {
+      "source": "/:sayfa([a-z0-9-]+)(’|'|%E2%80%99|%27):ek([^/]{1,20})",
+      "destination": "/:sayfa/",
+      "permanent": false
+    },
+    {
+      "source": "/:sayfa([a-z0-9-]+)(’|'|%E2%80%99|%27):ek([^/]{1,20})/",
+      "destination": "/:sayfa/",
+      "permanent": false
+    },
+    {
       "source": "/sozler",
       "destination": "/sozluk/",
       "permanent": true
