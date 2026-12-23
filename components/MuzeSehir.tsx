@@ -255,7 +255,7 @@ export function MuzeSehir({ sehir }: { sehir: keyof typeof SEHIRLER }) {
           )}
           {c.foto && (
             <figure style={{ margin: 0 }}>
-              <Image src={c.foto.src} alt={c.foto.alt} width={c.foto.w} height={c.foto.h} priority sizes="(min-width: 820px) 420px, 100vw" style={{ width: "100%", height: "auto", aspectRatio: "4 / 5", objectFit: "cover", objectPosition: "38% 50%", display: "block", boxShadow: t.golge }} />
+              <Image src={c.foto.src} alt={c.foto.alt} width={c.foto.w} height={c.foto.h} priority decoding="sync" sizes="(min-width: 820px) 420px, 100vw" style={{ width: "100%", height: "auto", aspectRatio: "4 / 5", objectFit: "cover", objectPosition: "38% 50%", display: "block", boxShadow: t.golge }} />
               <figcaption style={altyazi}>{c.foto.not}</figcaption>
             </figure>
           )}
