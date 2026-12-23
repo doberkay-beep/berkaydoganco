@@ -163,7 +163,7 @@ export const SEHIRLER: Record<"buenos-aires" | "paris" | "dublin" | "lisboa", Se
     magaza: "hereby. on the App Store",
     play: "hereby. on Google Play",
     butun: { href: "/en/hereby/museum/", ad: "The whole museum" },
-    alt1: "Texts: copied letter for letter from public-domain editions. Selection and placement: Berkay Doğan.",
+    alt1: "Texts: copied letter for letter from printed editions. Selection and placement: Berkay Doğan.",
     alt2: "No ads · No likes · No rankings",
     atolye: "From by., Berkay Doğan’s workshop",
   },

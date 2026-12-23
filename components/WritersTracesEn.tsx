@@ -92,10 +92,10 @@ export function WritersTracesEn() {
       <section style={{ maxWidth: 760, margin: "0 auto", padding: `max(84px, 9vh) ${kenar} 1.4rem` }}>
         <p style={{ ...etiket, color: KIZIL }}>hereby. · Writers’ traces</p>
         <h1 style={{ ...serif, fontSize: "clamp(2.5rem, 8.5vw, 4.4rem)", fontWeight: 700, lineHeight: 1.02, margin: "0.7rem 0 1.4rem", letterSpacing: "-0.01em" }}>
-          Words, back where they were written<span style={{ color: KIZIL }}>.</span>
+          Words, back where they belong<span style={{ color: KIZIL }}>.</span>
         </h1>
         <p style={govde}>
-          hereby is a small iOS app by the Istanbul poet Berkay Doğan. A line of text is left at a place, and only someone who walks there can read it. Literature you read with your feet rather than your thumb.
+          hereby is a small app by the Istanbul poet Berkay Doğan. A line of text is left at a place, and only someone who walks there can read it. Literature you read with your feet rather than your thumb.
         </p>
         <p style={{ ...govde, marginTop: "0.8rem" }}>
           Writers’ traces bring the words of writers who are no longer with us back to the streets, shores and houses they wrote about. In Istanbul, two writers already wait in thirteen places. The lines are not on this page: you have to go there.
