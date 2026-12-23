@@ -1,6 +1,6 @@
 {
  "surum": 1,
- "guncelleme": "2026-12-15T18:55",
+ "guncelleme": "2026-12-23T21:00",
  "gorselKoku": "/frameby/kareler/",
  "ozelKoku": "/api/frameby/kare/",
  "anahtarAdresi": "/api/frameby/anahtar/",
@@ -2358,6 +2358,248 @@
      "fotografci": "Harry Jefferson",
      "lisans": "Kamu malı (Toronto Public Library)",
      "kaynak": "Toronto Public Library Digital Archive, 976-15-7"
+    }
+   ]
+  },
+  {
+   "id": "zurih",
+   "sehir": "Zürih",
+   "sehirEn": "Zurich",
+   "saatDilimi": "Europe/Zurich",
+   "radyolar": [
+    "radio-swiss-jazz"
+   ],
+   "kareler": [
+    {
+     "id": "zurih-z01",
+     "dikey": false,
+     "semt": "Münsterbrücke ve Grossmünster, Zürih",
+     "saat": "1864",
+     "radyo": "radio-swiss-jazz",
+     "katman": "arsiv",
+     "fotografci": "Adolphe Braun",
+     "lisans": "Kamu malı (Baugeschichtliches Archiv Zürich)",
+     "kaynak": "https://commons.wikimedia.org/wiki/File:BAZ_-_M%C3%BCnsterbr%C3%BCcke.tiff"
+    },
+    {
+     "id": "zurih-z02",
+     "dikey": false,
+     "semt": "St. Peter kulesinden Fraumünster ve göl, Zürih",
+     "saat": "c. 1875",
+     "radyo": "radio-swiss-jazz",
+     "katman": "arsiv",
+     "fotografci": "Adolphe Braun",
+     "lisans": "Kamu malı (Baugeschichtliches Archiv Zürich)",
+     "kaynak": "https://commons.wikimedia.org/wiki/File:BAZ_-_Ausblick_vom_St._Petersturm_nach_S%C3%BCden.tiff"
+    },
+    {
+     "id": "zurih-z03",
+     "dikey": false,
+     "semt": "Limmatquai ve Niederdorf, Zürih",
+     "saat": "c. 1870",
+     "radyo": "radio-swiss-jazz",
+     "katman": "arsiv",
+     "fotografci": "Adolphe Braun",
+     "lisans": "Kamu malı (Baugeschichtliches Archiv Zürich)",
+     "kaynak": "https://commons.wikimedia.org/wiki/File:BAZ_-_Blick_auf_das_untere_Limmatquai.tiff"
+    },
+    {
+     "id": "zurih-z05",
+     "dikey": false,
+     "semt": "Ay ışığında Schipfe, Zürih",
+     "saat": "1897",
+     "radyo": "radio-swiss-jazz",
+     "katman": "arsiv",
+     "fotografci": "Fotoğrafçısı bilinmiyor (Photochrom)",
+     "lisans": "Kamu malı (Zentralbibliothek Zürich)",
+     "kaynak": "https://commons.wikimedia.org/wiki/File:Z%C3%BCrich._Schipfe_bei_Mondschein_-_Photochrom_-_ZB_Z%C3%BCrich_400008246.jpg"
+    },
+    {
+     "id": "zurih-z07",
+     "dikey": false,
+     "semt": "Alpenquai'de vapur, Zürih",
+     "saat": "1897",
+     "radyo": "radio-swiss-jazz",
+     "katman": "arsiv",
+     "fotografci": "Fotoğrafçısı bilinmiyor (Photochrom)",
+     "lisans": "Kamu malı (Zentralbibliothek Zürich)",
+     "kaynak": "https://commons.wikimedia.org/wiki/File:Z%C3%BCrich._Alpenquai_-_Photochrom_-_ZB_Z%C3%BCrich_400006685.jpg"
+    },
+    {
+     "id": "zurih-z09",
+     "dikey": false,
+     "semt": "Kışın Lindenhof, Zürih",
+     "saat": "1908",
+     "radyo": "radio-swiss-jazz",
+     "katman": "arsiv",
+     "fotografci": "Bruno Wehrli",
+     "lisans": "Kamu malı (Schweizerische Nationalbibliothek)",
+     "kaynak": "https://commons.wikimedia.org/wiki/File:CH-NB_Photoglob-Wehrli_EAD-WEHR-7763-B.tif"
+    },
+    {
+     "id": "zurih-z10",
+     "dikey": false,
+     "semt": "Limmat kıyısında martılar, Zürih",
+     "saat": "1906",
+     "radyo": "radio-swiss-jazz",
+     "katman": "arsiv",
+     "fotografci": "Artur Wehrli",
+     "lisans": "Kamu malı (Schweizerische Nationalbibliothek)",
+     "kaynak": "https://commons.wikimedia.org/wiki/File:CH-NB_Photoglob-Wehrli_EAD-WEHR-17013-B.tif"
+    },
+    {
+     "id": "zurih-z11",
+     "dikey": true,
+     "semt": "Limmat'tan Grossmünster, Zürih",
+     "saat": "1905",
+     "radyo": "radio-swiss-jazz",
+     "katman": "arsiv",
+     "fotografci": "Harry Wehrli",
+     "lisans": "Kamu malı (Schweizerische Nationalbibliothek)",
+     "kaynak": "https://commons.wikimedia.org/wiki/File:CH-NB_Photoglob-Wehrli_EAD-WEHR-2515-B.tif"
+    },
+    {
+     "id": "zurih-z12",
+     "dikey": false,
+     "semt": "Tiefenbrunnen'den göl, Zürih",
+     "saat": "c. 1920",
+     "radyo": "radio-swiss-jazz",
+     "katman": "arsiv",
+     "fotografci": "Rudolf Zinggeler",
+     "lisans": "Kamu malı (Schweizerische Nationalbibliothek)",
+     "kaynak": "https://commons.wikimedia.org/wiki/File:CH-NB_Archive_Rudolf_Zinggeler_EAD-ZING-13036.tif"
+    },
+    {
+     "id": "zurih-z13",
+     "dikey": false,
+     "semt": "Kışın Arboretum, Zürih",
+     "saat": "1890–1936",
+     "radyo": "radio-swiss-jazz",
+     "katman": "arsiv",
+     "fotografci": "Rudolf Zinggeler",
+     "lisans": "Kamu malı (Schweizerische Nationalbibliothek)",
+     "kaynak": "https://commons.wikimedia.org/wiki/File:CH-NB_Archive_Rudolf_Zinggeler_EAD-ZING-7387.tif"
+    }
+   ]
+  },
+  {
+   "id": "kopenhag",
+   "sehir": "Kopenhag",
+   "sehirEn": "Copenhagen",
+   "saatDilimi": "Europe/Copenhagen",
+   "radyolar": [
+    "plantland-radio"
+   ],
+   "kareler": [
+    {
+     "id": "kopenhag-k01",
+     "dikey": false,
+     "semt": "Nyhavn, Kopenhag",
+     "saat": "c. 1900",
+     "radyo": "plantland-radio",
+     "katman": "arsiv",
+     "fotografci": "Frederik Riise",
+     "lisans": "Kamu malı (Københavns Museum)",
+     "kaynak": "https://commons.wikimedia.org/wiki/File:Nyhavn_by_Frederik_Riise.jpg"
+    },
+    {
+     "id": "kopenhag-k02",
+     "dikey": false,
+     "semt": "Søpavillonen üzerinde dolunay, Kopenhag",
+     "saat": "1893–1896",
+     "radyo": "plantland-radio",
+     "katman": "arsiv",
+     "fotografci": "Peter Elfelt",
+     "lisans": "Kamu malı (Det Kgl. Bibliotek)",
+     "kaynak": "https://commons.wikimedia.org/wiki/File:Fuldm%C3%A5ne_over_S%C3%B8pavillonen,_K%C3%B8benhavn,_1893-1896.jpg"
+    },
+    {
+     "id": "kopenhag-k03",
+     "dikey": false,
+     "semt": "Knippelsbro, Kopenhag",
+     "saat": "1880–1910",
+     "radyo": "plantland-radio",
+     "katman": "arsiv",
+     "fotografci": "Vilhelm Tryde (yayıncı)",
+     "lisans": "CC0 (Rijksmuseum)",
+     "kaynak": "https://commons.wikimedia.org/wiki/File:Gezicht_op_de_Knippelsbro_brug_in_Kopenhagen,_RP-F-F18144.jpg"
+    },
+    {
+     "id": "kopenhag-k04",
+     "dikey": false,
+     "semt": "Kongens Nytorv ve Nyhavn'ın başı, Kopenhag",
+     "saat": "1880–1910",
+     "radyo": "plantland-radio",
+     "katman": "arsiv",
+     "fotografci": "Vilhelm Tryde (yayıncı)",
+     "lisans": "CC0 (Rijksmuseum)",
+     "kaynak": "https://commons.wikimedia.org/wiki/File:Gezicht_op_het_Nieuwe_Koningsplein_en_een_kleine_aanmeerhaven_in_Kopenhagen,_RP-F-F18137.jpg"
+    },
+    {
+     "id": "kopenhag-k05",
+     "dikey": false,
+     "semt": "Limana bakış, Kopenhag",
+     "saat": "1880–1910",
+     "radyo": "plantland-radio",
+     "katman": "arsiv",
+     "fotografci": "Vilhelm Tryde (yayıncı)",
+     "lisans": "CC0 (Rijksmuseum)",
+     "kaynak": "https://commons.wikimedia.org/wiki/File:Gezicht_op_de_rede_van_Kopenhagen,_RP-F-F18136.jpg"
+    },
+    {
+     "id": "kopenhag-k06",
+     "dikey": true,
+     "semt": "Købmagergade ve Rundetaarn, Kopenhag",
+     "saat": "1880–1910",
+     "radyo": "plantland-radio",
+     "katman": "arsiv",
+     "fotografci": "Vilhelm Tryde (yayıncı)",
+     "lisans": "CC0 (Rijksmuseum)",
+     "kaynak": "https://commons.wikimedia.org/wiki/File:Gezicht_op_de_K%C3%B8bmagergade_en_de_Rundetaarn_in_Kopenhagen,_RP-F-F18141.jpg"
+    },
+    {
+     "id": "kopenhag-k08",
+     "dikey": false,
+     "semt": "Göllerin arasında Søpavillonen, Kopenhag",
+     "saat": "1895–1910",
+     "radyo": "plantland-radio",
+     "katman": "arsiv",
+     "fotografci": "Fotoğrafçısı bilinmiyor",
+     "lisans": "CC0 (Rijksmuseum)",
+     "kaynak": "https://commons.wikimedia.org/wiki/File:Zwanenvijver_in_Kopenhagen,_RP-F-F18145-B.jpg"
+    },
+    {
+     "id": "kopenhag-k10",
+     "dikey": false,
+     "semt": "Amorparken, Kopenhag",
+     "saat": "1910",
+     "radyo": "plantland-radio",
+     "katman": "arsiv",
+     "fotografci": "Fritz Theodor Benzen",
+     "lisans": "Kamu malı (Københavns Museum)",
+     "kaynak": "https://commons.wikimedia.org/wiki/File:Kbh-museum-64975-original.jpg"
+    },
+    {
+     "id": "kopenhag-k11",
+     "dikey": false,
+     "semt": "Limanda gemiler, Kopenhag",
+     "saat": "1914",
+     "radyo": "plantland-radio",
+     "katman": "arsiv",
+     "fotografci": "Peter Elfelt",
+     "lisans": "Kamu malı (Det Kgl. Bibliotek)",
+     "kaynak": "https://commons.wikimedia.org/wiki/File:Skibe_ved_kaj_i_K%C3%B8benhavns_Havn,_1914.jpg"
+    },
+    {
+     "id": "kopenhag-k13",
+     "dikey": false,
+     "semt": "Havnegade, Kopenhag",
+     "saat": "c. 1890–1900",
+     "radyo": "plantland-radio",
+     "katman": "arsiv",
+     "fotografci": "Photoglob / Detroit Publishing Co.",
+     "lisans": "Kamu malı (Library of Congress)",
+     "kaynak": "https://commons.wikimedia.org/wiki/File:Hafenstrasse_(i.e.,_Havnegade),_Copenhagen,_Denmark-LCCN2001697990.jpg"
     }
    ]
   }
