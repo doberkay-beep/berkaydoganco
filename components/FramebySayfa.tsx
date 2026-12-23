@@ -22,6 +22,7 @@ export type FramebyMetin = {
   sahne: Vitrin & { alt: string };
   nasilEtiket: string; nasil: Madde[];
   katmanEtiket: string; katmanBaslik: string; katmanlar: (Vitrin & { ad: string; d: string; s: string })[]; plusNot: string;
+  pencereEtiket: string; pencereBaslik: string; pencereMetin: string; pencereler: Vitrin[];
   ekranEtiket: string; ekranBaslik: string; ekranlar: (Madde & { c: string })[];
   fotoEtiket: string; fotoBaslik: string; fotoMetin: string; fotoYaz: string; fotoKonu: string;
   radyoEtiket: string; radyoBaslik: string; radyoMetin: string;
@@ -47,12 +48,22 @@ export const FRAMEBY_TR: FramebyMetin = {
   katmanEtiket: "Katmanlar",
   katmanBaslik: "Aynı şehir, dört ayrı bakış.",
   katmanlar: [
-    { id: "r50-0574", yer: "Eminönü, Galata Köprüsü", saat: "15:26", radyo: "JoyTürk Akustik", ad: "Gün", d: "Ücretsiz", s: "Şehrin gündüzü: iskeleler, vapurlar, kediler, ışık." },
-    { id: "arsiv-bebek", yer: "Bebek", saat: "1870 · Guillaume Berggren", radyo: "Retro Türk", ad: "Eski İstanbul", d: "Ücretsiz", s: "Kamu malı arşivden 19. yüzyıl İstanbul'u: Berggren, Sébah, Abdullah Frères." },
+    { id: "r50-0567", yer: "Eminönü, Galata Köprüsü", saat: "15:23", radyo: "Kıyı Türkçe", ad: "Gün", d: "Ücretsiz", s: "Şehrin gündüzü: iskeleler, vapurlar, kediler, ışık." },
+    { id: "arsiv-galata-03", yer: "Galata'dan İstanbul", saat: "1880'ler · Guillaume Berggren", radyo: "Kıyı Caz", ad: "Eski İstanbul", d: "Ücretsiz", s: "Kamu malı arşivden 19. yüzyıl İstanbul'u: Berggren, Sébah, Abdullah Frères." },
     { id: "r50-0031", yer: "Galata, Beyoğlu", saat: "17:05", radyo: "Smooth Jazz Deluxe", ad: "Berkay'ın İstanbul'u", d: "frameby+", s: "Yürürken çektiklerim: Galata'dan Arnavutköy'e, akşamüstü ışığı." },
     { id: "iph-20230807-013", yer: "Üsküdar, Kız Kulesi", saat: "20:39", radyo: "Kıyı Gece", ad: "Gece kıyısı", d: "frameby+", s: "Gece suyun kenarı: iskele ışıkları, köprüler, son vapur." },
   ],
   plusNot: "frameby+ yıllık abonelikle açılır; yedi gün ücretsiz denenir. Radyo ve ücretsiz katmanlar her zaman ücretsiz.",
+  pencereEtiket: "Bir şehre pencere",
+  pencereBaslik: "İstanbul'dan başka şehirlere.",
+  pencereMetin: "Menüden bir şehir seç. O şehrin eski bir fotoğrafı gelir, arkada o şehrin radyosu canlı çalar. Dört dakika sonra galeri kaldığı yerden sürer. Pencereler ücretsiz.",
+  pencereler: [
+    { id: "zurih-z13", yer: "Zürih", saat: "Arboretum · 1890–1936 · Rudolf Zinggeler", radyo: "Radio Swiss Jazz" },
+    { id: "kopenhag-k05", yer: "Kopenhag", saat: "Københavns Havn · 1880–1910 · Vilhelm Tryde", radyo: "Plantland Radio" },
+    { id: "tokyo-14", yer: "Tokyo", saat: "Ueno · c. 1895–1905", radyo: "Jazz Sakura" },
+    { id: "sao-paulo-01", yer: "São Paulo", saat: "Avenida Paulista · c. 1910", radyo: "GrooveWave Lounge" },
+    { id: "toronto-11", yer: "Toronto", saat: "c. 1890–1901", radyo: "Smooth Jazz Deluxe" },
+  ],
   ekranEtiket: "Her ekranda",
   ekranBaslik: "Duvarda bir pencere.",
   ekranlar: [
@@ -92,12 +103,22 @@ export const FRAMEBY_EN: FramebyMetin = {
   katmanEtiket: "Layers",
   katmanBaslik: "One city, four ways of looking.",
   katmanlar: [
-    { id: "r50-0574", yer: "Eminönü, Galata Köprüsü", saat: "15:26", radyo: "JoyTürk Akustik", ad: "Day", d: "Free", s: "The city by day: piers, ferries, cats, light." },
-    { id: "arsiv-bebek", yer: "Bebek", saat: "1870 · Guillaume Berggren", radyo: "Retro Türk", ad: "Old Istanbul", d: "Free", s: "19th-century Istanbul from public-domain archives: Berggren, Sébah, Abdullah Frères." },
+    { id: "r50-0567", yer: "Eminönü, Galata Köprüsü", saat: "15:23", radyo: "Kıyı Türkçe", ad: "Day", d: "Free", s: "The city by day: piers, ferries, cats, light." },
+    { id: "arsiv-galata-03", yer: "Istanbul from Galata", saat: "1880s · Guillaume Berggren", radyo: "Kıyı Caz", ad: "Old Istanbul", d: "Free", s: "19th-century Istanbul from public-domain archives: Berggren, Sébah, Abdullah Frères." },
     { id: "r50-0031", yer: "Galata, Beyoğlu", saat: "17:05", radyo: "Smooth Jazz Deluxe", ad: "Berkay's Istanbul", d: "frameby+", s: "What I photograph as I walk: from Galata to Arnavutköy, late-afternoon light." },
     { id: "iph-20230807-013", yer: "Üsküdar, Kız Kulesi", saat: "20:39", radyo: "Kıyı Gece", ad: "Night Shore", d: "frameby+", s: "The water's edge at night: pier lights, bridges, the last ferry." },
   ],
   plusNot: "frameby+ is a yearly subscription with a seven-day free trial. The radio and the free layers are always free.",
+  pencereEtiket: "A window to a city",
+  pencereBaslik: "From Istanbul to other cities.",
+  pencereMetin: "Pick a city from the menu. An old photograph of that city appears, with that city's radio playing live behind it. After four minutes the gallery carries on where it left off. The windows are free.",
+  pencereler: [
+    { id: "zurih-z13", yer: "Zürich", saat: "Arboretum · 1890–1936 · Rudolf Zinggeler", radyo: "Radio Swiss Jazz" },
+    { id: "kopenhag-k05", yer: "Copenhagen", saat: "Københavns Havn · 1880–1910 · Vilhelm Tryde", radyo: "Plantland Radio" },
+    { id: "tokyo-14", yer: "Tokyo", saat: "Ueno · c. 1895–1905", radyo: "Jazz Sakura" },
+    { id: "sao-paulo-01", yer: "São Paulo", saat: "Avenida Paulista · c. 1910", radyo: "GrooveWave Lounge" },
+    { id: "toronto-11", yer: "Toronto", saat: "c. 1890–1901", radyo: "Smooth Jazz Deluxe" },
+  ],
   ekranEtiket: "On every screen",
   ekranBaslik: "A window on the wall.",
   ekranlar: [
@@ -134,8 +155,8 @@ function Kare({ v, buyuk, alt }: { v: Vitrin; buyuk?: boolean; alt: string }) {
     <div style={{ position: "relative", aspectRatio: "16 / 9", overflow: "hidden", background: "#0E0D0C", borderRadius: buyuk ? "22px" : "16px" }}>
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img src={`/frameby/kareler/${v.id}.jpg`} alt={alt} loading={buyuk ? "eager" : "lazy"} style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover" }} />
-      <div style={{ position: "absolute", inset: 0, background: "linear-gradient(to bottom, transparent 45%, rgba(0,0,0,0.62))" }} />
-      <div style={{ position: "absolute", left: buyuk ? "4.5%" : "6%", right: "6%", bottom: buyuk ? "7%" : "8%", color: "#F2EEE6" }}>
+      <div style={{ position: "absolute", inset: 0, background: "linear-gradient(to bottom, transparent 28%, rgba(0,0,0,0.42) 58%, rgba(0,0,0,0.78))" }} />
+      <div style={{ position: "absolute", left: buyuk ? "4.5%" : "6%", right: "6%", bottom: buyuk ? "7%" : "8%", color: "#F2EEE6", textShadow: "0 1px 10px rgba(0,0,0,0.55)" }}>
         <p style={{ ...bodoni, fontSize: buyuk ? "clamp(1.6rem, 4.6vw, 3.4rem)" : "clamp(1.1rem, 2.2vw, 1.45rem)" }}>{v.yer}</p>
         <p style={{ display: "flex", alignItems: "center", gap: "0.7rem", marginTop: buyuk ? "0.7rem" : "0.4rem", fontSize: buyuk ? "clamp(0.7rem, 1.3vw, 0.95rem)" : "0.72rem", flexWrap: "wrap" }}>
           <span style={{ opacity: 0.85 }}>{v.saat}</span>
@@ -156,6 +177,8 @@ export function FramebySayfa({ m }: { m: FramebyMetin }) {
       <style>{`
         .fb-iki{display:grid;gap:1rem;grid-template-columns:minmax(0,1fr)}
         @media (min-width:760px){.fb-iki{grid-template-columns:repeat(2,minmax(0,1fr))}}
+        .fb-bes{display:grid;gap:1rem;grid-template-columns:minmax(0,1fr)}
+        @media (min-width:760px){.fb-bes{grid-template-columns:repeat(6,minmax(0,1fr))}.fb-bes>*{grid-column:span 2}.fb-bes>:nth-child(-n+2){grid-column:span 3}}
         .fb-dort{display:grid;gap:1rem;grid-template-columns:minmax(0,1fr)}
         @media (min-width:700px){.fb-dort{grid-template-columns:repeat(2,minmax(0,1fr))}}
         @media (min-width:1000px){.fb-dort{grid-template-columns:repeat(4,minmax(0,1fr))}}
@@ -210,6 +233,16 @@ export function FramebySayfa({ m }: { m: FramebyMetin }) {
           ))}
         </div>
         <p style={{ ...serif, fontStyle: "italic", marginTop: "2rem", textAlign: "center", opacity: 0.8 }}>{m.plusNot}</p>
+      </section>
+
+      {/* BİR ŞEHRE PENCERE: katalogdaki şehir pencerelerinden birer kare; radyolar o pencerenin izinli radyosu */}
+      <section id="pencere" style={bolum}>
+        <p style={{ ...mono, opacity: 0.6, textAlign: "center" }}>{m.pencereEtiket}</p>
+        <h2 style={{ ...serif, fontWeight: 400, fontSize: "clamp(2rem, 5.4vw, 3.4rem)", lineHeight: 1.1, marginTop: "0.8rem", textAlign: "center" }}>{m.pencereBaslik}</h2>
+        <p style={{ ...serif, fontSize: "1.15rem", lineHeight: 1.6, margin: "1.1rem auto 0", maxWidth: "640px", textAlign: "center", opacity: 0.85 }}>{m.pencereMetin}</p>
+        <div className="fb-bes" style={{ marginTop: "2.2rem" }}>
+          {m.pencereler.map((p) => <Kare key={p.id} v={p} alt={`${p.yer}: ${p.saat}`} />)}
+        </div>
       </section>
 
       {/* HER EKRANDA */}
