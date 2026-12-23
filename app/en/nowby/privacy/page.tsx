@@ -12,7 +12,7 @@ export default function PrivacyPage() {
     <NowbyYasal en baslik="Privacy policy" guncelleme="December 23, 2026">
       <p>nowby. is developed by Berkay Doğan. This page explains what information the nowby. apps on iPhone, iPad, Mac, Apple TV, Apple Watch, Android and Windows, and the nowby. Alexa skill, use and why.</p>
       <h2 style={h2}>No account</h2>
-      <p>nowby. doesn't ask you to sign up. Your name, email, phone number or location is never collected. (The application form for station owners is the only exception; see "Station applications" below.)</p>
+      <p>nowby. doesn't ask you to sign up. Your name, email, phone number or precise location is never collected. (The application form for station owners is the only exception; see "Station applications" below.)</p>
       <h2 style={h2}>Radio streams</h2>
       <p>When you listen to a station, the stream is played directly from that station's own server; like any internet connection, the station sees your IP address. For some stations, nowby.co only redirects you to the station's official stream address; the stream never passes through our servers. The stream itself is never recorded anywhere; how listens are counted is explained under "Listening counts" below.</p>
       <h2 style={h2}>Listening counts</h2>

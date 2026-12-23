@@ -12,7 +12,7 @@ export default function GizlilikPage() {
     <NowbyYasal baslik="Gizlilik politikası" guncelleme="23 Aralık 2026">
       <p>nowby'ı Berkay Doğan geliştirir. Bu sayfa; iPhone, iPad, Mac, Apple TV, Apple Watch, Android ve Windows'taki nowby. uygulamalarının ve Alexa becerisinin hangi bilgileri neden kullandığını açıklar.</p>
       <h2 style={h2}>Hesap yok</h2>
-      <p>nowby. kayıt istemez. Adın, e-postan, telefon numaran ya da konumun alınmaz. (Radyo sahiplerinin başvuru formu bunun tek istisnasıdır; aşağıda "Radyo başvurusu" bölümüne bak.)</p>
+      <p>nowby. kayıt istemez. Adın, e-postan, telefon numaran ya da kesin konumun alınmaz. (Radyo sahiplerinin başvuru formu bunun tek istisnasıdır; aşağıda "Radyo başvurusu" bölümüne bak.)</p>
       <h2 style={h2}>Radyo yayınları</h2>
       <p>Bir radyoyu dinlediğinde yayın doğrudan o radyonun kendi sunucusundan çalınır; radyo, her internet bağlantısında olduğu gibi IP adresini görür. Bazı radyolarda nowby.co seni yalnızca radyonun resmî yayın adresine yönlendirir; yayın sunucumuzdan geçmez. Yayının kendisi hiçbir yerde kaydedilmez; dinlemelerin nasıl sayıldığı aşağıdaki "Dinleme sayımı" bölümünde.</p>
       <h2 style={h2}>Dinleme sayımı</h2>
