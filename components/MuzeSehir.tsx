@@ -16,7 +16,7 @@ type Sehir = {
   video?: string;
   kapak?: string;
   foto?: Foto;
-  casa?: { baslik: string; cift: Foto[]; genis?: Foto; diger: Foto[]; kunye: string };
+  casa?: { baslik: string; cift: Foto[]; genis?: Foto; gece?: { baslik: string; metin: string; kaynak: string; href: string }; diger: Foto[]; kunye: string };
   tema: { zemin: string; yazi: string; soluk: string; cizgi: string; vurgu: string; golge: string };
   ust: string;
   giris1: string;
@@ -53,6 +53,13 @@ export const SEHIRLER: Record<"buenos-aires" | "paris" | "dublin" | "lisboa", Se
         { src: "/hereby/carriego/fachada-anos-70.jpg", w: 960, h: 612, alt: "Fachada de la Casa de Carriego en blanco y negro, con la sombra de los árboles sobre la pared", not: "Años 70" },
         { src: "/hereby/carriego/fachada-hoy.jpg", w: 960, h: 640, alt: "Fachada blanca de la Casa de Carriego, con la puerta de madera y dos ventanas con rejas", not: "Hoy" },
       ],
+      // 24 Ara: 20 Aralık 1975 gecesi; tarih, avlu, keten örtülü masa ve doğaçlama konuşma iki kaynakta (L. Alposta'nın blogu + La Nación 2015); Julio Carriego ve kadeh yalnız blogda. Fotoğraf yok: izin bekleniyor.
+      gece: {
+        baslik: "Una Navidad en el patio",
+        metin: "El 20 de diciembre de 1975, en el patio de la casa, una mesa navideña con mantel de lino esperaba a Borges. Cuarenta y cinco años antes había escrito un libro sobre el poeta de este barrio. Llegó con Luis Alposta, poeta y médico; entre los amigos estaba Julio, el hermano de Carriego. Borges improvisó unas palabras sobre Evaristo, y después todos brindaron.",
+        kaynak: "Lo cuenta Luis Alposta en su blog",
+        href: "https://mosaicosportenos.blogspot.com/2016/12/acerca-del-dia-en-que-compartimos-una.html",
+      },
       diger: [
         { src: "/hereby/carriego/patio.jpg", w: 960, h: 640, alt: "Patio blanco de la biblioteca con una planta alta y piso de mosaicos", not: "El patio" },
         { src: "/hereby/carriego/biblioteca.jpg", w: 960, h: 640, alt: "Sala con estantes llenos de libros y una ventana con sol", not: "La biblioteca" },
@@ -291,6 +298,13 @@ export function MuzeSehir({ sehir }: { sehir: keyof typeof SEHIRLER }) {
             <div className="ms-borges">
               <Image src={c.casa.genis.src} alt={c.casa.genis.alt} width={c.casa.genis.w} height={c.casa.genis.h} sizes="(min-width: 700px) 340px, 100vw" style={{ width: "100%", height: "auto", display: "block" }} />
               <p style={{ ...govde, fontStyle: "italic", margin: 0 }}>{c.casa.genis.not}</p>
+            </div>
+            )}
+            {c.casa.gece && (
+            <div style={{ margin: "2.8rem 0" }}>
+              <h3 style={{ ...manset, fontSize: "clamp(1.9rem, 4.5vw, 2.6rem)", lineHeight: 1.1, letterSpacing: "-0.02em", margin: "0 0 1rem" }}>{c.casa.gece.baslik}</h3>
+              <p style={{ ...govde, margin: 0 }}>{c.casa.gece.metin}</p>
+              <a href={c.casa.gece.href} target="_blank" rel="noopener noreferrer" style={{ ...bag, marginTop: "0.6rem" }}>{c.casa.gece.kaynak}</a>
             </div>
             )}
             <div className="ms-cift">{c.casa.diger.map((f) => fotograf(f, "3 / 2"))}</div>
