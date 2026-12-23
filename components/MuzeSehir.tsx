@@ -135,8 +135,8 @@ export const SEHIRLER: Record<"buenos-aires" | "paris" | "dublin" | "lisboa", Se
   dublin: {
     dil: "en",
     ad: "Dublin",
-    video: "/hereby/dublin.mp4",
-    kapak: "/hereby/dublin-kapak.jpg",
+    // 24 Ara: yapay zekâ kulesi kaldırıldı; gerçek Sandycove fotoğrafı (CC0, Conor Luddy, 2015, Wikimedia Commons).
+    foto: { src: "/hereby/dublin/sandycove.jpg", w: 1080, h: 1350, alt: "Granite rocks on the shore at Sandycove under a pale blue sky, with the round James Joyce Tower across the water", not: "Sandycove, with the tower across the water. Photo: Conor Luddy" },
     tema: { zemin: "linear-gradient(180deg, #F3F7FB 0%, #E3EDF6 55%, #EAF2F9 100%)", yazi: "#0B1A2E", soluk: "rgba(11,26,46,.74)", cizgi: "rgba(11,26,46,.16)", vurgu: "#245C8F", golge: "0 30px 80px rgba(11,26,46,.22)" },
     ust: "Open-Air Museum of Literature · by hereby.",
     giris1: "The opening of Ulysses waits by the tower where the novel begins, on its first morning. No ticket, no opening hours. One rule: you have to go to the work.",
