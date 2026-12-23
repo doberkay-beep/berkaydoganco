@@ -1,6 +1,6 @@
 {
  "surum": 1,
- "guncelleme": "2026-12-23T21:00",
+ "guncelleme": "2026-12-23T21:20",
  "gorselKoku": "/frameby/kareler/",
  "ozelKoku": "/api/frameby/kare/",
  "anahtarAdresi": "/api/frameby/anahtar/",
@@ -2373,7 +2373,7 @@
     {
      "id": "zurih-z01",
      "dikey": false,
-     "semt": "Münsterbrücke ve Grossmünster, Zürih",
+     "semt": "Münsterbrücke, Grossmünster, Zürich",
      "saat": "1864",
      "radyo": "radio-swiss-jazz",
      "katman": "arsiv",
@@ -2384,7 +2384,7 @@
     {
      "id": "zurih-z02",
      "dikey": false,
-     "semt": "St. Peter kulesinden Fraumünster ve göl, Zürih",
+     "semt": "Fraumünster, Zürichsee, Zürich",
      "saat": "c. 1875",
      "radyo": "radio-swiss-jazz",
      "katman": "arsiv",
@@ -2395,7 +2395,7 @@
     {
      "id": "zurih-z03",
      "dikey": false,
-     "semt": "Limmatquai ve Niederdorf, Zürih",
+     "semt": "Limmatquai, Niederdorf, Zürich",
      "saat": "c. 1870",
      "radyo": "radio-swiss-jazz",
      "katman": "arsiv",
@@ -2406,7 +2406,7 @@
     {
      "id": "zurih-z05",
      "dikey": false,
-     "semt": "Ay ışığında Schipfe, Zürih",
+     "semt": "Schipfe, Zürich",
      "saat": "1897",
      "radyo": "radio-swiss-jazz",
      "katman": "arsiv",
@@ -2417,7 +2417,7 @@
     {
      "id": "zurih-z07",
      "dikey": false,
-     "semt": "Alpenquai'de vapur, Zürih",
+     "semt": "Alpenquai, Zürich",
      "saat": "1897",
      "radyo": "radio-swiss-jazz",
      "katman": "arsiv",
@@ -2428,7 +2428,7 @@
     {
      "id": "zurih-z09",
      "dikey": false,
-     "semt": "Kışın Lindenhof, Zürih",
+     "semt": "Lindenhof, Zürich",
      "saat": "1908",
      "radyo": "radio-swiss-jazz",
      "katman": "arsiv",
@@ -2439,7 +2439,7 @@
     {
      "id": "zurih-z10",
      "dikey": false,
-     "semt": "Limmat kıyısında martılar, Zürih",
+     "semt": "Limmat, Zürich",
      "saat": "1906",
      "radyo": "radio-swiss-jazz",
      "katman": "arsiv",
@@ -2450,7 +2450,7 @@
     {
      "id": "zurih-z11",
      "dikey": true,
-     "semt": "Limmat'tan Grossmünster, Zürih",
+     "semt": "Grossmünster, Limmat, Zürich",
      "saat": "1905",
      "radyo": "radio-swiss-jazz",
      "katman": "arsiv",
@@ -2461,7 +2461,7 @@
     {
      "id": "zurih-z12",
      "dikey": false,
-     "semt": "Tiefenbrunnen'den göl, Zürih",
+     "semt": "Tiefenbrunnen, Zürichsee, Zürich",
      "saat": "c. 1920",
      "radyo": "radio-swiss-jazz",
      "katman": "arsiv",
@@ -2472,7 +2472,7 @@
     {
      "id": "zurih-z13",
      "dikey": false,
-     "semt": "Kışın Arboretum, Zürih",
+     "semt": "Arboretum, Zürich",
      "saat": "1890–1936",
      "radyo": "radio-swiss-jazz",
      "katman": "arsiv",
@@ -2494,7 +2494,7 @@
     {
      "id": "kopenhag-k01",
      "dikey": false,
-     "semt": "Nyhavn, Kopenhag",
+     "semt": "Nyhavn, København",
      "saat": "c. 1900",
      "radyo": "plantland-radio",
      "katman": "arsiv",
@@ -2505,7 +2505,7 @@
     {
      "id": "kopenhag-k02",
      "dikey": false,
-     "semt": "Søpavillonen üzerinde dolunay, Kopenhag",
+     "semt": "Søpavillonen, København",
      "saat": "1893–1896",
      "radyo": "plantland-radio",
      "katman": "arsiv",
@@ -2516,7 +2516,7 @@
     {
      "id": "kopenhag-k03",
      "dikey": false,
-     "semt": "Knippelsbro, Kopenhag",
+     "semt": "Knippelsbro, København",
      "saat": "1880–1910",
      "radyo": "plantland-radio",
      "katman": "arsiv",
@@ -2527,7 +2527,7 @@
     {
      "id": "kopenhag-k04",
      "dikey": false,
-     "semt": "Kongens Nytorv ve Nyhavn'ın başı, Kopenhag",
+     "semt": "Kongens Nytorv, Nyhavn, København",
      "saat": "1880–1910",
      "radyo": "plantland-radio",
      "katman": "arsiv",
@@ -2538,7 +2538,7 @@
     {
      "id": "kopenhag-k05",
      "dikey": false,
-     "semt": "Limana bakış, Kopenhag",
+     "semt": "Københavns Havn",
      "saat": "1880–1910",
      "radyo": "plantland-radio",
      "katman": "arsiv",
@@ -2549,7 +2549,7 @@
     {
      "id": "kopenhag-k06",
      "dikey": true,
-     "semt": "Købmagergade ve Rundetaarn, Kopenhag",
+     "semt": "Købmagergade, Rundetaarn, København",
      "saat": "1880–1910",
      "radyo": "plantland-radio",
      "katman": "arsiv",
@@ -2560,7 +2560,7 @@
     {
      "id": "kopenhag-k08",
      "dikey": false,
-     "semt": "Göllerin arasında Søpavillonen, Kopenhag",
+     "semt": "Søpavillonen, Søerne, København",
      "saat": "1895–1910",
      "radyo": "plantland-radio",
      "katman": "arsiv",
@@ -2571,7 +2571,7 @@
     {
      "id": "kopenhag-k10",
      "dikey": false,
-     "semt": "Amorparken, Kopenhag",
+     "semt": "Amorparken, København",
      "saat": "1910",
      "radyo": "plantland-radio",
      "katman": "arsiv",
@@ -2582,7 +2582,7 @@
     {
      "id": "kopenhag-k11",
      "dikey": false,
-     "semt": "Limanda gemiler, Kopenhag",
+     "semt": "Københavns Havn",
      "saat": "1914",
      "radyo": "plantland-radio",
      "katman": "arsiv",
@@ -2593,7 +2593,7 @@
     {
      "id": "kopenhag-k13",
      "dikey": false,
-     "semt": "Havnegade, Kopenhag",
+     "semt": "Havnegade, København",
      "saat": "c. 1890–1900",
      "radyo": "plantland-radio",
      "katman": "arsiv",
