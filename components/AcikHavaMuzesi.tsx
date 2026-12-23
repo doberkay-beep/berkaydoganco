@@ -1,10 +1,11 @@
+import Image from "next/image";
 import Link from "next/link";
 import { MuzeGece } from "@/components/MuzeGece";
 import { HEREBY_APP_STORE, HEREBY_PLAY } from "@/lib/site";
 
 /* hereby. · Açık Hava Edebiyat Müzesi / Open-Air Museum of Literature (21 Aralık 2026 açılışı için, 2 Ara 2026 taslak).
    Koleksiyon hereby'deki CANLI yazar izlerinden (2 Ara'da veritabanından okundu): Orhan Veli 10, Sait Faik 7, Tevfik Fikret 2
-   (İstanbul), Evaristo Carriego 1 + Alfonsina Storni 1 (Buenos Aires, Biblioteca Evaristo Carriego ile), Victor Hugo 1 (Paris, Maison de Victor Hugo ile; 9 Ara eklendi, iz 21 Ara 16:56 Paris'te açılır), James Joyce 1 (Dublin, James Joyce Tower ile; Alice Ryan 10 Ara onayladı, iz açık), Eça de Queiroz 1 (Lizbon, Fundação Eça de Queiroz ile; 15 Ara onaylı, iz 21 Ara açılır), Lee Keun Ho 1 (konuk,
+   (İstanbul), Evaristo Carriego 1 + Alfonsina Storni 1 (Buenos Aires, Biblioteca Evaristo Carriego ile), Victor Hugo 1 (Paris, Maison de Victor Hugo ile; 9 Ara eklendi, iz 21 Ara 16:56 Paris'te açılır), James Joyce 1 (Dublin, James Joyce Tower ile; Alice Ryan 10 Ara onayladı, iz açık), Eça de Queiroz 1 (Lizbon, Fundação Eça de Queiroz ile; 15 Ara onaylı, iz 21 Ara açılır), Jan Neruda 1 (Prag, kamu malı, ortaksız; 23 Ara eklendi), Lee Keun Ho 1 (konuk,
    kendi izniyle). Gizli izler (Montréal/Nelligan vb.) ve mektup gönderilip cevap bekleyen kurumlar anılmaz.
    Sözler sayfada yazmaz: yalnız oraya gidene açılır. Koordinatlar canlı izlerle aynı. */
 
@@ -22,7 +23,7 @@ const etiket: React.CSSProperties = { fontFamily: "var(--font-etiket), system-ui
 
 type Dil = "tr" | "en" | "fr";
 type Eser = { yer: string; yerEn?: string; yerFr?: string; eser: string; lat: number; lon: number };
-type Salon = { yazar: string; yillar: string; yillarDil?: Partial<Record<Dil, string>>; aciklama: Record<Dil, string>; eserler: Eser[]; ortak?: Record<Dil, string>; sayfa?: { href: string; ad: Record<Dil, string> } };
+type Salon = { yazar: string; yillar: string; yillarDil?: Partial<Record<Dil, string>>; aciklama: Record<Dil, string>; eserler: Eser[]; ortak?: Record<Dil, string>; sayfa?: { href: string; ad: Record<Dil, string> }; cift?: { src: string; w: number; h: number; alt: Record<Dil, string>; not: Record<Dil, string> }[]; kunye?: Record<Dil, string> };
 type Kanat = { ad: Record<Dil, string>; alt: Record<Dil, string>; salonlar: Salon[] };
 
 const KANATLAR: Kanat[] = [
@@ -98,6 +99,11 @@ const KANATLAR: Kanat[] = [
         },
         ortak: { tr: "Biblioteca Evaristo Carriego ile birlikte", en: "Together with the Biblioteca Evaristo Carriego", fr: "Avec la Biblioteca Evaristo Carriego" },
         sayfa: { href: "/hereby/buenos-aires", ad: { tr: "İspanyolca salon sayfası · ilk ortağımız", en: "Spanish page of the room · our first partner", fr: "Page de la salle en espagnol · notre premier partenaire" } },
+        cift: [
+          { src: "/hereby/carriego/fachada-anos-70.jpg", w: 960, h: 612, alt: { tr: "Casa de Carriego’nun cephesi, siyah beyaz: kapı, demirli iki pencere, duvarda plaketler", en: "The front of the Casa de Carriego in black and white: the door, two barred windows, plaques on the wall", fr: "La façade de la Casa de Carriego en noir et blanc : la porte, deux fenêtres à barreaux, des plaques au mur" }, not: { tr: "1970’ler", en: "The 1970s", fr: "Les années 1970" } },
+          { src: "/hereby/carriego/fachada-hoy.jpg", w: 960, h: 640, alt: { tr: "Aynı cephe bugün: beyaz duvar, ahşap kapı, pencerelerin ardında kitap rafları", en: "The same front today: white wall, wooden door, bookshelves behind the windows", fr: "La même façade aujourd’hui : mur blanc, porte en bois, étagères de livres derrière les fenêtres" }, not: { tr: "Bugün", en: "Today", fr: "Aujourd’hui" } },
+        ],
+        kunye: { tr: "Aynı kapı. Fotoğraflar: Biblioteca Evaristo Carriego", en: "The same door. Photos: Biblioteca Evaristo Carriego", fr: "La même porte. Photos : Biblioteca Evaristo Carriego" },
         eserler: [
           { yer: "Casa de Carriego · Palermo", eser: "El camino de nuestra casa (1913)", lat: -34.594216, lon: -58.416043 },
           { yer: "Calle Florida", eser: "Encuentro (1925)", lat: -34.607571, lon: -58.374453 },
@@ -143,6 +149,18 @@ const KANATLAR: Kanat[] = [
         sayfa: { href: "/hereby/lisboa", ad: { tr: "Portekizce salon sayfası", en: "Page of the room in Portuguese", fr: "Page de la salle en portugais" } },
         eserler: [
           { yer: "Santo Amaro · Solar dos Sabugosas", yerEn: "Santo Amaro, the Solar dos Sabugosas", yerFr: "Santo Amaro, le Solar dos Sabugosas", eser: "Os Maias (1888)", lat: 38.7029211, lon: -9.1802652 },
+        ],
+      },
+      {
+        yazar: "Jan Neruda",
+        yillar: "Prag", yillarDil: { en: "Prague", fr: "Prague" },
+        aciklama: {
+          tr: "Malá Strana Öyküleri’nden bir cümle, geçtiği sokakta: bir yaz günü biri yokuştan iner, herkes durup ona bakar. O zamanki adı Ostruhová olan sokak bugün Neruda’nın adını taşıyor. Çekçe aslıyla.",
+          en: "A sentence from the Malá Strana tales, in the street where it happens: on a summer day a man walks down the hill and everyone stops to look. The street, then called Ostruhová, now bears Neruda’s name. In the original Czech.",
+          fr: "Une phrase des Contes de Malá Strana, dans la rue où elle se passe : un jour d’été, un homme descend la pente et tout le monde s’arrête pour le regarder. La rue, alors appelée Ostruhová, porte aujourd’hui le nom de Neruda. En tchèque original.",
+        },
+        eserler: [
+          { yer: "Nerudova · Malá Strana", eser: "Povídky malostranské (1878)", lat: 50.08852, lon: 14.397224 },
         ],
       },
     ],
@@ -299,7 +317,8 @@ export function AcikHavaMuzesi({ dil }: { dil: Dil }) {
     <main lang={dil} style={{ color: KAGIT, position: "relative" }}>
       <style>{`
         .ahm-eserler{display:grid;gap:0 2rem;grid-template-columns:minmax(0,1fr)}
-        @media (min-width:700px){.ahm-eserler{grid-template-columns:repeat(3,minmax(0,1fr))}}
+        .ahm-cift{display:grid;gap:1rem;grid-template-columns:minmax(0,1fr)}
+        @media (min-width:700px){.ahm-eserler{grid-template-columns:repeat(3,minmax(0,1fr))}.ahm-cift{grid-template-columns:repeat(2,minmax(0,1fr))}}
       `}</style>
 
       <MuzeGece dil={dil} />
@@ -325,6 +344,19 @@ export function AcikHavaMuzesi({ dil }: { dil: Dil }) {
               <p style={{ maxWidth: 680, opacity: 0.75, lineHeight: 1.55, margin: "0.5rem 0 0.4rem" }}>{s.aciklama[dil]}</p>
               {s.ortak ? <p style={{ ...serif, fontStyle: "italic", color: TURKUAZ, margin: "0 0 0.9rem" }}>{s.ortak[dil]}</p> : <div style={{ height: "0.5rem" }} />}
               {s.sayfa && <p style={{ margin: "-0.4rem 0 0.9rem" }}><Link href={s.sayfa.href} lang={s.sayfa.href.includes("paris") ? "fr" : s.sayfa.href.includes("dublin") ? "en" : s.sayfa.href.includes("lisboa") ? "pt" : "es"} style={{ fontFamily: "var(--font-etiket), system-ui, sans-serif", fontSize: "0.88rem", fontWeight: 600, color: KAGIT, textDecoration: "underline", textUnderlineOffset: 3 }}>{s.sayfa.ad[dil]} →</Link></p>}
+              {s.cift && (
+                <figure style={{ margin: "0.4rem 0 1.4rem" }}>
+                  <div className="ahm-cift">
+                    {s.cift.map((c) => (
+                      <div key={c.src}>
+                        <Image src={c.src} alt={c.alt[dil]} width={c.w} height={c.h} sizes="(min-width:700px) 474px, 92vw" style={{ display: "block", width: "100%", height: "auto", aspectRatio: "3 / 2", objectFit: "cover" }} />
+                        <p style={{ ...etiket, margin: "0.5rem 0 0" }}>{c.not[dil]}</p>
+                      </div>
+                    ))}
+                  </div>
+                  <figcaption style={{ ...serif, fontStyle: "italic", opacity: 0.7, marginTop: "0.6rem" }}>{s.kunye?.[dil]}</figcaption>
+                </figure>
+              )}
               <ol className="ahm-eserler" style={{ listStyle: "none", padding: 0, margin: 0 }}>
                 {s.eserler.map((e) => (
                   <li key={e.yer + e.eser} style={{ borderTop: CIZGI, padding: "1rem 0 0.4rem", display: "grid", gap: "0.25rem" }}>
