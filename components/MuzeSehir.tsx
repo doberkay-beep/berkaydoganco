@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { HEREBY_APP_STORE, HEREBY_PLAY } from "@/lib/site";
 
@@ -7,11 +8,15 @@ import { HEREBY_APP_STORE, HEREBY_PLAY } from "@/lib/site";
    iz 21 Ara 16:56 Paris gün batımında açılır; James Joyce Tower 9 Ara evet, iz 10 Ara'dan beri açık. Kişi adı yazılmaz, yalnız kurum.
    Müze ilkesi: sözler sayfada yazmaz; yalnız oraya gidene açılır. Videolar yapay zekâ (Gemini/Veo), etiketli. Koordinatlar canlı izlerle aynı. */
 
+type Foto = { src: string; w: number; h: number; alt: string; not: string };
+
 type Sehir = {
   dil: "es" | "fr" | "en" | "pt";
   ad: string;
   video?: string;
   kapak?: string;
+  foto?: Foto;
+  casa?: { baslik: string; cift: Foto[]; genis?: Foto; diger: Foto[]; kunye: string };
   tema: { zemin: string; yazi: string; soluk: string; cizgi: string; vurgu: string; golge: string };
   ust: string;
   giris1: string;
@@ -40,7 +45,20 @@ export const SEHIRLER: Record<"buenos-aires" | "paris" | "dublin" | "lisboa", Se
   "buenos-aires": {
     dil: "es",
     ad: "Buenos Aires",
-    // 21 Ara: Casa de Carriego (Martina) — yapay zekâ kapısı gerçek kapı değil; gerçek fotoğraflar gelene kadar görsel yok
+    // 23 Ara: gerçek fotoğraflar Biblioteca Evaristo Carriego'dan geldi (izin: "usálas, son para eso"); yapay zekâ kapısı 21 Ara'da kaldırılmıştı.
+    foto: { src: "/hereby/carriego/zaguan.jpg", w: 960, h: 640, alt: "Zaguán de la Casa de Carriego con azulejos verdes, turquesas y bordó, y la puerta de reja que da a la calle", not: "El zaguán de la Casa de Carriego" },
+    casa: {
+      baslik: "La casa, entonces y hoy",
+      cift: [
+        { src: "/hereby/carriego/fachada-anos-70.jpg", w: 960, h: 612, alt: "Fachada de la Casa de Carriego en blanco y negro, con la sombra de los árboles sobre la pared", not: "Años 70" },
+        { src: "/hereby/carriego/fachada-hoy.jpg", w: 960, h: 640, alt: "Fachada blanca de la Casa de Carriego, con la puerta de madera y dos ventanas con rejas", not: "Hoy" },
+      ],
+      diger: [
+        { src: "/hereby/carriego/patio.jpg", w: 960, h: 640, alt: "Patio blanco de la biblioteca con una planta alta y piso de mosaicos", not: "El patio" },
+        { src: "/hereby/carriego/biblioteca.jpg", w: 960, h: 640, alt: "Sala con estantes llenos de libros y una ventana con sol", not: "La biblioteca" },
+      ],
+      kunye: "Fotos: Biblioteca Evaristo Carriego",
+    },
     tema: { zemin: "radial-gradient(120% 70% at 50% 0%, #16304f 0%, #0B1A2E 60%)", yazi: "#EAF2F9", soluk: "rgba(234,242,249,.72)", cizgi: "rgba(234,242,249,.16)", vurgu: "#3FB8C0", golge: "0 30px 90px rgba(0,0,0,.45)" },
     ust: "Museo de Literatura al Aire Libre · por hereby.",
     giris1: "Dos poemas esperan en las calles donde nacieron. Sin entrada, sin horarios. Una sola regla: hay que ir hasta la obra.",
@@ -193,6 +211,13 @@ export function MuzeSehir({ sehir }: { sehir: keyof typeof SEHIRLER }) {
   const bolum = (ust = "3rem"): React.CSSProperties => ({ maxWidth: 980, margin: "0 auto", padding: `${ust} ${kenar} 0` });
   const bag: React.CSSProperties = { display: "inline-flex", alignItems: "center", minHeight: 44, color: t.yazi, fontFamily: "var(--font-etiket), system-ui, sans-serif", fontSize: 15, fontWeight: 600, textDecoration: "underline", textUnderlineOffset: 4 };
   const nokta = <span aria-hidden style={{ display: "inline-block", width: 7, height: 7, borderRadius: "50%", background: KIZIL, marginRight: 9, verticalAlign: "0.22em" }} />;
+  const altyazi: React.CSSProperties = { ...etiket, fontWeight: 500, margin: "0.6rem 0 0" };
+  const fotograf = (f: Foto, oran: string) => (
+    <figure key={f.src} style={{ margin: 0 }}>
+      <Image src={f.src} alt={f.alt} width={f.w} height={f.h} sizes="(min-width: 700px) 470px, 100vw" style={{ width: "100%", height: "auto", aspectRatio: oran, objectFit: "cover", display: "block" }} />
+      <figcaption style={altyazi}>{f.not}</figcaption>
+    </figure>
+  );
   return (
     <main lang={c.dil} style={{ color: t.yazi, background: t.zemin, minHeight: "100vh" }}>
       <style>{`
@@ -200,6 +225,10 @@ export function MuzeSehir({ sehir }: { sehir: keyof typeof SEHIRLER }) {
         @media (min-width:820px){.ms-ust{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr)}}
         .ms-eserler{display:grid;gap:0 2rem;grid-template-columns:minmax(0,1fr)}
         @media (min-width:700px){.ms-eserler.iki{grid-template-columns:repeat(2,minmax(0,1fr))}}
+        .ms-cift + .ms-cift{margin-top:2.4rem}
+        .ms-cift{display:grid;gap:1.4rem;grid-template-columns:minmax(0,1fr)}
+        .ms-borges{display:grid;gap:1.2rem 2.4rem;align-items:end;margin:2.4rem 0;grid-template-columns:minmax(0,1fr)}
+        @media (min-width:700px){.ms-cift{grid-template-columns:repeat(2,minmax(0,1fr))}.ms-borges{grid-template-columns:minmax(0,340px) minmax(0,1fr)}}
         .ms a:focus-visible{outline:2px solid ${t.vurgu};outline-offset:3px}
         .ms .ms-etiket{font-family:var(--font-etiket),system-ui,sans-serif!important;font-size:.875rem!important;font-weight:600!important;letter-spacing:0!important;color:${t.soluk}!important}
       `}</style>
@@ -224,6 +253,12 @@ export function MuzeSehir({ sehir }: { sehir: keyof typeof SEHIRLER }) {
             <figcaption style={{ ...etiket, fontSize: "0.875rem", fontWeight: 500, marginTop: "0.6rem", textAlign: "center" }}>{c.yzEtiket}</figcaption>
           </figure>
           )}
+          {c.foto && (
+            <figure style={{ margin: 0 }}>
+              <Image src={c.foto.src} alt={c.foto.alt} width={c.foto.w} height={c.foto.h} priority sizes="(min-width: 820px) 420px, 100vw" style={{ width: "100%", height: "auto", aspectRatio: "4 / 5", objectFit: "cover", objectPosition: "38% 50%", display: "block", boxShadow: t.golge }} />
+              <figcaption style={altyazi}>{c.foto.not}</figcaption>
+            </figure>
+          )}
         </section>
 
         <section style={bolum("2.4rem")} aria-labelledby="ms-eserler">
@@ -247,6 +282,21 @@ export function MuzeSehir({ sehir }: { sehir: keyof typeof SEHIRLER }) {
           <h2 id="ms-ortak" className="ms-etiket" style={{ ...etiket, margin: "0 0 0.8rem" }}>{c.ortakBaslik}</h2>
           <p style={govde}>{c.ortakMetin}</p>
         </section>
+
+        {c.casa && (
+          <section style={bolum()} aria-labelledby="ms-casa">
+            <h2 id="ms-casa" className="ms-etiket" style={{ ...etiket, margin: "0 0 1rem" }}>{c.casa.baslik}</h2>
+            <div className="ms-cift">{c.casa.cift.map((f) => fotograf(f, "3 / 2"))}</div>
+            {c.casa.genis && (
+            <div className="ms-borges">
+              <Image src={c.casa.genis.src} alt={c.casa.genis.alt} width={c.casa.genis.w} height={c.casa.genis.h} sizes="(min-width: 700px) 340px, 100vw" style={{ width: "100%", height: "auto", display: "block" }} />
+              <p style={{ ...govde, fontStyle: "italic", margin: 0 }}>{c.casa.genis.not}</p>
+            </div>
+            )}
+            <div className="ms-cift">{c.casa.diger.map((f) => fotograf(f, "3 / 2"))}</div>
+            <p style={{ ...altyazi, marginTop: "1.2rem" }}>{c.casa.kunye}</p>
+          </section>
+        )}
 
         <section style={bolum()} aria-labelledby="ms-ziyaret">
           <h2 id="ms-ziyaret" className="ms-etiket" style={{ ...etiket, margin: "0 0 1rem" }}>{c.ziyaretBaslik}</h2>
