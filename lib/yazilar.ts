@@ -13,12 +13,34 @@ export type Yazi = {
   dek: string;          // tek cümlelik alt başlık
   dateISO: string;      // 2026-06-26
   dateText: string;     // 26 Haziran 2026
-  paras: string[];      // "— " ile başlayan son paragraf imza olarak stillenir
+  paras: string[];      // "— " ile başlayan son paragraf imza olarak stillenir; "- " madde, **kalın**, [metin](adres) bağlantı
   substackUrl?: string; // ilk yayın yeri
   taslak?: boolean;
 };
 
 export const YAZILAR: Yazi[] = [
+  {
+    slug: "siirlerini-nereye-gonderebilirsin",
+    title: "Şiirlerini nereye gönderebilirsin?",
+    seoAciklama: "Şiirlerimi nereye gönderebilirim, nerede yayınlayabilirim diyenlere: şiir kabul eden dergiler, açık çağrılar ve göndermeden önce bakılacak dört şey.",
+    dek: "On bir dergiye şiir gönderdim. Neler olduğunu ve nereden başlayabileceğini anlatıyorum.",
+    dateISO: "2026-12-24",
+    dateText: "24 Aralık 2026",
+    paras: [
+      "Kasımda ve aralığın başında on bir dergiye ve fanzine şiir ya da yazı gönderdim. Dördü kabul etti, üçü reddetti, dördünden henüz karar gelmedi. İki kitabım vardı ve yine de üç kez \"hayır\" duydum. Bunu baştan söylüyorum ki ilk hayırda bırakmayasın.",
+      "**Önce bir çağrı ara.** Dergilerin çoğu belli dönemlerde, belli bir temayla eser topluyor. [YazGönder](https://www.yazgonder.com/), bu çağrıları tek yerde toplayan ücretsiz bir site: üye oluyorsun, ilanı seçip dosyanı yüklüyorsun, cevap e-postayla geliyor. Ben başvurularımın altısını oradan yaptım.",
+      "**Sonra okuduğun dergiye yaz.** Köklü dergilerin adresi künyelerinde yazar. Bazıları yalnız yayımlayacağı şiire cevap veriyor; sessizlik çoğu zaman \"hayır\" demek. Göndermeden önce bir sayısını oku. Şiirinin orada durup duramayacağını en iyi sen anlarsın.",
+      "**Küçük dergileri ve fanzinleri küçümseme.** En sıcak cevaplar bana oralardan geldi. [Hâkî](https://hakidergisi.com/) gibi internette yayımlanan dergiler var; üniversitelerin edebiyat kulüpleri de kendi dergilerini çıkarıyor.",
+      "**Göndermeden önce dört şeye bak:**",
+      "- Şiirin daha önce yayımlanmamış olsun. Birçok dergi internette paylaşılanı da yayımlanmış sayıyor.",
+      "- Aynı şiiri aynı anda iki yere gönderme. Cevap gelene kadar o şiir orada beklesin.",
+      "- Derginin istediği yazı tipine, sayfa sayısına, dosya türüne uy. Biri benden dosyada adımın yerine rumuz istedi.",
+      "- Senden para isteyen yere şiir göndermeden önce iki kere düşün. Benim gönderdiklerimin hiçbiri para istemedi.",
+      "**Bir adres de benden.** Lisede ya da üniversitede okuyorsan şiirini ya da kısa bir denemeni bana gönderebilirsin. [Sesin Duyulsun](/ogrenciler/#cagri)'da her metni kendim okuyorum. Seçilen beş metin bu sitede yayımlanacak. Son gün 31 Ocak 2027.",
+      "Cevap gelirse sevin. Gelmezse şiirini bir daha oku, sonra başka bir kapıya götür.",
+      "— Berkay",
+    ],
+  },
   {
     slug: "sustum-ama-yok-olmadim",
     title: "Sustum ama yok olmadım",

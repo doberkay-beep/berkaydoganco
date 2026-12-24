@@ -35,6 +35,20 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   };
 }
 
+/** **kalın** ve [metin](adres) — yazılarda kullanılan iki biçim. */
+function bicimle(p: string) {
+  return p.split(/(\*\*[^*]+\*\*|\[[^\]]+\]\([^)]+\))/).map((s, i) => {
+    const k = s.match(/^\*\*(.+)\*\*$/);
+    if (k) return <strong key={i} style={{ fontWeight: 600 }}>{k[1]}</strong>;
+    const b = s.match(/^\[(.+)\]\((.+)\)$/);
+    if (!b) return s;
+    const stil = { borderBottom: "1px solid var(--accent)" };
+    return b[2].startsWith("/")
+      ? <Link key={i} href={b[2]} style={stil}>{b[1]}</Link>
+      : <a key={i} href={b[2]} target="_blank" rel="noopener noreferrer" style={stil}>{b[1]}</a>;
+  });
+}
+
 export default async function YaziPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const y = YAZILAR.find((x) => x.slug === slug);
@@ -103,6 +117,13 @@ export default async function YaziPage({ params }: { params: Promise<{ slug: str
               </a>
             );
           }
+          if (p.startsWith("- ")) {
+            return (
+              <p key={i} style={{ fontSize: "1.08rem", lineHeight: 1.75, marginTop: 0, marginBottom: "1rem", paddingLeft: "1.1rem", borderLeft: "2px solid var(--accent)" }}>
+                {bicimle(p.slice(2))}
+              </p>
+            );
+          }
           const isSign = p.startsWith("— ");
           const isFirst = i === 0;
           return (
@@ -120,7 +141,7 @@ export default async function YaziPage({ params }: { params: Promise<{ slug: str
                   <span style={{ float: "left", fontFamily: "var(--font-serif)", fontWeight: 400, fontSize: "3.6em", lineHeight: 0.82, paddingRight: "0.12em", color: "var(--accent-2)" }}>{p.charAt(0)}</span>
                   {p.slice(1)}
                 </>
-              ) : p}
+              ) : bicimle(p)}
             </p>
           );
         })}
