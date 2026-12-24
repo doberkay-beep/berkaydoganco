@@ -41,15 +41,15 @@ export const HEREBY_TR: Metin = {
   beta: "App Store'dan indir", play: "Google Play'den indir",
   bant: { alt: "Ücretsiz · Google Play", dugme: "Yükle", kapat: "Kapat" },
   ekranEtiket: "Ekran görüntüleri",
-  ekranlar: ["Harita: yakınındaki izler", "Açık Hava Edebiyat Müzesi", "Yazarın izi", "Şarkı ve fotoğraf", "Satır kartı"],
+  ekranlar: ["Harita: yakınındaki izler", "Yazarın izi", "Edebiyat izi", "Açık Hava Edebiyat Müzesi", "Yeni iz: şarkı ve fotoğraf"],
   betaKonu: "Hereby beta", yakinda: "Ücretsiz · Reklamsız · Üyelik yok", basin: "Webrazzi'de yer aldı", muze: "Açık Hava Edebiyat Müzesi →", muzeHref: "/hereby/muze/",
   manifestoEtiket: "Manifesto",
   manifesto: ["İnsanlar düşünmeyi unuttu.", "Bazen düşünürken içinden geçirirsin ve o düşünceni ancak o yere yeniden gittiğinde hatırlarsın.", "Değerli olanı hatırlamak önemlidir.", "Hereby bir ayna olsun."],
   adimEtiket: "Nasıl çalışır",
   adimlar: [
-    { b: "Bırak.", m: "Bir vapur iskelesinde, bir merdivende, bir sahilde aklından geçeni yaz. En fazla 280 karakter.", g: "/hereby/vitrin-1.jpg", alt: "Hereby'de yeni iz yazma ekranı" },
-    { b: "Yürü.", m: "İzler haritada kilitli durur. Uzaktan okumak yok: yaklaşık 300 metreye gelince açılır.", g: "/hereby/vitrin-3.jpg", alt: "Hereby haritası ve yakındaki izler" },
-    { b: "Oku, yanına bırak.", m: "Aynı köşede, farklı yıllarda yaşamış insanların sessiz sohbeti: \"Ben de burada…\"", g: "/hereby/vitrin-5.jpg", alt: "Bir iz ve yanına bırakılmış cevaplar" },
+    { b: "Bırak.", m: "Bir vapur iskelesinde, bir merdivende, bir sahilde aklından geçeni yaz. En fazla 280 karakter.", g: "/hereby/adim-tr-birak.jpg", alt: "Hereby'de yeni iz yazma ekranı" },
+    { b: "Yürü.", m: "İzler haritada kilitli durur. Uzaktan okumak yok: yaklaşık 300 metreye gelince açılır.", g: "/hereby/adim-tr-yuru.jpg", alt: "Hereby haritası ve yakındaki izler" },
+    { b: "Oku, yanına bırak.", m: "Aynı köşede, farklı yıllarda yaşamış insanların sessiz sohbeti: \"Ben de burada…\"", g: "/hereby/adim-tr-oku.jpg", alt: "Yüksekkaldırım'da açılan bir Orhan Veli dizesi" },
   ],
   ozellikEtiket: "İçinde neler var", ozellikBaslik: "Ruhu olan küçük şeyler.",
   ozellikler: [
@@ -94,15 +94,15 @@ export const HEREBY_EN: Metin = {
   beta: "Download on the App Store", play: "Get it on Google Play",
   bant: { alt: "Free · Google Play", dugme: "Install", kapat: "Close" },
   ekranEtiket: "Screenshots",
-  ekranlar: ["Map: traces near you", "Open-Air Museum of Literature", "A writer's trace", "Song and photo", "Line card"],
+  ekranlar: ["Map: traces near you", "A writer's trace", "A literary trace", "Open-Air Museum of Literature", "New trace: song and photo"],
   betaKonu: "Hereby beta", yakinda: "Free · No ads · No sign-up", basin: "Featured on Webrazzi", muze: "Open-Air Museum of Literature →", muzeHref: "/en/hereby/museum/",
   manifestoEtiket: "Manifesto",
   manifesto: ["People have forgotten how to think.", "Sometimes a thought passes through you, and you only remember it when you return to that place.", "Remembering what is precious matters.", "Let Hereby be a mirror."],
   adimEtiket: "How it works",
   adimlar: [
-    { b: "Leave.", m: "On a ferry pier, on a staircase, by the sea: write what is on your mind. 280 characters at most.", g: "/hereby/vitrin-en-1.jpg", alt: "The Hereby map with nearby traces" },
-    { b: "Walk.", m: "Traces stay locked on the map. No reading from afar: they open when you are about 300 metres away.", g: "/hereby/vitrin-en-2.jpg", alt: "Trace walks in Hereby" },
-    { b: "Read, and leave one beside it.", m: "The quiet conversation of people who lived on the same corner in different years: \"I was here too…\"", g: "/hereby/vitrin-en-3.jpg", alt: "An author's trace, with room to leave a line beside it" },
+    { b: "Leave.", m: "On a ferry pier, on a staircase, by the sea: write what is on your mind. 280 characters at most.", g: "/hereby/adim-en-birak.jpg", alt: "Writing a new trace in Hereby" },
+    { b: "Walk.", m: "Traces stay locked on the map. No reading from afar: they open when you are about 300 metres away.", g: "/hereby/adim-en-yuru.jpg", alt: "The Hereby map with nearby traces" },
+    { b: "Read, and leave one beside it.", m: "The quiet conversation of people who lived on the same corner in different years: \"I was here too…\"", g: "/hereby/adim-en-oku.jpg", alt: "A line by Orhan Veli, opened on Yüksekkaldırım" },
   ],
   ozellikEtiket: "What's inside", ozellikBaslik: "Small things with a soul.",
   ozellikler: [
@@ -189,13 +189,13 @@ export function HerebyTanitim({ m }: { m: Metin }) {
         <a href={WEBRAZZI} target="_blank" rel="noopener noreferrer" style={{ textDecoration: "underline", textUnderlineOffset: "5px" }}>{m.basin}</a>
       </nav>
 
-      {/* EKRAN GÖRÜNTÜLERİ — mağaza sayfası gibi yatay şerit (Android ekranları, Play'deki görsellerle aynı) */}
+      {/* EKRAN GÖRÜNTÜLERİ — mağaza sayfası gibi yatay şerit (24 Ara 2026: mavi arayüz, iki dilde) */}
       <section aria-label={m.ekranEtiket} style={{ padding: "0 0 clamp(3rem, 8vh, 5rem)", position: "relative" }}>
         <style>{`
           .hb-serit { display:flex; gap:1rem; overflow-x:auto; scroll-snap-type:x mandatory; padding:0 max(1.25rem, calc((100vw - 1100px)/2)) 1rem; scrollbar-width:none }
           .hb-serit::-webkit-scrollbar { display:none }
           .hb-serit figure { flex:none; width:min(62vw, 230px); margin:0; scroll-snap-align:center }
-          .hb-serit img { width:100%; height:auto; aspect-ratio:420/832; display:block; border-radius:26px; border:1px solid var(--line); background:#000 }
+          .hb-serit img { width:100%; height:auto; aspect-ratio:600/1304; display:block; border-radius:26px; border:1px solid var(--line); background:#000 }
           .hb-serit figcaption { margin-top:.7rem; font-size:.82rem; color:var(--muted); text-align:center }
         `}</style>
         <div style={{ ...mono, color: VURGU, textAlign: "center", marginBottom: "1.4rem" }}>{m.ekranEtiket}</div>
@@ -203,7 +203,7 @@ export function HerebyTanitim({ m }: { m: Metin }) {
           {m.ekranlar.map((e, i) => (
             <figure key={e}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={`/hereby/android-${i + 1}.jpg`} alt={e} loading="lazy" width={420} height={832} />
+              <img src={`/hereby/ekran-${en ? "en" : "tr"}-${i + 1}.jpg`} alt={e} loading="lazy" width={600} height={1304} />
               <figcaption>{e}</figcaption>
             </figure>
           ))}
@@ -232,8 +232,8 @@ export function HerebyTanitim({ m }: { m: Metin }) {
                 <p style={{ fontSize: "1.1rem", lineHeight: 1.7, color: "var(--muted)", maxWidth: "30rem" }}>{a.m}</p>
               </div>
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={a.g} alt={a.alt} width={640} height={1387} loading="lazy"
-                   style={{ width: "100%", maxWidth: "340px", height: "auto", margin: "0 auto", borderRadius: "28px", boxShadow: "var(--shadow-card)" }} />
+              <img src={a.g} alt={a.alt} width={880} height={1000} loading="lazy"
+                   style={{ width: "100%", maxWidth: "440px", height: "auto", margin: "0 auto", borderRadius: "28px", boxShadow: "var(--shadow-card)" }} />
             </div>
           ))}
         </div>
