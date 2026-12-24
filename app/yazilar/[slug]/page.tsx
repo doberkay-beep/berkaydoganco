@@ -20,7 +20,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const y = YAZILAR.find((x) => x.slug === slug);
   if (!y) return {};
   return {
-    title: { absolute: `${y.title} — Berkay Doğan` },
+    title: { absolute: `${y.seoBaslik ?? y.title} — Berkay Doğan` },
     description: y.seoAciklama ?? y.dek,
     alternates: { canonical: `/yazilar/${y.slug}` },
     robots: y.taslak ? { index: false, follow: false } : undefined,

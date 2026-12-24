@@ -4,6 +4,8 @@
    (Berkay onaylayınca taslak kaldırılır). "[[video]]" paragrafı YouTube kartı olarak çizilir. */
 
 export type Yazi = {
+  /** Yalnız sekme ve arama sonucu başlığı (sayfadaki başlık title'dır); yoksa title kullanılır. */
+  seoBaslik?: string;
   /** Yalnız arama motoru açıklaması (sayfada görünmez); yoksa dek kullanılır. */
   seoAciklama?: string;
   slug: string;
@@ -64,6 +66,7 @@ export const YAZILAR: Yazi[] = [
   {
     slug: "siire-nereden-baslamali",
     title: "Şiire nereden başlamalı?",
+    seoBaslik: "Şiir okumaya nereden başlamalı?",
     seoAciklama: "Şiir okumaya nereden başlamalı? Şiir okumak isteyen ama nereden gireceğini bilemeyenler için Berkay Doğan'dan dürüst bir yol haritası.",
     dek: "Şiir okumak isteyen ama nereden gireceğini bilemeyenler için dürüst bir yol haritası.",
     dateISO: "2026-09-06",

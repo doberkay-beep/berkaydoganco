@@ -178,6 +178,9 @@ export default async function SozPage({ params }: { params: Promise<{ slug: stri
               </Link>
             ))}
             <Link href="/sozluk" style={{ ...mono, fontSize: "0.6rem", color: "var(--muted)" }}>Kavramlar Sözlüğü</Link>
+            {(dergi || soz.k === "mvk") && (
+              <Link href="/yazilar/siire-nereden-baslamali" style={{ ...mono, fontSize: "0.6rem", color: "var(--muted)" }}>Şiire nereden başlamalı?</Link>
+            )}
           </p>
         </section>
       )}

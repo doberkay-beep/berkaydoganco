@@ -190,7 +190,8 @@ export default function OgrencilerPage() {
           </p>
         </div>
         <p style={{ fontSize: "0.9rem", color: "var(--muted)", marginTop: "1.6rem" }}>
-          Daha fazlası: <Link href="/sozluk/" style={{ borderBottom: "1px solid var(--accent)" }}>Kavramlar Sözlüğü</Link>.
+          Daha fazlası: <Link href="/sozluk/" style={{ borderBottom: "1px solid var(--accent)" }}>Kavramlar Sözlüğü</Link> ve{" "}
+          <Link href="/yazilar/siire-nereden-baslamali/" style={{ borderBottom: "1px solid var(--accent)" }}>Şiire nereden başlamalı?</Link>
         </p>
       </section>
 
