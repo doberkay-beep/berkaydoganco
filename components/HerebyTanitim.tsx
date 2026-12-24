@@ -142,8 +142,8 @@ export const HEREBY_EN: Metin = {
 /* Yürüyüşün metinleri: yukarıdaki cümlelerin kısaltılmışı. Satır lib/sozler.ts'ten (Tasfiye, s. 100); İngilizce sayfada da özgün hâliyle durur, çevrilmez. */
 const SATIR = "Her sokak lambasının altında yaşanmış bir ânı, her köşe başında yarım kalmış bir konuşma gizlidir.";
 const YURUYUS: Record<"tr" | "en", YuruyusMetni> = {
-  tr: { baslik: HEREBY_TR.baslik, alt: HEREBY_TR.alt, not: `${HEREBY_TR.yakinda}`, adimlar: ["Birileri o köşeye bir satır bıraktı.", "Ne yazdığını görmek için oraya git."], satir: SATIR, kaynak: "Berkay Doğan, Tasfiye, s. 100", burada: "Burada", ondalik: "," },
-  en: { baslik: HEREBY_EN.baslik, alt: HEREBY_EN.alt, not: `${HEREBY_EN.yakinda}`, adimlar: ["Someone left a line at that corner.", "To see what it says, go there."], satir: SATIR, kaynak: "Berkay Doğan, Tasfiye, p. 100 (in Turkish)", burada: "Here", ondalik: "." },
+  tr: { baslik: HEREBY_TR.baslik, alt: HEREBY_TR.alt, not: `${HEREBY_TR.yakinda}`, adimlar: ["Birileri o köşeye bir satır bıraktı.", "Ne yazdığını görmek için oraya git."], satir: SATIR, kaynak: "Berkay Doğan, Tasfiye, s. 100", burada: "Burada", ondalik: ",", yz: "Sahne yapay zekâyla hazırlandı" },
+  en: { baslik: HEREBY_EN.baslik, alt: HEREBY_EN.alt, not: `${HEREBY_EN.yakinda}`, adimlar: ["Someone left a line at that corner.", "To see what it says, go there."], satir: SATIR, kaynak: "Berkay Doğan, Tasfiye, p. 100 (in Turkish)", burada: "Here", ondalik: ".", yz: "Scene made with AI" },
 };
 
 function Simge({ ad }: { ad: string }) {
