@@ -3,6 +3,7 @@ import { HEREBY_APP_STORE, HEREBY_PLAY } from "@/lib/site";
 import HerebyHarita from "@/components/HerebyHarita";
 import { MagazaRozetleri } from "@/components/MagazaRozetleri";
 import { AndroidBandi } from "@/components/AndroidBandi";
+import { HerebyYuruyus, type YuruyusMetni } from "@/components/HerebyYuruyus";
 
 /* HEREBY — uygulamanın tanıtım sayfası (TR / EN).
    Kendi çivit vurgusunu taşır; zemin ve yazı renkleri sitenin temasından gelir. */
@@ -138,6 +139,13 @@ export const HEREBY_EN: Metin = {
   soru: "Questions",
 };
 
+/* Yürüyüşün metinleri: yukarıdaki cümlelerin kısaltılmışı. Satır lib/sozler.ts'ten (Tasfiye, s. 100); İngilizce sayfada da özgün hâliyle durur, çevrilmez. */
+const SATIR = "Her sokak lambasının altında yaşanmış bir ânı, her köşe başında yarım kalmış bir konuşma gizlidir.";
+const YURUYUS: Record<"tr" | "en", YuruyusMetni> = {
+  tr: { baslik: HEREBY_TR.baslik, alt: HEREBY_TR.alt, not: `${HEREBY_TR.yakinda}`, adimlar: ["Birileri o köşeye bir satır bıraktı.", "Ne yazdığını görmek için oraya git."], satir: SATIR, kaynak: "Berkay Doğan, Tasfiye, s. 100", burada: "Burada", ondalik: "," },
+  en: { baslik: HEREBY_EN.baslik, alt: HEREBY_EN.alt, not: `${HEREBY_EN.yakinda}`, adimlar: ["Someone left a line at that corner.", "To see what it says, go there."], satir: SATIR, kaynak: "Berkay Doğan, Tasfiye, p. 100 (in Turkish)", burada: "Here", ondalik: "." },
+};
+
 function Simge({ ad }: { ad: string }) {
   const ortak = { width: 26, height: 26, viewBox: "0 0 24 24", fill: "none", stroke: CIVIT, strokeWidth: 1.8, strokeLinecap: "round" as const, strokeLinejoin: "round" as const };
   switch (ad) {
@@ -158,7 +166,7 @@ export function HerebyTanitim({ m }: { m: Metin }) {
   const en = m === HEREBY_EN;
   const betaHref = HEREBY_APP_STORE;
   return (
-    <main lang={en ? "en" : "tr"} style={{ position: "relative", overflow: "hidden" }}>
+    <main lang={en ? "en" : "tr"} style={{ position: "relative", overflowX: "clip" }}>
       <style>{`
         @keyframes hb-halka { from { transform: scale(.35); opacity: .9 } to { transform: scale(1.6); opacity: 0 } }
         .hb-halka { position:absolute; inset:0; border-radius:50%; border:2px solid ${CIVIT}; animation: hb-halka 3.6s cubic-bezier(.2,.6,.3,1) infinite; }
@@ -171,32 +179,15 @@ export function HerebyTanitim({ m }: { m: Metin }) {
         .hb-dugme:hover { transform: translateY(-2px) }
       `}</style>
 
-      {/* KAHRAMAN */}
-      <section style={{ ...bolum, paddingTop: "max(100px, 11vh)", textAlign: "center", position: "relative" }}>
-        <div aria-hidden style={{ position: "relative", width: 150, height: 150, margin: "0 auto 2.2rem" }}>
-          <span className="hb-halka" /><span className="hb-halka" /><span className="hb-halka" />
-          <span style={{ position: "absolute", inset: "calc(50% - 15px)", width: 30, height: 30, borderRadius: "50%", background: CIVIT, boxShadow: `0 0 40px ${CIVIT}` }} />
-        </div>
-        <div style={{ ...mono, color: VURGU, marginBottom: "1.2rem", position: "relative" }}>{m.ust}</div>
-        <h1 style={{ ...serif, fontSize: "clamp(3rem, 10vw, 6.4rem)", lineHeight: 0.98, margin: "0 0 1.6rem", fontWeight: 500, position: "relative" }}>
-          {m.baslik[0]} <span style={{ color: VURGU, fontStyle: "italic" }}>{m.baslik[1]}</span><br />{m.baslik[2]}
-        </h1>
-        <p style={{ fontSize: "clamp(1.05rem, 2.2vw, 1.3rem)", lineHeight: 1.65, color: "var(--muted)", maxWidth: "40rem", margin: "0 auto 2.4rem", position: "relative" }}>{m.alt}</p>
-        <MagazaRozetleri dil={en ? "en" : "tr"} rozetler={[
-            { magaza: "app-store", href: betaHref },
-            { magaza: "google-play", href: HEREBY_PLAY },
-          ]} />
-        <div style={{ ...mono, color: "var(--muted)", marginTop: "1.2rem", fontSize: "0.72rem", position: "relative" }}>{m.imza}</div>
-        <p style={{ ...mono, color: "var(--muted)", marginTop: "1.4rem", fontSize: "0.66rem", position: "relative" }}>{m.yakinda}</p>
-        {/* Basın: 12 Kas 2026 Webrazzi girişim incelemesi (lib/basinda.ts ile aynı bağlantı) */}
-        <p style={{ marginTop: "1.1rem", fontSize: "0.92rem", position: "relative" }}>
-          <a href={WEBRAZZI} target="_blank" rel="noopener noreferrer" style={{ color: VURGU, textDecoration: "underline", textUnderlineOffset: "4px" }}>{m.basin}</a>
-        </p>
-        {/* 13 Ara 2026: Açık Hava Edebiyat Müzesi (21 Ara açılışı) */}
-        <p style={{ marginTop: "0.6rem", fontSize: "0.92rem", position: "relative" }}>
-          <Link href={m.muzeHref} style={{ color: VURGU, textDecoration: "underline", textUnderlineOffset: "4px" }}>{m.muze}</Link>
-        </p>
-      </section>
+      {/* AÇILIŞ: gece sokakta yürüyüş (taslak, 24 Ara 2026) */}
+      <HerebyYuruyus m={YURUYUS[en ? "en" : "tr"]}
+        rozetler={<MagazaRozetleri dil={en ? "en" : "tr"} rozetler={[{ magaza: "app-store", href: betaHref }, { magaza: "google-play", href: HEREBY_PLAY }]} />}>
+        <MagazaRozetleri dil={en ? "en" : "tr"} rozetler={[{ magaza: "app-store", href: betaHref }, { magaza: "google-play", href: HEREBY_PLAY }]} />
+      </HerebyYuruyus>
+      <nav style={{ display: "flex", flexWrap: "wrap", justifyContent: "center", gap: "0.8rem 2.2rem", padding: "clamp(2.5rem, 7vh, 4rem) 1.25rem clamp(2rem, 6vh, 3.4rem)", fontSize: "1rem" }}>
+        <Link href={m.muzeHref} style={{ textDecoration: "underline", textUnderlineOffset: "5px" }}>{m.muze}</Link>
+        <a href={WEBRAZZI} target="_blank" rel="noopener noreferrer" style={{ textDecoration: "underline", textUnderlineOffset: "5px" }}>{m.basin}</a>
+      </nav>
 
       {/* EKRAN GÖRÜNTÜLERİ — mağaza sayfası gibi yatay şerit (Android ekranları, Play'deki görsellerle aynı) */}
       <section aria-label={m.ekranEtiket} style={{ padding: "0 0 clamp(3rem, 8vh, 5rem)", position: "relative" }}>
