@@ -22,7 +22,7 @@ export const ATOLYE_TR: AtolyeMetin = {
       cumle: "Bir şehrin karesi, o anın radyosu. İstanbul'dan gerçek yerler, gerçek saatler; arkada bir radyo canlı çalar.",
       platform: "iPhone · iPad · Mac · Apple TV · Android · Google TV",
       rozetler: [{ magaza: "app-store", href: FRAMEBY_APP_STORE }, { magaza: "google-play", href: FRAMEBY_PLAY }] },
-    { id: "writtenby", ad: "writtenby", islev: "bir şehrin yazdığı kitap", soru: "Kim?", href: "/writtenby/", tur: "telefon", gorsel: "/by/writtenby-koyu.jpg", gorselAlt: "writtenby. ekranı",
+    { id: "writtenby", ad: "writtenby", islev: "bir şehrin yazdığı kitap", soru: "Kim?", href: "/writtenby/", tur: "telefon", gorsel: "/writtenby/poster-2027.jpg", gorselAlt: "writtenby. ekranı",
       cumle: "Bir şehrin yazdığı kitap. Her gün herkese aynı soru; bulunduğun yerden tek bir satır.",
       platform: "iPhone · Android", icinde: "hereby.'nin içinde" },
   ],
@@ -92,10 +92,10 @@ export const ATOLYE_TR: AtolyeMetin = {
       ilke: "Kitaba girmek bir ödül değil, bir derleme kararı.",
       durum: [
         { c: "iPhone", d: "hereby.'nin içinde", href: "https://apps.apple.com/app/id6825787016" },
-        { c: "Deneme dönemi", d: "Kitap 1 Ocak'ta başlıyor" },
+        { c: "İstanbul 2027", d: "Kitap başladı" },
         { c: "Android", d: "hereby.'nin içinde", href: "https://play.google.com/store/apps/details?id=co.berkaydogan.hereby" },
       ],
-      video: "/by/writtenby-koyu.mp4", poster: "/by/writtenby-koyu.jpg", telefon: "writtenby. ekranı: günün sorusu, tek satır ve basım izni",
+      video: "/writtenby/ekran-2027.mp4", poster: "/writtenby/poster-2027.jpg", telefon: "writtenby. ekranı: günün sorusu, tek satır ve basım izni",
       adimlar: [
         { b: "Günün sorusu.", s: "Her sabah herkese aynı soru gelir. İstersen soruyu bırakıp özgür bir satır da yazabilirsin." },
         { b: "Tek satır.", s: "Bulunduğun yerden, en fazla 140 karakter. Günde yalnız bir satır; yazdıktan sonra değişmez." },
@@ -140,7 +140,7 @@ export const ATOLYE_EN: AtolyeMetin = {
       cumle: "A frame of a city, the radio of that moment. Real places in Istanbul, real hours, with a radio station playing live behind it.",
       platform: "iPhone · iPad · Mac · Apple TV · Android · Google TV",
       rozetler: [{ magaza: "app-store", href: FRAMEBY_APP_STORE }, { magaza: "google-play", href: FRAMEBY_PLAY }] },
-    { id: "writtenby", ad: "writtenby", islev: "a book written by a city", soru: "Who?", href: "/en/writtenby/", tur: "telefon", gorsel: "/by/writtenby-koyu-en.jpg", gorselAlt: "writtenby. screen",
+    { id: "writtenby", ad: "writtenby", islev: "a book written by a city", soru: "Who?", href: "/en/writtenby/", tur: "telefon", gorsel: "/writtenby/poster-2027-en.jpg", gorselAlt: "writtenby. screen",
       cumle: "A book written by a city. Every day, the same question for everyone; one line from where you stand.",
       platform: "iPhone · Android", icinde: "Inside hereby." },
   ],
@@ -210,10 +210,10 @@ export const ATOLYE_EN: AtolyeMetin = {
       ilke: "Getting into the book isn't a prize, it's an editorial choice.",
       durum: [
         { c: "iPhone", d: "Inside hereby.", href: "https://apps.apple.com/app/id6825787016" },
-        { c: "Trial period", d: "The book begins on January 1" },
+        { c: "Istanbul 2027", d: "The book has begun" },
         { c: "Android", d: "Inside hereby.", href: "https://play.google.com/store/apps/details?id=co.berkaydogan.hereby" },
       ],
-      video: "/by/writtenby-koyu-en.mp4", poster: "/by/writtenby-koyu-en.jpg", telefon: "The writtenby. screen: the question of the day, one line and print permission",
+      video: "/writtenby/ekran-2027-en.mp4", poster: "/writtenby/poster-2027-en.jpg", telefon: "The writtenby. screen: the question of the day, one line and print permission",
       adimlar: [
         { b: "The question of the day.", s: "Every morning everyone gets the same question. You can also skip it and write a free line." },
         { b: "One line.", s: "From where you are, up to 140 characters. Only one line a day; it can't be changed once written." },

@@ -28,7 +28,7 @@ export const WRITTENBY_TR: WrittenbyMetin = {
   alt: "Bir şehrin yazdığı kitap",
   giris: "Her gün herkese aynı soru. Bulunduğun yerden tek bir satır. Yıl sonunda bu satırlardan basılı bir kitap.",
   telefon: "writtenby. ekranı: günün sorusu, tek satır ve basım izni",
-  deneme: "Deneme dönemi · İstanbul 2027 kitabı 1 Ocak'ta başlıyor",
+  deneme: "İstanbul 2027 kitabı başladı · 31 Aralık'a kadar açık",
   nasilEtiket: "Nasıl işler",
   adimlar: [
     { b: "Günün sorusu.", s: "Her sabah herkese aynı soru gelir. İstersen soruyu bırakıp özgür bir satır da yazabilirsin." },
@@ -46,7 +46,7 @@ export const WRITTENBY_TR: WrittenbyMetin = {
   ],
   kitapEtiket: "İlk kitap",
   kitapBaslik: "İstanbul 2027",
-  kitapMetin: "1 Ocak 2027'de başlıyor, 31 Aralık'ta kapanıyor. Bir yıl boyunca bir şehrin sokaklarından, iskelelerinden, pencerelerinden gelen satırlar. Kitaba girmek bir ödül değil, bir derleme kararı.",
+  kitapMetin: "1 Ocak 2027'de başladı, 31 Aralık'ta kapanıyor. Bir yıl boyunca bir şehrin sokaklarından, iskelelerinden, pencerelerinden gelen satırlar. Kitaba girmek bir ödül değil, bir derleme kararı.",
   ornekEtiket: "Bir günün sorusu",
   ornekSoru: "Bugün nerede durdun?",
   yakinda: "writtenby., iPhone'da ve Android'de hereby.'nin içinde.",
@@ -65,7 +65,7 @@ export const WRITTENBY_EN: WrittenbyMetin = {
   alt: "A book written by a city",
   giris: "The same question for everyone, every day. One line from where you stand. At the end of the year, a printed book made of those lines.",
   telefon: "The writtenby. screen: the question of the day, one line and print permission",
-  deneme: "Trial period · The Istanbul 2027 book begins on January 1",
+  deneme: "The Istanbul 2027 book has begun · Open until December 31",
   nasilEtiket: "How it works",
   adimlar: [
     { b: "The question of the day.", s: "Every morning everyone gets the same question. You can also skip it and write a free line." },
@@ -83,7 +83,7 @@ export const WRITTENBY_EN: WrittenbyMetin = {
   ],
   kitapEtiket: "The first book",
   kitapBaslik: "Istanbul 2027",
-  kitapMetin: "It opens on January 1, 2027 and closes on December 31. A year of lines from a city's streets, piers and windows. Getting into the book isn't a prize, it's an editorial choice.",
+  kitapMetin: "It opened on January 1, 2027 and closes on December 31. A year of lines from a city's streets, piers and windows. Getting into the book isn't a prize, it's an editorial choice.",
   ornekEtiket: "One day's question",
   ornekSoru: "Where did you stop today?",
   yakinda: "writtenby. is inside hereby., on iPhone and Android.",
@@ -128,7 +128,7 @@ export function WrittenbySayfa({ m }: { m: WrittenbyMetin }) {
             <p style={{ ...mono, color: MOR, marginTop: "1.6rem" }}>{m.deneme}</p>
           </div>
           <div className="wb-telefon" style={{ transform: "rotate(3deg)" }}>
-            <video src={m.dil === "en" ? "/writtenby/ekran-en.mp4" : "/writtenby/ekran.mp4"} poster={m.dil === "en" ? "/writtenby/poster-en.jpg" : "/writtenby/poster.jpg"} autoPlay muted loop playsInline preload="metadata" aria-label={m.telefon}
+            <video src={m.dil === "en" ? "/writtenby/ekran-2027-en.mp4" : "/writtenby/ekran-2027.mp4"} poster={m.dil === "en" ? "/writtenby/poster-2027-en.jpg" : "/writtenby/poster-2027.jpg"} autoPlay muted loop playsInline preload="metadata" aria-label={m.telefon}
               style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }} />
           </div>
         </div>
