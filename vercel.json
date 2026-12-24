@@ -1,6 +1,26 @@
 {
   "redirects": [
     {
+      "source": "/twitter-image",
+      "destination": "/opengraph-image/",
+      "permanent": true
+    },
+    {
+      "source": "/twitter-image/",
+      "destination": "/opengraph-image/",
+      "permanent": true
+    },
+    {
+      "source": "/en/twitter-image",
+      "destination": "/en/opengraph-image/",
+      "permanent": true
+    },
+    {
+      "source": "/en/twitter-image/",
+      "destination": "/en/opengraph-image/",
+      "permanent": true
+    },
+    {
       "source": "/:sayfa([a-z0-9-]+)(’|'|%E2%80%99|%27):ek([^/]{1,20})",
       "destination": "/:sayfa/",
       "permanent": false

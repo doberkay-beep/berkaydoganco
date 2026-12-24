@@ -20,6 +20,7 @@ export async function generateMetadata({ params }: { params: Promise<{ tema: str
     keywords: [`${ad} sözleri`, "Berkay Doğan sözleri"],
     alternates: { canonical: `/tema/${tema}` },
     openGraph: {
+      images: [{ url: "/opengraph-image/", width: 1200, height: 630 }],
       title: `${ad} Sözleri — Berkay Doğan`,
       description: `${ad} üzerine ${sayi} söz.`,
       url: `https://www.berkaydogan.co/tema/${tema}/`,

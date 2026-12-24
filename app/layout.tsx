@@ -48,11 +48,8 @@ export const metadata: Metadata = {
     alternateLocale: ["en_US"],
     type: "website",
   },
-  twitter: {
-    card: "summary_large_image",
-    title: "Berkay Doğan — Şair & Yazar",
-    description: "Kitaplar: Mürekkep ve Köz ile Tasfiye.",
-  },
+  // Başlık, açıklama ve görsel bilerek yazılmaz: X her sayfanın kendi openGraph bilgisini kullansın.
+  twitter: { card: "summary_large_image" },
   robots: {
     index: true,
     follow: true,

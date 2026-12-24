@@ -37,6 +37,7 @@ export async function generateMetadata({ params }: { params: Promise<{ terim: st
     description: k.tanim,
     alternates: { canonical: `/sozluk/${terim}` },
     openGraph: {
+      images: [{ url: "/opengraph-image/", width: 1200, height: 630 }],
       title: `${k.ad} nedir?`,
       description: k.tanim,
       url: `${SITE}/sozluk/${terim}`,

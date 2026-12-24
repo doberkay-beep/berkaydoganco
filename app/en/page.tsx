@@ -42,11 +42,7 @@ export const metadata: Metadata = {
     alternateLocale: ["tr_TR"],
     type: "profile",
   },
-  twitter: {
-    card: "summary_large_image",
-    title: "Berkay Doğan — Turkish Poet & Writer, Istanbul",
-    description: "Books: Mürekkep ve Köz (poetry) and Tasfiye (essays). Press kit in English.",
-  },
+  twitter: { card: "summary_large_image" },
 };
 
 const dis = { target: "_blank", rel: "noopener noreferrer" } as const;
