@@ -77,8 +77,8 @@ export default function OgrencilerPage() {
         </div>
         <ul style={{ ...govde, paddingLeft: "1.2rem", fontSize: "0.95rem" }}>
           <li>Metin sana ait ve özgün olmalı; yapay zekâyla yazılmamış olmalı.</li>
-          <li>Metnin hakları sende kalır; bu sitede yayımlama izni isterim. hereby'de iz olması yalnızca sen &quot;evet&quot; dersen olur; istediğin zaman kaldırırım.</li>
-          <li>18 yaşından küçüksen, metnin yayımlanmadan önce velinin onayını isterim. İstersen adın yerine yalnızca ilk adın ya da bir takma ad görünür.</li>
+          <li>Metnin hakları sende kalır; bu sitede yayımlama izni isterim. hereby'de iz olması yalnızca sen &quot;evet&quot; dersen olur; istediğin zaman kaldırırım. İz için evini değil, sevdiğin bir yeri seç: bir park, bir sokak, bir iskele.</li>
+          <li>18 yaşından küçüksen, metnin yayımlanmadan ya da iz olmadan önce velinin onayını isterim. İstersen adın yerine yalnızca ilk adın ya da bir takma ad görünür.</li>
           <li>Yurt dışında yaşıyorsan da katılabilirsin; imzalı kitaplar bulunduğun ülkeye postayla gönderilir.</li>
           <li>Her metni kendim okuyorum; seçilenlere e-postayla haber veririm.</li>
         </ul>
