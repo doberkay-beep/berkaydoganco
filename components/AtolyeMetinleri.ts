@@ -24,7 +24,7 @@ export const ATOLYE_TR: AtolyeMetin = {
       rozetler: [{ magaza: "app-store", href: FRAMEBY_APP_STORE }, { magaza: "google-play", href: FRAMEBY_PLAY }] },
     { id: "writtenby", ad: "writtenby", islev: "bir şehrin yazdığı kitap", soru: "Kim?", href: "/writtenby/", tur: "telefon", gorsel: "/by/writtenby-koyu.jpg", gorselAlt: "writtenby. ekranı",
       cumle: "Bir şehrin yazdığı kitap. Her gün herkese aynı soru; bulunduğun yerden tek bir satır.",
-      platform: "iPhone", icinde: "hereby.'nin içinde" },
+      platform: "iPhone · Android", icinde: "hereby.'nin içinde" },
   ],
   birlikte: "Birlikte çalışmak",
   alt: "Şair ve yazar Berkay Doğan'ın atölyesi",
@@ -93,7 +93,7 @@ export const ATOLYE_TR: AtolyeMetin = {
       durum: [
         { c: "iPhone", d: "hereby.'nin içinde", href: "https://apps.apple.com/app/id6825787016" },
         { c: "Deneme dönemi", d: "Kitap 1 Ocak'ta başlıyor" },
-        { c: "Android", d: "Planlanıyor" },
+        { c: "Android", d: "hereby.'nin içinde", href: "https://play.google.com/store/apps/details?id=co.berkaydogan.hereby" },
       ],
       video: "/by/writtenby-koyu.mp4", poster: "/by/writtenby-koyu.jpg", telefon: "writtenby. ekranı: günün sorusu, tek satır ve basım izni",
       adimlar: [
@@ -142,7 +142,7 @@ export const ATOLYE_EN: AtolyeMetin = {
       rozetler: [{ magaza: "app-store", href: FRAMEBY_APP_STORE }, { magaza: "google-play", href: FRAMEBY_PLAY }] },
     { id: "writtenby", ad: "writtenby", islev: "a book written by a city", soru: "Who?", href: "/en/writtenby/", tur: "telefon", gorsel: "/by/writtenby-koyu-en.jpg", gorselAlt: "writtenby. screen",
       cumle: "A book written by a city. Every day, the same question for everyone; one line from where you stand.",
-      platform: "iPhone", icinde: "Inside hereby." },
+      platform: "iPhone · Android", icinde: "Inside hereby." },
   ],
   birlikte: "Work together",
   alt: "The workshop of poet and writer Berkay Doğan",
@@ -211,7 +211,7 @@ export const ATOLYE_EN: AtolyeMetin = {
       durum: [
         { c: "iPhone", d: "Inside hereby.", href: "https://apps.apple.com/app/id6825787016" },
         { c: "Trial period", d: "The book begins on January 1" },
-        { c: "Android", d: "Planned" },
+        { c: "Android", d: "Inside hereby.", href: "https://play.google.com/store/apps/details?id=co.berkaydogan.hereby" },
       ],
       video: "/by/writtenby-koyu-en.mp4", poster: "/by/writtenby-koyu-en.jpg", telefon: "The writtenby. screen: the question of the day, one line and print permission",
       adimlar: [
