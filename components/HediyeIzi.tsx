@@ -30,7 +30,7 @@ type Durum = { tur: "yukleniyor" } | { tur: "yok" } | { tur: "var"; semt: string
 const METIN = {
   tr: {
     ust: "hereby. · sana bırakılan iz",
-    baslik: (s: string) => <>Biri sana <span style={{ color: CIVIT, fontStyle: "italic" }}>{bulunma(s)}</span> bir satır bıraktı.</>,
+    baslik: (s: string) => !s ? <>Biri sana bir satır bıraktı.</> : <>Biri sana <span style={{ color: CIVIT, fontStyle: "italic" }}>{bulunma(s)}</span> bir satır bıraktı.</>,
     alt: "Okumak için oraya git. Satır yalnızca o yere vardığında, senin telefonunda açılır.",
     okundu: "Bu satır okundu.",
     yok: "Bu bağlantı geçersiz ya da iz kaldırılmış.",
@@ -42,7 +42,7 @@ const METIN = {
   },
   en: {
     ust: "hereby. · a trace left for you",
-    baslik: (s: string) => <>Someone left you a line in <span style={{ color: CIVIT, fontStyle: "italic" }}>{s}</span>.</>,
+    baslik: (s: string) => !s ? <>Someone left you a line.</> : <>Someone left you a line in <span style={{ color: CIVIT, fontStyle: "italic" }}>{s}</span>.</>,
     alt: "Go there to read it. The line opens on your phone only once you arrive.",
     okundu: "This line has been read.",
     yok: "This link is invalid or the trace has been removed.",
@@ -70,7 +70,7 @@ export function HediyeIzi({ dil }: { dil: "tr" | "en" }) {
       body: JSON.stringify({ kod: k }),
     })
       .then((r) => (r.ok ? r.json() : null))
-      .then((j) => setDurum(j && j.semt ? { tur: "var", semt: j.semt, okundu: !!j.okundu } : { tur: "yok" }))
+      .then((j) => /* Semt bulunamamış olabilir; iz yine duruyor. */ setDurum(j ? { tur: "var", semt: j.semt ?? "", okundu: !!j.okundu } : { tur: "yok" }))
       .catch(() => setDurum({ tur: "yok" }));
   }, []);
 

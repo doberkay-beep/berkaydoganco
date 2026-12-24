@@ -1,0 +1,14 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "co.berkaydogan.hereby",
+      "sha256_cert_fingerprints": [
+        "07:5A:E8:09:4A:FE:B2:11:F6:1E:A0:3B:6F:EE:94:EE:07:4E:80:00:7F:C9:21:58:1D:72:12:F5:9C:33:34:D4"
+      ]
+    }
+  }
+]
