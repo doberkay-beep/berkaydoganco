@@ -1,5 +1,9 @@
 {
   "redirects": [
+    { "source": "/hereby/paris-og.jpg", "destination": "/hereby/paris/og.jpg", "permanent": true },
+    { "source": "/hereby/paris-kapak.jpg", "destination": "/hereby/paris/og.jpg", "permanent": true },
+    { "source": "/hereby/lisboa-og.jpg", "destination": "/hereby/lisboa/og.jpg", "permanent": true },
+    { "source": "/hereby/lisboa-kapak.jpg", "destination": "/hereby/lisboa/og.jpg", "permanent": true },
     {
       "source": "/twitter-image",
       "destination": "/opengraph-image/",

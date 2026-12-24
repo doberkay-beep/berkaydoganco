@@ -6,9 +6,9 @@ import { HEREBY_APP_STORE, HEREBY_PLAY } from "@/lib/site";
    Buenos Aires (İspanyolca, mavi saat) · Paris (Fransızca, gün batımı) · Dublin (İngilizce, sabah) · Lisboa (Portekizce, ikindi ışığı; 15 Ara, Fundação Eça de Queiroz onayı, iz 21 Ara açılır).
    Kurum tarihleri hafızadaki kayıtlardan: Casa de Carriego 24 Kas evet / 25 Kas izler açıldı; Maison de Victor Hugo 8 Ara evet,
    iz 21 Ara 16:56 Paris gün batımında açılır; James Joyce Tower 9 Ara evet, iz 10 Ara'dan beri açık. Kişi adı yazılmaz, yalnız kurum.
-   Müze ilkesi: sözler sayfada yazmaz; yalnız oraya gidene açılır. Videolar yapay zekâ (Gemini/Veo), etiketli. Koordinatlar canlı izlerle aynı. */
+   Müze ilkesi: sözler sayfada yazmaz; yalnız oraya gidene açılır. Görseller gerçek fotoğraf (24 Ara 2026'dan beri yapay zekâ videosu yok). Koordinatlar canlı izlerle aynı. */
 
-type Foto = { src: string; w: number; h: number; alt: string; not: string };
+type Foto = { src: string; w: number; h: number; alt: string; not: string; odak?: string; kaynak?: { ad: string; href: string; lisans: string; lisansHref: string; ek: string } };
 
 type Sehir = {
   dil: "es" | "fr" | "en" | "pt";
@@ -100,8 +100,8 @@ export const SEHIRLER: Record<"buenos-aires" | "paris" | "dublin" | "lisboa", Se
   paris: {
     dil: "fr",
     ad: "Paris",
-    video: "/hereby/paris.mp4",
-    kapak: "/hereby/paris-kapak.jpg",
+    // 24 Ara: yapay zekâ videosu kaldırıldı; gerçek Notre-Dame fotoğrafı (CC BY 4.0, Wyslijp16, 30 Eyl 2025, Wikimedia Commons). Ad + lisans satırı kaldırılmaz.
+    foto: { src: "/hereby/paris/notre-dame.jpg", w: 1080, h: 1350, odak: "50% 50%", alt: "La façade ouest de Notre-Dame de Paris au soleil, sous un ciel bleu profond, vue depuis le parvis", not: "Notre-Dame, vue du parvis.", kaynak: { ad: "Photo : Wyslijp16", href: "https://commons.wikimedia.org/wiki/File:West_facade_of_Notre-Dame_de_Paris_in_2025_-_001.jpg", lisans: "CC BY 4.0", lisansHref: "https://creativecommons.org/licenses/by/4.0/deed.fr", ek: "recadrée" } },
     tema: { zemin: "linear-gradient(180deg, #3b2d49 0%, #1f2747 32%, #0B1A2E 70%)", yazi: "#F4EEF2", soluk: "rgba(244,238,242,.74)", cizgi: "rgba(244,238,242,.16)", vurgu: "#F2B8A8", golge: "0 30px 90px rgba(10,6,20,.5)" },
     ust: "Musée de littérature en plein air · par hereby.",
     giris1: "Une phrase attend sur le parvis, face à la cathédrale dont elle parle. Pas de billet, pas d’horaires. Une seule règle : il faut aller jusqu’à l’œuvre.",
@@ -170,8 +170,8 @@ export const SEHIRLER: Record<"buenos-aires" | "paris" | "dublin" | "lisboa", Se
   lisboa: {
     dil: "pt",
     ad: "Lisboa",
-    video: "/hereby/lisboa.mp4",
-    kapak: "/hereby/lisboa-kapak.jpg",
+    // 24 Ara: yapay zekâ videosu kaldırıldı (binası gerçeğine benzemiyordu); gerçek Solar dos Sabugosas (CC BY 2.0, Sergei Gussev, 21 Ara 2019, Wikimedia Commons). Ad + lisans satırı kaldırılmaz.
+    foto: { src: "/hereby/lisboa/solar-dos-sabugosas.jpg", w: 1080, h: 1350, odak: "50% 50%", alt: "O Solar dos Sabugosas, em Santo Amaro: parede vermelha e azulejos azuis, com um elétrico antigo a passar em frente e a ponte por cima", not: "O Solar dos Sabugosas, em Santo Amaro.", kaynak: { ad: "Fotografia: Sergei Gussev", href: "https://commons.wikimedia.org/wiki/File:Lisbon_(49424120642).jpg", lisans: "CC BY 2.0", lisansHref: "https://creativecommons.org/licenses/by/2.0/deed.pt", ek: "recortada" } },
     tema: { zemin: "linear-gradient(180deg, #F7F3EA 0%, #EEF2F6 55%, #EAF2F9 100%)", yazi: "#0B1A2E", soluk: "rgba(11,26,46,.74)", cizgi: "rgba(11,26,46,.16)", vurgu: "#1F4E8C", golge: "0 30px 80px rgba(11,26,46,.22)" },
     ust: "Museu de Literatura ao Ar Livre · por hereby.",
     giris1: "A primeira frase de Os Maias espera em Santo Amaro, diante da casa que terá inspirado o Ramalhete. Sem bilhete, sem horário. Uma só regra: é preciso ir até à obra.",
@@ -262,8 +262,11 @@ export function MuzeSehir({ sehir }: { sehir: keyof typeof SEHIRLER }) {
           )}
           {c.foto && (
             <figure style={{ margin: 0 }}>
-              <Image src={c.foto.src} alt={c.foto.alt} width={c.foto.w} height={c.foto.h} priority decoding="sync" sizes="(min-width: 820px) 420px, 100vw" style={{ width: "100%", height: "auto", aspectRatio: "4 / 5", objectFit: "cover", objectPosition: "38% 50%", display: "block", boxShadow: t.golge }} />
-              <figcaption style={altyazi}>{c.foto.not}</figcaption>
+              <Image src={c.foto.src} alt={c.foto.alt} width={c.foto.w} height={c.foto.h} priority decoding="sync" sizes="(min-width: 820px) 420px, 100vw" style={{ width: "100%", height: "auto", aspectRatio: "4 / 5", objectFit: "cover", objectPosition: c.foto.odak ?? "38% 50%", display: "block", boxShadow: t.golge }} />
+              <figcaption style={altyazi}>
+                {c.foto.not}
+                {c.foto.kaynak && (<>{" "}<a href={c.foto.kaynak.href} target="_blank" rel="noopener noreferrer" style={{ color: "inherit", textUnderlineOffset: 3 }}>{c.foto.kaynak.ad}</a>, <a href={c.foto.kaynak.lisansHref} target="_blank" rel="noopener noreferrer license" style={{ color: "inherit", textUnderlineOffset: 3 }}>{c.foto.kaynak.lisans}</a>, {c.foto.kaynak.ek}</>)}
+              </figcaption>
             </figure>
           )}
         </section>
