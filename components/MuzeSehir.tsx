@@ -16,7 +16,7 @@ type Sehir = {
   video?: string;
   kapak?: string;
   foto?: Foto;
-  casa?: { baslik: string; cift: Foto[]; genis?: Foto; gece?: { baslik: string; metin: string; kaynak: string; href: string }; diger: Foto[]; kunye: string };
+  casa?: { baslik: string; cift: Foto[]; genis?: Foto; gece?: { baslik: string; metin: string; kaynak: string; href: string; foto?: Foto & { emek: string } }; diger: Foto[]; kunye: string };
   tema: { zemin: string; yazi: string; soluk: string; cizgi: string; vurgu: string; golge: string };
   ust: string;
   giris1: string;
@@ -53,18 +53,19 @@ export const SEHIRLER: Record<"buenos-aires" | "paris" | "dublin" | "lisboa", Se
         { src: "/hereby/carriego/fachada-anos-70.jpg", w: 960, h: 612, alt: "Fachada de la Casa de Carriego en blanco y negro, con la sombra de los árboles sobre la pared", not: "Años 70" },
         { src: "/hereby/carriego/fachada-hoy.jpg", w: 960, h: 640, alt: "Fachada blanca de la Casa de Carriego, con la puerta de madera y dos ventanas con rejas", not: "Hoy" },
       ],
-      // 24 Ara: 20 Aralık 1975 gecesi; tarih, avlu, keten örtülü masa ve doğaçlama konuşma iki kaynakta (L. Alposta'nın blogu + La Nación 2015); Julio Carriego ve kadeh yalnız blogda. Fotoğraf yok: izin bekleniyor.
+      // 24 Ara: 20 Aralık 1975 gecesi; tarih, avlu, keten örtülü masa ve doğaçlama konuşma iki kaynakta (L. Alposta'nın blogu + La Nación 2015); Julio Carriego ve kadeh yalnız blogda. Fotoğraf: Luis Alposta 25 Ara 2026 mailiyle sayfa ve video için izin verdi, çekeni de o doğruladı; adlar kendi blogundaki alt yazıdan.
       gece: {
         baslik: "Una Navidad en el patio",
         metin: "El 20 de diciembre de 1975, en el patio de la casa, una mesa navideña con mantel de lino esperaba a Borges. Cuarenta y cinco años antes había escrito un libro sobre el poeta de este barrio. Llegó con Luis Alposta, poeta y médico; entre los amigos estaba Julio, el hermano de Carriego. Borges improvisó unas palabras sobre Evaristo, y después todos brindaron.",
         kaynak: "Lo cuenta Luis Alposta en su blog",
         href: "https://mosaicosportenos.blogspot.com/2016/12/acerca-del-dia-en-que-compartimos-una.html",
+        foto: { src: "/hereby/carriego/borges-1975.jpg", w: 613, h: 960, alt: "Foto en blanco y negro: Borges, con bastón, sale por la puerta de la casa entre Luis Alposta y José María Mieravilla", not: "José María Mieravilla, Jorge Luis Borges y Luis Alposta, de derecha a izquierda. 20 de diciembre de 1975.", emek: "Foto: Marcela Ciruzzi, gentileza de Luis Alposta" },
       },
       diger: [
         { src: "/hereby/carriego/patio.jpg", w: 960, h: 640, alt: "Patio blanco de la biblioteca con una planta alta y piso de mosaicos", not: "El patio" },
         { src: "/hereby/carriego/biblioteca.jpg", w: 960, h: 640, alt: "Sala con estantes llenos de libros y una ventana con sol", not: "La biblioteca" },
       ],
-      kunye: "Fotos: Biblioteca Evaristo Carriego",
+      kunye: "Las demás fotos: Biblioteca Evaristo Carriego",
     },
     tema: { zemin: "radial-gradient(120% 70% at 50% 0%, #16304f 0%, #0B1A2E 60%)", yazi: "#EAF2F9", soluk: "rgba(234,242,249,.72)", cizgi: "rgba(234,242,249,.16)", vurgu: "#3FB8C0", golge: "0 30px 90px rgba(0,0,0,.45)" },
     ust: "Museo de Literatura al Aire Libre · por hereby.",
@@ -308,6 +309,12 @@ export function MuzeSehir({ sehir }: { sehir: keyof typeof SEHIRLER }) {
               <h3 style={{ ...manset, fontSize: "clamp(1.9rem, 4.5vw, 2.6rem)", lineHeight: 1.1, letterSpacing: "-0.02em", margin: "0 0 1rem" }}>{c.casa.gece.baslik}</h3>
               <p style={{ ...govde, margin: 0 }}>{c.casa.gece.metin}</p>
               <a href={c.casa.gece.href} target="_blank" rel="noopener noreferrer" style={{ ...bag, marginTop: "0.6rem" }}>{c.casa.gece.kaynak}</a>
+              {c.casa.gece.foto && (
+                <figure style={{ margin: "1.8rem 0 0", maxWidth: 440 }}>
+                  <Image src={c.casa.gece.foto.src} alt={c.casa.gece.foto.alt} width={c.casa.gece.foto.w} height={c.casa.gece.foto.h} sizes="(min-width: 700px) 440px, 100vw" style={{ width: "100%", height: "auto", display: "block" }} />
+                  <figcaption style={{ ...altyazi, marginTop: "0.7rem" }}>{c.casa.gece.foto.not}<br />{c.casa.gece.foto.emek}</figcaption>
+                </figure>
+              )}
             </div>
             )}
             <div className="ms-cift">{c.casa.diger.map((f) => fotograf(f, "3 / 2"))}</div>
