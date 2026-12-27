@@ -45,6 +45,7 @@ export function cevir(lang: string, en: string): string {
 
 /** Tek dilli sayfaların (müze şehir sayfaları, /fr/) Türkçe ve İngilizce karşılıkları. */
 const KARSILIK: [onEk: string, tr: string, en: string][] = [
+  ["/hereby/muze/manifesto", "/hereby/muze/manifesto/", "/en/hereby/museum/"],
   ["/hereby/lisboa", "/hereby/muze/", "/en/hereby/museum/"],
   ["/hereby/paris", "/hereby/muze/", "/en/hereby/museum/"],
   ["/hereby/buenos-aires", "/hereby/muze/", "/en/hereby/museum/"],
