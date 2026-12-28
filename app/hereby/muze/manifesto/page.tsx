@@ -6,7 +6,7 @@ export const metadata: Metadata = {
   title: { absolute: "On İki Vuruş: bir manifesto — Berkay Doğan" },
   description: "Gece yarısı saat on iki kez vurur. Her vuruşa bir cümle: Mürekkep ve Köz ile Tasfiye'den on bir cümle, on ikincisi Galata Köprüsü'nde.",
   alternates: { canonical: "/hereby/muze/manifesto" },
-  openGraph: { title: "On İki Vuruş", description: "Her vuruşa bir cümle. On ikincisi Galata Köprüsü'nde.", type: "article" },
+  openGraph: { title: "On İki Vuruş", description: "Her vuruşa bir cümle. On ikincisi Galata Köprüsü'nde.", type: "article", images: [{ url: "/hereby/manifesto-og.jpg", width: 1200, height: 630 }] },
 };
 
 /* Yalnız yayımlanmış cümleler: metin lib/sozler.ts'ten birebir okunur, bulunamazsa derleme durur.
