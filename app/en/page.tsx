@@ -12,11 +12,10 @@ import { MASADA } from "@/lib/masada";
 import { TemaDugmesi } from "@/components/TemaDugmesi";
 import { KARELER } from "@/lib/goruntu";
 import { SON_HABER } from "@/lib/haber";
-import { Bodoni_Moda } from "next/font/google";
+import "../yazi-bodoni.css";
 import { MobilMenu, Ok } from "@/components/modern/Parcalar";
 import s from "@/components/modern/modern.module.css";
 
-const bodoni = Bodoni_Moda({ subsets: ["latin"], weight: "400", variable: "--font-bodoni", display: "swap", preload: false });
 
 /* /en/ — tek sayfalık İngilizce tanıtım + basın kiti, ana sayfayla aynı "Boğaz" düzeni (5 Ara 2026).
    Sunucuda İngilizce render edilir: Google bu sayfayı İngilizce olarak dizinler,
@@ -78,7 +77,7 @@ export default function EnglishPage() {
   ];
 
   return (
-    <div className={`${s.sayfa} ${s.tema} ${bodoni.variable} gz-ana`} lang="en" id="top">
+    <div className={`${s.sayfa} ${s.tema} yazi-bodoni gz-ana`} lang="en" id="top">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(profileLd) }} />
 
       {/* Dize çevrilmez: Türkçe aslı, altında Berkay'ın onayladığı birebir anlam notu (lib/en).
