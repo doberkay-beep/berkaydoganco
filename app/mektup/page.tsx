@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { MektupSayfa } from "@/components/BolumSayfalari";
 import { VARSAYILAN_OG } from "@/lib/ogVarsayilan";
+import { SayfaSema } from "@/components/SayfaSema";
 
 export const metadata: Metadata = {
   title: { absolute: "Okur Mektupları — Berkay Doğan" },
@@ -16,5 +17,10 @@ export const metadata: Metadata = {
 };
 
 export default function Sayfa() {
-  return <MektupSayfa />;
+  return (
+    <>
+      <SayfaSema meta={metadata} />
+      <MektupSayfa />
+    </>
+  );
 }

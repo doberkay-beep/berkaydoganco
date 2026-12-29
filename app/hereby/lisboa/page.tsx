@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { MuzeSehir } from "@/components/MuzeSehir";
+import { SayfaSema } from "@/components/SayfaSema";
 
 export const metadata: Metadata = {
   itunes: { appId: "6825787016" },
@@ -10,5 +11,10 @@ export const metadata: Metadata = {
 };
 
 export default function Page() {
-  return <MuzeSehir sehir="lisboa" />;
+  return (
+    <>
+      <SayfaSema meta={metadata} dil="pt" ust={{ ad: "Museu de Literatura ao Ar Livre", yol: "/hereby/muze" }} />
+      <MuzeSehir sehir="lisboa" />
+    </>
+  );
 }

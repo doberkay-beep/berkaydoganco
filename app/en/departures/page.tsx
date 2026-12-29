@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { GidisZinciriSayfa, GIDIS_EN } from "@/components/GidisZinciriSayfa";
+import { SayfaSema } from "@/components/SayfaSema";
 
 export const metadata: Metadata = {
   title: { absolute: "The departure chain — hereby." },
@@ -8,5 +9,10 @@ export const metadata: Metadata = {
 };
 
 export default function Page() {
-  return <GidisZinciriSayfa m={GIDIS_EN} />;
+  return (
+    <>
+      <SayfaSema meta={metadata} />
+      <GidisZinciriSayfa m={GIDIS_EN} />
+    </>
+  );
 }

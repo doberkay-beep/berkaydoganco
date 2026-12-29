@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { AtolyeSayfa } from "@/components/AtolyeSayfa";
 import { ATOLYE_EN } from "@/components/AtolyeMetinleri";
+import { SayfaSema } from "@/components/SayfaSema";
 
 export const metadata: Metadata = {
   title: { absolute: "by. — Berkay Doğan's workshop" },
@@ -10,5 +11,10 @@ export const metadata: Metadata = {
 };
 
 export default function Page() {
-  return <AtolyeSayfa m={ATOLYE_EN} />;
+  return (
+    <>
+      <SayfaSema meta={metadata} tur="CollectionPage" />
+      <AtolyeSayfa m={ATOLYE_EN} />
+    </>
+  );
 }

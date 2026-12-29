@@ -1,8 +1,9 @@
 /* eslint-disable @next/next/no-img-element */
-import { DILLER, muzeHepsi, HTML_LANG } from "@/lib/dil/tanitim";
+import { SayfaSema } from "@/components/SayfaSema";
+import { DILLER, dilMetadata, muzeHepsi, HTML_LANG } from "@/lib/dil/tanitim";
 import { EN_BOOKS } from "@/lib/en";
 import { KITAPLAR } from "@/lib/kitaplar";
-import { EMAIL, INSTAGRAM_URL, YOUTUBE_URL, HEREBY_APP_STORE, HEREBY_PLAY, KITAP_MAGAZA } from "@/lib/site";
+import { AUTHOR_REF, SITE_URL, EMAIL, INSTAGRAM_URL, YOUTUBE_URL, HEREBY_APP_STORE, HEREBY_PLAY, KITAP_MAGAZA } from "@/lib/site";
 
 /* Dil başına tek sayfalık tanıtım (/pt/, /es/, /fr/). Menü bu sayfanın bölümlerine bağlanır (lib/dil/menu-ceviri).
    Mavi ton: lacivert yazı, sabah mavisi zemin, tek kızıl nokta. Dize ÇEVRİLMEZ: kitap satırı Türkçe aslıyla. */
@@ -26,6 +27,7 @@ export function DilTanitim({ dil }: { dil: string }) {
 
   return (
     <main lang={HTML_LANG[c.dil]} dir={c.dir} style={{ background: "linear-gradient(180deg, #F3F7FB 0%, #EAF2F9 100%)", color: LACIVERT, minHeight: "100vh", paddingBottom: "4rem" }}>
+      <SayfaSema meta={dilMetadata(c)} tur="ProfilePage" dil={HTML_LANG[c.dil]} konu={{ ...AUTHOR_REF, image: `${SITE_URL}/images/portre.jpg` }} />
       <style>{`
         .dt-ust{display:grid;gap:2rem;align-items:center;grid-template-columns:minmax(0,1fr)}
         @media (min-width: 760px){.dt-ust{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr)}}

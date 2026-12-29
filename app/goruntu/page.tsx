@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { KARELER } from "@/lib/goruntu";
 import { GoruntuSekmeleri } from "@/components/GoruntuSekmeleri";
+import { SayfaSema } from "@/components/SayfaSema";
 
 export const metadata: Metadata = {
   title: { absolute: "Görüntü ve Dize — Berkay Doğan" },
@@ -15,6 +16,7 @@ const mono: React.CSSProperties = { fontFamily: "var(--font-grotesk)", fontSize:
 export default function Sayfa() {
   return (
     <main style={{ maxWidth: "1180px", margin: "0 auto", padding: "clamp(5rem, 12vh, 7rem) clamp(1.25rem, 5vw, 3rem) 6rem" }}>
+      <SayfaSema meta={metadata} tur="ImageGallery" />
       <style>{`
         .gd-izgara{columns:1;column-gap:clamp(1.5rem,3vw,2.5rem)}
         @media (min-width:700px){.gd-izgara{columns:2}}

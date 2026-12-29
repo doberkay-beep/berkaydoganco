@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { NowbySayfa, NOWBY_EN } from "@/components/NowbySayfa";
+import { SayfaSema, NOWBY_APP } from "@/components/SayfaSema";
 
 export const metadata: Metadata = {
   itunes: { appId: "6825787056" },
@@ -10,5 +11,10 @@ export const metadata: Metadata = {
 };
 
 export default function Page() {
-  return <NowbySayfa m={NOWBY_EN} />;
+  return (
+    <>
+      <SayfaSema meta={metadata} konu={NOWBY_APP} />
+      <NowbySayfa m={NOWBY_EN} />
+    </>
+  );
 }

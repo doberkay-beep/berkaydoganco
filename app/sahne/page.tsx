@@ -4,6 +4,7 @@ import { EMAIL, PERSON_ID } from "@/lib/site";
 import { SahneListesi } from "@/components/Sahne";
 import s from "@/components/anasayfa/noir.module.css";
 import { VARSAYILAN_OG } from "@/lib/ogVarsayilan";
+import { SayfaSema } from "@/components/SayfaSema";
 
 export const metadata: Metadata = {
   title: { absolute: "Sahne — Berkay Doğan" },
@@ -25,6 +26,7 @@ export default function Sayfa() {
   const bos = ETKINLIKLER.length === 0;
   return (
     <div className={s.sayfa}>
+      <SayfaSema meta={metadata} />
       {gelecek.map((e) => (
         <script key={e.tarihISO + e.baslik} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(etkinlikLd(e, PERSON_ID)) }} />
       ))}
