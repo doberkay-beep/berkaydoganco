@@ -1,0 +1,15 @@
+.giris { --ust: max(190px, calc(100svh - 430px)); background: #0b1a2e; color: #eaf2f9; }
+.foto img { width: 100%; height: 100%; object-fit: cover; object-position: 60% 22%; display: block; }
+.giris .baslik { font-size: clamp(1.9rem, 9.7vw, 4.4rem); }
+.ad { display: flex; align-items: baseline; gap: .7rem; }
+.ad b { font: 400 1.6rem/1 var(--font-manset), Georgia, serif; color: #fff; }
+.ad i { font-style: normal; color: #e5382c; }
+.rozet { margin-top: 1.5rem; }
+.rozet > div { justify-content: flex-start !important; margin-inline: 0 !important; }
+.alt { display: flex; flex-wrap: wrap; align-items: center; gap: .1rem 1.4rem; margin: .8rem 0 0; font: 400 .92rem/1.4 var(--font-etiket), system-ui, sans-serif; color: #b4c9dd; }
+.emek { display: none; }
+@media (min-width: 900px) {
+  .foto img { object-position: 60% 30%; }
+  .giris .baslik { font-size: clamp(2.5rem, 3.95vw, 4.2rem); }
+  .emek { display: block; position: absolute; z-index: 1; right: 1.2rem; bottom: 1rem; font: 400 .78rem/1.3 var(--font-etiket), system-ui, sans-serif; color: #fff; text-shadow: 0 1px 6px rgba(5,13,24,.9); }
+}
