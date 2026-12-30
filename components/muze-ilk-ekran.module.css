@@ -1,0 +1,45 @@
+.giris { --ust: max(195px, calc(100svh - 465px)); position: relative; display: grid; min-height: min(calc(100svh - 40px), 860px); align-items: end; }
+.foto { position: absolute; inset: 0 0 auto 0; height: calc(var(--ust) * 1.55); -webkit-mask-image: linear-gradient(180deg, #000 60%, transparent); mask-image: linear-gradient(180deg, #000 60%, transparent); }
+.foto::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(11,26,46,.5) 0, rgba(11,26,46,0) 16%, rgba(11,26,46,0) 52%, rgba(11,26,46,.72) 78%, rgba(11,26,46,.8) 100%); }
+.soz { position: relative; padding: var(--ust) max(16px, env(safe-area-inset-left, 0px)) 2rem; max-width: 640px; }
+.etiket { font: 600 .875rem/1.4 var(--font-etiket), system-ui, sans-serif; color: #eaf2f9; }
+.baslik { font-family: var(--font-manset), Georgia, serif; font-weight: 400; font-size: clamp(2.7rem, 11.5vw, 4.9rem); line-height: 1.02; letter-spacing: -.03em; margin: .55rem 0 1rem; text-wrap: balance; }
+.nokta { color: #e5382c; }
+.metin { font-family: var(--font-sans), Georgia, serif; font-size: clamp(1.06rem, 1.5vw, 1.2rem); line-height: 1.55; max-width: 34em; color: rgba(234,242,249,.9); text-wrap: pretty; }
+.dugmeler { display: flex; flex-wrap: wrap; gap: .4rem .9rem; align-items: center; margin-top: 1.4rem; font: 600 .92rem/1 var(--font-etiket), system-ui, sans-serif; }
+.ana { display: inline-flex; align-items: center; height: 52px; padding: 0 20px; border-radius: 999px; background: #eaf2f9; color: #0b1a2e; text-decoration: none; transition: transform .1s ease-out; }
+.ana:active { transform: scale(.97); }
+.yan { display: inline-flex; align-items: center; min-height: 44px; color: #eaf2f9; text-decoration: underline; text-underline-offset: 4px; }
+
+.harita { max-width: 1120px; margin: 0 auto; padding: 3.5rem max(16px, env(safe-area-inset-left, 0px)) 0; display: grid; gap: 2rem; scroll-margin-top: 40px; }
+.cizim svg { display: block; width: 100%; height: auto; overflow: hidden; }
+.kiyi { fill: none; stroke: #6fa3cf; stroke-width: 3; stroke-linejoin: round; opacity: .75; }
+.yol { stroke: rgba(234,242,249,.28); stroke-width: 2.5; stroke-dasharray: 3 11; stroke-linecap: round; }
+.yolSecili { stroke: #eaf2f9; stroke-width: 5; stroke-linecap: round; }
+.durak { cursor: pointer; }
+.bos { fill: #0b1a2e; stroke: #eaf2f9; stroke-width: 4; }
+.dolu { fill: #e5382c; }
+.ad { font: 600 34px/1 var(--font-etiket), system-ui, sans-serif; fill: #eaf2f9; paint-order: stroke; stroke: #0b1a2e; stroke-width: 10; pointer-events: none; }
+.kaynak { font: 400 .75rem/1.4 var(--font-etiket), system-ui, sans-serif; color: rgba(234,242,249,.62); margin-top: .5rem; }
+.altBaslik { font-family: var(--font-manset), Georgia, serif; font-weight: 400; font-size: clamp(2rem, 5vw, 3rem); line-height: 1.06; letter-spacing: -.025em; margin: 0 0 .8rem; text-wrap: balance; }
+.liste { list-style: none; padding: 0; margin: 1.4rem 0 0; }
+.liste li { border-top: 1px solid rgba(234,242,249,.14); }
+.satir, .satirSecili { display: flex; align-items: baseline; gap: .9rem; width: 100%; min-height: 48px; padding: .7rem 0; background: none; border: 0; cursor: pointer; text-align: left; color: rgba(234,242,249,.78); font-family: var(--font-manset), Georgia, serif; font-size: 1.35rem; line-height: 1.2; }
+.satirSecili { color: #fff; }
+.no { font: 600 .9rem/1 var(--font-etiket), system-ui, sans-serif; width: 1.2em; }
+.satirSecili .no { color: #ff7a6e; }
+.secim { border-top: 1px solid rgba(234,242,249,.14); padding-top: 1rem; font: 400 1rem/1.5 var(--font-etiket), system-ui, sans-serif; display: grid; gap: .2rem; min-height: 6rem; align-content: start; }
+.secim a { color: #eaf2f9; text-underline-offset: 4px; min-height: 44px; display: inline-flex; align-items: center; justify-self: start; }
+.nasil { max-width: 760px; margin: 0 auto; padding: 3.5rem max(16px, env(safe-area-inset-left, 0px)) 0; }
+.adimlar { font-family: var(--font-sans), Georgia, serif; font-size: 1.12rem; line-height: 1.55; padding-left: 1.3rem; margin: 0; display: grid; gap: .5rem; }
+
+@media (min-width: 900px) {
+  .giris { grid-template-columns: 1fr 1fr; align-items: center; min-height: min(100svh, 860px); }
+  .foto { left: 50%; bottom: 0; height: auto; -webkit-mask-image: none; mask-image: none; }
+  .foto::after { background: linear-gradient(180deg, rgba(11,26,46,.45) 0, rgba(11,26,46,0) 14%, rgba(11,26,46,0) 100%); }
+  .soz { padding: 7rem 3rem 4rem max(24px, calc((100vw - 1120px) / 2)); max-width: none; }
+  .baslik { font-size: clamp(3.2rem, 5.6vw, 5.4rem); }
+  .ad { font-size: 26px; }
+  .harita { grid-template-columns: 1.1fr 1fr; gap: 4rem; align-items: center; padding-top: 5rem; }
+}
+@media (prefers-reduced-motion: reduce) { .ana { transition: none; } }

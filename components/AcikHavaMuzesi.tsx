@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { MuzeGece } from "@/components/MuzeGece";
+import { MuzeIlkEkran } from "@/components/MuzeIlkEkran";
 import { HEREBY_APP_STORE, HEREBY_PLAY } from "@/lib/site";
 
 /* hereby. · Açık Hava Edebiyat Müzesi / Open-Air Museum of Literature (21 Aralık 2026 açılışı için, 2 Ara 2026 taslak).
@@ -322,15 +323,22 @@ export function AcikHavaMuzesi({ dil }: { dil: Dil }) {
       `}</style>
 
       <MuzeGece dil={dil} />
+      {dil === "tr" && <MuzeIlkEkran adimlar={m.ziyaret} />}
 
       <section style={{ maxWidth: 760, margin: "0 auto", padding: `max(84px, 9vh) ${kenar} 1.2rem` }}>
-        <p style={etiket}>{m.ust}</p>
-        <h1 style={{ ...manset, fontSize: "clamp(2.75rem, 8.5vw, 5rem)", lineHeight: 1.02, margin: "0.7rem 0 1.4rem", letterSpacing: "-0.03em" }}>
-          {m.baslik}<span style={{ color: KIZIL }}>.</span>
-        </h1>
+        {dil === "tr" ? (
+          <h2 style={{ ...manset, fontSize: "clamp(2.2rem, 5.5vw, 3.4rem)", lineHeight: 1.02, margin: "0 0 1.2rem", letterSpacing: "-0.03em" }}>{m.baslik}.</h2>
+        ) : (
+          <>
+            <p style={etiket}>{m.ust}</p>
+            <h1 style={{ ...manset, fontSize: "clamp(2.75rem, 8.5vw, 5rem)", lineHeight: 1.02, margin: "0.7rem 0 1.4rem", letterSpacing: "-0.03em" }}>
+              {m.baslik}<span style={{ color: KIZIL }}>.</span>
+            </h1>
+          </>
+        )}
         <p style={{ ...govde, fontStyle: "italic" }}>{m.giris1}</p>
         <p style={{ ...govde, marginTop: "0.8rem" }}>{m.giris2}</p>
-        <p style={{ ...etiket, marginTop: "1.2rem" }}>{m.acilis} · {toplam} {m.eser}</p>
+        <p style={{ ...etiket, marginTop: "1.2rem" }}>{m.acilis}{dil === "tr" ? "" : ` · ${toplam} ${m.eser}`}</p>
       </section>
 
       {KANATLAR.map((k) => (
@@ -374,7 +382,7 @@ export function AcikHavaMuzesi({ dil }: { dil: Dil }) {
         </section>
       ))}
 
-      <section style={{ maxWidth: 760, margin: "0 auto", padding: `3rem ${kenar} 0` }}>
+      <section hidden={dil === "tr"} style={{ maxWidth: 760, margin: "0 auto", padding: `3rem ${kenar} 0` }}>
         <p style={{ ...etiket, marginBottom: "1rem" }}>{m.ziyaretBaslik}</p>
         <ol style={{ ...govde, paddingLeft: "1.3rem", margin: 0, display: "grid", gap: "0.5rem" }}>
           {m.ziyaret.map((z) => <li key={z}>{z}</li>)}
