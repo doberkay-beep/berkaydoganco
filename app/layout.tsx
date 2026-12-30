@@ -14,6 +14,7 @@ import { DIL_YOLLARI } from "@/lib/menu";
 // Gazete: manşet Libre Caslon Display, metin Libre Caslon Text, künye ve menü Libre Franklin.
 // Eski bileşenler --font-sans'a bağlı; o değişken artık metin yazısını taşır (gazete.css).
 // İlk ekranda kullanılan yazı tipleri önden istenir (next/font'un yaptığı gibi).
+// Kalın Caslon Text listede yok: ilk ekranlarda hiç kullanılmıyor, gereken sayfada kendiliğinden iner (30 Ara 2026 ölçümü).
 const ONDEN = [
   "libre-caslon-display-latin-ext.cdde600a.woff2",
   "libre-caslon-display-latin.66a476ca.woff2",
@@ -21,8 +22,6 @@ const ONDEN = [
   "libre-caslon-text-400-egik-latin.a79b3654.woff2",
   "libre-caslon-text-400-latin-ext.05ba3ff6.woff2",
   "libre-caslon-text-400-latin.bde84f54.woff2",
-  "libre-caslon-text-700-latin-ext.d8fc89f1.woff2",
-  "libre-caslon-text-700-latin.dbdc01c2.woff2",
   "libre-franklin-latin-ext.b0fde133.woff2",
   "libre-franklin-latin.92daa4d0.woff2"
 ];
