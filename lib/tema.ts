@@ -2,7 +2,7 @@
 /** layout.tsx <head> içinde: kayıtlı seçim > sistem tercihi > aydınlık. */
 /** Yön B, "Gece ekranı" (4 Ara 2026): yazar gündüz, atölye gece.
     by. ve uygulama sayfaları her temada koyu; edebiyat sayfaları okurun seçtiği temada. */
-export const GECE_YOLU = "^/(en/)?(by|hereby|nowby|frameby|writtenby|studio)(/|$)";
+export const GECE_YOLU = "^/((en|fr)/)?(by|hereby|nowby|frameby|writtenby|studio)(/|$)";
 export function geceMi(yol: string): boolean { return new RegExp(GECE_YOLU).test(yol); }
 
 /** layout.tsx <head> içinde: gece sayfası > kayıtlı seçim > sistem tercihi > aydınlık. */
