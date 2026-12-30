@@ -6,7 +6,7 @@ import { HEREBY_APP_STORE, HEREBY_PLAY } from "@/lib/site";
 
 /* hereby. · Açık Hava Edebiyat Müzesi / Open-Air Museum of Literature (21 Aralık 2026 açılışı için, 2 Ara 2026 taslak).
    Koleksiyon hereby'deki CANLI yazar izlerinden (2 Ara'da veritabanından okundu): Orhan Veli 10, Sait Faik 7, Tevfik Fikret 2
-   (İstanbul), Evaristo Carriego 1 + Alfonsina Storni 1 (Buenos Aires, Biblioteca Evaristo Carriego ile), Victor Hugo 1 (Paris, Maison de Victor Hugo ile; 9 Ara eklendi, iz 21 Ara 16:56 Paris'te açılır), James Joyce 1 (Dublin, James Joyce Tower ile; Alice Ryan 10 Ara onayladı, iz açık), Eça de Queiroz 1 (Lizbon, Fundação Eça de Queiroz ile; 15 Ara onaylı, iz 21 Ara açılır), Jan Neruda 1 (Prag, kamu malı, ortaksız; 23 Ara eklendi), Lee Keun Ho 1 (konuk,
+   (İstanbul), Evaristo Carriego 1 + Alfonsina Storni 1 (Buenos Aires, Biblioteca Evaristo Carriego ile), Victor Hugo 1 (Paris, Maison de Victor Hugo ile; 9 Ara eklendi, iz 21 Ara 16:56 Paris'te açılır), James Joyce 1 (Dublin, James Joyce Tower ile; Alice Ryan 10 Ara onayladı, iz açık), Eça de Queiroz 1 (Lizbon, Fundação Eça de Queiroz ile; 15 Ara onaylı, iz 21 Ara açılır), Jan Neruda 1 (Prag, kamu malı, ortaksız; 23 Ara eklendi), 30 Ara: Paris yürüyüşü (Sand, Baudelaire, Diderot, Zola) ve Lizbon yürüyüşü (Eça, Cesário Verde, Pessoa) canlı kayıttan eklendi, Lee Keun Ho 1 (konuk,
    kendi izniyle). Gizli izler (Montréal/Nelligan vb.) ve mektup gönderilip cevap bekleyen kurumlar anılmaz.
    Sözler sayfada yazmaz: yalnız oraya gidene açılır. Koordinatlar canlı izlerle aynı. */
 
@@ -125,6 +125,21 @@ const KANATLAR: Kanat[] = [
         ],
       },
       {
+        yazar: "Sand · Baudelaire · Diderot · Zola",
+        yillar: "Paris",
+        aciklama: {
+          tr: "Notre-Dame’dan rue Montmartre’a bir yürüyüş. Hugo’nun katedralinden sonra Sand’ın çizmeleri, Baudelaire’in değişen şehri, Diderot’nun bankı ve Zola’nın son sözü. Fransızca aslıyla; yaklaşık bir saat.",
+          en: "A walk from Notre-Dame to rue Montmartre. After Hugo’s cathedral come Sand’s boots, Baudelaire’s changing city, Diderot’s bench and Zola’s closing words. In the original French; about an hour.",
+          fr: "Une promenade de Notre-Dame à la rue Montmartre. Après la cathédrale de Hugo, les bottes de Sand, la ville changeante de Baudelaire, le banc de Diderot et le dernier mot de Zola. En français original ; une heure environ.",
+        },
+        eserler: [
+          { yer: "Quai Saint-Michel", eser: "George Sand · Histoire de ma vie (1855)", lat: 48.8535, lon: 2.3444 },
+          { yer: "Place du Carrousel", eser: "Charles Baudelaire · Le Cygne (1861)", lat: 48.86172, lon: 2.333 },
+          { yer: "Palais-Royal", eser: "Denis Diderot · Le Neveu de Rameau", lat: 48.865006, lon: 2.337818 },
+          { yer: "144 rue Montmartre", eser: "Émile Zola · J’accuse… ! (1898)", lat: 48.868932, lon: 2.343375 },
+        ],
+      },
+      {
         yazar: "James Joyce",
         yillar: "Dublin",
         aciklama: {
@@ -142,14 +157,30 @@ const KANATLAR: Kanat[] = [
         yazar: "Eça de Queiroz",
         yillar: "Lizbon", yillarDil: { en: "Lisbon", fr: "Lisbonne" },
         aciklama: {
-          tr: "Os Maias’ın ilk cümlesi, Ramalhete’ye ilham verdiği düşünülen evin, Solar dos Sabugosas’ın önünde. Portekizce aslıyla, 1888 baskısının yazımıyla.",
-          en: "The first sentence of Os Maias, in front of the Solar dos Sabugosas, the house believed to have inspired the Ramalhete. In the original Portuguese, spelled as in the 1888 edition.",
-          fr: "La première phrase d’Os Maias, devant le Solar dos Sabugosas, la maison qui aurait inspiré le Ramalhete. En portugais original, dans la graphie de l’édition de 1888.",
+          tr: "Os Maias’ın ilk cümlesi, Ramalhete’ye ilham verdiği düşünülen evin, Solar dos Sabugosas’ın önünde; son cümlesi Santos’ta, iki arkadaşın koşarak indiği yokuşta. Portekizce aslıyla.",
+          en: "The first sentence of Os Maias, in front of the Solar dos Sabugosas, the house believed to have inspired the Ramalhete; the last one in Santos, on the slope two friends run down. In the original Portuguese.",
+          fr: "La première phrase d’Os Maias, devant le Solar dos Sabugosas, la maison qui aurait inspiré le Ramalhete ; la dernière à Santos, sur la pente que deux amis dévalent en courant. En portugais original.",
         },
         ortak: { tr: "Eça de Queiroz Vakfı ile birlikte", en: "Together with the Fundação Eça de Queiroz", fr: "Avec la Fundação Eça de Queiroz" },
         sayfa: { href: "/hereby/lisboa", ad: { tr: "Portekizce salon sayfası", en: "Page of the room in Portuguese", fr: "Page de la salle en portugais" } },
         eserler: [
           { yer: "Santo Amaro · Solar dos Sabugosas", yerEn: "Santo Amaro, the Solar dos Sabugosas", yerFr: "Santo Amaro, le Solar dos Sabugosas", eser: "Os Maias (1888)", lat: 38.7029211, lon: -9.1802652 },
+          { yer: "Largo de Santos", eser: "Os Maias (1888)", lat: 38.706875, lon: -9.155421 },
+        ],
+      },
+      {
+        yazar: "Cesário Verde · Fernando Pessoa",
+        yillar: "Lizbon", yillarDil: { en: "Lisbon", fr: "Lisbonne" },
+        aciklama: {
+          tr: "Santos’tan Aljube’ye bir yürüyüş. Os Maias’ın son koşusundan sonra Cesário Verde’nin hüzünlü sokakları, Álvaro de Campos’un Tejo’su, Bernardo Soares’in sokağı ve Aljube’nin parmaklıkları. Portekizce aslıyla; sonu yokuş, yaklaşık bir saat.",
+          en: "A walk from Santos to the Aljube. After the last run of Os Maias come Cesário Verde’s melancholy streets, Álvaro de Campos’s Tagus, Bernardo Soares’s street and the bars of the Aljube. In the original Portuguese; it ends uphill, about an hour.",
+          fr: "Une promenade de Santos à l’Aljube. Après la dernière course d’Os Maias, les rues mélancoliques de Cesário Verde, le Tage d’Álvaro de Campos, la rue de Bernardo Soares et les barreaux de l’Aljube. En portugais original ; la fin monte, une heure environ.",
+        },
+        eserler: [
+          { yer: "Cais do Sodré", eser: "Cesário Verde · O Sentimento dum Ocidental, I", lat: 38.705452, lon: -9.143901 },
+          { yer: "Cais das Colunas", eser: "Álvaro de Campos · Lisbon Revisited (1923)", lat: 38.706613, lon: -9.136166 },
+          { yer: "Rua dos Douradores", eser: "Bernardo Soares · Livro do Desassossego", lat: 38.71097, lon: -9.136478 },
+          { yer: "Museu do Aljube", eser: "Cesário Verde · O Sentimento dum Ocidental, II", lat: 38.71018, lon: -9.132553 },
         ],
       },
       {

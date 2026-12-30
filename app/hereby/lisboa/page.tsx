@@ -5,9 +5,9 @@ import { SayfaSema } from "@/components/SayfaSema";
 export const metadata: Metadata = {
   itunes: { appId: "6825787016" },
   title: { absolute: "Lisboa · Museu de Literatura ao Ar Livre — hereby." },
-  description: "A primeira frase de Os Maias espera em Santo Amaro, diante do Solar dos Sabugosas. Juntamente com a Fundação Eça de Queiroz.",
+  description: "Um passeio literário em Lisboa: Eça de Queiroz, Cesário Verde e Fernando Pessoa esperam nas ruas de que escreveram, de Santos ao Aljube.",
   alternates: { canonical: "/hereby/lisboa" },
-  openGraph: { title: "Lisboa · Museu de Literatura ao Ar Livre — hereby.", description: "A primeira frase de Os Maias espera em Santo Amaro, diante do Solar dos Sabugosas. Juntamente com a Fundação Eça de Queiroz.", locale: "pt_PT", images: [{ url: "/hereby/lisboa/og.jpg", width: 1200, height: 630 }] },
+  openGraph: { title: "Lisboa · Museu de Literatura ao Ar Livre — hereby.", description: "Um passeio literário em Lisboa: Eça de Queiroz, Cesário Verde e Fernando Pessoa esperam nas ruas de que escreveram, de Santos ao Aljube.", locale: "pt_PT", images: [{ url: "/hereby/lisboa/og.jpg", width: 1200, height: 630 }] },
 };
 
 export default function Page() {
