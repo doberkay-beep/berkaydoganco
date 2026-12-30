@@ -24,7 +24,7 @@ const DIZILER: Dizi[] = [
     yazar: "Orhan Veli",
     yillar: "1914–1950",
     eser: "“İstanbul’u Dinliyorum” (I Am Listening to Istanbul)",
-    aciklama: "In November 2026, for the 76th anniversary of his death, each of the poem’s six stanzas was left at a place the poem names, from Gülhane Park to Aşiyan, where he is buried.",
+    aciklama: "In November 2026, for the 76th anniversary of his death, each of the poem’s six stanzas was left at a place chosen for it, from Gülhane Park to Aşiyan, where he is buried.",
     izler: [
       { yer: "Gülhane Park", not: "Stanza 1 · the wind in the leaves", lat: 41.01303, lon: 28.9809 },
       { yer: "Rumelihisarı pier", not: "Stanza 2 · the birds, the fishing nets", lat: 41.08812, lon: 29.05692 },
