@@ -28,6 +28,7 @@ type Sehir = {
   // hereby'de açık olan yürüyüş; ad, metin, durak ve koordinatlar canlı kayıtla aynı (30 Ara 2026).
   eserSonda?: boolean;
   yuruyusler?: { etiket: string; ad: string; metin: string; foto?: Foto; duraklar: { yer: string; yazar: string; eser: string; not: string; lat: number; lon: number }[] }[];
+  sair?: { baslik: string; metin: string; liste: { ad: string; sure: string; metin: string; duraklar: string }[]; kitap: { href: string; ad: string } };
   kilit: string;
   harita: string;
   ortakBaslik: string;
@@ -105,6 +106,18 @@ export const SEHIRLER: Record<"istanbul" | "buenos-aires" | "paris" | "dublin" |
         ],
       },
     ],
+    // Ad, süre, uzaklık ve duraklar hereby'deki canlı yürüyüşlerle (1, 2, 3, 6) aynı (30 Ara 2026).
+    sair: {
+      baslik: "Berkay Doğan’ın yürüyüşleri",
+      metin: "Müzeyi kuran şairin kendi dizeleri de sokakta: Kadıköy’de, Beşiktaş’ta, Boğaziçi’nde, İstiklal’de. Dizeler yayımlanmış kitaplarından, her biri yerinde okunuyor.",
+      liste: [
+        { ad: "Kadıköy şiir yürüyüşü", sure: "6,6 km · 90 dakika", metin: "Haydarpaşa’dan Moda’ya.", duraklar: "Haydarpaşa Garı · Kadıköy iskelesi · Yeldeğirmeni · Altıyol · Moda sahili" },
+        { ad: "İstiklal, yalnız", sure: "1,4 km · 17 dakika", metin: "Tünel’den Taksim’e, caddeyi yalnız yürüyenler için. Son durakta söz sende.", duraklar: "Tünel · Asmalımescit · Çiçek Pasajı · Taksim" },
+        { ad: "Beşiktaş yürüyüşü", sure: "3 km · 40 dakika", metin: "Abbasağa’dan Ortaköy’e, kıyı boyunca.", duraklar: "Abbasağa Parkı · Beşiktaş Çarşı · Beşiktaş iskelesi · Ortaköy" },
+        { ad: "Boğaziçi kampüs yürüyüşü", sure: "2 km · 30 dakika", metin: "Bebek’ten Rumelihisarı’na, okulun kapısından geçerek.", duraklar: "Bebek Parkı · Boğaziçi Güney Kampüs · Albert Long Hall · Rumelihisarı" },
+      ],
+      kitap: { href: "/kitaplar", ad: "Dizelerin geldiği kitaplar" },
+    },
     kilit: "Yalnız orada açılır",
     harita: "Haritada aç",
     ortakBaslik: "Sait Faik Müzesi ve Aşiyan",
@@ -497,6 +510,24 @@ export function MuzeSehir({ sehir, dil }: { sehir: keyof typeof SEHIRLER; dil?: 
         ))}
 
         {c.eserSonda && eserBolumu}
+
+        {c.sair && (
+          <section style={bolum()} aria-labelledby="ms-sair">
+            <h2 id="ms-sair" style={{ ...manset, fontSize: "clamp(1.9rem, 4.5vw, 2.8rem)", lineHeight: 1.1, letterSpacing: "-0.02em", margin: "0 0 0.8rem" }}>{c.sair.baslik}</h2>
+            <p style={{ ...govde, color: t.soluk, margin: "0 0 1.6rem" }}>{c.sair.metin}</p>
+            <ul className="ms-eserler iki" style={{ listStyle: "none", padding: 0, margin: 0 }}>
+              {c.sair.liste.map((y) => (
+                <li key={y.ad} style={{ borderTop: `1px solid ${t.cizgi}`, padding: "1.1rem 0 1.5rem", display: "grid", alignContent: "start", gap: "0.35rem" }}>
+                  <h3 style={{ ...manset, fontSize: "1.65rem", lineHeight: 1.15, letterSpacing: "-0.01em", margin: 0 }}>{nokta}{y.ad}</h3>
+                  <p style={{ ...serif, margin: 0, fontStyle: "italic" }}>{y.metin}</p>
+                  <p style={{ margin: 0, color: t.soluk, lineHeight: 1.5 }}>{y.duraklar}</p>
+                  <p style={{ ...etiket, fontWeight: 500, margin: "0.2rem 0 0" }}>{y.sure}</p>
+                </li>
+              ))}
+            </ul>
+            <Link href={c.sair.kitap.href} style={bag}>{c.sair.kitap.ad}</Link>
+          </section>
+        )}
 
         <section style={bolum()} aria-labelledby="ms-ortak">
           <h2 id="ms-ortak" className="ms-etiket" style={{ ...etiket, margin: "0 0 0.8rem" }}>{c.ortakBaslik}</h2>
