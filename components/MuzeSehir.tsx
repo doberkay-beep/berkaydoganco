@@ -310,13 +310,93 @@ export const SEHIRLER: Record<"istanbul" | "buenos-aires" | "paris" | "dublin" |
   },
 };
 
+/** İstanbul sayfasının İngilizcesi (/en/hereby/istanbul/). Duraklar Türkçesiyle aynı; notlar uygulamadaki İngilizce küratör notlarından kısaltıldı, dizelerin çevirisi burada YOK. */
+const ISTANBUL_EN: Sehir = {
+  ...SEHIRLER.istanbul,
+  dil: "en",
+  ad: "Istanbul",
+  foto: { ...SEHIRLER.istanbul.foto!, alt: "The Galata Tower in late afternoon sun, with blue sky behind it", not: "The Galata Tower. Photograph: Berkay Doğan" },
+  ust: "Open-Air Museum of Literature · hereby.",
+  giris1: "Orhan Veli is on the bridge, Sait Faik on the quay, Tevfik Fikret outside his own front door. No ticket, no opening hours. One rule: you have to go to the work.",
+  giris2: "hereby. is a small free app by Berkay Doğan, a poet from Istanbul. A line is left in a place, and only someone who goes there can read it. Here it opens in Turkish, as it was written, with Berkay Doğan’s English translation underneath.",
+  yzEtiket: "AI-generated image",
+  eserBaslik: "Beyond the walks",
+  eserler: [
+    { yer: "Burgazada · Sait Faik Museum", yazar: "Sait Faik", eser: "Haritada Bir Nokta", not: "At the door of the house where he lived, now his museum.", lat: 40.8815, lon: 29.066 },
+    { yer: "Burgazada · road to Kalpazankaya", yazar: "Sait Faik", eser: "Hişt Hişt!..", not: "On the island where he lived, on the road down to the sea.", lat: 40.878179, lon: 29.052923 },
+    { yer: "Anadoluhisarı · waterside houses", yazar: "Orhan Veli", eser: "İstanbul’u Dinliyorum · 4", not: "On the shore where old wooden houses still lean towards the water.", lat: 41.08209, lon: 29.06705 },
+    { yer: "Alemdağı", yazar: "Sait Faik", eser: "Alemdağ’da Var Bir Yılan", not: "The story that gave the book its title takes its name from this place.", lat: 41.044712, lon: 29.220063 },
+    { yer: "Kumkapı shore", yazar: "Sait Faik", eser: "Bir Karpuz Sergisi", not: "An August day when not a leaf moves, on this shore open to the sea.", lat: 41.003365, lon: 28.9629 },
+    { yer: "Bakırköy · station", yazar: "Lee Keun Ho", eser: "첫차는 젖은 사람부터 태운다", not: "A line by a guest poet from Korea. It opens in Korean, and is here with his permission.", lat: 40.98036, lon: 28.87243 },
+  ],
+  yuruyusler: [
+    {
+      etiket: "Walk · 3.1 km · 40 minutes",
+      ad: "From Galata to Tünel",
+      metin: "From the bridge to Asmalımescit, with Orhan Veli and Sait Faik on the slopes of Karaköy. İstiklal begins where it ends.",
+      foto: { ...SEHIRLER.istanbul.yuruyusler![0].foto!, alt: "An old photograph of the Galata Bridge: horse carriages, people on foot, the Galata Tower behind", not: "The Galata Bridge as it once was. Photograph: Guillaume Berggren" },
+      duraklar: [
+        { yer: "Galata Bridge", yazar: "Orhan Veli", eser: "Galata Köprüsü", not: "The poet stands on the bridge and watches the people go by and the men at work on the water. You are standing where he stood.", lat: 41.02, lon: 28.9733 },
+        { yer: "Galata Quay", yazar: "Sait Faik", eser: "Bir Vapur", not: "The story opens on this quay: here the narrator sees the steamer and likens it to an athlete.", lat: 41.025776, lon: 28.982866 },
+        { yer: "Tünel · Karaköy", yazar: "Sait Faik", eser: "Tüneldeki Çocuk", not: "The story takes place on the Tünel, the old funicular. When the car reaches the other end, a child’s face lights up.", lat: 41.022865, lon: 28.974039 },
+        { yer: "Yüksekkaldırım", yazar: "Orhan Veli", eser: "Dedikodu", not: "The gossip of a kiss, on this very slope.", lat: 41.024585, lon: 28.974917 },
+        { yer: "Tünel · Asmalımescit", yazar: "Orhan Veli", eser: "İstanbul’u Dinliyorum · 5", not: "On one of Beyoğlu’s busiest pavements.", lat: 41.02834, lon: 28.97399 },
+      ],
+    },
+    {
+      etiket: "Walk · 3 km · 50 minutes",
+      ad: "The old city",
+      metin: "From Sarayburnu to Süleymaniye: Tevfik Fikret, Orhan Veli and Sait Faik on the same hills.",
+      foto: { ...SEHIRLER.istanbul.yuruyusler![1].foto!, alt: "Sunset from the bridge over the Golden Horn, with the outline of Süleymaniye on the horizon", not: "Looking towards Süleymaniye from the bridge. Photograph: Berkay Doğan" },
+      duraklar: [
+        { yer: "Sarayburnu", yazar: "Tevfik Fikret", eser: "Sis", not: "One of the harshest poems ever addressed to the city, at the point where the city meets the sea.", lat: 41.015542, lon: 28.986768 },
+        { yer: "Gülhane Park", yazar: "Orhan Veli", eser: "İstanbul’u Dinliyorum · 1", not: "The poem opens with wind and leaves. Its first stanza is here, under the trees.", lat: 41.01303, lon: 28.9809 },
+        { yer: "Mahmutpaşa", yazar: "Orhan Veli", eser: "İstanbul’u Dinliyorum · 3", not: "This stanza names the Grand Bazaar and Mahmutpaşa. It waits at the top of the hill.", lat: 41.0112, lon: 28.97138 },
+        { yer: "Grand Bazaar", yazar: "Orhan Veli", eser: "Kapalı Çarşı", not: "A poem about the smell of the bazaar. Here you can smell it too.", lat: 41.0106, lon: 28.968 },
+        { yer: "Süleymaniye", yazar: "Sait Faik", eser: "Bir Karpuz Sergisi", not: "A narrator looks out at Istanbul from the courtyard where turtle doves stroll.", lat: 41.016229, lon: 28.963955 },
+      ],
+    },
+    {
+      etiket: "Walk · 1.4 km · 20 minutes",
+      ad: "Along the Bosphorus",
+      metin: "Along the shore from Rumelihisarı to Aşiyan: lines by Orhan Veli and Tevfik Fikret, beside the water they describe.",
+      foto: { ...SEHIRLER.istanbul.yuruyusler![2].foto!, alt: "The Bosphorus on a cloudy day: a ferry, with the bridge behind it", not: "A grey day on the Bosphorus. Photograph: Berkay Doğan" },
+      duraklar: [
+        { yer: "Rumelihisarı", yazar: "Orhan Veli", eser: "İstanbul Türküsü", not: "Here, on the Bosphorus, the poet describes himself among his sorrows.", lat: 41.084917, lon: 29.056713 },
+        { yer: "Rumelihisarı Pier", yazar: "Orhan Veli", eser: "İstanbul’u Dinliyorum · 2", not: "Birds, nets, feet touching the water: meant to be read at the shore.", lat: 41.08812, lon: 29.05692 },
+        { yer: "Aşiyan Cemetery", yazar: "Orhan Veli", eser: "İstanbul’u Dinliyorum · 6", not: "The last stanza of the poem, in the cemetery where Orhan Veli lies.", lat: 41.08279, lon: 29.05545 },
+        { yer: "Aşiyan · Tevfik Fikret’s house", yazar: "Tevfik Fikret", eser: "Sis", not: "His house in Rumelihisarı is now a museum. This stanza speaks of the city’s beauty, and the house looks out on the Bosphorus.", lat: 41.082658, lon: 29.053452 },
+      ],
+    },
+  ],
+  kilit: "Opens only there",
+  harita: "Open in Maps",
+  ortakBaslik: "Who you will meet",
+  ortakMetin: "Orhan Veli (1914–1950) wrote poems about ordinary people, in everyday Turkish. Sait Faik Abasıyanık (1906–1954) wrote short stories about fishermen, islands and the city’s streets; his house on Burgazada is a museum today. Tevfik Fikret (1867–1915) wrote “Sis” (“Fog”) in 1902; his house, Aşiyan, is a museum too. The lines are read outside, on the street. If you want to go in, check the museums’ own announcements for days and hours.",
+  ziyaretBaslik: "How to visit",
+  ziyaret: [
+    "Download hereby. and find Istanbul on the map; it shows how far you are from each work.",
+    "If the signal is weak, download the walk beforehand; the works open offline too.",
+    "When you get close, the line opens, with its source.",
+    "If you like, leave a line of your own beside it.",
+  ],
+  muzeBaslik: "The museum",
+  muzeMetin: "The Open-Air Museum of Literature opened on 21 December 2026, the longest night of the year. Its other rooms are in Buenos Aires (Evaristo Carriego, Alfonsina Storni), Paris (Victor Hugo, George Sand, Baudelaire, Diderot, Zola), Dublin (James Joyce), Lisbon (Eça de Queiroz, Cesário Verde, Fernando Pessoa) and Prague (Jan Neruda).",
+  magaza: "hereby. on the App Store",
+  play: "hereby. on Google Play",
+  butun: { href: "/en/hereby/museum/", ad: "The whole museum" },
+  alt1: "Texts: copied letter for letter from printed editions. Selection and placement: Berkay Doğan.",
+  alt2: "No ads · No likes · No rankings",
+  atolye: "From by., Berkay Doğan’s workshop",
+};
+
 const KIZIL = "#E5382C";
 const manset: React.CSSProperties = { fontFamily: "var(--font-manset), Georgia, serif", fontWeight: 400 };
 const serif: React.CSSProperties = { fontFamily: "var(--font-sans), Georgia, serif" };
 const SEHIR_DIL: Record<string, string> = { istanbul: "Türkçe", "buenos-aires": "Español", paris: "Français", dublin: "English", lisboa: "Português" };
 
-export function MuzeSehir({ sehir }: { sehir: keyof typeof SEHIRLER }) {
-  const c = SEHIRLER[sehir];
+export function MuzeSehir({ sehir, dil }: { sehir: keyof typeof SEHIRLER; dil?: "en" }) {
+  const c = sehir === "istanbul" && dil === "en" ? ISTANBUL_EN : SEHIRLER[sehir];
   const t = c.tema;
   const kenar = "max(16px, env(safe-area-inset-left, 0px))";
   const etiket: React.CSSProperties = { fontFamily: "var(--font-etiket), system-ui, sans-serif", fontSize: "0.875rem", fontWeight: 600, color: t.soluk };
@@ -474,7 +554,7 @@ export function MuzeSehir({ sehir }: { sehir: keyof typeof SEHIRLER }) {
           <p style={{ marginTop: "0.4rem" }}><Link href="/by" style={{ color: "inherit" }}>{c.atolye}</Link></p>
           <nav aria-label="Museo · Musée · Museum · Museu" style={{ marginTop: "0.6rem" }}>
             {(Object.keys(SEHIRLER) as (keyof typeof SEHIRLER)[]).filter((k) => k !== sehir).map((k, i) => (
-              <span key={k}>{i ? " · " : ""}<Link href={`/hereby/${k}/`} lang={SEHIRLER[k].dil} style={{ color: "inherit" }}>{SEHIRLER[k].ad} ({SEHIR_DIL[k]})</Link></span>
+              <span key={k}>{i ? " · " : ""}{k === "istanbul" ? <Link href="/en/hereby/istanbul/" lang="en" style={{ color: "inherit" }}>Istanbul (English)</Link> : <Link href={`/hereby/${k}/`} lang={SEHIRLER[k].dil} style={{ color: "inherit" }}>{SEHIRLER[k].ad} ({SEHIR_DIL[k]})</Link>}</span>
             ))}
             {sehir !== "istanbul" && (<>{" · "}<Link href="/hereby/muze/" lang="tr" style={{ color: "inherit" }}>Açık Hava Edebiyat Müzesi</Link></>)}
           </nav>

@@ -25,13 +25,13 @@ const etiket: React.CSSProperties = { fontFamily: "var(--font-etiket), system-ui
 type Dil = "tr" | "en" | "fr";
 type Eser = { yer: string; yerEn?: string; yerFr?: string; eser: string; lat: number; lon: number };
 type Salon = { yazar: string; yillar: string; yillarDil?: Partial<Record<Dil, string>>; aciklama: Record<Dil, string>; eserler: Eser[]; ortak?: Record<Dil, string>; sayfa?: { href: string; ad: Record<Dil, string> }; cift?: { src: string; w: number; h: number; alt: Record<Dil, string>; not: Record<Dil, string> }[]; kunye?: Record<Dil, string> };
-type Kanat = { ad: Record<Dil, string>; alt: Record<Dil, string>; sayfa?: { href: string; ad: Record<Dil, string> }; salonlar: Salon[] };
+type Kanat = { ad: Record<Dil, string>; alt: Record<Dil, string>; sayfa?: { href: string; hrefEn: string; ad: Record<Dil, string> }; salonlar: Salon[] };
 
 const KANATLAR: Kanat[] = [
   {
     ad: { tr: "İstanbul Kanadı", en: "Istanbul Wing", fr: "Aile d’Istanbul" },
     alt: { tr: "Şehrin yazarları, anlattıkları sokaklarda.", en: "The city’s writers, in the streets they wrote about.", fr: "Les écrivains de la ville, dans les rues qu’ils ont racontées." },
-    sayfa: { href: "/hereby/istanbul", ad: { tr: "İstanbul sayfası · üç yürüyüş", en: "The Istanbul page, in Turkish", fr: "La page d’Istanbul, en turc" } },
+    sayfa: { href: "/hereby/istanbul", hrefEn: "/en/hereby/istanbul", ad: { tr: "İstanbul sayfası · üç yürüyüş", en: "The Istanbul page · three walks", fr: "La page d’Istanbul, en anglais" } },
     salonlar: [
       {
         yazar: "Orhan Veli",
@@ -358,7 +358,7 @@ export function AcikHavaMuzesi({ dil }: { dil: Dil }) {
         <section key={k.ad.tr} style={{ maxWidth: 980, margin: "0 auto", padding: `2.6rem ${kenar} 0` }}>
           <h2 style={{ ...manset, fontSize: "clamp(2.2rem, 5.5vw, 3.4rem)", lineHeight: 1.02, margin: 0, letterSpacing: "-0.03em" }}>{k.ad[dil]}</h2>
           <p style={{ ...serif, fontStyle: "italic", opacity: 0.7, margin: "0.35rem 0 0" }}>{k.alt[dil]}</p>
-          {k.sayfa && <p style={{ margin: "0.7rem 0 0" }}><Link href={k.sayfa.href} lang="tr" style={{ fontFamily: "var(--font-etiket), system-ui, sans-serif", fontSize: "0.88rem", fontWeight: 600, color: KAGIT, textDecoration: "underline", textUnderlineOffset: 3 }}>{k.sayfa.ad[dil]} →</Link></p>}
+          {k.sayfa && <p style={{ margin: "0.7rem 0 0" }}><Link href={dil === "tr" ? k.sayfa.href : k.sayfa.hrefEn} hrefLang={dil === "tr" ? "tr" : "en"} style={{ fontFamily: "var(--font-etiket), system-ui, sans-serif", fontSize: "0.88rem", fontWeight: 600, color: KAGIT, textDecoration: "underline", textUnderlineOffset: 3 }}>{k.sayfa.ad[dil]} →</Link></p>}
           {k.salonlar.map((s) => (
             <div key={s.yazar} style={{ marginTop: "1.8rem" }}>
               <p style={{ ...etiket, marginBottom: "0.4rem" }}>{s.yillarDil?.[dil] ?? s.yillar} · {m.canli}</p>

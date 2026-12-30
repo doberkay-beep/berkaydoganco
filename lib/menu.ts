@@ -23,7 +23,7 @@ const ESLER: [tr: string, en: string][] = [
   ["/nowby/gizlilik/", "/en/nowby/privacy/"],
   ["/hereby/iz/", "/en/hereby/trace/"],
   ["/hereby/muze/", "/en/hereby/museum/"],
-  ["/hereby/istanbul/", "/en/hereby/museum/"], // tek dilli sayfa; geri dönüş yukarıdaki satırdan müzeye
+  ["/hereby/istanbul/", "/en/hereby/istanbul/"],
 ];
 export function digerDil(yol: string): string {
   const y = yol.endsWith("/") ? yol : `${yol}/`;

@@ -6,7 +6,7 @@ export const metadata: Metadata = {
   itunes: { appId: "6825787016" },
   title: { absolute: "İstanbul edebiyat haritası · Açık Hava Edebiyat Müzesi — hereby." },
   description: "Orhan Veli, Sait Faik ve Tevfik Fikret, anlattıkları sokaklarda. İstanbul’da üç yürüyüş rotası: Galata, tarihî yarımada ve Boğaz kıyısı.",
-  alternates: { canonical: "/hereby/istanbul" },
+  alternates: { canonical: "/hereby/istanbul", languages: { tr: "/hereby/istanbul", en: "/en/hereby/istanbul" } },
   openGraph: { title: "İstanbul edebiyat haritası · Açık Hava Edebiyat Müzesi — hereby.", description: "Orhan Veli, Sait Faik ve Tevfik Fikret, anlattıkları sokaklarda. İstanbul’da üç yürüyüş rotası: Galata, tarihî yarımada ve Boğaz kıyısı.", locale: "tr_TR", images: [{ url: "/hereby/muze-og-tr.jpg", width: 1200, height: 630 }] },
 };
 
