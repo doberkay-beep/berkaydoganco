@@ -111,13 +111,16 @@ export function WrittenbySayfa({ m }: { m: WrittenbyMetin }) {
   return (
     <main lang={m.dil}>
       <style>{`
-        .wb-telefon{width:clamp(200px,32vw,290px);aspect-ratio:9/19.5;border-radius:clamp(30px,4.5vw,44px);overflow:hidden;
-          border:clamp(6px,.9vw,9px) solid #141110;background:#000;box-shadow:0 40px 80px rgba(0,0,0,.45),0 0 0 1px rgba(255,255,255,.06)}
+        /* Ekran kaydının yalnız soru + satır bölümü (590×1282 kaydın 326–779 arası): uygulamanın üstünde hâlâ "İstanbul 2027" yazıyor; 2.1 çıkınca tam ekran yeniden çekilecek. */
+        .wb-telefon{width:clamp(270px,35vw,410px);padding:clamp(14px,1.6vw,20px) clamp(4px,.6vw,8px);border-radius:30px;
+          background:#000;box-shadow:0 40px 80px rgba(0,0,0,.45),0 0 0 1px rgba(255,255,255,.1)}
+        .wb-ekran{aspect-ratio:590/453;overflow:hidden}
+        .wb-telefon video{height:auto!important;margin-top:-55.25%}
         .wb-acilis{display:grid;gap:clamp(2rem,5vw,3.5rem);grid-template-columns:minmax(0,1fr);align-items:center;justify-items:center;text-align:center}
         @media (min-width:1000px){.wb-acilis{grid-template-columns:minmax(0,1.2fr) auto;justify-items:start;text-align:left}}
         .wb-adimlar{display:grid;gap:1rem;grid-template-columns:minmax(0,1fr)}
         @media (min-width:760px){.wb-adimlar{grid-template-columns:repeat(2,minmax(0,1fr))}}
-        @media (prefers-reduced-motion: reduce){.wb-telefon video{display:none}}
+        @media (prefers-reduced-motion: reduce){.wb-telefon{display:none}}
       `}</style>
 
       {/* AÇILIŞ */}
@@ -129,10 +132,10 @@ export function WrittenbySayfa({ m }: { m: WrittenbyMetin }) {
             <p style={{ ...serif, fontSize: "clamp(1.15rem, 2.4vw, 1.45rem)", lineHeight: 1.55, marginTop: "1.4rem", maxWidth: "560px", opacity: 0.85 }}>{m.giris}</p>
             <p style={{ ...mono, color: MOR, marginTop: "1.6rem" }}>{m.deneme}</p>
           </div>
-          <div className="wb-telefon" style={{ transform: "rotate(3deg)" }}>
+          <div className="wb-telefon" style={{ transform: "rotate(2deg)" }}><div className="wb-ekran">
             <video src={m.dil === "en" ? "/writtenby/ekran-2027-en.mp4" : "/writtenby/ekran-2027.mp4"} poster={m.dil === "en" ? "/writtenby/poster-2027-en.jpg" : "/writtenby/poster-2027.jpg"} autoPlay muted loop playsInline preload="metadata" aria-label={m.telefon}
               style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }} />
-          </div>
+          </div></div>
         </div>
       </section>
 
