@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { DILLER, HTML_LANG } from "@/lib/dil/tanitim";
+import { SayfaSema } from "@/components/SayfaSema";
 
 /* 50 dil dizini: her dil kendi adıyla (endonim), kendi yönünde. Türkçe ve İngilizce başta. */
 export const metadata: Metadata = {
@@ -18,6 +19,7 @@ export default function Page() {
   ];
   return (
     <main style={{ background: "linear-gradient(180deg, #F3F7FB 0%, #EAF2F9 100%)", color: "#0B1A2E", minHeight: "100vh" }}>
+      <SayfaSema meta={metadata} />
      <div style={{ maxWidth: 980, margin: "0 auto", padding: "clamp(2.5rem, 8vh, 5rem) max(20px, env(safe-area-inset-left, 0px)) 4rem" }}>
       <p style={{ fontFamily: "var(--font-etiket), system-ui, sans-serif", fontSize: "0.875rem", fontWeight: 600, color: "rgba(11,26,46,.66)" }}>
         <span aria-hidden style={{ display: "inline-block", width: 7, height: 7, borderRadius: "50%", background: "#E5382C", marginRight: 9, verticalAlign: "0.2em" }} />

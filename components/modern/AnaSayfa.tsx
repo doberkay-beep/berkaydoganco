@@ -11,9 +11,10 @@ import { TemaDugmesi } from "@/components/TemaDugmesi";
 import { SON_HABER } from "@/lib/haber";
 import { ayrilmis, TUR_ADI } from "@/lib/etkinlikler";
 import { gununKaresi, type GunKaresi } from "@/lib/gununKaresi";
-import { Bodoni_Moda } from "next/font/google";
+import "@/app/yazi-bodoni.css";
 import { MobilMenu, Ok } from "@/components/modern/Parcalar";
 import s from "@/components/modern/modern.module.css";
+import { fotoSet } from "@/lib/fotoSet";
 
 
 const t = site.tr;
@@ -34,7 +35,6 @@ const OZEL: Record<string, GunKaresi> = Object.fromEntries(
 );
 
 // by. kapısındaki "by" için: Bodoni 72 yalnız Mac'te var; her cihazda aynı görünsün diye web yazı tipi.
-const bodoni = Bodoni_Moda({ subsets: ["latin"], weight: "400", variable: "--font-bodoni", display: "swap", preload: false });
 
 // Şerit: açılıştakinden farklı, kısa dizeli üç kare (sabit; sayfa her gün aynı üçlüyü göstermesin diye açılış döner).
 const SERIT = KARELER_GUN.filter((k) => ["0219", "0734", "0254"].includes(k.no));
@@ -74,7 +74,7 @@ export default function AnaSayfa() {
       <TasfiyeBookSchema />
 
       {/* gz-ana: layout'taki genel üst çubuğu gizler (gazete.css); bu sayfanın kendi satırı var. */}
-      <div className={`${s.sayfa} ${s.tema} ${bodoni.variable} gz-ana`} id="top">
+      <div className={`${s.sayfa} ${s.tema} yazi-bodoni gz-ana`} id="top">
         <section className={`${s.ufuk} ${s.acilis}`} aria-label="Günün fotoğrafı ve dizesi">
           <div className={s.isik} aria-hidden />
           <div className={s.gren} aria-hidden />
@@ -124,7 +124,7 @@ export default function AnaSayfa() {
               </Link>
             </div>
             <figure className={s.foto}>
-              <img src={`/goruntu/${k.no}.jpg`} alt="Berkay Doğan'ın fotoğrafı" width={k.w} height={k.h} fetchPriority="high" />
+              <img src={`/goruntu/${k.no}.jpg`} srcSet={fotoSet(`/goruntu/${k.no}.jpg`, k.w)} sizes="(max-width: 900px) 100vw, 640px" alt="Berkay Doğan'ın fotoğrafı" width={k.w} height={k.h} fetchPriority="high" />
               <figcaption>Fotoğraf: Berkay Doğan</figcaption>
             </figure>
           </div>
@@ -207,7 +207,7 @@ export default function AnaSayfa() {
             <div className={s.serit3}>
               {SERIT.map((g) => (
                 <figure key={g.no}>
-                  <Link href="/goruntu/" aria-label={`Görüntü ve dize sayfası: “${g.s}”`}><img src={`/goruntu/${g.no}.jpg`} alt="" width={g.w} height={g.h} loading="lazy" /></Link>
+                  <Link href="/goruntu/" aria-label={`Görüntü ve dize sayfası: “${g.s}”`}><img src={`/goruntu/${g.no}.jpg`} srcSet={fotoSet(`/goruntu/${g.no}.jpg`, g.w)} sizes="(max-width: 900px) 100vw, 420px" alt="" width={g.w} height={g.h} loading="lazy" /></Link>
                   <figcaption>“{g.s}”<span>{g.kaynak}</span></figcaption>
                 </figure>
               ))}

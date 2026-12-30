@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { GidisZinciriSayfa, GIDIS_TR } from "@/components/GidisZinciriSayfa";
+import { SayfaSema } from "@/components/SayfaSema";
 
 export const metadata: Metadata = {
   title: { absolute: "Gidiş zinciri — hereby." },
@@ -8,5 +9,10 @@ export const metadata: Metadata = {
 };
 
 export default function Sayfa() {
-  return <GidisZinciriSayfa m={GIDIS_TR} />;
+  return (
+    <>
+      <SayfaSema meta={metadata} />
+      <GidisZinciriSayfa m={GIDIS_TR} />
+    </>
+  );
 }

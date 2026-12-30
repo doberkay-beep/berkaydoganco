@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { TekSoz } from "@/components/TekSoz";
 import { GoruntuSekmeleri } from "@/components/GoruntuSekmeleri";
+import { SayfaSema } from "@/components/SayfaSema";
 
 export const metadata: Metadata = {
   title: { absolute: "Tek Söz — Berkay Doğan" },
@@ -14,6 +15,7 @@ const mono: React.CSSProperties = { fontFamily: "var(--font-grotesk)", fontSize:
 export default function Sayfa() {
   return (
     <main style={{ maxWidth: "1080px", margin: "0 auto", padding: "clamp(5rem, 12vh, 7rem) clamp(1.25rem, 5vw, 3rem) 6rem" }}>
+      <SayfaSema meta={metadata} tur="CollectionPage" />
       <GoruntuSekmeleri aktif="/tek-soz/" />
       <header style={{ maxWidth: "640px", marginBottom: "clamp(2.5rem, 6vh, 4rem)" }}>
         <p style={mono}>Tek söz</p>

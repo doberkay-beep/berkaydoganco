@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { FramebySayfa, FRAMEBY_EN } from "@/components/FramebySayfa";
+import { SayfaSema, FRAMEBY_APP } from "@/components/SayfaSema";
 
 export const metadata: Metadata = {
   title: { absolute: "frameby. — Istanbul photos and live radio" },
@@ -9,5 +10,10 @@ export const metadata: Metadata = {
 };
 
 export default function Page() {
-  return <FramebySayfa m={FRAMEBY_EN} />;
+  return (
+    <>
+      <SayfaSema meta={metadata} konu={FRAMEBY_APP} />
+      <FramebySayfa m={FRAMEBY_EN} />
+    </>
+  );
 }

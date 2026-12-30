@@ -1,11 +1,12 @@
 import Image from "next/image";
 import Link from "next/link";
 import { MuzeGece } from "@/components/MuzeGece";
+import { MuzeIlkEkran } from "@/components/MuzeIlkEkran";
 import { HEREBY_APP_STORE, HEREBY_PLAY } from "@/lib/site";
 
 /* hereby. · Açık Hava Edebiyat Müzesi / Open-Air Museum of Literature (21 Aralık 2026 açılışı için, 2 Ara 2026 taslak).
    Koleksiyon hereby'deki CANLI yazar izlerinden (2 Ara'da veritabanından okundu): Orhan Veli 10, Sait Faik 7, Tevfik Fikret 2
-   (İstanbul), Evaristo Carriego 1 + Alfonsina Storni 1 (Buenos Aires, Biblioteca Evaristo Carriego ile), Victor Hugo 1 (Paris, Maison de Victor Hugo ile; 9 Ara eklendi, iz 21 Ara 16:56 Paris'te açılır), James Joyce 1 (Dublin, James Joyce Tower ile; Alice Ryan 10 Ara onayladı, iz açık), Eça de Queiroz 1 (Lizbon, Fundação Eça de Queiroz ile; 15 Ara onaylı, iz 21 Ara açılır), Jan Neruda 1 (Prag, kamu malı, ortaksız; 23 Ara eklendi), Lee Keun Ho 1 (konuk,
+   (İstanbul), Evaristo Carriego 1 + Alfonsina Storni 1 (Buenos Aires, Biblioteca Evaristo Carriego ile), Victor Hugo 1 (Paris, Maison de Victor Hugo ile; 9 Ara eklendi, iz 21 Ara 16:56 Paris'te açılır), James Joyce 1 (Dublin, James Joyce Tower ile; Alice Ryan 10 Ara onayladı, iz açık), Eça de Queiroz 1 (Lizbon, Fundação Eça de Queiroz ile; 15 Ara onaylı, iz 21 Ara açılır), Jan Neruda 1 (Prag, kamu malı, ortaksız; 23 Ara eklendi), 30 Ara: Paris yürüyüşü (Sand, Baudelaire, Diderot, Zola) ve Lizbon yürüyüşü (Eça, Cesário Verde, Pessoa) canlı kayıttan eklendi, Lee Keun Ho 1 (konuk,
    kendi izniyle). Gizli izler (Montréal/Nelligan vb.) ve mektup gönderilip cevap bekleyen kurumlar anılmaz.
    Sözler sayfada yazmaz: yalnız oraya gidene açılır. Koordinatlar canlı izlerle aynı. */
 
@@ -24,12 +25,13 @@ const etiket: React.CSSProperties = { fontFamily: "var(--font-etiket), system-ui
 type Dil = "tr" | "en" | "fr";
 type Eser = { yer: string; yerEn?: string; yerFr?: string; eser: string; lat: number; lon: number };
 type Salon = { yazar: string; yillar: string; yillarDil?: Partial<Record<Dil, string>>; aciklama: Record<Dil, string>; eserler: Eser[]; ortak?: Record<Dil, string>; sayfa?: { href: string; ad: Record<Dil, string> }; cift?: { src: string; w: number; h: number; alt: Record<Dil, string>; not: Record<Dil, string> }[]; kunye?: Record<Dil, string> };
-type Kanat = { ad: Record<Dil, string>; alt: Record<Dil, string>; salonlar: Salon[] };
+type Kanat = { ad: Record<Dil, string>; alt: Record<Dil, string>; sayfa?: { href: string; hrefEn: string; ad: Record<Dil, string> }; salonlar: Salon[] };
 
 const KANATLAR: Kanat[] = [
   {
     ad: { tr: "İstanbul Kanadı", en: "Istanbul Wing", fr: "Aile d’Istanbul" },
     alt: { tr: "Şehrin yazarları, anlattıkları sokaklarda.", en: "The city’s writers, in the streets they wrote about.", fr: "Les écrivains de la ville, dans les rues qu’ils ont racontées." },
+    sayfa: { href: "/hereby/istanbul", hrefEn: "/en/hereby/istanbul", ad: { tr: "İstanbul sayfası · üç yürüyüş", en: "The Istanbul page · three walks", fr: "La page d’Istanbul, en anglais" } },
     salonlar: [
       {
         yazar: "Orhan Veli",
@@ -98,7 +100,7 @@ const KANATLAR: Kanat[] = [
           fr: "À la porte de la maison de Carriego, aujourd’hui une bibliothèque de poésie qui porte son nom, ses propres vers ; dans la Calle Florida, le poème de Storni qui commence à un coin de rue. En espagnol original.",
         },
         ortak: { tr: "Biblioteca Evaristo Carriego ile birlikte", en: "Together with the Biblioteca Evaristo Carriego", fr: "Avec la Biblioteca Evaristo Carriego" },
-        sayfa: { href: "/hereby/buenos-aires", ad: { tr: "İspanyolca salon sayfası · ilk ortağımız", en: "Spanish page of the room · our first partner", fr: "Page de la salle en espagnol · notre premier partenaire" } },
+        sayfa: { href: "/hereby/buenos-aires", ad: { tr: "İspanyolca salon sayfası · Casa de Carriego ile birlikte", en: "Spanish page of the room · together with Casa de Carriego", fr: "Page de la salle en espagnol · avec la Casa de Carriego" } },
         cift: [
           { src: "/hereby/carriego/fachada-anos-70.jpg", w: 960, h: 612, alt: { tr: "Casa de Carriego’nun cephesi, siyah beyaz: kapı, demirli iki pencere, duvarda plaketler", en: "The front of the Casa de Carriego in black and white: the door, two barred windows, plaques on the wall", fr: "La façade de la Casa de Carriego en noir et blanc : la porte, deux fenêtres à barreaux, des plaques au mur" }, not: { tr: "1970’ler", en: "The 1970s", fr: "Les années 1970" } },
           { src: "/hereby/carriego/fachada-hoy.jpg", w: 960, h: 640, alt: { tr: "Aynı cephe bugün: beyaz duvar, ahşap kapı, pencerelerin ardında kitap rafları", en: "The same front today: white wall, wooden door, bookshelves behind the windows", fr: "La même façade aujourd’hui : mur blanc, porte en bois, étagères de livres derrière les fenêtres" }, not: { tr: "Bugün", en: "Today", fr: "Aujourd’hui" } },
@@ -124,6 +126,21 @@ const KANATLAR: Kanat[] = [
         ],
       },
       {
+        yazar: "Sand · Baudelaire · Diderot · Zola",
+        yillar: "Paris",
+        aciklama: {
+          tr: "Notre-Dame’dan rue Montmartre’a bir yürüyüş. Hugo’nun katedralinden sonra Sand’ın çizmeleri, Baudelaire’in değişen şehri, Diderot’nun bankı ve Zola’nın son sözü. Fransızca aslıyla; yaklaşık bir saat.",
+          en: "A walk from Notre-Dame to rue Montmartre. After Hugo’s cathedral come Sand’s boots, Baudelaire’s changing city, Diderot’s bench and Zola’s closing words. In the original French; about an hour.",
+          fr: "Une promenade de Notre-Dame à la rue Montmartre. Après la cathédrale de Hugo, les bottes de Sand, la ville changeante de Baudelaire, le banc de Diderot et le dernier mot de Zola. En français original ; une heure environ.",
+        },
+        eserler: [
+          { yer: "Quai Saint-Michel", eser: "George Sand · Histoire de ma vie (1855)", lat: 48.8535, lon: 2.3444 },
+          { yer: "Place du Carrousel", eser: "Charles Baudelaire · Le Cygne (1861)", lat: 48.86172, lon: 2.333 },
+          { yer: "Palais-Royal", eser: "Denis Diderot · Le Neveu de Rameau", lat: 48.865006, lon: 2.337818 },
+          { yer: "144 rue Montmartre", eser: "Émile Zola · J’accuse… ! (1898)", lat: 48.868932, lon: 2.343375 },
+        ],
+      },
+      {
         yazar: "James Joyce",
         yillar: "Dublin",
         aciklama: {
@@ -141,14 +158,30 @@ const KANATLAR: Kanat[] = [
         yazar: "Eça de Queiroz",
         yillar: "Lizbon", yillarDil: { en: "Lisbon", fr: "Lisbonne" },
         aciklama: {
-          tr: "Os Maias’ın ilk cümlesi, Ramalhete’ye ilham verdiği düşünülen evin, Solar dos Sabugosas’ın önünde. Portekizce aslıyla, 1888 baskısının yazımıyla.",
-          en: "The first sentence of Os Maias, in front of the Solar dos Sabugosas, the house believed to have inspired the Ramalhete. In the original Portuguese, spelled as in the 1888 edition.",
-          fr: "La première phrase d’Os Maias, devant le Solar dos Sabugosas, la maison qui aurait inspiré le Ramalhete. En portugais original, dans la graphie de l’édition de 1888.",
+          tr: "Os Maias’ın ilk cümlesi, Ramalhete’ye ilham verdiği düşünülen evin, Solar dos Sabugosas’ın önünde; son cümlesi Santos’ta, iki arkadaşın koşarak indiği yokuşta. Portekizce aslıyla.",
+          en: "The first sentence of Os Maias, in front of the Solar dos Sabugosas, the house believed to have inspired the Ramalhete; the last one in Santos, on the slope two friends run down. In the original Portuguese.",
+          fr: "La première phrase d’Os Maias, devant le Solar dos Sabugosas, la maison qui aurait inspiré le Ramalhete ; la dernière à Santos, sur la pente que deux amis dévalent en courant. En portugais original.",
         },
         ortak: { tr: "Eça de Queiroz Vakfı ile birlikte", en: "Together with the Fundação Eça de Queiroz", fr: "Avec la Fundação Eça de Queiroz" },
         sayfa: { href: "/hereby/lisboa", ad: { tr: "Portekizce salon sayfası", en: "Page of the room in Portuguese", fr: "Page de la salle en portugais" } },
         eserler: [
           { yer: "Santo Amaro · Solar dos Sabugosas", yerEn: "Santo Amaro, the Solar dos Sabugosas", yerFr: "Santo Amaro, le Solar dos Sabugosas", eser: "Os Maias (1888)", lat: 38.7029211, lon: -9.1802652 },
+          { yer: "Largo de Santos", eser: "Os Maias (1888)", lat: 38.706875, lon: -9.155421 },
+        ],
+      },
+      {
+        yazar: "Cesário Verde · Fernando Pessoa",
+        yillar: "Lizbon", yillarDil: { en: "Lisbon", fr: "Lisbonne" },
+        aciklama: {
+          tr: "Santos’tan Aljube’ye bir yürüyüş. Os Maias’ın son koşusundan sonra Cesário Verde’nin hüzünlü sokakları, Álvaro de Campos’un Tejo’su, Bernardo Soares’in sokağı ve Aljube’nin parmaklıkları. Portekizce aslıyla; sonu yokuş, yaklaşık bir saat.",
+          en: "A walk from Santos to the Aljube. After the last run of Os Maias come Cesário Verde’s melancholy streets, Álvaro de Campos’s Tagus, Bernardo Soares’s street and the bars of the Aljube. In the original Portuguese; it ends uphill, about an hour.",
+          fr: "Une promenade de Santos à l’Aljube. Après la dernière course d’Os Maias, les rues mélancoliques de Cesário Verde, le Tage d’Álvaro de Campos, la rue de Bernardo Soares et les barreaux de l’Aljube. En portugais original ; la fin monte, une heure environ.",
+        },
+        eserler: [
+          { yer: "Cais do Sodré", eser: "Cesário Verde · O Sentimento dum Ocidental, I", lat: 38.705452, lon: -9.143901 },
+          { yer: "Cais das Colunas", eser: "Álvaro de Campos · Lisbon Revisited (1923)", lat: 38.706613, lon: -9.136166 },
+          { yer: "Rua dos Douradores", eser: "Bernardo Soares · Livro do Desassossego", lat: 38.71097, lon: -9.136478 },
+          { yer: "Museu do Aljube", eser: "Cesário Verde · O Sentimento dum Ocidental, II", lat: 38.71018, lon: -9.132553 },
         ],
       },
       {
@@ -185,7 +218,6 @@ const KANATLAR: Kanat[] = [
 
 const METIN = {
   tr: {
-    ust: "Açık Hava Edebiyat Müzesi · hereby. tarafından",
     baslik: "Duvarı olmayan bir müze",
     giris1: "Eserler, ait oldukları yerde asılı. Bilet yok, saat yok, sıra yok. Tek kural: esere gitmen gerek.",
     giris2: "hereby., İstanbullu şair Berkay Doğan’ın küçük bir uygulaması. Bir yere bir satır bırakılır; yalnız oraya yürüyen okuyabilir. Açık Hava Edebiyat Müzesi bu uygulamanın içinde: yazarların sözleri, anlattıkları sokaklarda, kıyılarda ve evlerde bekliyor. Sözler bu sayfada yazmıyor; oraya gitmen gerek.",
@@ -194,7 +226,6 @@ const METIN = {
     kilit: "Yalnız orada açılır",
     harita: "Haritada aç",
     ilkeBaslik: "Koleksiyon ilkeleri",
-    ziyaretBaslik: "Nasıl gezilir",
     ziyaret: [
       "hereby.’yi indir, haritada bir salon seç; süresi ve mesafesi yazar.",
       "Sinyal zayıfsa yürüyüşü önceden indir; eserler çevrimdışı da açılır.",
@@ -209,10 +240,8 @@ const METIN = {
     alt1: "Metinler: kamu malı baskılardan harfi harfine; konuk şairin dizesi kendi izniyle. Seçki ve yerleştirme: Berkay Doğan.",
     alt2: "Reklam yok · Beğeni yok · Sıralama yok",
     atolye: "Berkay Doğan’ın by. atölyesinden",
-    eser: "eser",
   },
   en: {
-    ust: "Open-Air Museum of Literature · by hereby.",
     baslik: "A museum without walls",
     giris1: "The works hang where they belong. No ticket, no opening hours, no queue. One rule: you have to go to the work.",
     giris2: "hereby. is a small app by the Istanbul poet Berkay Doğan. A line is left at a place, and only someone who walks there can read it. The Open-Air Museum of Literature lives inside the app: writers’ words wait in the streets, on the shores and at the houses they wrote about. The words are not on this page; you have to go there.",
@@ -221,7 +250,6 @@ const METIN = {
     kilit: "Opens only there",
     harita: "Open in Maps",
     ilkeBaslik: "Collection principles",
-    ziyaretBaslik: "How to visit",
     ziyaret: [
       "Get hereby. and pick a room on the map; it shows the distance and time.",
       "If the signal is weak, download the walk first; the works open offline too.",
@@ -236,10 +264,8 @@ const METIN = {
     alt1: "Texts: copied letter for letter from printed editions; the guest poet’s line with his own permission. Selection and placement: Berkay Doğan.",
     alt2: "No ads · No likes · No rankings",
     atolye: "From by., Berkay Doğan’s studio",
-    eser: "works",
   },
   fr: {
-    ust: "Musée de littérature en plein air · par hereby.",
     baslik: "Un musée sans murs",
     giris1: "Les œuvres sont accrochées là où elles ont leur place. Pas de billet, pas d’horaires, pas de file d’attente. Une seule règle : il faut aller jusqu’à l’œuvre.",
     giris2: "hereby. est une petite application du poète stambouliote Berkay Doğan. Une phrase est laissée dans un lieu, et seule la personne qui s’y rend peut la lire. Le Musée de littérature en plein air vit dans l’application : les mots des écrivains attendent dans les rues, sur les rivages et devant les maisons dont ils ont parlé. Les mots ne sont pas sur cette page ; il faut y aller.",
@@ -248,7 +274,6 @@ const METIN = {
     kilit: "Ne s’ouvre que sur place",
     harita: "Ouvrir dans Plans",
     ilkeBaslik: "Principes de la collection",
-    ziyaretBaslik: "Comment visiter",
     ziyaret: [
       "Téléchargez hereby. et choisissez une salle sur la carte ; la distance et la durée s’affichent.",
       "Si le réseau est faible, téléchargez la promenade à l’avance ; les œuvres s’ouvrent aussi hors ligne.",
@@ -263,7 +288,6 @@ const METIN = {
     alt1: "Textes : recopiés lettre pour lettre d’éditions du domaine public ; le vers du poète invité avec son accord. Sélection et mise en place : Berkay Doğan.",
     alt2: "Pas de publicité · Pas de likes · Pas de classement",
     atolye: "De by., l’atelier de Berkay Doğan",
-    eser: "œuvres",
   },
 } as const;
 
@@ -312,7 +336,6 @@ export function AcikHavaMuzesi({ dil }: { dil: Dil }) {
   const m = METIN[dil];
   const kenar = "max(16px, env(safe-area-inset-left, 0px))";
   const govde: React.CSSProperties = { ...serif, fontSize: "clamp(1.12rem, 2.5vw, 1.35rem)", lineHeight: 1.55, opacity: 0.88, textWrap: "pretty" };
-  const toplam = KANATLAR.reduce((t, k) => t + k.salonlar.reduce((s, x) => s + x.eserler.length, 0), 0);
   return (
     <main lang={dil} style={{ color: KAGIT, position: "relative" }}>
       <style>{`
@@ -322,21 +345,20 @@ export function AcikHavaMuzesi({ dil }: { dil: Dil }) {
       `}</style>
 
       <MuzeGece dil={dil} />
+      <MuzeIlkEkran dil={dil} adimlar={m.ziyaret} />
 
       <section style={{ maxWidth: 760, margin: "0 auto", padding: `max(84px, 9vh) ${kenar} 1.2rem` }}>
-        <p style={etiket}>{m.ust}</p>
-        <h1 style={{ ...manset, fontSize: "clamp(2.75rem, 8.5vw, 5rem)", lineHeight: 1.02, margin: "0.7rem 0 1.4rem", letterSpacing: "-0.03em" }}>
-          {m.baslik}<span style={{ color: KIZIL }}>.</span>
-        </h1>
+        <h2 style={{ ...manset, fontSize: "clamp(2.2rem, 5.5vw, 3.4rem)", lineHeight: 1.02, margin: "0 0 1.2rem", letterSpacing: "-0.03em" }}>{m.baslik}.</h2>
         <p style={{ ...govde, fontStyle: "italic" }}>{m.giris1}</p>
         <p style={{ ...govde, marginTop: "0.8rem" }}>{m.giris2}</p>
-        <p style={{ ...etiket, marginTop: "1.2rem" }}>{m.acilis} · {toplam} {m.eser}</p>
+        <p style={{ ...etiket, marginTop: "1.2rem" }}>{m.acilis}</p>
       </section>
 
       {KANATLAR.map((k) => (
         <section key={k.ad.tr} style={{ maxWidth: 980, margin: "0 auto", padding: `2.6rem ${kenar} 0` }}>
           <h2 style={{ ...manset, fontSize: "clamp(2.2rem, 5.5vw, 3.4rem)", lineHeight: 1.02, margin: 0, letterSpacing: "-0.03em" }}>{k.ad[dil]}</h2>
           <p style={{ ...serif, fontStyle: "italic", opacity: 0.7, margin: "0.35rem 0 0" }}>{k.alt[dil]}</p>
+          {k.sayfa && <p style={{ margin: "0.7rem 0 0" }}><Link href={dil === "tr" ? k.sayfa.href : k.sayfa.hrefEn} hrefLang={dil === "tr" ? "tr" : "en"} style={{ fontFamily: "var(--font-etiket), system-ui, sans-serif", fontSize: "0.88rem", fontWeight: 600, color: KAGIT, textDecoration: "underline", textUnderlineOffset: 3 }}>{k.sayfa.ad[dil]} →</Link></p>}
           {k.salonlar.map((s) => (
             <div key={s.yazar} style={{ marginTop: "1.8rem" }}>
               <p style={{ ...etiket, marginBottom: "0.4rem" }}>{s.yillarDil?.[dil] ?? s.yillar} · {m.canli}</p>
@@ -373,13 +395,6 @@ export function AcikHavaMuzesi({ dil }: { dil: Dil }) {
           ))}
         </section>
       ))}
-
-      <section style={{ maxWidth: 760, margin: "0 auto", padding: `3rem ${kenar} 0` }}>
-        <p style={{ ...etiket, marginBottom: "1rem" }}>{m.ziyaretBaslik}</p>
-        <ol style={{ ...govde, paddingLeft: "1.3rem", margin: 0, display: "grid", gap: "0.5rem" }}>
-          {m.ziyaret.map((z) => <li key={z}>{z}</li>)}
-        </ol>
-      </section>
 
       <section style={{ maxWidth: 760, margin: "0 auto", padding: `3rem ${kenar} 0` }}>
         <p style={{ ...etiket, marginBottom: "1rem" }}>{m.ilkeBaslik}</p>

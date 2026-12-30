@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { StudioSayfa, STUDIO_EN } from "@/components/StudioSayfa";
+import { SayfaSema } from "@/components/SayfaSema";
 
 export const metadata: Metadata = {
   title: { absolute: "Work together — Apps and websites, made with a writer's care" },
@@ -9,5 +10,10 @@ export const metadata: Metadata = {
 };
 
 export default function Page() {
-  return <StudioSayfa m={STUDIO_EN} />;
+  return (
+    <>
+      <SayfaSema meta={metadata} tur="CollectionPage" />
+      <StudioSayfa m={STUDIO_EN} />
+    </>
+  );
 }

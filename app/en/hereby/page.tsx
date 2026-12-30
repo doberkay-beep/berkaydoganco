@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { HerebyTanitim, HEREBY_EN } from "@/components/HerebyTanitim";
+import { SayfaSema, HEREBY_APP } from "@/components/SayfaSema";
 
 export const metadata: Metadata = {
   itunes: { appId: "6825787016" },
@@ -10,5 +11,10 @@ export const metadata: Metadata = {
 };
 
 export default function HerebyEnPage() {
-  return <HerebyTanitim m={HEREBY_EN} />;
+  return (
+    <>
+      <SayfaSema meta={metadata} konu={HEREBY_APP} />
+      <HerebyTanitim m={HEREBY_EN} />
+    </>
+  );
 }

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import GomAraci from "@/components/GomAraci";
+import { SayfaSema } from "@/components/SayfaSema";
 
 export const metadata: Metadata = {
   title: { absolute: "Sitene Göm — Günün Közü" },
@@ -8,5 +9,10 @@ export const metadata: Metadata = {
 };
 
 export default function GomPage() {
-  return <GomAraci />;
+  return (
+    <>
+      <SayfaSema meta={metadata} />
+      <GomAraci />
+    </>
+  );
 }

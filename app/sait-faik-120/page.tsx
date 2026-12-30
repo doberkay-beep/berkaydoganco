@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { SaitFaikSayfa } from "@/components/SaitFaikSayfa";
+import { SayfaSema } from "@/components/SayfaSema";
 
 export const metadata: Metadata = {
   title: { absolute: "Sait Faik'in İstanbul'u — hereby." },
@@ -13,5 +14,10 @@ export const metadata: Metadata = {
 };
 
 export default function Sayfa() {
-  return <SaitFaikSayfa />;
+  return (
+    <>
+      <SayfaSema meta={metadata} />
+      <SaitFaikSayfa />
+    </>
+  );
 }

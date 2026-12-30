@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { AcikHavaMuzesi } from "@/components/AcikHavaMuzesi";
+import { SayfaSema } from "@/components/SayfaSema";
 
 export const metadata: Metadata = {
   itunes: { appId: "6825787016" },
@@ -14,5 +15,10 @@ export const metadata: Metadata = {
 };
 
 export default function MuseumPage() {
-  return <AcikHavaMuzesi dil="en" />;
+  return (
+    <>
+      <SayfaSema meta={metadata} tur="CollectionPage" ust={{ ad: "hereby.", yol: "/en/hereby" }} />
+      <AcikHavaMuzesi dil="en" />
+    </>
+  );
 }

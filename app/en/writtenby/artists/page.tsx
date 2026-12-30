@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { WrittenbySanatci, SANATCI_EN } from "@/components/WrittenbySanatci";
+import { SayfaSema } from "@/components/SayfaSema";
 
 export const metadata: Metadata = {
   title: { absolute: "writtenby. — Artists" },
@@ -9,5 +10,10 @@ export const metadata: Metadata = {
 };
 
 export default function Page() {
-  return <WrittenbySanatci m={SANATCI_EN} />;
+  return (
+    <>
+      <SayfaSema meta={metadata} tur="CollectionPage" ust={{ ad: "writtenby.", yol: "/en/writtenby" }} />
+      <WrittenbySanatci m={SANATCI_EN} />
+    </>
+  );
 }

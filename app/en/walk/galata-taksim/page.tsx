@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { YuruyusSayfa } from "@/components/YuruyusSayfa";
+import { SayfaSema } from "@/components/SayfaSema";
 
 export const metadata: Metadata = {
   title: { absolute: "Galata to Taksim — a walk in three layers · hereby. nowby. frameby." },
@@ -13,5 +14,10 @@ export const metadata: Metadata = {
 };
 
 export default function Page() {
-  return <YuruyusSayfa lang="en" />;
+  return (
+    <>
+      <SayfaSema meta={metadata} />
+      <YuruyusSayfa lang="en" />
+    </>
+  );
 }

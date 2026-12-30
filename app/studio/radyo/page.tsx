@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { RadyoStudyoSayfa, RADYO_TR } from "@/components/RadyoStudyoSayfa";
+import { SayfaSema } from "@/components/SayfaSema";
 
 export const metadata: Metadata = {
   title: { absolute: "Radyonuz için uygulama ve site — Berkay Doğan" },
@@ -9,5 +10,10 @@ export const metadata: Metadata = {
 };
 
 export default function Sayfa() {
-  return <RadyoStudyoSayfa m={RADYO_TR} />;
+  return (
+    <>
+      <SayfaSema meta={metadata} ust={{ ad: "by. studio", yol: "/studio" }} />
+      <RadyoStudyoSayfa m={RADYO_TR} />
+    </>
+  );
 }
