@@ -107,11 +107,11 @@ function Logo({ boy }: { boy: string }) {
   );
 }
 
+// .wb-ekran: ekran kaydının (590×1282) yalnız soru + satır bölümü, 326–779 arası. Uygulamanın üstünde 2.1'e kadar eski kitap adı yazıyor; 2.1 çıkınca tam ekran yeniden çekilecek.
 export function WrittenbySayfa({ m }: { m: WrittenbyMetin }) {
   return (
     <main lang={m.dil}>
       <style>{`
-        /* Ekran kaydının yalnız soru + satır bölümü (590×1282 kaydın 326–779 arası): uygulamanın üstünde hâlâ "İstanbul 2027" yazıyor; 2.1 çıkınca tam ekran yeniden çekilecek. */
         .wb-telefon{width:clamp(270px,35vw,410px);padding:clamp(14px,1.6vw,20px) clamp(4px,.6vw,8px);border-radius:30px;
           background:#000;box-shadow:0 40px 80px rgba(0,0,0,.45),0 0 0 1px rgba(255,255,255,.1)}
         .wb-ekran{aspect-ratio:590/453;overflow:hidden}
