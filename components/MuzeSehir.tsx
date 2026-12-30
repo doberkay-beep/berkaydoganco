@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { HEREBY_APP_STORE, HEREBY_PLAY } from "@/lib/site";
+import { fotoSetVarsa } from "@/lib/fotoSet";
 
 /* Açık Hava Edebiyat Müzesi · ortak kurumların şehir sayfaları, her biri kendi dilinde ve kendi saatinde (14 Ara 2026, Berkay'ın isteği):
    Buenos Aires (İspanyolca, mavi saat) · Paris (Fransızca, gün batımı) · Dublin (İngilizce, sabah) · Lisboa (Portekizce, ikindi ışığı; 15 Ara, Fundação Eça de Queiroz onayı, iz 21 Ara açılır) · İstanbul (Türkçe, akşamüstü; 30 Ara).
@@ -420,7 +421,7 @@ export function MuzeSehir({ sehir, dil }: { sehir: keyof typeof SEHIRLER; dil?: 
   const altyazi: React.CSSProperties = { ...etiket, fontWeight: 500, margin: "0.6rem 0 0" };
   const fotograf = (f: Foto, oran: string) => (
     <figure key={f.src} style={{ margin: 0 }}>
-      <Image src={f.src} alt={f.alt} width={f.w} height={f.h} sizes="(min-width: 700px) 470px, 100vw" style={{ width: "100%", height: "auto", aspectRatio: oran, objectFit: "cover", display: "block" }} />
+      <img src={f.src} srcSet={fotoSetVarsa(f.src, f.w)} alt={f.alt} width={f.w} height={f.h} loading="lazy" decoding="async" sizes="(min-width: 700px) 470px, 100vw" style={{ width: "100%", height: "auto", aspectRatio: oran, objectFit: "cover", display: "block" }} />
       <figcaption style={altyazi}>{f.not}</figcaption>
     </figure>
   );
@@ -482,7 +483,7 @@ export function MuzeSehir({ sehir, dil }: { sehir: keyof typeof SEHIRLER; dil?: 
           )}
           {c.foto && (
             <figure style={{ margin: 0 }}>
-              <Image src={c.foto.src} alt={c.foto.alt} width={c.foto.w} height={c.foto.h} priority decoding="sync" sizes="(min-width: 820px) 420px, 100vw" style={{ width: "100%", height: "auto", aspectRatio: "4 / 5", objectFit: "cover", objectPosition: c.foto.odak ?? "38% 50%", display: "block", boxShadow: t.golge }} />
+              <img src={c.foto.src} srcSet={fotoSetVarsa(c.foto.src, c.foto.w)} alt={c.foto.alt} width={c.foto.w} height={c.foto.h} fetchPriority="high" decoding="sync" sizes="(min-width: 820px) 420px, 100vw" style={{ width: "100%", height: "auto", aspectRatio: "4 / 5", objectFit: "cover", objectPosition: c.foto.odak ?? "38% 50%", display: "block", boxShadow: t.golge }} />
               <figcaption style={altyazi}>
                 {c.foto.not}
                 {c.foto.kaynak && (<>{" "}<a href={c.foto.kaynak.href} target="_blank" rel="noopener noreferrer" style={{ color: "inherit", textUnderlineOffset: 3 }}>{c.foto.kaynak.ad}</a>, <a href={c.foto.kaynak.lisansHref} target="_blank" rel="noopener noreferrer license" style={{ color: "inherit", textUnderlineOffset: 3 }}>{c.foto.kaynak.lisans}</a>, {c.foto.kaynak.ek}</>)}

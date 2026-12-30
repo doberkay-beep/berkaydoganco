@@ -14,6 +14,7 @@ import { gununKaresi, type GunKaresi } from "@/lib/gununKaresi";
 import "@/app/yazi-bodoni.css";
 import { MobilMenu, Ok } from "@/components/modern/Parcalar";
 import s from "@/components/modern/modern.module.css";
+import { fotoSet } from "@/lib/fotoSet";
 
 
 const t = site.tr;
@@ -123,7 +124,7 @@ export default function AnaSayfa() {
               </Link>
             </div>
             <figure className={s.foto}>
-              <img src={`/goruntu/${k.no}.jpg`} alt="Berkay Doğan'ın fotoğrafı" width={k.w} height={k.h} fetchPriority="high" />
+              <img src={`/goruntu/${k.no}.jpg`} srcSet={fotoSet(`/goruntu/${k.no}.jpg`, k.w)} sizes="(max-width: 900px) 100vw, 640px" alt="Berkay Doğan'ın fotoğrafı" width={k.w} height={k.h} fetchPriority="high" />
               <figcaption>Fotoğraf: Berkay Doğan</figcaption>
             </figure>
           </div>
@@ -206,7 +207,7 @@ export default function AnaSayfa() {
             <div className={s.serit3}>
               {SERIT.map((g) => (
                 <figure key={g.no}>
-                  <Link href="/goruntu/" aria-label={`Görüntü ve dize sayfası: “${g.s}”`}><img src={`/goruntu/${g.no}.jpg`} alt="" width={g.w} height={g.h} loading="lazy" /></Link>
+                  <Link href="/goruntu/" aria-label={`Görüntü ve dize sayfası: “${g.s}”`}><img src={`/goruntu/${g.no}.jpg`} srcSet={fotoSet(`/goruntu/${g.no}.jpg`, g.w)} sizes="(max-width: 900px) 100vw, 420px" alt="" width={g.w} height={g.h} loading="lazy" /></Link>
                   <figcaption>“{g.s}”<span>{g.kaynak}</span></figcaption>
                 </figure>
               ))}

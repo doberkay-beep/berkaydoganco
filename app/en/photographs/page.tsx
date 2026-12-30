@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { KARELER } from "@/lib/goruntu";
 import { SayfaSema } from "@/components/SayfaSema";
+import { fotoSet } from "@/lib/fotoSet";
 
 export const metadata: Metadata = {
   title: { absolute: "Image and Line — Berkay Doğan" },
@@ -33,7 +34,7 @@ export default function Sayfa() {
       <div className="gd-izgara">
         {KARELER.map((k) => (
           <figure key={k.no} className="gd-kare">
-            <img src={`/goruntu/${k.no}.jpg`} alt={k.s} width={k.w} height={k.h} loading="lazy" decoding="async" />
+            <img src={`/goruntu/${k.no}.jpg`} srcSet={fotoSet(`/goruntu/${k.no}.jpg`, k.w)} sizes="(max-width: 900px) 100vw, 800px" alt={k.s} width={k.w} height={k.h} loading="lazy" decoding="async" />
             <figcaption style={{ marginTop: "0.9rem" }}>
               <span className="cg-serif" style={{ display: "block", fontStyle: "italic", fontSize: "1.15rem", lineHeight: 1.45 }} lang="tr">{k.s}</span>
               <span style={{ ...mono, display: "block", marginTop: "0.45rem" }}>{KITAP[k.k]}{k.p ? `, p. ${k.p}` : ""}</span>
