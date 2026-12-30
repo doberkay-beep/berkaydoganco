@@ -88,7 +88,7 @@ export const ATOLYE_TR: AtolyeMetin = {
     },
     {
       id: "writtenby", ad: "writtenby", renk: MOR, soru: "Kim?", href: "/writtenby", link: "writtenby.'yi tanı",
-      m: "Dünyanın yazdığı kitap. Her gün herkese aynı soru; bulunduğun yerden tek bir satır. Satırını yalnızca oraya gelenler okur. Yıl sonunda bu satırlardan basılı bir kitap kurulur; izin vermediğin hiçbir satır basılmaz. İlk kitap: Dünya 2027.",
+      m: "Dünyanın yazdığı kitap. Her gün herkese aynı soru; bulunduğun yerden tek bir satır. Satırını yalnızca oraya gelenler okur. Yıl bitince bu satırlardan basılı bir kitap kurulur; izin vermediğin hiçbir satır basılmaz. İlk kitap: Dünya 2027.",
       ilke: "Kitaba girmek bir ödül değil, bir derleme kararı.",
       durum: [
         { c: "iPhone", d: "hereby.'nin içinde", href: "https://apps.apple.com/app/id6825787016" },
@@ -99,7 +99,7 @@ export const ATOLYE_TR: AtolyeMetin = {
       adimlar: [
         { b: "Günün sorusu.", s: "Her sabah herkese aynı soru gelir. İstersen soruyu bırakıp özgür bir satır da yazabilirsin." },
         { b: "Tek satır.", s: "Bulunduğun yerden, en fazla 140 karakter. Günde yalnız bir satır; yazdıktan sonra değişmez." },
-        { b: "Yıl sonunda kitap.", s: "Satırlar Berkay Doğan tarafından derlenir ve basılı bir kitap olur. Kitaba girenlere haber verilir." },
+        { b: "Yıl bitince kitap.", s: "Satırlar Berkay Doğan tarafından derlenir ve basılı bir kitap olur. Kitaba girenlere haber verilir." },
       ],
       ek: { etiket: "İkinci katman", link: "Sanatçılar", href: "/writtenby/sanatcilar" },
     },
@@ -206,7 +206,7 @@ export const ATOLYE_EN: AtolyeMetin = {
     },
     {
       id: "writtenby", ad: "writtenby", renk: MOR, soru: "Who?", href: "/en/writtenby", link: "Meet writtenby.",
-      m: "A book written by the world. Every day, the same question for everyone; one line from where you stand. Only those who come to that place can read it. At year's end the lines become a printed book, and no line is printed without permission. First book: World 2027.",
+      m: "A book written by the world. Every day, the same question for everyone; one line from where you stand. Only those who come to that place can read it. Once the year is over, the lines become a printed book, and no line is printed without permission. First book: World 2027.",
       ilke: "Getting into the book isn't a prize, it's an editorial choice.",
       durum: [
         { c: "iPhone", d: "Inside hereby.", href: "https://apps.apple.com/app/id6825787016" },
@@ -217,7 +217,7 @@ export const ATOLYE_EN: AtolyeMetin = {
       adimlar: [
         { b: "The question of the day.", s: "Every morning everyone gets the same question. You can also skip it and write a free line." },
         { b: "One line.", s: "From where you are, up to 140 characters. Only one line a day; it can't be changed once written." },
-        { b: "A book at year's end.", s: "Berkay Doğan compiles the lines into a printed book. Those included are notified." },
+        { b: "A book once the year is over.", s: "Berkay Doğan compiles the lines into a printed book. Those included are notified." },
       ],
       ek: { etiket: "The second layer", link: "Artists", href: "/en/writtenby/artists" },
     },

@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useState } from "react";
 
 /* writtenby.'nin ikinci katmanı: sanatçılar. Birinci katmanda şehir günde tek satır yazar;
-   bu katmanda seçilmiş sanatçılar kendi eserleriyle durur. İkisi yıl sonunda aynı kitapta buluşur.
+   bu katmanda seçilmiş sanatçılar kendi eserleriyle durur. İkisi yıl bitince aynı kitapta buluşur.
    Başvurular hereby sunucusundaki sanatci_basvur fonksiyonuna gider (tablo dışarıdan okunamaz). */
 
 export const MOR = "#E5382C";
