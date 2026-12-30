@@ -25,6 +25,8 @@ type Sehir = {
   yzEtiket: string;
   eserBaslik: string;
   eserler: { yer: string; yazar: string; eser: string; not: string; lat: number; lon: number }[];
+  // hereby'de açık olan yürüyüş; ad, metin, durak ve koordinatlar canlı kayıtla aynı (30 Ara 2026).
+  yuruyus?: { etiket: string; ad: string; metin: string; duraklar: { yer: string; yazar: string; eser: string; not: string; lat: number; lon: number }[] };
   kilit: string;
   harita: string;
   ortakBaslik: string;
@@ -105,27 +107,37 @@ export const SEHIRLER: Record<"buenos-aires" | "paris" | "dublin" | "lisboa", Se
     foto: { src: "/hereby/paris/notre-dame.jpg", w: 1080, h: 1350, odak: "50% 50%", alt: "La façade ouest de Notre-Dame de Paris au soleil, sous un ciel bleu profond, vue depuis le parvis", not: "Notre-Dame, vue du parvis.", kaynak: { ad: "Photo : Wyslijp16", href: "https://commons.wikimedia.org/wiki/File:West_facade_of_Notre-Dame_de_Paris_in_2025_-_001.jpg", lisans: "CC BY 4.0", lisansHref: "https://creativecommons.org/licenses/by/4.0/deed.fr", ek: "recadrée" } },
     tema: { zemin: "linear-gradient(180deg, #3b2d49 0%, #1f2747 32%, #0B1A2E 70%)", yazi: "#F4EEF2", soluk: "rgba(244,238,242,.74)", cizgi: "rgba(244,238,242,.16)", vurgu: "#F2B8A8", golge: "0 30px 90px rgba(10,6,20,.5)" },
     ust: "Musée de littérature en plein air · par hereby.",
-    giris1: "Une phrase attend sur le parvis, face à la cathédrale dont elle parle. Pas de billet, pas d’horaires. Une seule règle : il faut aller jusqu’à l’œuvre.",
+    giris1: "Une phrase de Victor Hugo attend sur le parvis, face à la cathédrale dont elle parle. De là, une promenade littéraire mène jusqu’à la rue Montmartre. Pas de billet, pas d’horaires. Une seule règle : il faut aller jusqu’à l’œuvre.",
     giris2: "hereby. est une petite application du poète Berkay Doğan, d’Istanbul. Une phrase est laissée dans un lieu, et seule la personne qui s’y rend peut la lire. Les mots ne sont pas sur cette page ; il faut y aller.",
-    ortak: "Avec la Maison de Victor Hugo",
+    ortak: "La phrase de Hugo, avec la Maison de Victor Hugo",
     yzEtiket: "Image générée par IA (Gemini)",
-    eserBaslik: "Sur place · 1 œuvre",
-    eserler: [
-      { yer: "Parvis de Notre-Dame", yazar: "Victor Hugo", eser: "« Notre-Dame de Paris » (1831)", not: "Une phrase du livre consacré à la cathédrale elle-même. Ouverte au coucher du soleil, le 21 décembre 2026 à 16 h 56.", lat: 48.85345, lon: 2.3485 },
-    ],
+    eserBaslik: "Sur place",
+    eserler: [],
+    yuruyus: {
+      etiket: "Promenade · 3,3 km",
+      ad: "De Notre-Dame à la rue Montmartre",
+      metin: "La cathédrale de Hugo, les bottes de Sand, la ville changeante de Baudelaire, le banc de Diderot, le dernier mot de Zola. Une heure environ.",
+      duraklar: [
+        { yer: "Parvis de Notre-Dame", yazar: "Victor Hugo", eser: "« Notre-Dame de Paris » (1831)", not: "Hugo consacre le livre III à la cathédrale elle-même. Ouverte au coucher du soleil, le 21 décembre 2026 à 16 h 56, avec la Maison de Victor Hugo.", lat: 48.85345, lon: 2.3485 },
+        { yer: "Quai Saint-Michel", yazar: "George Sand", eser: "« Histoire de ma vie » (1855)", not: "Pour marcher plus librement dans Paris, Sand portait des habits d’homme et des bottes à talons ferrés. Elle habitait alors sur ce quai, dans une mansarde au bout du pont.", lat: 48.8535, lon: 2.3444 },
+        { yer: "Place du Carrousel", yazar: "Charles Baudelaire", eser: "« Le Cygne » (Les Fleurs du mal, 1861)", not: "En traversant le nouveau Carrousel, le poème pense à la ville qui a changé. Baudelaire l’a dédié à Victor Hugo.", lat: 48.86172, lon: 2.333 },
+        { yer: "Palais-Royal", yazar: "Denis Diderot", eser: "« Le Neveu de Rameau »", not: "Le livre s’ouvre dans ce jardin, à cinq heures du soir. Quel que soit le temps, prenez un banc, vous aussi.", lat: 48.865006, lon: 2.337818 },
+        { yer: "144 rue Montmartre", yazar: "Émile Zola", eser: "« J’accuse… ! » (L’Aurore, 1898)", not: "Zola a publié sa lettre dans L’Aurore, dont les bureaux se trouvaient dans cet immeuble. Elle se termine sur ces mots.", lat: 48.868932, lon: 2.343375 },
+      ],
+    },
     kilit: "Ne s’ouvre que sur place",
     harita: "Ouvrir dans Plans",
     ortakBaslik: "Avec la Maison de Victor Hugo",
     ortakMetin: "Le 8 décembre 2026, la Maison de Victor Hugo a dit oui au musée. La phrase de Hugo s’est ouverte le jour le plus court de l’année, au moment où le soleil se couchait sur le parvis.",
     ziyaretBaslik: "Comment visiter",
     ziyaret: [
-      "Téléchargez hereby. et cherchez Paris sur la carte ; la distance jusqu’à l’œuvre s’affiche.",
-      "Si le réseau est faible, téléchargez la promenade à l’avance ; l’œuvre s’ouvre aussi hors ligne.",
-      "En arrivant sur le parvis, les mots s’ouvrent avec leur référence.",
+      "Téléchargez hereby. et cherchez Paris sur la carte ; la distance jusqu’à chaque œuvre s’affiche.",
+      "Si le réseau est faible, téléchargez la promenade à l’avance ; les œuvres s’ouvrent aussi hors ligne.",
+      "En arrivant à chaque étape, les mots s’ouvrent avec leur référence.",
       "Si vous le souhaitez, laissez votre propre phrase à côté.",
     ],
     muzeBaslik: "Le musée",
-    muzeMetin: "Le Musée de littérature en plein air a ouvert le 21 décembre 2026, la nuit la plus longue de l’année. Ses autres salles se trouvent à Istanbul (Orhan Veli, Sait Faik, Tevfik Fikret), à Buenos Aires (Evaristo Carriego, Alfonsina Storni), à Dublin (James Joyce), à Lisbonne (Eça de Queiroz) et à Prague (Jan Neruda).",
+    muzeMetin: "Le Musée de littérature en plein air a ouvert le 21 décembre 2026, la nuit la plus longue de l’année. Ses autres salles se trouvent à Istanbul (Orhan Veli, Sait Faik, Tevfik Fikret), à Buenos Aires (Evaristo Carriego, Alfonsina Storni), à Dublin (James Joyce), à Lisbonne (Eça de Queiroz, Cesário Verde, Fernando Pessoa) et à Prague (Jan Neruda).",
     magaza: "hereby. sur l’App Store",
     play: "hereby. sur Google Play",
     butun: { href: "/fr/hereby/musee/", ad: "Tout le musée" },
@@ -160,7 +172,7 @@ export const SEHIRLER: Record<"buenos-aires" | "paris" | "dublin" | "lisboa", Se
       "If you like, leave a line of your own beside it.",
     ],
     muzeBaslik: "The museum",
-    muzeMetin: "The Open-Air Museum of Literature opened on 21 December 2026, the longest night of the year. Its other rooms are in Istanbul (Orhan Veli, Sait Faik, Tevfik Fikret), Buenos Aires (Evaristo Carriego, Alfonsina Storni), Paris (Victor Hugo), Lisbon (Eça de Queiroz) and Prague (Jan Neruda).",
+    muzeMetin: "The Open-Air Museum of Literature opened on 21 December 2026, the longest night of the year. Its other rooms are in Istanbul (Orhan Veli, Sait Faik, Tevfik Fikret), Buenos Aires (Evaristo Carriego, Alfonsina Storni), Paris (Victor Hugo, George Sand, Baudelaire, Diderot, Zola), Lisbon (Eça de Queiroz, Cesário Verde, Fernando Pessoa) and Prague (Jan Neruda).",
     magaza: "hereby. on the App Store",
     play: "hereby. on Google Play",
     butun: { href: "/en/hereby/museum/", ad: "The whole museum" },
@@ -175,31 +187,43 @@ export const SEHIRLER: Record<"buenos-aires" | "paris" | "dublin" | "lisboa", Se
     foto: { src: "/hereby/lisboa/solar-dos-sabugosas.jpg", w: 1080, h: 1350, odak: "50% 50%", alt: "O Solar dos Sabugosas, em Santo Amaro: parede vermelha e azulejos azuis, com um elétrico antigo a passar em frente e a ponte por cima", not: "O Solar dos Sabugosas, em Santo Amaro.", kaynak: { ad: "Fotografia: Sergei Gussev", href: "https://commons.wikimedia.org/wiki/File:Lisbon_(49424120642).jpg", lisans: "CC BY 2.0", lisansHref: "https://creativecommons.org/licenses/by/2.0/deed.pt", ek: "recortada" } },
     tema: { zemin: "linear-gradient(180deg, #F7F3EA 0%, #EEF2F6 55%, #EAF2F9 100%)", yazi: "#0B1A2E", soluk: "rgba(11,26,46,.74)", cizgi: "rgba(11,26,46,.16)", vurgu: "#1F4E8C", golge: "0 30px 80px rgba(11,26,46,.22)" },
     ust: "Museu de Literatura ao Ar Livre · por hereby.",
-    giris1: "A primeira frase de Os Maias espera em Santo Amaro, diante da casa que terá inspirado o Ramalhete. Sem bilhete, sem horário. Uma só regra: é preciso ir até à obra.",
+    giris1: "A primeira frase de Os Maias espera em Santo Amaro, diante da casa que terá inspirado o Ramalhete; a última, em Santos, onde começa um passeio até ao Aljube. Sem bilhete, sem horário. Uma só regra: é preciso ir até à obra.",
     giris2: "hereby. é uma pequena aplicação do poeta Berkay Doğan, de Istambul. Uma frase é deixada num lugar, e só quem lá chega a pode ler. As palavras não estão nesta página; é preciso ir.",
-    ortak: "Juntamente com a Fundação Eça de Queiroz",
+    ortak: "As frases de Eça, juntamente com a Fundação Eça de Queiroz",
     yzEtiket: "Imagem gerada por IA (Gemini)",
-    eserBaslik: "No local · 1 obra",
+    eserBaslik: "No local",
     eserler: [
       { yer: "Santo Amaro · Solar dos Sabugosas", yazar: "Eça de Queiroz", eser: "Os Maias (1888)", not: "A primeira frase do romance, na grafia da edição de 1888, diante do solar da Rua 1.º de Maio. Aberta desde 21 de dezembro de 2026.", lat: 38.7029211, lon: -9.1802652 },
     ],
+    yuruyus: {
+      etiket: "Passeio · 3 km",
+      ad: "De Santos ao Aljube",
+      metin: "A última corrida d’Os Maias, as ruas melancólicas de Cesário Verde, o Tejo de Álvaro de Campos, a rua de Bernardo Soares e as grades do Aljube. Termina a subir. Cerca de uma hora.",
+      duraklar: [
+        { yer: "Largo de Santos", yazar: "Eça de Queiroz", eser: "Os Maias (1888)", not: "Os Maias acabam com esta frase. O «americano» era um carro sobre carris puxado por cavalos; dois amigos descem esta rampa a correr para o apanhar. Deixada juntamente com a Fundação Eça de Queiroz.", lat: 38.706875, lon: -9.155421 },
+        { yer: "Cais do Sodré", yazar: "Cesário Verde", eser: "O Sentimento dum Ocidental, I", not: "O poema começa nas ruas de Lisboa, ao anoitecer. O rio está aqui, a poucos passos.", lat: 38.705452, lon: -9.143901 },
+        { yer: "Cais das Colunas", yazar: "Álvaro de Campos (Fernando Pessoa)", eser: "Lisbon Revisited (1923)", not: "Pessoa escreveu estes versos como Álvaro de Campos, um dos poetas que inventou. Os degraus descem até ao Tejo.", lat: 38.706613, lon: -9.136166 },
+        { yer: "Rua dos Douradores", yazar: "Bernardo Soares (Fernando Pessoa)", eser: "Livro do Desassossego", not: "Soares, que escreve o livro, trabalha nesta rua e mora nela. Foi publicado depois da morte de Pessoa.", lat: 38.71097, lon: -9.136478 },
+        { yer: "Museu do Aljube", yazar: "Cesário Verde", eser: "O Sentimento dum Ocidental, II", not: "O mesmo poema, já de noite, passa pela cadeia do Aljube. Hoje o edifício é um museu da resistência e da liberdade.", lat: 38.71018, lon: -9.132553 },
+      ],
+    },
     kilit: "Só se abre no local",
     harita: "Abrir em Mapas",
     ortakBaslik: "Com a Fundação Eça de Queiroz",
     ortakMetin: "Em dezembro de 2026, a Fundação Eça de Queiroz disse sim ao museu e escolheu connosco o lugar. No romance, o Ramalhete fica às Janelas Verdes; mas crê-se que a casa que o inspirou é o Solar dos Sabugosas, em Santo Amaro. É aí que a frase espera.",
     ziyaretBaslik: "Como visitar",
     ziyaret: [
-      "Descarregue a hereby. e procure Lisboa no mapa; verá a distância até à obra.",
-      "Se o sinal for fraco, descarregue o passeio antes; a obra também se abre sem ligação.",
-      "Ao chegar ao solar, as palavras abrem-se com a sua referência.",
+      "Descarregue a hereby. e procure Lisboa no mapa; verá a distância até cada obra.",
+      "Se o sinal for fraco, descarregue o passeio antes; as obras também se abrem sem ligação.",
+      "Ao chegar a cada lugar, as palavras abrem-se com a sua referência.",
       "Se quiser, deixe ao lado uma frase sua.",
     ],
     muzeBaslik: "O museu",
-    muzeMetin: "O Museu de Literatura ao Ar Livre abriu a 21 de dezembro de 2026, a noite mais longa do ano. As suas outras salas ficam em Istambul (Orhan Veli, Sait Faik, Tevfik Fikret), em Buenos Aires (Evaristo Carriego, Alfonsina Storni), em Paris (Victor Hugo), em Dublin (James Joyce) e em Praga (Jan Neruda).",
+    muzeMetin: "O Museu de Literatura ao Ar Livre abriu a 21 de dezembro de 2026, a noite mais longa do ano. As suas outras salas ficam em Istambul (Orhan Veli, Sait Faik, Tevfik Fikret), em Buenos Aires (Evaristo Carriego, Alfonsina Storni), em Paris (Victor Hugo, George Sand, Baudelaire, Diderot, Zola), em Dublin (James Joyce) e em Praga (Jan Neruda).",
     magaza: "hereby. na App Store",
     play: "hereby. no Google Play",
     butun: { href: "/en/hereby/museum/", ad: "O museu inteiro (em inglês)" },
-    alt1: "Textos: copiados letra a letra de edições em domínio público. Seleção e colocação: Berkay Doğan.",
+    alt1: "Textos: copiados letra a letra de edições publicadas. Seleção e colocação: Berkay Doğan.",
     alt2: "Sem publicidade · Sem gostos · Sem classificações",
     atolye: "Da by., o ateliê de Berkay Doğan",
   },
@@ -225,6 +249,17 @@ export function MuzeSehir({ sehir }: { sehir: keyof typeof SEHIRLER }) {
       <Image src={f.src} alt={f.alt} width={f.w} height={f.h} sizes="(min-width: 700px) 470px, 100vw" style={{ width: "100%", height: "auto", aspectRatio: oran, objectFit: "cover", display: "block" }} />
       <figcaption style={altyazi}>{f.not}</figcaption>
     </figure>
+  );
+  const eser = (e: Sehir["eserler"][number], sira?: number) => (
+    <li key={e.yer + e.eser} style={{ borderTop: `1px solid ${t.cizgi}`, padding: "1.1rem 0 0.6rem", display: "grid", alignContent: "start", gap: "0.3rem" }}>
+        <h3 style={{ ...manset, fontSize: "1.65rem", lineHeight: 1.15, letterSpacing: "-0.01em", margin: 0 }}>{sira ? <span aria-hidden style={{ color: KIZIL, marginRight: 10 }}>{sira}</span> : nokta}{e.yer}</h3>
+        <p style={{ margin: 0, fontWeight: 600 }}>{e.yazar} <span style={{ ...serif, fontStyle: "italic", fontWeight: 400, color: t.soluk }}>{e.eser}</span></p>
+        <p style={{ margin: 0, color: t.soluk, lineHeight: 1.5, maxWidth: 680 }}>{e.not}</p>
+        <p style={{ margin: "0.2rem 0 0", fontFamily: "var(--font-etiket), system-ui, sans-serif", fontSize: "0.875rem", color: t.soluk, display: "flex", justifyContent: "space-between", alignItems: "center", gap: "0.6rem", flexWrap: "wrap", maxWidth: 680 }}>
+          <span>{c.kilit}</span>
+          <a href={`https://maps.apple.com/?ll=${e.lat},${e.lon}&q=${encodeURIComponent(e.yer)}`} target="_blank" rel="noopener noreferrer" style={{ ...bag, fontSize: "0.875rem" }}>{c.harita}<span className="sr-only">: {e.yer}</span></a>
+        </p>
+      </li>
   );
   return (
     <main lang={c.dil} style={{ color: t.yazi, background: t.zemin, minHeight: "100vh" }}>
@@ -272,22 +307,25 @@ export function MuzeSehir({ sehir }: { sehir: keyof typeof SEHIRLER }) {
           )}
         </section>
 
+        {c.eserler.length > 0 && (
         <section style={bolum("2.4rem")} aria-labelledby="ms-eserler">
           <h2 id="ms-eserler" className="ms-etiket" style={{ ...etiket, margin: "0 0 0.8rem" }}>{c.eserBaslik}</h2>
           <ol className={`ms-eserler${c.eserler.length > 1 ? " iki" : ""}`} style={{ listStyle: "none", padding: 0, margin: 0 }}>
-            {c.eserler.map((e) => (
-              <li key={e.yer} style={{ borderTop: `1px solid ${t.cizgi}`, padding: "1.1rem 0 0.6rem", display: "grid", gap: "0.3rem" }}>
-                <h3 style={{ ...manset, fontSize: "1.65rem", lineHeight: 1.15, letterSpacing: "-0.01em", margin: 0 }}>{nokta}{e.yer}</h3>
-                <p style={{ margin: 0, fontWeight: 600 }}>{e.yazar} <span style={{ ...serif, fontStyle: "italic", fontWeight: 400, color: t.soluk }}>{e.eser}</span></p>
-                <p style={{ margin: 0, color: t.soluk, lineHeight: 1.5, maxWidth: 680 }}>{e.not}</p>
-                <p style={{ margin: "0.2rem 0 0", fontFamily: "var(--font-etiket), system-ui, sans-serif", fontSize: "0.875rem", color: t.soluk, display: "flex", justifyContent: "space-between", alignItems: "center", gap: "0.6rem", flexWrap: "wrap", maxWidth: 680 }}>
-                  <span>{c.kilit}</span>
-                  <a href={`https://maps.apple.com/?ll=${e.lat},${e.lon}&q=${encodeURIComponent(e.yer)}`} target="_blank" rel="noopener noreferrer" style={{ ...bag, fontSize: "0.875rem" }}>{c.harita}<span className="sr-only">: {e.yer}</span></a>
-                </p>
-              </li>
-            ))}
+            {c.eserler.map((e) => eser(e))}
           </ol>
         </section>
+        )}
+
+        {c.yuruyus && (
+          <section style={bolum(c.eserler.length > 0 ? "3rem" : "2.4rem")} aria-labelledby="ms-yuruyus">
+            <p className="ms-etiket" style={{ ...etiket, margin: "0 0 0.6rem" }}>{c.yuruyus.etiket}</p>
+            <h2 id="ms-yuruyus" style={{ ...manset, fontSize: "clamp(1.9rem, 4.5vw, 2.8rem)", lineHeight: 1.1, letterSpacing: "-0.02em", margin: "0 0 0.8rem" }}>{c.yuruyus.ad}</h2>
+            <p style={{ ...govde, color: t.soluk, margin: "0 0 1.6rem" }}>{c.yuruyus.metin}</p>
+            <ol className="ms-eserler iki" style={{ listStyle: "none", padding: 0, margin: 0 }}>
+              {c.yuruyus.duraklar.map((e, i) => eser(e, i + 1))}
+            </ol>
+          </section>
+        )}
 
         <section style={bolum()} aria-labelledby="ms-ortak">
           <h2 id="ms-ortak" className="ms-etiket" style={{ ...etiket, margin: "0 0 0.8rem" }}>{c.ortakBaslik}</h2>
