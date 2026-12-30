@@ -33,7 +33,7 @@ export default function GizlilikPage() {
       <h2 style={h2}>Birine bırak</h2>
       <p>Bir satırı belirli birine bırakmak istediğinde rastgele bir kod ve bağlantı oluşturulur. Bağlantıyı yalnızca senin paylaştığın kişi açabilir. Bağlantıyı açan kişiye satırın bırakıldığı semt ve yaklaşık 150 metrelik alan gösterilir. Bağlantıyı kimin açtığı, anonim kimliğiyle kaydedilir; sana yalnızca satırının okunup okunmadığı ve ne zaman okunduğu gösterilir, okuyanın kim olduğu gösterilmez.</p>
       <h2 style={h2}>writtenby. (Kitap sekmesi)</h2>
-      <p>Kitap sekmesinde yazdığın satırlar; yazdığın yerin konumu ve semt adıyla birlikte saklanır ve o yere gelen kullanıcılara adsız olarak gösterilir. Basım izni kendiliğinden kapalıdır. İzin verdiğin satırlar, yıl sonunda basılacak kitap için Berkay Doğan tarafından derlenebilir; kitapta mahlasınla ya da adsız yer alırsın. Kitap baskıya gidene kadar iznini geri alabilir, satırını tamamen çekebilirsin.</p>
+      <p>Kitap sekmesinde yazdığın satırlar; yazdığın yerin konumu ve semt adıyla birlikte saklanır ve o yere gelen kullanıcılara adsız olarak gösterilir. Basım izni kendiliğinden kapalıdır. İzin verdiğin satırlar, yıl bitince basılacak kitap için Berkay Doğan tarafından derlenebilir; kitapta mahlasınla ya da adsız yer alırsın. Kitap baskıya gidene kadar iznini geri alabilir, satırını tamamen çekebilirsin.</p>
       <h2 style={h2}>Şarkı iliştirme</h2>
       <p>Bir ize o an radyoda çalan şarkıyı iliştirirsen, şarkının ve radyonun adı izle birlikte saklanır. Şarkı listesi nowby.co'dan alınır; bu sırada senden hiçbir bilgi gönderilmez.</p>
       <h2 style={h2}>Hesap defteri</h2>

@@ -33,7 +33,7 @@ export default function PrivacyPage() {
       <h2 style={h2}>Leave it for someone</h2>
       <p>When you leave a line for a particular person, a random code and link are created. Only the person you share the link with can open it. The person who opens it sees the neighbourhood and an approximate area of about 150 meters where the line was left. Who opened the link is recorded with their anonymous identity; you are only shown whether and when your line was read, never who read it.</p>
       <h2 style={h2}>writtenby. (the Book tab)</h2>
-      <p>The lines you write in the Book tab are stored with the location and neighbourhood name of where you wrote them and are shown anonymously to users who come to that place. Print permission is off by default. Lines you give permission for may be compiled by Berkay Doğan into the book printed at the end of the year; you appear under your pen name or anonymously. Until the book goes to print, you can revoke permission or withdraw your line entirely.</p>
+      <p>The lines you write in the Book tab are stored with the location and neighbourhood name of where you wrote them and are shown anonymously to users who come to that place. Print permission is off by default. Lines you give permission for may be compiled by Berkay Doğan into the book printed once the year is over; you appear under your pen name or anonymously. Until the book goes to print, you can revoke permission or withdraw your line entirely.</p>
       <h2 style={h2}>Attaching a song</h2>
       <p>If you attach the song playing on the radio to a trace, the song and station names are stored with the trace. The song list comes from nowby.co; nothing about you is sent in the process.</p>
       <h2 style={h2}>The Reckoning</h2>
