@@ -186,7 +186,6 @@ const KANATLAR: Kanat[] = [
 
 const METIN = {
   tr: {
-    ust: "Açık Hava Edebiyat Müzesi · hereby. tarafından",
     baslik: "Duvarı olmayan bir müze",
     giris1: "Eserler, ait oldukları yerde asılı. Bilet yok, saat yok, sıra yok. Tek kural: esere gitmen gerek.",
     giris2: "hereby., İstanbullu şair Berkay Doğan’ın küçük bir uygulaması. Bir yere bir satır bırakılır; yalnız oraya yürüyen okuyabilir. Açık Hava Edebiyat Müzesi bu uygulamanın içinde: yazarların sözleri, anlattıkları sokaklarda, kıyılarda ve evlerde bekliyor. Sözler bu sayfada yazmıyor; oraya gitmen gerek.",
@@ -195,7 +194,6 @@ const METIN = {
     kilit: "Yalnız orada açılır",
     harita: "Haritada aç",
     ilkeBaslik: "Koleksiyon ilkeleri",
-    ziyaretBaslik: "Nasıl gezilir",
     ziyaret: [
       "hereby.’yi indir, haritada bir salon seç; süresi ve mesafesi yazar.",
       "Sinyal zayıfsa yürüyüşü önceden indir; eserler çevrimdışı da açılır.",
@@ -210,10 +208,8 @@ const METIN = {
     alt1: "Metinler: kamu malı baskılardan harfi harfine; konuk şairin dizesi kendi izniyle. Seçki ve yerleştirme: Berkay Doğan.",
     alt2: "Reklam yok · Beğeni yok · Sıralama yok",
     atolye: "Berkay Doğan’ın by. atölyesinden",
-    eser: "eser",
   },
   en: {
-    ust: "Open-Air Museum of Literature · by hereby.",
     baslik: "A museum without walls",
     giris1: "The works hang where they belong. No ticket, no opening hours, no queue. One rule: you have to go to the work.",
     giris2: "hereby. is a small app by the Istanbul poet Berkay Doğan. A line is left at a place, and only someone who walks there can read it. The Open-Air Museum of Literature lives inside the app: writers’ words wait in the streets, on the shores and at the houses they wrote about. The words are not on this page; you have to go there.",
@@ -222,7 +218,6 @@ const METIN = {
     kilit: "Opens only there",
     harita: "Open in Maps",
     ilkeBaslik: "Collection principles",
-    ziyaretBaslik: "How to visit",
     ziyaret: [
       "Get hereby. and pick a room on the map; it shows the distance and time.",
       "If the signal is weak, download the walk first; the works open offline too.",
@@ -237,10 +232,8 @@ const METIN = {
     alt1: "Texts: copied letter for letter from printed editions; the guest poet’s line with his own permission. Selection and placement: Berkay Doğan.",
     alt2: "No ads · No likes · No rankings",
     atolye: "From by., Berkay Doğan’s studio",
-    eser: "works",
   },
   fr: {
-    ust: "Musée de littérature en plein air · par hereby.",
     baslik: "Un musée sans murs",
     giris1: "Les œuvres sont accrochées là où elles ont leur place. Pas de billet, pas d’horaires, pas de file d’attente. Une seule règle : il faut aller jusqu’à l’œuvre.",
     giris2: "hereby. est une petite application du poète stambouliote Berkay Doğan. Une phrase est laissée dans un lieu, et seule la personne qui s’y rend peut la lire. Le Musée de littérature en plein air vit dans l’application : les mots des écrivains attendent dans les rues, sur les rivages et devant les maisons dont ils ont parlé. Les mots ne sont pas sur cette page ; il faut y aller.",
@@ -249,7 +242,6 @@ const METIN = {
     kilit: "Ne s’ouvre que sur place",
     harita: "Ouvrir dans Plans",
     ilkeBaslik: "Principes de la collection",
-    ziyaretBaslik: "Comment visiter",
     ziyaret: [
       "Téléchargez hereby. et choisissez une salle sur la carte ; la distance et la durée s’affichent.",
       "Si le réseau est faible, téléchargez la promenade à l’avance ; les œuvres s’ouvrent aussi hors ligne.",
@@ -264,7 +256,6 @@ const METIN = {
     alt1: "Textes : recopiés lettre pour lettre d’éditions du domaine public ; le vers du poète invité avec son accord. Sélection et mise en place : Berkay Doğan.",
     alt2: "Pas de publicité · Pas de likes · Pas de classement",
     atolye: "De by., l’atelier de Berkay Doğan",
-    eser: "œuvres",
   },
 } as const;
 
@@ -313,7 +304,6 @@ export function AcikHavaMuzesi({ dil }: { dil: Dil }) {
   const m = METIN[dil];
   const kenar = "max(16px, env(safe-area-inset-left, 0px))";
   const govde: React.CSSProperties = { ...serif, fontSize: "clamp(1.12rem, 2.5vw, 1.35rem)", lineHeight: 1.55, opacity: 0.88, textWrap: "pretty" };
-  const toplam = KANATLAR.reduce((t, k) => t + k.salonlar.reduce((s, x) => s + x.eserler.length, 0), 0);
   return (
     <main lang={dil} style={{ color: KAGIT, position: "relative" }}>
       <style>{`
@@ -323,22 +313,13 @@ export function AcikHavaMuzesi({ dil }: { dil: Dil }) {
       `}</style>
 
       <MuzeGece dil={dil} />
-      {dil === "tr" && <MuzeIlkEkran adimlar={m.ziyaret} />}
+      <MuzeIlkEkran dil={dil} adimlar={m.ziyaret} />
 
       <section style={{ maxWidth: 760, margin: "0 auto", padding: `max(84px, 9vh) ${kenar} 1.2rem` }}>
-        {dil === "tr" ? (
-          <h2 style={{ ...manset, fontSize: "clamp(2.2rem, 5.5vw, 3.4rem)", lineHeight: 1.02, margin: "0 0 1.2rem", letterSpacing: "-0.03em" }}>{m.baslik}.</h2>
-        ) : (
-          <>
-            <p style={etiket}>{m.ust}</p>
-            <h1 style={{ ...manset, fontSize: "clamp(2.75rem, 8.5vw, 5rem)", lineHeight: 1.02, margin: "0.7rem 0 1.4rem", letterSpacing: "-0.03em" }}>
-              {m.baslik}<span style={{ color: KIZIL }}>.</span>
-            </h1>
-          </>
-        )}
+        <h2 style={{ ...manset, fontSize: "clamp(2.2rem, 5.5vw, 3.4rem)", lineHeight: 1.02, margin: "0 0 1.2rem", letterSpacing: "-0.03em" }}>{m.baslik}.</h2>
         <p style={{ ...govde, fontStyle: "italic" }}>{m.giris1}</p>
         <p style={{ ...govde, marginTop: "0.8rem" }}>{m.giris2}</p>
-        <p style={{ ...etiket, marginTop: "1.2rem" }}>{m.acilis}{dil === "tr" ? "" : ` · ${toplam} ${m.eser}`}</p>
+        <p style={{ ...etiket, marginTop: "1.2rem" }}>{m.acilis}</p>
       </section>
 
       {KANATLAR.map((k) => (
@@ -381,13 +362,6 @@ export function AcikHavaMuzesi({ dil }: { dil: Dil }) {
           ))}
         </section>
       ))}
-
-      <section hidden={dil === "tr"} style={{ maxWidth: 760, margin: "0 auto", padding: `3rem ${kenar} 0` }}>
-        <p style={{ ...etiket, marginBottom: "1rem" }}>{m.ziyaretBaslik}</p>
-        <ol style={{ ...govde, paddingLeft: "1.3rem", margin: 0, display: "grid", gap: "0.5rem" }}>
-          {m.ziyaret.map((z) => <li key={z}>{z}</li>)}
-        </ol>
-      </section>
 
       <section style={{ maxWidth: 760, margin: "0 auto", padding: `3rem ${kenar} 0` }}>
         <p style={{ ...etiket, marginBottom: "1rem" }}>{m.ilkeBaslik}</p>
