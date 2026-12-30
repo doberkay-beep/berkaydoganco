@@ -39,7 +39,7 @@ const KANATLAR: Kanat[] = [
         aciklama: {
           tr: "“İstanbul’u Dinliyorum”un altı kıtası, şiire göre seçtiğimiz altı yerde, Gülhane’den Aşiyan’a. Yanında Galata Köprüsü, Kapalıçarşı, Yüksekkaldırım ve Rumelihisarı’nda dört şiir daha.",
           en: "The six stanzas of “I Am Listening to Istanbul” at six places we chose for them, from Gülhane to Aşiyan. Beside them, four more poems at the Galata Bridge, the Grand Bazaar, Yüksekkaldırım and Rumelihisarı.",
-          fr: "Les six strophes de « J’écoute Istanbul » aux lieux que nomme le poème, de Gülhane à Aşiyan. À côté, quatre autres poèmes : au pont de Galata, au Grand Bazar, à Yüksekkaldırım et à Rumelihisarı.",
+          fr: "Les six strophes de « J’écoute Istanbul » en six lieux que nous avons choisis pour elles, de Gülhane à Aşiyan. À côté, quatre autres poèmes : au pont de Galata, au Grand Bazar, à Yüksekkaldırım et à Rumelihisarı.",
         },
         eserler: [
           { yer: "Gülhane Parkı", yerEn: "Gülhane Park", yerFr: "Parc de Gülhane", eser: "İstanbul’u Dinliyorum · 1", lat: 41.01303, lon: 28.9809 },
