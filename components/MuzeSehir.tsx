@@ -3,7 +3,7 @@ import Link from "next/link";
 import { HEREBY_APP_STORE, HEREBY_PLAY } from "@/lib/site";
 
 /* Açık Hava Edebiyat Müzesi · ortak kurumların şehir sayfaları, her biri kendi dilinde ve kendi saatinde (14 Ara 2026, Berkay'ın isteği):
-   Buenos Aires (İspanyolca, mavi saat) · Paris (Fransızca, gün batımı) · Dublin (İngilizce, sabah) · Lisboa (Portekizce, ikindi ışığı; 15 Ara, Fundação Eça de Queiroz onayı, iz 21 Ara açılır).
+   Buenos Aires (İspanyolca, mavi saat) · Paris (Fransızca, gün batımı) · Dublin (İngilizce, sabah) · Lisboa (Portekizce, ikindi ışığı; 15 Ara, Fundação Eça de Queiroz onayı, iz 21 Ara açılır) · İstanbul (Türkçe, akşamüstü; 30 Ara).
    Kurum tarihleri hafızadaki kayıtlardan: Casa de Carriego 24 Kas evet / 25 Kas izler açıldı; Maison de Victor Hugo 8 Ara evet,
    iz 21 Ara 16:56 Paris gün batımında açılır; James Joyce Tower 9 Ara evet, iz 10 Ara'dan beri açık. Kişi adı yazılmaz, yalnız kurum.
    Müze ilkesi: sözler sayfada yazmaz; yalnız oraya gidene açılır. Görseller gerçek fotoğraf (24 Ara 2026'dan beri yapay zekâ videosu yok). Koordinatlar canlı izlerle aynı. */
@@ -11,7 +11,7 @@ import { HEREBY_APP_STORE, HEREBY_PLAY } from "@/lib/site";
 type Foto = { src: string; w: number; h: number; alt: string; not: string; odak?: string; kaynak?: { ad: string; href: string; lisans: string; lisansHref: string; ek: string } };
 
 type Sehir = {
-  dil: "es" | "fr" | "en" | "pt";
+  dil: "tr" | "es" | "fr" | "en" | "pt";
   ad: string;
   video?: string;
   kapak?: string;
@@ -21,12 +21,13 @@ type Sehir = {
   ust: string;
   giris1: string;
   giris2: string;
-  ortak: string;
+  ortak?: string;
   yzEtiket: string;
   eserBaslik: string;
   eserler: { yer: string; yazar: string; eser: string; not: string; lat: number; lon: number }[];
   // hereby'de açık olan yürüyüş; ad, metin, durak ve koordinatlar canlı kayıtla aynı (30 Ara 2026).
-  yuruyus?: { etiket: string; ad: string; metin: string; duraklar: { yer: string; yazar: string; eser: string; not: string; lat: number; lon: number }[] };
+  eserSonda?: boolean;
+  yuruyusler?: { etiket: string; ad: string; metin: string; foto?: Foto; duraklar: { yer: string; yazar: string; eser: string; not: string; lat: number; lon: number }[] }[];
   kilit: string;
   harita: string;
   ortakBaslik: string;
@@ -43,7 +44,87 @@ type Sehir = {
   atolye: string;
 };
 
-export const SEHIRLER: Record<"buenos-aires" | "paris" | "dublin" | "lisboa", Sehir> = {
+export const SEHIRLER: Record<"istanbul" | "buenos-aires" | "paris" | "dublin" | "lisboa", Sehir> = {
+  istanbul: {
+    dil: "tr",
+    ad: "İstanbul",
+    // 30 Ara 2026: duraklar, süreler ve koordinatlar hereby'deki canlı üç yürüyüşle (9, 8, 7) aynı. Notlarda şiirden alıntı YOK (müze ilkesi). Fotoğraflar Berkay Doğan; eski köprü Guillaume Berggren.
+    foto: { src: "/hereby/istanbul/galata-kulesi.jpg", w: 1080, h: 1350, odak: "60% 30%", alt: "Akşamüstü güneşinde Galata Kulesi, arkasında mavi gökyüzü", not: "Galata Kulesi. Fotoğraf: Berkay Doğan" },
+    tema: { zemin: "linear-gradient(180deg, #1D4A75 0%, #14365A 30%, #0B1A2E 72%)", yazi: "#EAF2F9", soluk: "rgba(234,242,249,.78)", cizgi: "rgba(234,242,249,.18)", vurgu: "#7FD3D8", golge: "0 30px 90px rgba(4,12,24,.5)" },
+    ust: "Açık Hava Edebiyat Müzesi · hereby.",
+    giris1: "Orhan Veli köprüde, Sait Faik rıhtımda, Tevfik Fikret evinin önünde bekliyor. Bilet yok, saat yok. Tek kural: esere gitmen gerek.",
+    giris2: "hereby., İstanbullu şair Berkay Doğan’ın küçük bir uygulaması. Bir yere bir satır bırakılır; yalnız oraya giden okuyabilir. Sözler bu sayfada yazmıyor, gitmen gerek.",
+    yzEtiket: "Yapay zekâ görseli",
+    eserBaslik: "Yürüyüşlerin dışında",
+    eserSonda: true,
+    eserler: [
+      { yer: "Burgazada · Sait Faik Müzesi", yazar: "Sait Faik Abasıyanık", eser: "Haritada Bir Nokta", not: "Sait Faik’in yaşadığı evin, bugünkü müzenin kapısında.", lat: 40.8815, lon: 29.066 },
+      { yer: "Burgazada · Kalpazankaya yolu", yazar: "Sait Faik Abasıyanık", eser: "Hişt Hişt!..", not: "Yaşadığı adada, denize inen yolda.", lat: 40.878179, lon: 29.052923 },
+      { yer: "Anadoluhisarı · yalılar", yazar: "Orhan Veli", eser: "İstanbul’u Dinliyorum · 4", not: "Eski yalıların hâlâ suya eğildiği kıyıda.", lat: 41.08209, lon: 29.06705 },
+      { yer: "Alemdağı", yazar: "Sait Faik Abasıyanık", eser: "Alemdağ’da Var Bir Yılan", not: "Kitaba adını veren öykü, adını bu yerden alıyor.", lat: 41.044712, lon: 29.220063 },
+      { yer: "Kumkapı sahili", yazar: "Sait Faik Abasıyanık", eser: "Bir Karpuz Sergisi", not: "Ağustosun yaprak kımıldamayan bir günü, denize açılan bu kıyıda.", lat: 41.003365, lon: 28.9629 },
+      { yer: "Bakırköy · istasyon", yazar: "Lee Keun Ho", eser: "첫차는 젖은 사람부터 태운다", not: "Koreli konuk şairin dizesi, Korece aslı ve Türkçesiyle, kendi izniyle.", lat: 40.98036, lon: 28.87243 },
+    ],
+    yuruyusler: [
+      {
+        etiket: "Yürüyüş · 3,1 km · 40 dakika",
+        ad: "Galata’dan Tünel’e",
+        metin: "Köprüden Asmalımescit’e: Orhan Veli ile Sait Faik Karaköy’ün yokuşlarında. Sonunda İstiklal başlar.",
+        foto: { src: "/hereby/istanbul/galata-koprusu-eski.jpg", w: 1300, h: 975, alt: "Galata Köprüsü’nün eski bir fotoğrafı: at arabaları, yayalar, arkada Galata Kulesi", not: "Galata Köprüsü, eski hâliyle. Fotoğraf: Guillaume Berggren" },
+        duraklar: [
+          { yer: "Galata Köprüsü", yazar: "Orhan Veli", eser: "Galata Köprüsü", not: "Şair köprüye dikilir ve gelip geçeni, denizde çalışanı seyreder. Sen de tam onun durduğu yerdesin.", lat: 41.02, lon: 28.9733 },
+          { yer: "Galata Rıhtımı", yazar: "Sait Faik Abasıyanık", eser: "Bir Vapur", not: "Öykü bu rıhtımda açılıyor: anlatıcı vapuru burada görüyor ve onu bir sporcuya benzetiyor.", lat: 41.025776, lon: 28.982866 },
+          { yer: "Tünel · Karaköy", yazar: "Sait Faik Abasıyanık", eser: "Tüneldeki Çocuk", not: "Öykü Tünel’de geçiyor. Vagon öbür uca vardığında bir çocuğun yüzü aydınlanıyor.", lat: 41.022865, lon: 28.974039 },
+          { yer: "Yüksekkaldırım", yazar: "Orhan Veli", eser: "Dedikodu", not: "Bir öpücüğün dedikodusu, tam bu yokuşta.", lat: 41.024585, lon: 28.974917 },
+          { yer: "Tünel · Asmalımescit", yazar: "Orhan Veli", eser: "İstanbul’u Dinliyorum · 5", not: "Beyoğlu’nun en kalabalık kaldırımlarından birinde.", lat: 41.02834, lon: 28.97399 },
+        ],
+      },
+      {
+        etiket: "Yürüyüş · 3 km · 50 dakika",
+        ad: "Tarihî yarımada",
+        metin: "Sarayburnu’ndan Süleymaniye’ye: Tevfik Fikret, Orhan Veli ve Sait Faik aynı yokuşlarda.",
+        foto: { src: "/hereby/istanbul/tarihi-yarimada.jpg", w: 1300, h: 867, alt: "Gün batarken köprüden Haliç’e bakış, ufukta Süleymaniye’nin silueti", not: "Köprüden Süleymaniye’ye doğru. Fotoğraf: Berkay Doğan" },
+        duraklar: [
+          { yer: "Sarayburnu", yazar: "Tevfik Fikret", eser: "Sis", not: "Şehre en sert seslenen şiirlerden biri, şehrin denize uzanan ucunda.", lat: 41.015542, lon: 28.986768 },
+          { yer: "Gülhane Parkı", yazar: "Orhan Veli", eser: "İstanbul’u Dinliyorum · 1", not: "Şiir bir rüzgârla, yapraklarla açılıyor. İlk kıta burada, ağaçların altında.", lat: 41.01303, lon: 28.9809 },
+          { yer: "Mahmutpaşa", yazar: "Orhan Veli", eser: "İstanbul’u Dinliyorum · 3", not: "Kıta Kapalıçarşı’yı ve Mahmutpaşa’yı adıyla anıyor. Yokuşun başında duruyor.", lat: 41.0112, lon: 28.97138 },
+          { yer: "Kapalıçarşı", yazar: "Orhan Veli", eser: "Kapalı Çarşı", not: "Çarşının kokusunu anlatan bir şiir. O kokuyu burada sen de duyabilirsin.", lat: 41.0106, lon: 28.968 },
+          { yer: "Süleymaniye", yazar: "Sait Faik Abasıyanık", eser: "Bir Karpuz Sergisi", not: "Kumruların gezindiği avludan İstanbul’a bakan bir anlatıcı.", lat: 41.016229, lon: 28.963955 },
+        ],
+      },
+      {
+        etiket: "Yürüyüş · 1,4 km · 20 dakika",
+        ad: "Boğaz kıyısında",
+        metin: "Rumelihisarı’ndan Aşiyan’a kıyı boyunca: Orhan Veli’nin ve Tevfik Fikret’in dizeleri, anlattıkları suyun kenarında.",
+        foto: { src: "/hereby/istanbul/bogaz.jpg", w: 1300, h: 867, alt: "Bulutlu bir günde Boğaz: bir vapur, arkasında köprü", not: "Boğaz’da kapalı bir gün. Fotoğraf: Berkay Doğan" },
+        duraklar: [
+          { yer: "Rumelihisarı", yazar: "Orhan Veli", eser: "İstanbul Türküsü", not: "Şair kendini burada, Boğaz’da, kederler içinde anlatıyor.", lat: 41.084917, lon: 29.056713 },
+          { yer: "Rumelihisarı İskelesi", yazar: "Orhan Veli", eser: "İstanbul’u Dinliyorum · 2", not: "Kuşlar, ağlar, suya değen ayaklar: Boğaz’ın kıyısında okunsun diye.", lat: 41.08812, lon: 29.05692 },
+          { yer: "Aşiyan Mezarlığı", yazar: "Orhan Veli", eser: "İstanbul’u Dinliyorum · 6", not: "Şiirin son kıtası, Orhan Veli’nin yattığı mezarlıkta.", lat: 41.08279, lon: 29.05545 },
+          { yer: "Aşiyan · Tevfik Fikret’in evi", yazar: "Tevfik Fikret", eser: "Sis", not: "Fikret’in Rumelihisarı’ndaki evi, bugün müze. Bu kıta şehrin güzelliğine, ev de Boğaz’a bakıyor.", lat: 41.082658, lon: 29.053452 },
+        ],
+      },
+    ],
+    kilit: "Yalnız orada açılır",
+    harita: "Haritada aç",
+    ortakBaslik: "Sait Faik Müzesi ve Aşiyan",
+    ortakMetin: "Sait Faik Müzesi Burgazada’da, yazarın yaşadığı evde. Aşiyan Müzesi Rumelihisarı’nda, Tevfik Fikret’in evinde. Satırlar kapının önünde, sokakta okunur; içeriyi de gezmek istersen gün ve saatlerine müzelerin kendi duyurularından bak.",
+    ziyaretBaslik: "Nasıl gezilir",
+    ziyaret: [
+      "hereby.’yi indir, haritada İstanbul’u bul; her esere ne kadar uzak olduğun yazar.",
+      "Sinyal zayıfsa yürüyüşü önceden indir; eserler çevrimdışı da açılır.",
+      "Esere yaklaşınca söz, künyesiyle birlikte açılır.",
+      "İstersen yanına kendi satırını bırak.",
+    ],
+    muzeBaslik: "Müze",
+    muzeMetin: "Açık Hava Edebiyat Müzesi 21 Aralık 2026’da, yılın en uzun gecesinde açıldı. Öteki salonları Buenos Aires’te (Evaristo Carriego, Alfonsina Storni), Paris’te (Victor Hugo, George Sand, Baudelaire, Diderot, Zola), Dublin’de (James Joyce), Lizbon’da (Eça de Queiroz, Cesário Verde, Fernando Pessoa) ve Prag’da (Jan Neruda).",
+    magaza: "App Store’da hereby.",
+    play: "Google Play’de hereby.",
+    butun: { href: "/hereby/muze/", ad: "Bütün müze" },
+    alt1: "Metinler: yayımlanmış baskılardan harfi harfine. Seçki ve yerleştirme: Berkay Doğan.",
+    alt2: "Reklam yok · Beğeni yok · Sıralama yok",
+    atolye: "Berkay Doğan’ın by. atölyesinden",
+  },
   "buenos-aires": {
     dil: "es",
     ad: "Buenos Aires",
@@ -113,7 +194,7 @@ export const SEHIRLER: Record<"buenos-aires" | "paris" | "dublin" | "lisboa", Se
     yzEtiket: "Image générée par IA (Gemini)",
     eserBaslik: "Sur place",
     eserler: [],
-    yuruyus: {
+    yuruyusler: [{
       etiket: "Promenade · 3,3 km",
       ad: "De Notre-Dame à la rue Montmartre",
       metin: "La cathédrale de Hugo, les bottes de Sand, la ville changeante de Baudelaire, le banc de Diderot, le dernier mot de Zola. Une heure environ.",
@@ -124,7 +205,7 @@ export const SEHIRLER: Record<"buenos-aires" | "paris" | "dublin" | "lisboa", Se
         { yer: "Palais-Royal", yazar: "Denis Diderot", eser: "« Le Neveu de Rameau »", not: "Le livre s’ouvre dans ce jardin, à cinq heures du soir. Quel que soit le temps, prenez un banc, vous aussi.", lat: 48.865006, lon: 2.337818 },
         { yer: "144 rue Montmartre", yazar: "Émile Zola", eser: "« J’accuse… ! » (L’Aurore, 1898)", not: "Zola a publié sa lettre dans L’Aurore, dont les bureaux se trouvaient dans cet immeuble. Elle se termine sur ces mots.", lat: 48.868932, lon: 2.343375 },
       ],
-    },
+    }],
     kilit: "Ne s’ouvre que sur place",
     harita: "Ouvrir dans Plans",
     ortakBaslik: "Avec la Maison de Victor Hugo",
@@ -195,7 +276,7 @@ export const SEHIRLER: Record<"buenos-aires" | "paris" | "dublin" | "lisboa", Se
     eserler: [
       { yer: "Santo Amaro · Solar dos Sabugosas", yazar: "Eça de Queiroz", eser: "Os Maias (1888)", not: "A primeira frase do romance, na grafia da edição de 1888, diante do solar da Rua 1.º de Maio. Aberta desde 21 de dezembro de 2026.", lat: 38.7029211, lon: -9.1802652 },
     ],
-    yuruyus: {
+    yuruyusler: [{
       etiket: "Passeio · 3 km",
       ad: "De Santos ao Aljube",
       metin: "A última corrida d’Os Maias, as ruas melancólicas de Cesário Verde, o Tejo de Álvaro de Campos, a rua de Bernardo Soares e as grades do Aljube. Termina a subir. Cerca de uma hora.",
@@ -206,7 +287,7 @@ export const SEHIRLER: Record<"buenos-aires" | "paris" | "dublin" | "lisboa", Se
         { yer: "Rua dos Douradores", yazar: "Bernardo Soares (Fernando Pessoa)", eser: "Livro do Desassossego", not: "Soares, que escreve o livro, trabalha nesta rua e mora nela. Foi publicado depois da morte de Pessoa.", lat: 38.71097, lon: -9.136478 },
         { yer: "Museu do Aljube", yazar: "Cesário Verde", eser: "O Sentimento dum Ocidental, II", not: "O mesmo poema, já de noite, passa pela cadeia do Aljube. Hoje o edifício é um museu da resistência e da liberdade.", lat: 38.71018, lon: -9.132553 },
       ],
-    },
+    }],
     kilit: "Só se abre no local",
     harita: "Abrir em Mapas",
     ortakBaslik: "Com a Fundação Eça de Queiroz",
@@ -232,7 +313,7 @@ export const SEHIRLER: Record<"buenos-aires" | "paris" | "dublin" | "lisboa", Se
 const KIZIL = "#E5382C";
 const manset: React.CSSProperties = { fontFamily: "var(--font-manset), Georgia, serif", fontWeight: 400 };
 const serif: React.CSSProperties = { fontFamily: "var(--font-sans), Georgia, serif" };
-const SEHIR_DIL: Record<string, string> = { "buenos-aires": "Español", paris: "Français", dublin: "English", lisboa: "Português" };
+const SEHIR_DIL: Record<string, string> = { istanbul: "Türkçe", "buenos-aires": "Español", paris: "Français", dublin: "English", lisboa: "Português" };
 
 export function MuzeSehir({ sehir }: { sehir: keyof typeof SEHIRLER }) {
   const c = SEHIRLER[sehir];
@@ -261,6 +342,14 @@ export function MuzeSehir({ sehir }: { sehir: keyof typeof SEHIRLER }) {
         </p>
       </li>
   );
+  const eserBolumu = c.eserler.length > 0 && (
+        <section style={bolum("2.4rem")} aria-labelledby="ms-eserler">
+          <h2 id="ms-eserler" className="ms-etiket" style={{ ...etiket, margin: "0 0 0.8rem" }}>{c.eserBaslik}</h2>
+          <ol className={`ms-eserler${c.eserler.length > 1 ? " iki" : ""}`} style={{ listStyle: "none", padding: 0, margin: 0 }}>
+            {c.eserler.map((e) => eser(e))}
+          </ol>
+        </section>
+        );
   return (
     <main lang={c.dil} style={{ color: t.yazi, background: t.zemin, minHeight: "100vh" }}>
       <style>{`
@@ -269,6 +358,8 @@ export function MuzeSehir({ sehir }: { sehir: keyof typeof SEHIRLER }) {
         .ms-eserler{display:grid;gap:0 2rem;grid-template-columns:minmax(0,1fr)}
         @media (min-width:700px){.ms-eserler.iki{grid-template-columns:repeat(2,minmax(0,1fr))}}
         .ms-cift + .ms-cift{margin-top:2.4rem}
+        .ms-yuruyus{display:grid;gap:1.4rem 2rem;align-items:end;margin-bottom:1.8rem;grid-template-columns:minmax(0,1fr)}
+        @media (min-width:700px){.ms-yuruyus{grid-template-columns:repeat(2,minmax(0,1fr))}}
         .ms-cift{display:grid;gap:1.4rem;grid-template-columns:minmax(0,1fr)}
         .ms-borges{display:grid;gap:1.2rem 2.4rem;align-items:end;margin:2.4rem 0;grid-template-columns:minmax(0,1fr)}
         @media (min-width:700px){.ms-cift{grid-template-columns:repeat(2,minmax(0,1fr))}.ms-borges{grid-template-columns:minmax(0,340px) minmax(0,1fr)}}
@@ -287,7 +378,7 @@ export function MuzeSehir({ sehir }: { sehir: keyof typeof SEHIRLER }) {
             </h1>
             <p style={{ ...govde, fontStyle: "italic" }}>{c.giris1}</p>
             <p style={{ ...govde, marginTop: "0.8rem", color: t.soluk }}>{c.giris2}</p>
-            <p style={{ ...serif, fontStyle: "italic", color: t.vurgu, marginTop: "1.2rem", fontSize: "1.1rem" }}>{c.ortak}</p>
+            {c.ortak && <p style={{ ...serif, fontStyle: "italic", color: t.vurgu, marginTop: "1.2rem", fontSize: "1.1rem" }}>{c.ortak}</p>}
           </div>
 {c.video && (
                     <figure style={{ margin: 0, justifySelf: "center", width: "min(100%, 340px)" }}>
@@ -307,25 +398,25 @@ export function MuzeSehir({ sehir }: { sehir: keyof typeof SEHIRLER }) {
           )}
         </section>
 
-        {c.eserler.length > 0 && (
-        <section style={bolum("2.4rem")} aria-labelledby="ms-eserler">
-          <h2 id="ms-eserler" className="ms-etiket" style={{ ...etiket, margin: "0 0 0.8rem" }}>{c.eserBaslik}</h2>
-          <ol className={`ms-eserler${c.eserler.length > 1 ? " iki" : ""}`} style={{ listStyle: "none", padding: 0, margin: 0 }}>
-            {c.eserler.map((e) => eser(e))}
-          </ol>
-        </section>
-        )}
+        {!c.eserSonda && eserBolumu}
 
-        {c.yuruyus && (
-          <section style={bolum(c.eserler.length > 0 ? "3rem" : "2.4rem")} aria-labelledby="ms-yuruyus">
-            <p className="ms-etiket" style={{ ...etiket, margin: "0 0 0.6rem" }}>{c.yuruyus.etiket}</p>
-            <h2 id="ms-yuruyus" style={{ ...manset, fontSize: "clamp(1.9rem, 4.5vw, 2.8rem)", lineHeight: 1.1, letterSpacing: "-0.02em", margin: "0 0 0.8rem" }}>{c.yuruyus.ad}</h2>
-            <p style={{ ...govde, color: t.soluk, margin: "0 0 1.6rem" }}>{c.yuruyus.metin}</p>
+        {c.yuruyusler?.map((y, n) => (
+          <section key={y.ad} style={bolum(n === 0 && (c.eserler.length === 0 || c.eserSonda) ? "2.4rem" : "3rem")} aria-labelledby={`ms-yuruyus-${n}`}>
+            <div className={y.foto ? "ms-yuruyus" : undefined}>
+              <div>
+                <p className="ms-etiket" style={{ ...etiket, margin: "0 0 0.6rem" }}>{y.etiket}</p>
+                <h2 id={`ms-yuruyus-${n}`} style={{ ...manset, fontSize: "clamp(1.9rem, 4.5vw, 2.8rem)", lineHeight: 1.1, letterSpacing: "-0.02em", margin: "0 0 0.8rem" }}>{y.ad}</h2>
+                <p style={{ ...govde, color: t.soluk, margin: y.foto ? 0 : "0 0 1.6rem" }}>{y.metin}</p>
+              </div>
+              {y.foto && fotograf(y.foto, "3 / 2")}
+            </div>
             <ol className="ms-eserler iki" style={{ listStyle: "none", padding: 0, margin: 0 }}>
-              {c.yuruyus.duraklar.map((e, i) => eser(e, i + 1))}
+              {y.duraklar.map((e, i) => eser(e, i + 1))}
             </ol>
           </section>
-        )}
+        ))}
+
+        {c.eserSonda && eserBolumu}
 
         <section style={bolum()} aria-labelledby="ms-ortak">
           <h2 id="ms-ortak" className="ms-etiket" style={{ ...etiket, margin: "0 0 0.8rem" }}>{c.ortakBaslik}</h2>
@@ -385,7 +476,7 @@ export function MuzeSehir({ sehir }: { sehir: keyof typeof SEHIRLER }) {
             {(Object.keys(SEHIRLER) as (keyof typeof SEHIRLER)[]).filter((k) => k !== sehir).map((k, i) => (
               <span key={k}>{i ? " · " : ""}<Link href={`/hereby/${k}/`} lang={SEHIRLER[k].dil} style={{ color: "inherit" }}>{SEHIRLER[k].ad} ({SEHIR_DIL[k]})</Link></span>
             ))}
-            {" · "}<Link href="/hereby/muze/" lang="tr" style={{ color: "inherit" }}>Türkçe</Link>
+            {sehir !== "istanbul" && (<>{" · "}<Link href="/hereby/muze/" lang="tr" style={{ color: "inherit" }}>Açık Hava Edebiyat Müzesi</Link></>)}
           </nav>
         </footer>
       </div>
