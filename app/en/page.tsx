@@ -15,6 +15,7 @@ import { SON_HABER } from "@/lib/haber";
 import "../yazi-bodoni.css";
 import { MobilMenu, Ok } from "@/components/modern/Parcalar";
 import s from "@/components/modern/modern.module.css";
+import { fotoSet } from "@/lib/fotoSet";
 
 
 /* /en/ — tek sayfalık İngilizce tanıtım + basın kiti, ana sayfayla aynı "Boğaz" düzeni (5 Ara 2026).
@@ -111,7 +112,7 @@ export default function EnglishPage() {
             </a>
           </div>
           <figure className={s.foto}>
-            <img src={`/goruntu/${kare.no}.jpg`} alt="Photograph by Berkay Doğan" width={kare.w} height={kare.h} fetchPriority="high" />
+            <img src={`/goruntu/${kare.no}.jpg`} srcSet={fotoSet(`/goruntu/${kare.no}.jpg`, kare.w)} sizes="(max-width: 900px) 100vw, 640px" alt="Photograph by Berkay Doğan" width={kare.w} height={kare.h} fetchPriority="high" />
             <figcaption>Photograph: Berkay Doğan</figcaption>
           </figure>
         </div>
