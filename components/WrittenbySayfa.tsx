@@ -1,7 +1,7 @@
 import Link from "next/link";
 
 /* writtenby. — by. atölyesinin üçüncü işi, hereby.'nin içinde yaşar.
-   Bir şehrin yazdığı kitap: günde tek soru, bulunduğun yerden tek satır, yıl sonunda basılı kitap. */
+   Dünyanın yazdığı kitap (Dünya 2027, İstanbul'dan başladı): günde tek soru, bulunduğun yerden tek satır, yıl sonunda basılı kitap. */
 
 const MOR = "#E5382C";
 const appYazi: React.CSSProperties = { fontFamily: "ui-serif, 'New York', Georgia, serif", fontWeight: 700, lineHeight: 1 };
@@ -25,14 +25,14 @@ export type WrittenbyMetin = {
 
 export const WRITTENBY_TR: WrittenbyMetin = {
   dil: "tr",
-  alt: "Bir şehrin yazdığı kitap",
+  alt: "Dünyanın yazdığı kitap",
   giris: "Her gün herkese aynı soru. Bulunduğun yerden tek bir satır. Yıl sonunda bu satırlardan basılı bir kitap.",
   telefon: "writtenby. ekranı: günün sorusu, tek satır ve basım izni",
-  deneme: "İstanbul 2027 kitabı başladı · 31 Aralık'a kadar açık",
+  deneme: "Dünya 2027 başladı · 31 Aralık'a kadar açık",
   nasilEtiket: "Nasıl işler",
   adimlar: [
-    { b: "Günün sorusu.", s: "Her sabah herkese aynı soru gelir. İstersen soruyu bırakıp özgür bir satır da yazabilirsin." },
-    { b: "Tek satır.", s: "Bulunduğun yerden, en fazla 140 karakter. Günde yalnız bir satır; yazdıktan sonra değişmez." },
+    { b: "Günün sorusu.", s: "Her gün herkese aynı soru gelir; şimdilik Türkçe ve İngilizce. İstersen soruyu bırakıp özgür bir satır da yazabilirsin." },
+    { b: "Tek satır.", s: "Bulunduğun yerden, kendi dilinde, en fazla 140 karakter. Günde yalnız bir satır; yazdıktan sonra değişmez." },
     { b: "Yalnızca orada okunur.", s: "Satırını yalnızca o yere gelenler okur. Beğeni yok, sıralama yok, takipçi yok." },
     { b: "Yıl sonunda kitap.", s: "Satırlar Berkay Doğan tarafından derlenir ve basılı bir kitap olur. Kitaba girenlere haber verilir." },
   ],
@@ -41,12 +41,13 @@ export const WRITTENBY_TR: WrittenbyMetin = {
   izinler: [
     "Basım izni kendiliğinden kapalıdır; sen açmadıkça hiçbir satır kitaba girmez.",
     "Kitapta mahlasınla ya da adsız yer alırsın.",
+    "Satırın kendi dilinde durur; çevirisi ancak sen ayrıca izin verirsen basılır.",
     "Kitap baskıya gidene kadar iznini geri alabilir, satırını tamamen çekebilirsin.",
     "Satırlarda telefon, e-posta ya da link paylaşılamaz; şikâyet edilen satırlar incelenir.",
   ],
   kitapEtiket: "İlk kitap",
-  kitapBaslik: "İstanbul 2027",
-  kitapMetin: "1 Ocak 2027'de başladı, 31 Aralık'ta kapanıyor. Bir yıl boyunca bir şehrin sokaklarından, iskelelerinden, pencerelerinden gelen satırlar. Kitaba girmek bir ödül değil, bir derleme kararı.",
+  kitapBaslik: "Dünya 2027",
+  kitapMetin: "1 Ocak 2027'de İstanbul'dan başladı, 31 Aralık'ta kapanıyor. Nerede olursan ol yazabilirsin: bir iskeleden, bir mutfaktan, bir gece otobüsünden. Herkese aynı soru, herkes kendi dilinde. Kitaba girmek bir ödül değil, bir derleme kararı.",
   ornekEtiket: "Bir günün sorusu",
   ornekSoru: "Bugün nerede durdun?",
   yakinda: "writtenby., iPhone'da ve Android'de hereby.'nin içinde.",
@@ -54,22 +55,22 @@ export const WRITTENBY_TR: WrittenbyMetin = {
   atolye: "by. atölyesinin bir işi", atolyeHref: "/by", anaSayfa: "/",
   sanatci: {
     etiket: "İkinci katman",
-    baslik: "Bir şehrin satırları arasında, imzalı sayfalar.",
-    metin: "Seçilmiş sanatçılar kendi eserleriyle writtenby.'de yer alır; konu serbest, biçim serbest. Günü geldiğinde şehrin satırlarıyla aynı kitapta buluşurlar.",
+    baslik: "Dünyanın satırları arasında, imzalı sayfalar.",
+    metin: "Seçilmiş sanatçılar kendi eserleriyle writtenby.'de yer alır; konu serbest, biçim serbest. Günü geldiğinde dünyanın satırlarıyla aynı kitapta buluşurlar.",
     link: "Sanatçılar için", href: "/writtenby/sanatcilar",
   },
 };
 
 export const WRITTENBY_EN: WrittenbyMetin = {
   dil: "en",
-  alt: "A book written by a city",
+  alt: "A book written by the world",
   giris: "The same question for everyone, every day. One line from where you stand. At the end of the year, a printed book made of those lines.",
   telefon: "The writtenby. screen: the question of the day, one line and print permission",
-  deneme: "The Istanbul 2027 book has begun · Open until December 31",
+  deneme: "World 2027 has begun · Open until December 31",
   nasilEtiket: "How it works",
   adimlar: [
-    { b: "The question of the day.", s: "Every morning everyone gets the same question. You can also skip it and write a free line." },
-    { b: "One line.", s: "From where you are, up to 140 characters. Only one line a day; it can't be changed once written." },
+    { b: "The question of the day.", s: "Every day everyone gets the same question, in Turkish and English for now. You can also skip it and write a free line." },
+    { b: "One line.", s: "From where you are, in your own language, up to 140 characters. Only one line a day; it can't be changed once written." },
     { b: "Read only there.", s: "Only those who come to that place can read your line. No likes, no rankings, no followers." },
     { b: "A book at year's end.", s: "Berkay Doğan compiles the lines into a printed book. Those included are notified." },
   ],
@@ -78,12 +79,13 @@ export const WRITTENBY_EN: WrittenbyMetin = {
   izinler: [
     "Print permission is off by default; no line enters the book unless you turn it on.",
     "You appear in the book under your pen name, or anonymously.",
+    "Your line stays in its own language; a translation is printed only if you also give permission for it.",
     "Until the book goes to print, you can revoke permission or withdraw your line entirely.",
     "Lines can't include phone numbers, emails or links; reported lines are reviewed.",
   ],
   kitapEtiket: "The first book",
-  kitapBaslik: "Istanbul 2027",
-  kitapMetin: "It opened on January 1, 2027 and closes on December 31. A year of lines from a city's streets, piers and windows. Getting into the book isn't a prize, it's an editorial choice.",
+  kitapBaslik: "World 2027",
+  kitapMetin: "It began in Istanbul on January 1, 2027 and closes on December 31. Wherever you are, you can write: from a pier, a kitchen, a night bus. The same question for everyone, each in their own language. Getting into the book isn't a prize, it's an editorial choice.",
   ornekEtiket: "One day's question",
   ornekSoru: "Where did you stop today?",
   yakinda: "writtenby. is inside hereby., on iPhone and Android.",
@@ -91,8 +93,8 @@ export const WRITTENBY_EN: WrittenbyMetin = {
   atolye: "A work of the by. workshop", atolyeHref: "/en/by", anaSayfa: "/en",
   sanatci: {
     etiket: "The second layer",
-    baslik: "Among a city's lines, signed pages.",
-    metin: "Selected artists take their place on writtenby. with their own work; any subject, any form. When the day comes, they meet the city's lines in the same book.",
+    baslik: "Among the world's lines, signed pages.",
+    metin: "Selected artists take their place on writtenby. with their own work; any subject, any form. When the day comes, they meet the world's lines in the same book.",
     link: "For artists", href: "/en/writtenby/artists",
   },
 };

@@ -4,9 +4,9 @@ import { SayfaSema } from "@/components/SayfaSema";
 
 export const metadata: Metadata = {
   title: { absolute: "writtenby. — Artists" },
-  description: "The artists' layer of writtenby.: among a city's lines, signed pages by selected artists. By application or invitation; any subject, any form. They meet in the Istanbul 2027 book.",
+  description: "The artists' layer of writtenby.: among the world's lines, signed pages by selected artists. By application or invitation; any subject, any form. They meet in the World 2027 book.",
   alternates: { canonical: "/en/writtenby/artists", languages: { tr: "/writtenby/sanatcilar", en: "/en/writtenby/artists" } },
-  openGraph: { title: "writtenby. — Artists", description: "Among a city's lines, signed pages.", images: [{ url: "/writtenby/paylasim-en.jpg", width: 1200, height: 630 }] },
+  openGraph: { title: "writtenby. — Artists", description: "Among the world's lines, signed pages.", images: [{ url: "/writtenby/paylasim-en.jpg", width: 1200, height: 630 }] },
 };
 
 export default function Page() {

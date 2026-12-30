@@ -39,14 +39,14 @@ export type SanatciMetin = {
 export const SANATCI_TR: SanatciMetin = {
   dil: "tr",
   etiket: "Sanatçılar",
-  baslik: "Bir şehrin satırları arasında, imzalı sayfalar.",
-  giris: "writtenby.'de bir şehir her gün tek satır yazar. O satırların arasında, seçilmiş sanatçıların kendi eserleriyle durduğu sayfalar var. Konu serbest, biçim serbest. Tek şart: eserin senin olması.",
+  baslik: "Dünyanın satırları arasında, imzalı sayfalar.",
+  giris: "writtenby.'de isteyen herkes günde tek satır yazar. O satırların arasında, seçilmiş sanatçıların kendi eserleriyle durduğu sayfalar var. Konu serbest, biçim serbest. Tek şart: eserin senin olması.",
   kapiEtiket: "Kapı",
   adimlar: [
     { b: "Başvuru.", s: "Kendini bir mektupla anlat, bir eserini gönder. Her başvuru tek tek okunur." },
     { b: "Davet.", s: "Bazı sanatçılara biz yazarız. Davet edilen de aynı kapıdan, aynı mektupla girer." },
     { b: "Seçki.", s: "Az sayıda sanatçı kabul edilir. Kabul edilen her sanatçının writtenby.'de bir sayfası olur." },
-    { b: "Kitap.", s: "Sitedeki eserler, günü geldiğinde şehrin satırlarıyla aynı kitapta buluşur: İstanbul 2027." },
+    { b: "Kitap.", s: "Sitedeki eserler, günü geldiğinde dünyanın satırlarıyla aynı kitapta buluşur: Dünya 2027." },
   ],
   rizaEtiket: "Rıza",
   riza: "Eserin senindir. Yayımlanmasına da kitaba girmesine de yalnız sen karar verirsin; iznini istediğin zaman geri alabilirsin.",
@@ -75,21 +75,21 @@ export const SANATCI_TR: SanatciMetin = {
     yogun: "Şu an çok fazla başvuru var. Biraz sonra yeniden dener misin?",
   },
   genelHata: "Mektubun gönderilemedi. Bağlantını kontrol edip yeniden dener misin?",
-  geri: "writtenby.: bir şehrin yazdığı kitap", geriHref: "/writtenby/",
+  geri: "writtenby.: dünyanın yazdığı kitap", geriHref: "/writtenby/",
   atolye: "by. atölyesinin bir işi", atolyeHref: "/by/",
 };
 
 export const SANATCI_EN: SanatciMetin = {
   dil: "en",
   etiket: "Artists",
-  baslik: "Among a city's lines, signed pages.",
-  giris: "On writtenby., a city writes one line a day. Among those lines are pages where selected artists stand with their own work. Any subject, any form. One condition: the work must be yours.",
+  baslik: "Among the world's lines, signed pages.",
+  giris: "On writtenby., anyone can write one line a day. Among those lines are pages where selected artists stand with their own work. Any subject, any form. One condition: the work must be yours.",
   kapiEtiket: "The door",
   adimlar: [
     { b: "Application.", s: "Introduce yourself in a letter and send one of your works. Every application is read, one by one." },
     { b: "Invitation.", s: "Some artists we write to ourselves. The invited enter through the same door, with the same letter." },
     { b: "Selection.", s: "Only a few artists are accepted. Every accepted artist has a page on writtenby." },
-    { b: "The book.", s: "When the day comes, the works on the site meet the city's lines in the same book: Istanbul 2027." },
+    { b: "The book.", s: "When the day comes, the works on the site meet the world's lines in the same book: World 2027." },
   ],
   rizaEtiket: "Consent",
   riza: "Your work is yours. Only you decide whether it is published and whether it goes into the book, and you can withdraw your permission at any time.",
@@ -118,7 +118,7 @@ export const SANATCI_EN: SanatciMetin = {
     yogun: "There are too many applications right now. Could you try again a little later?",
   },
   genelHata: "Your letter couldn't be sent. Please check your connection and try again.",
-  geri: "writtenby.: a book written by a city", geriHref: "/en/writtenby/",
+  geri: "writtenby.: a book written by the world", geriHref: "/en/writtenby/",
   atolye: "A work of the by. workshop", atolyeHref: "/en/by/",
 };
 
