@@ -40,7 +40,8 @@ function sahne(cv: HTMLCanvasElement, hazir: () => void) {
       try { await g.decode(); kareler[i] = g; hazir(); } catch { /* gelmeyen karenin yerine en yakını çizilir */ }
     }
   };
-  for (let i = 0; i < 6; i++) yukle();
+  let basladi = false;
+  const basla = () => { if (basladi) return; basladi = true; for (let i = 0; i < 6; i++) yukle(); };
 
   const ciz = (yol: number, acik: number, yakin: number, belir: number) => {
     const f = yol * (KARE - 1);
@@ -91,7 +92,7 @@ function sahne(cv: HTMLCanvasElement, hazir: () => void) {
     c.globalCompositeOperation = "source-over"; c.fillStyle = "#e5382c"; c.globalAlpha = belir;
     c.beginPath(); c.arc(x, ny, Math.max(2.2 * (H / cv.clientHeight), s * 0.0125), 0, Math.PI * 2); c.fill(); c.globalAlpha = 1;
   };
-  return { ciz, dur: () => { durdu = true; } };
+  return { ciz, basla, dur: () => { durdu = true; } };
 }
 
 export type YuruyusMetni = {
@@ -99,7 +100,9 @@ export type YuruyusMetni = {
   adimlar: [string, string]; satir: string; kaynak: string; burada: string; ondalik: string; yz: string;
 };
 
-export function HerebyYuruyus({ m, rozetler, children }: { m: YuruyusMetni; rozetler: ReactNode; children?: ReactNode }) {
+/* ikinci: sayfada bu sahneden önce başka bir giriş var; başlık h2 olur, kareler sahneye yaklaşınca yüklenir. */
+export function HerebyYuruyus({ m, rozetler, ikinci = false, children }: { m: YuruyusMetni; rozetler: ReactNode; ikinci?: boolean; children?: ReactNode }) {
+  const Baslik = ikinci ? "h2" : "h1";
   const kok = useRef<HTMLElement>(null);
   const tuval = useRef<HTMLCanvasElement>(null);
 
@@ -141,6 +144,7 @@ export function HerebyYuruyus({ m, rozetler, children }: { m: YuruyusMetni; roze
     const iste = () => {
       olc();
       const r = el.getBoundingClientRect();
+      if (r.top < innerHeight) sokak.basla();
       document.documentElement.toggleAttribute("data-hereby-gece", r.bottom > 70);
       if (r.bottom > 0 && !kare) kare = requestAnimationFrame(don);
     };
@@ -156,10 +160,10 @@ export function HerebyYuruyus({ m, rozetler, children }: { m: YuruyusMetni; roze
         <canvas ref={tuval} className="hy-tuval" aria-hidden />
         <div className="hy-golge" aria-hidden />
         <div className="hy-kat hy-bas" data-kat>
-          <h1>{m.baslik[0]} {m.baslik[1]} {m.baslik[2]}</h1>
+          <Baslik>{m.baslik[0]} {m.baslik[1]} {m.baslik[2]}</Baslik>
           <p>{m.alt}</p>
           {rozetler}
-          <small>{m.not}</small>
+          {!ikinci && <small>{m.not}</small>}
         </div>
         <p className="hy-kat hy-adim" data-kat>{m.adimlar[0]}</p>
         <p className="hy-kat hy-adim" data-kat>{m.adimlar[1]}</p>
@@ -179,8 +183,8 @@ export function HerebyYuruyus({ m, rozetler, children }: { m: YuruyusMetni; roze
         .hy-golge { position:absolute; inset:0; pointer-events:none; background:linear-gradient(0deg,rgba(5,13,24,.84) 0%,rgba(5,13,24,.50) 32%,rgba(5,13,24,.12) 62%,rgba(5,13,24,.30) 100%); }
         .hy-kat { position:absolute; margin:0; left:var(--hy-k); right:var(--hy-k); bottom:clamp(6.5rem,15vh,8.5rem); }
         .hy-kat + .hy-kat { opacity:0; visibility:hidden; }
-        .hy h1, .hy-adim, .hy blockquote { font-family:var(--font-manset),Georgia,serif; font-weight:400; text-wrap:balance; color:#fff; }
-        .hy h1 { font-size:clamp(2.9rem,7.4vw,6rem); line-height:1; letter-spacing:-.02em; max-width:11ch; margin:0 0 1.3rem; }
+        .hy :is(h1,h2), .hy-adim, .hy blockquote { font-family:var(--font-manset),Georgia,serif; font-weight:400; text-wrap:balance; color:#fff; }
+        .hy :is(h1,h2) { font-size:clamp(2.9rem,7.4vw,6rem); line-height:1; letter-spacing:-.02em; max-width:11ch; margin:0 0 1.3rem; }
         .hy-bas p { font-size:clamp(1rem,1.5vw,1.2rem); line-height:1.6; max-width:34rem; margin:0 0 1.7rem; color:#d3e2f0; }
         .hy-bas small { display:block; margin-top:1rem; font-size:.88rem; color:#b4c9dd; }
         .hy-adim { font-size:clamp(1.9rem,4.2vw,3.5rem); line-height:1.14; letter-spacing:-.012em; max-width:20ch; }
