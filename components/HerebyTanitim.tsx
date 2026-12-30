@@ -3,6 +3,7 @@ import { HEREBY_APP_STORE, HEREBY_PLAY } from "@/lib/site";
 import HerebyHarita from "@/components/HerebyHarita";
 import { MagazaRozetleri } from "@/components/MagazaRozetleri";
 import { AndroidBandi } from "@/components/AndroidBandi";
+import { HerebyMuzeGiris } from "@/components/HerebyMuzeGiris";
 import { HerebyYuruyus, type YuruyusMetni } from "@/components/HerebyYuruyus";
 
 /* HEREBY — uygulamanın tanıtım sayfası (TR / EN).
@@ -180,8 +181,8 @@ export function HerebyTanitim({ m }: { m: Metin }) {
       `}</style>
 
       {/* AÇILIŞ: gece sokakta yürüyüş (taslak, 24 Ara 2026) */}
-      <HerebyYuruyus m={YURUYUS[en ? "en" : "tr"]}
-        rozetler={<MagazaRozetleri dil={en ? "en" : "tr"} rozetler={[{ magaza: "app-store", href: betaHref }, { magaza: "google-play", href: HEREBY_PLAY }]} />}>
+      <HerebyMuzeGiris dil={en ? "en" : "tr"} not={m.yakinda} rozetler={<MagazaRozetleri dil={en ? "en" : "tr"} boy={44} rozetler={[{ magaza: "app-store", href: betaHref }, { magaza: "google-play", href: HEREBY_PLAY }]} />} />
+      <HerebyYuruyus m={YURUYUS[en ? "en" : "tr"]} ikinci rozetler={null}>
         <MagazaRozetleri dil={en ? "en" : "tr"} rozetler={[{ magaza: "app-store", href: betaHref }, { magaza: "google-play", href: HEREBY_PLAY }]} />
       </HerebyYuruyus>
       <nav style={{ display: "flex", flexWrap: "wrap", justifyContent: "center", gap: "0.8rem 2.2rem", padding: "clamp(2.5rem, 7vh, 4rem) 1.25rem clamp(2rem, 6vh, 3.4rem)", fontSize: "1rem" }}>
