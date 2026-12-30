@@ -44,7 +44,7 @@ const METIN = {
     ust: "Open-Air Museum of Literature",
     baslik: "Ten kilometres between two stanzas",
     foto: "The Bosphorus: open water in front, the Maiden’s Tower, a ferry and the bridge in the distance",
-    giris: "Orhan Veli’s poem “I Am Listening to Istanbul” begins in Gülhane Park; its second stanza is at Rumelihisarı. Each one opens on your phone, in Turkish, only where it belongs.",
+    giris: "Orhan Veli’s poem “I Am Listening to Istanbul” begins in Gülhane Park; its second stanza is at Rumelihisarı. Each one opens on your phone only where it belongs, in Turkish with an English translation.",
     sec: "Pick a stop",
     haritaAd: "The poem’s six stops on a map of the Bosphorus",
     kaynak: "Shoreline © OpenStreetMap contributors",

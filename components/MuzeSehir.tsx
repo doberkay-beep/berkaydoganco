@@ -25,10 +25,11 @@ type Sehir = {
   ortak?: string;
   yzEtiket: string;
   eserBaslik: string;
-  eserler: { yer: string; yazar: string; eser: string; not: string; lat: number; lon: number }[];
+  /* kimlik: sayfa içi bağlantı adresi. devam: bu durağın ardından merak edilecek öteki durak (30 Ara 2026). */
+  eserler: { yer: string; yazar: string; eser: string; not: string; lat: number; lon: number; kimlik?: string; devam?: { metin: string; ad: string; hedef: string } }[];
   // hereby'de açık olan yürüyüş; ad, metin, durak ve koordinatlar canlı kayıtla aynı (30 Ara 2026).
   eserSonda?: boolean;
-  yuruyusler?: { etiket: string; ad: string; metin: string; foto?: Foto; duraklar: { yer: string; yazar: string; eser: string; not: string; lat: number; lon: number }[] }[];
+  yuruyusler?: { etiket: string; ad: string; metin: string; foto?: Foto; duraklar: Sehir["eserler"] }[];
   sair?: { baslik: string; metin: string; liste: { ad: string; sure: string; metin: string; duraklar: string }[]; kitap: { href: string; ad: string } };
   kilit: string;
   harita: string;
@@ -74,10 +75,10 @@ export const SEHIRLER: Record<"istanbul" | "buenos-aires" | "paris" | "dublin" |
         metin: "Köprüden Asmalımescit’e: Orhan Veli ile Sait Faik Karaköy’ün yokuşlarında. Sonunda İstiklal başlar.",
         foto: { src: "/hereby/istanbul/galata-koprusu-eski.jpg", w: 1300, h: 975, alt: "Galata Köprüsü’nün eski bir fotoğrafı: at arabaları, yayalar, arkada Galata Kulesi", not: "Galata Köprüsü, eski hâliyle. Fotoğraf: Guillaume Berggren" },
         duraklar: [
-          { yer: "Galata Köprüsü", yazar: "Orhan Veli", eser: "Galata Köprüsü", not: "Şair köprüye dikilir ve gelip geçeni, denizde çalışanı seyreder. Sen de tam onun durduğu yerdesin.", lat: 41.02, lon: 28.9733 },
+          { yer: "Galata Köprüsü", yazar: "Orhan Veli", eser: "Galata Köprüsü", not: "Şair köprüye dikilir ve gelip geçeni, denizde çalışanı seyreder. Sen de tam onun durduğu yerdesin.", lat: 41.02, lon: 28.9733, kimlik: "galata-koprusu" },
           { yer: "Galata Rıhtımı", yazar: "Sait Faik Abasıyanık", eser: "Bir Vapur", not: "Öykü bu rıhtımda açılıyor: anlatıcı vapuru burada görüyor ve onu bir sporcuya benzetiyor.", lat: 41.025776, lon: 28.982866 },
           { yer: "Tünel · Karaköy", yazar: "Sait Faik Abasıyanık", eser: "Tüneldeki Çocuk", not: "Öykü Tünel’de geçiyor. Vagon öbür uca vardığında bir çocuğun yüzü aydınlanıyor.", lat: 41.022865, lon: 28.974039 },
-          { yer: "Yüksekkaldırım", yazar: "Orhan Veli", eser: "Dedikodu", not: "Bir öpücüğün dedikodusu, tam bu yokuşta.", lat: 41.024585, lon: 28.974917 },
+          { yer: "Yüksekkaldırım", yazar: "Orhan Veli", eser: "Dedikodu", not: "Bir öpücüğün dedikodusu, tam bu yokuşta.", lat: 41.024585, lon: 28.974917, kimlik: "yuksekkaldirim", devam: { metin: "Burada onu gördüklerini söylüyorlar. Köprüde ise o, gelip geçeni seyrediyor.", ad: "Devamı Galata Köprüsü’nde", hedef: "galata-koprusu" } },
           { yer: "Tünel · Asmalımescit", yazar: "Orhan Veli", eser: "İstanbul’u Dinliyorum · 5", not: "Beyoğlu’nun en kalabalık kaldırımlarından birinde.", lat: 41.02834, lon: 28.97399 },
         ],
       },
@@ -350,10 +351,10 @@ const ISTANBUL_EN: Sehir = {
       metin: "From the bridge to Asmalımescit, with Orhan Veli and Sait Faik on the slopes of Karaköy. İstiklal begins where it ends.",
       foto: { ...SEHIRLER.istanbul.yuruyusler![0].foto!, alt: "An old photograph of the Galata Bridge: horse carriages, people on foot, the Galata Tower behind", not: "The Galata Bridge as it once was. Photograph: Guillaume Berggren" },
       duraklar: [
-        { yer: "Galata Bridge", yazar: "Orhan Veli", eser: "Galata Köprüsü", not: "The poet stands on the bridge and watches the people go by and the men at work on the water. You are standing where he stood.", lat: 41.02, lon: 28.9733 },
+        { yer: "Galata Bridge", yazar: "Orhan Veli", eser: "Galata Köprüsü", not: "The poet stands on the bridge and watches the people go by and the men at work on the water. You are standing where he stood.", lat: 41.02, lon: 28.9733, kimlik: "galata-koprusu" },
         { yer: "Galata Quay", yazar: "Sait Faik", eser: "Bir Vapur", not: "The story opens on this quay: here the narrator sees the steamer and likens it to an athlete.", lat: 41.025776, lon: 28.982866 },
         { yer: "Tünel · Karaköy", yazar: "Sait Faik", eser: "Tüneldeki Çocuk", not: "The story takes place on the Tünel, the old funicular. When the car reaches the other end, a child’s face lights up.", lat: 41.022865, lon: 28.974039 },
-        { yer: "Yüksekkaldırım", yazar: "Orhan Veli", eser: "Dedikodu", not: "The gossip of a kiss, on this very slope.", lat: 41.024585, lon: 28.974917 },
+        { yer: "Yüksekkaldırım", yazar: "Orhan Veli", eser: "Dedikodu", not: "The gossip of a kiss, on this very slope.", lat: 41.024585, lon: 28.974917, kimlik: "yuksekkaldirim", devam: { metin: "Here, people say they saw him. On the bridge, he is the one watching.", ad: "Continue at the Galata Bridge", hedef: "galata-koprusu" } },
         { yer: "Tünel · Asmalımescit", yazar: "Orhan Veli", eser: "İstanbul’u Dinliyorum · 5", not: "On one of Beyoğlu’s busiest pavements.", lat: 41.02834, lon: 28.97399 },
       ],
     },
@@ -426,10 +427,11 @@ export function MuzeSehir({ sehir, dil }: { sehir: keyof typeof SEHIRLER; dil?: 
     </figure>
   );
   const eser = (e: Sehir["eserler"][number], sira?: number) => (
-    <li key={e.yer + e.eser} style={{ borderTop: `1px solid ${t.cizgi}`, padding: "1.1rem 0 0.6rem", display: "grid", alignContent: "start", gap: "0.3rem" }}>
+    <li key={e.yer + e.eser} id={e.kimlik} style={{ borderTop: `1px solid ${t.cizgi}`, padding: "1.1rem 0 0.6rem", display: "grid", alignContent: "start", gap: "0.3rem" }}>
         <h3 style={{ ...manset, fontSize: "1.65rem", lineHeight: 1.15, letterSpacing: "-0.01em", margin: 0 }}>{sira ? <span aria-hidden style={{ color: KIZIL, marginRight: 10 }}>{sira}</span> : nokta}{e.yer}</h3>
         <p style={{ margin: 0, fontWeight: 600 }}>{e.yazar} <span style={{ ...serif, fontStyle: "italic", fontWeight: 400, color: t.soluk }}>{e.eser}</span></p>
         <p style={{ margin: 0, color: t.soluk, lineHeight: 1.5, maxWidth: 680 }}>{e.not}</p>
+        {e.devam && <p style={{ margin: "0.3rem 0 0", lineHeight: 1.5, maxWidth: 680 }}>{e.devam.metin} <a href={`#${e.devam.hedef}`} style={{ ...bag, whiteSpace: "nowrap" }}>{e.devam.ad}</a></p>}
         <p style={{ margin: "0.2rem 0 0", fontFamily: "var(--font-etiket), system-ui, sans-serif", fontSize: "0.875rem", color: t.soluk, display: "flex", justifyContent: "space-between", alignItems: "center", gap: "0.6rem", flexWrap: "wrap", maxWidth: 680 }}>
           <span>{c.kilit}</span>
           <a href={`https://maps.apple.com/?ll=${e.lat},${e.lon}&q=${encodeURIComponent(e.yer)}`} target="_blank" rel="noopener noreferrer" style={{ ...bag, fontSize: "0.875rem" }}>{c.harita}<span className="sr-only">: {e.yer}</span></a>
@@ -449,6 +451,8 @@ export function MuzeSehir({ sehir, dil }: { sehir: keyof typeof SEHIRLER; dil?: 
       <style>{`
         .ms-ust{display:grid;gap:2.4rem;align-items:center;grid-template-columns:minmax(0,1fr)}
         @media (min-width:820px){.ms-ust{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr)}}
+        .ms-eserler li[id]{scroll-margin-top:1rem}
+        .ms-eserler li:target{border-top:2px solid ${KIZIL} !important}
         .ms-eserler{display:grid;gap:0 2rem;grid-template-columns:minmax(0,1fr)}
         @media (min-width:700px){.ms-eserler.iki{grid-template-columns:repeat(2,minmax(0,1fr))}}
         .ms-cift + .ms-cift{margin-top:2.4rem}
