@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 
 export default function GizlilikPage() {
   return (
-    <HerebySayfa ust="Hereby" baslik="Gizlilik politikası" guncelleme="19 Aralık 2026">
+    <HerebySayfa ust="Hereby" baslik="Gizlilik politikası" guncelleme="31 Aralık 2026">
       <p>Hereby'yi Berkay Doğan geliştirir. Bu sayfa, uygulamanın hangi bilgileri neden kullandığını açıklar.</p>
       <h2 style={h2}>Hesap</h2>
       <p>Hereby kayıt istemez. Uygulama açıldığında telefonuna özel, anonim bir kimlik oluşturulur. Adın, e-postan ya da telefon numaran alınmaz. iPhone'da bu kimlik telefonunun Anahtar Zinciri'nde saklanır; uygulamayı silip yeniden kursan da izlerin seninle kalır. Android'de kimlik, uygulamanın telefondaki kendi alanında saklanır.</p>
@@ -51,7 +51,7 @@ export default function GizlilikPage() {
       <p>Uygulamada İzlerim → Verilerimi sil ile bütün izlerin, cevapların, fotoğrafların ve anonim kimliğin kalıcı olarak silinir. Silinen veriler şifreli yedeklerden de en geç 30 gün içinde silinir.</p>
       <h2 style={h2}>KVKK kapsamında aydınlatma</h2>
       <p><strong>Veri sorumlusu:</strong> Berkay Doğan (iletişim: hello@berkaydogan.co).</p>
-      <p><strong>İşlenen veriler:</strong> telefonuna özel anonim kimlik numarası; bıraktığın izlerin, cevapların ve writtenby. satırlarının metni, tarihi, konumu ve semt adı; basım izni tercihin; isteğe bağlı mahlasın; izlere eklediğin fotoğraflar; Birine bırak bağlantılarının açılma kayıtları; şikâyet ve engelleme kayıtları. Ad, e-posta, telefon numarası gibi kimlik bilgileri işlenmez.</p>
+      <p><strong>İşlenen veriler:</strong> telefonuna özel anonim kimlik numarası; bıraktığın izlerin, cevapların ve writtenby. satırlarının metni, tarihi, konumu ve semt adı; basım izni tercihin; izin verdiysen bunun tarihi, telefonunun dili ve uygulama sürümü; isteğe bağlı mahlasın; izlere eklediğin fotoğraflar; Birine bırak bağlantılarının açılma kayıtları; şikâyet ve engelleme kayıtları. Ad, e-posta, telefon numarası gibi kimlik bilgileri işlenmez.</p>
       <p><strong>Amaç ve hukuki sebep:</strong> veriler, Hereby hizmetinin sunulması (6698 sayılı Kanun m.5/2-c, sözleşmenin kurulması ve ifası) ile kullanıcıların güvenliği ve kurallara aykırı içeriğin incelenmesi (m.5/2-f, meşru menfaat) amacıyla işlenir. Reklam, profilleme ya da satış amacıyla işlenmez.</p>
       <p><strong>Aktarım:</strong> veriler, barındırma hizmeti için Supabase altyapısıyla, şifreli yedekleri için Hetzner altyapısıyla Almanya'daki (Avrupa Birliği) sunucularda saklanır; bu nedenle yurt dışına aktarılmış olur. Fotoğraf incelemesi için gönderilen bildirim ntfy.sh hizmeti üzerinden iletilir ve yalnızca fotoğrafın bağlantısını içerir. Veriler bunların dışında hiçbir üçüncü kişiyle paylaşılmaz; yasal bir zorunluluk olursa yetkili mercilerle paylaşılabilir.</p>
       <p><strong>Saklama süresi:</strong> izlerin ve cevapların, sen silene ya da kurallara aykırı olduğu için kaldırılana kadar saklanır. Verilerimi sil dediğinde anonim kimliğinle birlikte hepsi kalıcı olarak silinir. Şifreli yedekler 30 gün tutulur; silinen veriler yedeklerden de en geç 30 gün içinde gider.</p>
