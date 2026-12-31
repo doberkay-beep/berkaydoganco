@@ -66,6 +66,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${SITE}/en/hereby/writers/`, changeFrequency: "monthly" as const, priority: 0.5 },
     // 13 Ara 2026: Açık Hava Edebiyat Müzesi (21 Ara açılışı) üç dilde.
     { url: `${SITE}/hereby/muze/`, changeFrequency: "weekly" as const, priority: 0.7, alternates: { languages: { tr: `${SITE}/hereby/muze/`, en: `${SITE}/en/hereby/museum/`, fr: `${SITE}/fr/hereby/musee/` } } },
+    { url: `${SITE}/hereby/muze/manifesto/`, changeFrequency: "monthly" as const, priority: 0.6 },
     { url: `${SITE}/en/hereby/museum/`, changeFrequency: "weekly" as const, priority: 0.5, alternates: { languages: { tr: `${SITE}/hereby/muze/`, en: `${SITE}/en/hereby/museum/`, fr: `${SITE}/fr/hereby/musee/` } } },
     { url: `${SITE}/fr/hereby/musee/`, changeFrequency: "weekly" as const, priority: 0.4, alternates: { languages: { tr: `${SITE}/hereby/muze/`, en: `${SITE}/en/hereby/museum/`, fr: `${SITE}/fr/hereby/musee/` } } },
     { url: `${SITE}/hereby/buenos-aires/`, changeFrequency: "monthly" as const, priority: 0.4 },

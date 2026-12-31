@@ -352,6 +352,13 @@ export function AcikHavaMuzesi({ dil }: { dil: Dil }) {
         <p style={{ ...govde, fontStyle: "italic" }}>{m.giris1}</p>
         <p style={{ ...govde, marginTop: "0.8rem" }}>{m.giris2}</p>
         <p style={{ ...etiket, marginTop: "1.2rem" }}>{m.acilis}</p>
+        {/* Duvar yazısı: Berkay'ın manifestosu. Yalnız Türkçe sayfada; dizeler çevrilmez, kurumları bağlamaz. */}
+        {dil === "tr" && (
+          <Link href="/hereby/muze/manifesto/" style={{ display: "block", marginTop: "2.4rem", padding: "1.5rem 0", borderTop: CIZGI, borderBottom: CIZGI, color: KAGIT, textDecoration: "none" }}>
+            <span style={{ ...manset, display: "block", fontSize: "clamp(1.7rem, 4.4vw, 2.4rem)", lineHeight: 1.15, letterSpacing: "-0.02em" }}>“Benim sınırım uçsuz bucaksız.”</span>
+            <span style={{ ...etiket, display: "block", marginTop: "0.7rem" }}>Duvar yazısı: On İki Vuruş, Berkay Doğan · <span style={{ color: KAGIT, textDecoration: "underline", textUnderlineOffset: 4 }}>Oku</span></span>
+          </Link>
+        )}
       </section>
 
       {KANATLAR.map((k) => (

@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 
 export default function TermsPage() {
   return (
-    <HerebySayfa en ust="Hereby" baslik="Terms of use" guncelleme="December 7, 2026">
+    <HerebySayfa en ust="Hereby" baslik="Terms of use" guncelleme="December 31, 2026">
       <p>To write somewhere is to call someone to that place. By using Hereby, you agree to the rules below.</p>
       <h2 style={h2}>Age</h2>
       <p>You must be at least 13 years old to use Hereby. If you're under 18, use it with the knowledge of a parent or teacher. We recommend that Hereby activities at school be done with a teacher present.</p>
@@ -22,7 +22,7 @@ export default function TermsPage() {
       <h2 style={h2}>No ads, no spam</h2>
       <p>Hereby is not a notice board. Commercial promotion and repetitive content are removed.</p>
       <h2 style={h2}>Reporting, blocking and removal</h2>
-      <p>You can report a disturbing trace from within the app and block its author. A trace reported by three different people is hidden from everyone until it is reviewed. Traces that break the rules are removed; repeat offenders lose access. Reports are reviewed within 24 hours.</p>
+      <p>You can report a disturbing trace from within the app and block its author. A trace reported by three different people is hidden from everyone until it is reviewed. For book lines, reports from two people are enough. Traces that break the rules are removed; repeat offenders lose access. Reports are reviewed as soon as possible.</p>
       <h2 style={h2}>If you're going through a hard time</h2>
       <p>If you are thinking about harming yourself or someone else, call your local emergency number (112 in Türkiye and Europe, 911 in the US).</p>
       <h2 style={h2}>Your content is yours</h2>

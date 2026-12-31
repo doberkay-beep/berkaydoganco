@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 
 export default function PrivacyPage() {
   return (
-    <HerebySayfa en ust="Hereby" baslik="Privacy policy" guncelleme="December 19, 2026">
+    <HerebySayfa en ust="Hereby" baslik="Privacy policy" guncelleme="December 31, 2026">
       <p>Hereby is developed by Berkay Doğan. This page explains what information the app uses and why.</p>
       <h2 style={h2}>Account</h2>
       <p>Hereby doesn't ask you to sign up. When the app opens, an anonymous identity unique to your phone is created. Your name, email or phone number is never collected. On iPhone this identity is kept in your phone's Keychain, so your traces stay yours even if you delete and reinstall the app. On Android it is kept in the app's own storage on your phone.</p>
@@ -52,7 +52,7 @@ export default function PrivacyPage() {
       <p>In the app, My traces → Delete my data permanently deletes all your traces, replies, photos and your anonymous identity. Deleted data also disappears from the encrypted backups within 30 days at most.</p>
       <h2 style={h2}>Notice under Turkish data protection law (KVKK)</h2>
       <p><strong>Data controller:</strong> Berkay Doğan (contact: hello@berkaydogan.co).</p>
-      <p><strong>Data processed:</strong> an anonymous identifier unique to your phone; the text, date, location and neighbourhood name of the traces, replies and writtenby. lines you leave; your print permission choice; your optional pen name; photos you add to traces; records of who opened "Leave it for someone" links; report and block records. No identity information such as name, email or phone number is processed.</p>
+      <p><strong>Data processed:</strong> an anonymous identifier unique to your phone; the text, date, location and neighbourhood name of the traces, replies and writtenby. lines you leave; your print permission choice and, if you gave it, the date, your phone's language and the app version; your optional pen name; photos you add to traces; records of who opened "Leave it for someone" links; report and block records. No identity information such as name, email or phone number is processed.</p>
       <p><strong>Purpose and legal basis:</strong> data is processed to provide the Hereby service (Law No. 6698, Art. 5/2-c, performance of a contract) and to keep users safe and review content that breaks the rules (Art. 5/2-f, legitimate interest). It is never processed for advertising, profiling or sale.</p>
       <p><strong>Transfer:</strong> data is stored on servers in Germany (European Union) using Supabase infrastructure for hosting and Hetzner infrastructure for encrypted backups, which means it is transferred abroad. The photo review notification is delivered through the ntfy.sh service and contains only the photo's link. Lines you've allowed to be printed may be shown to a volunteer reader as described above, and are published in the book. Beyond this, data is not shared with any other third party, except with competent authorities where legally required.</p>
       <p><strong>Retention:</strong> your traces and replies are kept until you delete them or they are removed for breaking the rules. When you choose Delete my data, everything is permanently deleted along with your anonymous identity. Encrypted backups are kept for 30 days; deleted data leaves the backups within 30 days at most.</p>
