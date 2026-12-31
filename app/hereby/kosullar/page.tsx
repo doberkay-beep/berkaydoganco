@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 
 export default function KosullarPage() {
   return (
-    <HerebySayfa ust="Hereby" baslik="Kullanım koşulları" guncelleme="7 Aralık 2026">
+    <HerebySayfa ust="Hereby" baslik="Kullanım koşulları" guncelleme="31 Aralık 2026">
       <p>Bir yere yazmak, birini o yere çağırmaktır. Hereby'yi kullanarak aşağıdaki kuralları kabul etmiş olursun.</p>
       <h2 style={h2}>Yaş</h2>
       <p>Hereby'yi kullanmak için en az 13 yaşında olmalısın. 18 yaşından küçüksen anne babanın ya da öğretmeninin bilgisi dahilinde kullan. Okulda yapılan Hereby etkinliklerinin öğretmen eşliğinde yapılmasını öneriyoruz.</p>
@@ -22,7 +22,7 @@ export default function KosullarPage() {
       <h2 style={h2}>Reklam ve spam yok</h2>
       <p>Hereby bir duyuru panosu değildir. Ticari tanıtım ve tekrarlayan içerik kaldırılır.</p>
       <h2 style={h2}>Şikâyet, engelleme ve kaldırma</h2>
-      <p>Rahatsız edici bir izi uygulama içinden şikâyet edebilir, yazarını engelleyebilirsin. Üç farklı kişinin şikâyet ettiği bir iz incelenene kadar herkesten gizlenir. Kurallara uymayan izler kaldırılır; kuralları tekrar tekrar çiğneyenlerin erişimi kapatılır. Şikâyetler en geç 24 saat içinde incelenir.</p>
+      <p>Rahatsız edici bir izi uygulama içinden şikâyet edebilir, yazarını engelleyebilirsin. Üç farklı kişinin şikâyet ettiği bir iz incelenene kadar herkesten gizlenir. Kitap satırlarında iki kişinin şikâyeti yeter. Kurallara uymayan izler kaldırılır; kuralları tekrar tekrar çiğneyenlerin erişimi kapatılır. Şikâyetler en kısa sürede incelenir.</p>
       <h2 style={h2}>Zor bir andaysan</h2>
       <p>Kendine ya da bir başkasına zarar verme düşüncen varsa 112'yi ara.</p>
       <h2 style={h2}>İçeriğin sana ait</h2>

@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 
 export default function PrivacyPage() {
   return (
-    <HerebySayfa en ust="Hereby" baslik="Privacy policy" guncelleme="December 19, 2026">
+    <HerebySayfa en ust="Hereby" baslik="Privacy policy" guncelleme="December 31, 2026">
       <p>Hereby is developed by Berkay Doğan. This page explains what information the app uses and why.</p>
       <h2 style={h2}>Account</h2>
       <p>Hereby doesn't ask you to sign up. When the app opens, an anonymous identity unique to your phone is created. Your name, email or phone number is never collected. On iPhone this identity is kept in your phone's Keychain, so your traces stay yours even if you delete and reinstall the app. On Android it is kept in the app's own storage on your phone.</p>
@@ -39,7 +39,7 @@ export default function PrivacyPage() {
       <h2 style={h2}>The Reckoning</h2>
       <p>Your answers to the night questions are stored only on your phone and are never sent to any server. If you choose to leave an answer as a trace, only that line is shared.</p>
       <h2 style={h2}>Reports and blocks</h2>
-      <p>Traces you report and the reason are recorded for review. A record of the people you block is kept so their traces aren't shown to you; the blocked person doesn't know.</p>
+      <p>Traces you report and the reason, and book lines you report, are recorded for review. A notification is sent to Berkay Doğan through the ntfy.sh service. It contains only the reason and the number of reports; it doesn't contain the text, who wrote it or who reported it. When many traces are left in one day, a notification is also sent for approval; it contains the trace's neighbourhood, its type and approval buttons. A record of the people you block is kept so their traces, replies and book lines aren't shown to you; the blocked person doesn't know.</p>
       <h2 style={h2}>No ads, no tracking</h2>
       <p>Hereby shows no ads, doesn't track you across other apps or websites, and doesn't sell your data.</p>
       <h2 style={h2}>The "Get the book" link</h2>
@@ -51,9 +51,9 @@ export default function PrivacyPage() {
       <p>In the app, My traces → Delete my data permanently deletes all your traces, replies, photos and your anonymous identity. Deleted data also disappears from the encrypted backups within 30 days at most.</p>
       <h2 style={h2}>Notice under Turkish data protection law (KVKK)</h2>
       <p><strong>Data controller:</strong> Berkay Doğan (contact: hello@berkaydogan.co).</p>
-      <p><strong>Data processed:</strong> an anonymous identifier unique to your phone; the text, date, location and neighbourhood name of the traces, replies and writtenby. lines you leave; your print permission choice; your optional pen name; photos you add to traces; records of who opened "Leave it for someone" links; report and block records. No identity information such as name, email or phone number is processed.</p>
+      <p><strong>Data processed:</strong> an anonymous identifier unique to your phone; the text, date, location and neighbourhood name of the traces, replies and writtenby. lines you leave; your print permission choice and, if you gave it, the date, your phone's language and the app version; your optional pen name; photos you add to traces; records of who opened "Leave it for someone" links; report and block records. No identity information such as name, email or phone number is processed.</p>
       <p><strong>Purpose and legal basis:</strong> data is processed to provide the Hereby service (Law No. 6698, Art. 5/2-c, performance of a contract) and to keep users safe and review content that breaks the rules (Art. 5/2-f, legitimate interest). It is never processed for advertising, profiling or sale.</p>
-      <p><strong>Transfer:</strong> data is stored on servers in Germany (European Union) using Supabase infrastructure for hosting and Hetzner infrastructure for encrypted backups, which means it is transferred abroad. The photo review notification is delivered through the ntfy.sh service and contains only the photo's link. Beyond this, data is not shared with any other third party, except with competent authorities where legally required.</p>
+      <p><strong>Transfer:</strong> data is stored on servers in Germany (European Union) using Supabase infrastructure for hosting and Hetzner infrastructure for encrypted backups, which means it is transferred abroad. Photo, report and daily limit notifications are delivered through the ntfy.sh service; what they contain is described above, and nothing in them says who you are. Beyond this, data is not shared with any other third party, except with competent authorities where legally required.</p>
       <p><strong>Retention:</strong> your traces and replies are kept until you delete them or they are removed for breaking the rules. When you choose Delete my data, everything is permanently deleted along with your anonymous identity. Encrypted backups are kept for 30 days; deleted data leaves the backups within 30 days at most.</p>
       <p><strong>Your rights (Art. 11):</strong> you have the right to learn whether your data is processed, to request information, to learn the purpose of processing, to know who it is transferred to, to request correction or deletion, to object, and to claim compensation for any damage. Write to hello@berkaydogan.co; you will receive a reply within 30 days at the latest. Because Hereby works with anonymous identities, you may need to tell us which trace your request is about.</p>
       <h2 style={h2}>For users in the European Economic Area, the UK and Switzerland (GDPR)</h2>

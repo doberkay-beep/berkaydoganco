@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 
 export default function GizlilikPage() {
   return (
-    <HerebySayfa ust="Hereby" baslik="Gizlilik politikası" guncelleme="19 Aralık 2026">
+    <HerebySayfa ust="Hereby" baslik="Gizlilik politikası" guncelleme="31 Aralık 2026">
       <p>Hereby'yi Berkay Doğan geliştirir. Bu sayfa, uygulamanın hangi bilgileri neden kullandığını açıklar.</p>
       <h2 style={h2}>Hesap</h2>
       <p>Hereby kayıt istemez. Uygulama açıldığında telefonuna özel, anonim bir kimlik oluşturulur. Adın, e-postan ya da telefon numaran alınmaz. iPhone'da bu kimlik telefonunun Anahtar Zinciri'nde saklanır; uygulamayı silip yeniden kursan da izlerin seninle kalır. Android'de kimlik, uygulamanın telefondaki kendi alanında saklanır.</p>
@@ -39,7 +39,7 @@ export default function GizlilikPage() {
       <h2 style={h2}>Hesap defteri</h2>
       <p>Gece sorularına verdiğin cevaplar yalnızca telefonunda saklanır, hiçbir sunucuya gönderilmez. Bir cevabı iz olarak bırakmayı seçersen yalnızca o satır paylaşılır.</p>
       <h2 style={h2}>Şikâyetler ve engellemeler</h2>
-      <p>Şikâyet ettiğin izler ve sebebi incelenmek üzere kaydedilir. Engellediğin kişiyle ilgili kayıt, onun izlerini sana göstermemek için tutulur; engellenen kişi bunu bilmez.</p>
+      <p>Şikâyet ettiğin izler ve sebebi, şikâyet ettiğin kitap satırları incelenmek üzere kaydedilir. İnceleme için Berkay Doğan'a ntfy.sh hizmeti üzerinden bir bildirim gider. Bildirimde yalnız şikâyetin sebebi ve sayısı yazar; metin, metni yazan ve şikâyet eden yer almaz. Bir günde çok iz bırakıldığında da onay için bir bildirim gider; onda izin semti, türü ve onay düğmeleri bulunur. Engellediğin kişiyle ilgili kayıt, onun izlerini, cevaplarını ve kitap satırlarını sana göstermemek için tutulur; engellenen kişi bunu bilmez.</p>
       <h2 style={h2}>Reklam ve takip yok</h2>
       <p>Hereby reklam göstermez, seni başka uygulamalar ya da siteler arasında takip etmez ve verini satmaz.</p>
       <h2 style={h2}>"Kitabı al" bağlantısı</h2>
@@ -51,9 +51,9 @@ export default function GizlilikPage() {
       <p>Uygulamada İzlerim → Verilerimi sil ile bütün izlerin, cevapların, fotoğrafların ve anonim kimliğin kalıcı olarak silinir. Silinen veriler şifreli yedeklerden de en geç 30 gün içinde silinir.</p>
       <h2 style={h2}>KVKK kapsamında aydınlatma</h2>
       <p><strong>Veri sorumlusu:</strong> Berkay Doğan (iletişim: hello@berkaydogan.co).</p>
-      <p><strong>İşlenen veriler:</strong> telefonuna özel anonim kimlik numarası; bıraktığın izlerin, cevapların ve writtenby. satırlarının metni, tarihi, konumu ve semt adı; basım izni tercihin; isteğe bağlı mahlasın; izlere eklediğin fotoğraflar; Birine bırak bağlantılarının açılma kayıtları; şikâyet ve engelleme kayıtları. Ad, e-posta, telefon numarası gibi kimlik bilgileri işlenmez.</p>
+      <p><strong>İşlenen veriler:</strong> telefonuna özel anonim kimlik numarası; bıraktığın izlerin, cevapların ve writtenby. satırlarının metni, tarihi, konumu ve semt adı; basım izni tercihin; izin verdiysen bunun tarihi, telefonunun dili ve uygulama sürümü; isteğe bağlı mahlasın; izlere eklediğin fotoğraflar; Birine bırak bağlantılarının açılma kayıtları; şikâyet ve engelleme kayıtları. Ad, e-posta, telefon numarası gibi kimlik bilgileri işlenmez.</p>
       <p><strong>Amaç ve hukuki sebep:</strong> veriler, Hereby hizmetinin sunulması (6698 sayılı Kanun m.5/2-c, sözleşmenin kurulması ve ifası) ile kullanıcıların güvenliği ve kurallara aykırı içeriğin incelenmesi (m.5/2-f, meşru menfaat) amacıyla işlenir. Reklam, profilleme ya da satış amacıyla işlenmez.</p>
-      <p><strong>Aktarım:</strong> veriler, barındırma hizmeti için Supabase altyapısıyla, şifreli yedekleri için Hetzner altyapısıyla Almanya'daki (Avrupa Birliği) sunucularda saklanır; bu nedenle yurt dışına aktarılmış olur. Fotoğraf incelemesi için gönderilen bildirim ntfy.sh hizmeti üzerinden iletilir ve yalnızca fotoğrafın bağlantısını içerir. Veriler bunların dışında hiçbir üçüncü kişiyle paylaşılmaz; yasal bir zorunluluk olursa yetkili mercilerle paylaşılabilir.</p>
+      <p><strong>Aktarım:</strong> veriler, barındırma hizmeti için Supabase altyapısıyla, şifreli yedekleri için Hetzner altyapısıyla Almanya'daki (Avrupa Birliği) sunucularda saklanır; bu nedenle yurt dışına aktarılmış olur. Fotoğraf, şikâyet ve günlük sınır bildirimleri ntfy.sh hizmeti üzerinden iletilir; ne içerdikleri yukarıda anlatılmıştır, kim olduğuna dair bilgi içermezler. Veriler bunların dışında hiçbir üçüncü kişiyle paylaşılmaz; yasal bir zorunluluk olursa yetkili mercilerle paylaşılabilir.</p>
       <p><strong>Saklama süresi:</strong> izlerin ve cevapların, sen silene ya da kurallara aykırı olduğu için kaldırılana kadar saklanır. Verilerimi sil dediğinde anonim kimliğinle birlikte hepsi kalıcı olarak silinir. Şifreli yedekler 30 gün tutulur; silinen veriler yedeklerden de en geç 30 gün içinde gider.</p>
       <p><strong>Hakların (m.11):</strong> verilerinin işlenip işlenmediğini öğrenme, bilgi isteme, işlenme amacını öğrenme, aktarıldığı kişileri bilme, eksik ya da yanlışsa düzeltilmesini, silinmesini isteme, itiraz etme ve zarara uğradıysan giderilmesini talep etme haklarına sahipsin. Başvurunu hello@berkaydogan.co adresine yazabilirsin; en geç 30 gün içinde yanıtlanır. Anonim kimlikle çalıştığımız için başvurunda hangi izden söz ettiğini belirtmen gerekebilir.</p>
     </HerebySayfa>
