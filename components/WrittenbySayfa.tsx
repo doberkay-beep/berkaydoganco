@@ -18,7 +18,7 @@ export type WrittenbyMetin = {
   izinEtiket: string; izinBaslik: string; izinler: string[];
   kitapEtiket: string; kitapBaslik: string; kitapMetin: string;
   ornekEtiket: string; ornekSoru: string;
-  yakinda: string; herebyLink: string; herebyHref: string;
+  yaz: string; yakinda: string; herebyLink: string; herebyHref: string;
   atolye: string; atolyeHref: string; anaSayfa: string;
   sanatci?: { etiket: string; baslik: string; metin: string; link: string; href: string };
 };
@@ -33,14 +33,15 @@ export const WRITTENBY_TR: WrittenbyMetin = {
   adimlar: [
     { b: "Günün sorusu.", s: "Her gün herkese aynı soru gelir; şimdilik Türkçe ve İngilizce. İstersen soruyu bırakıp özgür bir satır da yazabilirsin." },
     { b: "Tek satır.", s: "Bulunduğun yerden, kendi dilinde, en fazla 140 karakter. Günde yalnız bir satır; yazdıktan sonra değişmez." },
-    { b: "Yalnızca orada okunur.", s: "Satırını yalnızca o yere gelenler okur. Beğeni yok, sıralama yok, takipçi yok." },
-    { b: "Yıl bitince kitap.", s: "Satırlar Berkay Doğan tarafından derlenir ve basılı bir kitap olur. Kitaba girenlere haber verilir." },
+    { b: "Yerinde okunur.", s: "Satırını o yere gelenler okur. Beğeni yok, sıralama yok, takipçi yok." },
+    { b: "Yıl bitince kitap.", s: "Satırlar Berkay Doğan tarafından derlenir ve basılı bir kitap olur. Satırın kitaba girerse bunu uygulamada, Satırlarım'da görürsün." },
   ],
   izinEtiket: "Senin satırın",
-  izinBaslik: "Kitaba ne gireceğine sen karar verirsin.",
+  izinBaslik: "Basım iznini sen verirsin.",
   izinler: [
     "Basım izni kendiliğinden kapalıdır; sen açmadıkça hiçbir satır kitaba girmez.",
-    "Kitapta mahlasınla ya da adsız yer alırsın.",
+    "İzin vermesen de satırın yazdığın yerde okunabilir.",
+    "Seçilirse satırın mahlasınla ya da adsız basılır.",
     "Satırın kendi dilinde durur; çevirisi ancak sen ayrıca izin verirsen basılır.",
     "Basım izni 18 yaş ve üstü içindir.",
     "Kitap satılabilir; satırı basılanlara ödeme yapılmaz.",
@@ -53,6 +54,7 @@ export const WRITTENBY_TR: WrittenbyMetin = {
   kitapMetin: "1 Ocak 2027'de İstanbul'dan başladı, 31 Aralık'ta kapanıyor. Nerede olursan ol yazabilirsin: bir iskeleden, bir mutfaktan, bir gece otobüsünden. Herkese aynı soru, herkes kendi dilinde. Kitaba girmek bir ödül değil, bir derleme kararı.",
   ornekEtiket: "Bir günün sorusu",
   ornekSoru: "Bugün nerede durdun?",
+  yaz: "Yazmak için hereby. uygulamasında Kitap bölümünü aç.",
   yakinda: "writtenby., iPhone'da ve Android'de hereby.'nin içinde.",
   herebyLink: "hereby.'yi tanı", herebyHref: "/hereby",
   atolye: "by. atölyesinin bir işi", atolyeHref: "/by", anaSayfa: "/",
@@ -74,14 +76,15 @@ export const WRITTENBY_EN: WrittenbyMetin = {
   adimlar: [
     { b: "The question of the day.", s: "Every day everyone gets the same question, in Turkish and English for now. You can also skip it and write a free line." },
     { b: "One line.", s: "From where you are, in your own language, up to 140 characters. Only one line a day; it can't be changed once written." },
-    { b: "Read only there.", s: "Only those who come to that place can read your line. No likes, no rankings, no followers." },
-    { b: "A book once the year is over.", s: "Berkay Doğan compiles the lines into a printed book. Those included are notified." },
+    { b: "Read where it was written.", s: "Those who come to that place can read your line. No likes, no rankings, no followers." },
+    { b: "A book once the year is over.", s: "Berkay Doğan compiles the lines into a printed book. If your line is in it, you'll see that in the app, under My lines." },
   ],
   izinEtiket: "Your line",
-  izinBaslik: "You decide what goes into the book.",
+  izinBaslik: "Print permission is yours to give.",
   izinler: [
     "Print permission is off by default; no line enters the book unless you turn it on.",
-    "You appear in the book under your pen name, or anonymously.",
+    "Even without it, your line can be read where you wrote it.",
+    "If chosen, your line is printed under your pen name or anonymously.",
     "Your line stays in its own language; a translation is printed only if you also give permission for it.",
     "Print permission is for people aged 18 and over.",
     "The book may be sold; contributors aren't paid.",
@@ -94,6 +97,7 @@ export const WRITTENBY_EN: WrittenbyMetin = {
   kitapMetin: "It began in Istanbul on January 1, 2027 and closes on December 31. Wherever you are, you can write: from a pier, a kitchen, a night bus. The same question for everyone, each in their own language. Getting into the book isn't a prize, it's an editorial choice.",
   ornekEtiket: "One day's question",
   ornekSoru: "Where did you stop today?",
+  yaz: "To write, open the Book tab in the hereby. app.",
   yakinda: "writtenby. is inside hereby., on iPhone and Android.",
   herebyLink: "Meet hereby.", herebyHref: "/en/hereby",
   atolye: "A work of the by. workshop", atolyeHref: "/en/by", anaSayfa: "/en",
@@ -137,6 +141,7 @@ export function WrittenbySayfa({ m }: { m: WrittenbyMetin }) {
             <p style={{ ...serif, fontStyle: "italic", fontSize: "clamp(1.4rem, 3.4vw, 2.1rem)", marginTop: "0.9rem" }}>{m.alt}</p>
             <p style={{ ...serif, fontSize: "clamp(1.15rem, 2.4vw, 1.45rem)", lineHeight: 1.55, marginTop: "1.4rem", maxWidth: "560px", opacity: 0.85 }}>{m.giris}</p>
             <p style={{ ...mono, color: MOR, marginTop: "1.6rem" }}>{m.deneme}</p>
+            <p style={{ ...serif, fontSize: "1.08rem", lineHeight: 1.5, marginTop: "0.9rem" }}><a href={m.herebyHref} style={{ textDecoration: "underline", textUnderlineOffset: "4px" }}>{m.yaz}</a></p>
           </div>
           <div className="wb-telefon" style={{ transform: "rotate(2deg)" }}><div className="wb-ekran">
             <video src={m.dil === "en" ? "/writtenby/ekran-2027-en.mp4" : "/writtenby/ekran-2027.mp4"} poster={m.dil === "en" ? "/writtenby/poster-2027-en.jpg" : "/writtenby/poster-2027.jpg"} autoPlay muted loop playsInline preload="metadata" aria-label={m.telefon}
