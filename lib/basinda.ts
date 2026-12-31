@@ -43,6 +43,14 @@ export const BASIN_TUR: Record<BasinTur, { tr: string; en: string }> = {
 
 export const BASIN: Basin[] = [
   {
+    // Kendiliğinden çıktı (mail atılmadı).
+    tarihISO: "2026-12-31",
+    yayin: "Edebiyat Magazin Gazetesi",
+    tur: "haber",
+    baslik: { tr: "İstanbul sokaklarında şiir peşinde: Berkay Doğan’dan dijital edebiyat müzesi", en: "Chasing poetry through the streets of Istanbul: a digital museum of literature from Berkay Doğan" },
+    url: "https://emagazin.tv/haber/istanbul-sokaklarinda-siir-pesinde-berkay-dogandan-dijital-edebiyat-muzesi/3135",
+  },
+  {
     tarihISO: "2026-11-16",
     yayin: "Varyasyon Kalemler Dergisi",
     tur: "roportaj",
