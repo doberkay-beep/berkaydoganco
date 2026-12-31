@@ -99,7 +99,7 @@ export const ATOLYE_TR: AtolyeMetin = {
       adimlar: [
         { b: "Günün sorusu.", s: "Her sabah herkese aynı soru gelir. İstersen soruyu bırakıp özgür bir satır da yazabilirsin." },
         { b: "Tek satır.", s: "Bulunduğun yerden, en fazla 140 karakter. Günde yalnız bir satır; yazdıktan sonra değişmez." },
-        { b: "Yıl bitince kitap.", s: "Satırlar Berkay Doğan tarafından derlenir ve basılı bir kitap olur. Kitaba girenlere haber verilir." },
+        { b: "Yıl bitince kitap.", s: "Satırlar Berkay Doğan tarafından derlenir ve basılı bir kitap olur. Satırın kitaba girerse bunu uygulamada, Satırlarım'da görürsün." },
       ],
       ek: { etiket: "İkinci katman", link: "Sanatçılar", href: "/writtenby/sanatcilar" },
     },
@@ -217,7 +217,7 @@ export const ATOLYE_EN: AtolyeMetin = {
       adimlar: [
         { b: "The question of the day.", s: "Every morning everyone gets the same question. You can also skip it and write a free line." },
         { b: "One line.", s: "From where you are, up to 140 characters. Only one line a day; it can't be changed once written." },
-        { b: "A book once the year is over.", s: "Berkay Doğan compiles the lines into a printed book. Those included are notified." },
+        { b: "A book once the year is over.", s: "Berkay Doğan compiles the lines into a printed book. If your line is in it, you'll see that in the app, under My lines." },
       ],
       ek: { etiket: "The second layer", link: "Artists", href: "/en/writtenby/artists" },
     },
