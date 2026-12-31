@@ -18,7 +18,7 @@ export type WrittenbyMetin = {
   izinEtiket: string; izinBaslik: string; izinler: string[];
   kitapEtiket: string; kitapBaslik: string; kitapMetin: string;
   ornekEtiket: string; ornekSoru: string;
-  yaz: string; yakinda: string; herebyLink: string; herebyHref: string;
+  yaz: string; eskiAd: string; yakinda: string; herebyLink: string; herebyHref: string;
   atolye: string; atolyeHref: string; anaSayfa: string;
   sanatci?: { etiket: string; baslik: string; metin: string; link: string; href: string };
 };
@@ -55,6 +55,7 @@ export const WRITTENBY_TR: WrittenbyMetin = {
   ornekEtiket: "Bir günün sorusu",
   ornekSoru: "Bugün nerede durdun?",
   yaz: "Yazmak için hereby. uygulamasında Kitap bölümünü aç.",
+  eskiAd: "Uygulamada adı şimdilik İstanbul 2027; aynı kitap.", // hereby 2.1 yayına girince kaldırılacak
   yakinda: "writtenby., iPhone'da ve Android'de hereby.'nin içinde.",
   herebyLink: "hereby.'yi tanı", herebyHref: "/hereby",
   atolye: "by. atölyesinin bir işi", atolyeHref: "/by", anaSayfa: "/",
@@ -98,6 +99,7 @@ export const WRITTENBY_EN: WrittenbyMetin = {
   ornekEtiket: "One day's question",
   ornekSoru: "Where did you stop today?",
   yaz: "To write, open the Book tab in the hereby. app.",
+  eskiAd: "The app still calls it Istanbul 2027; it's the same book.", // remove when hereby 2.1 is live
   yakinda: "writtenby. is inside hereby., on iPhone and Android.",
   herebyLink: "Meet hereby.", herebyHref: "/en/hereby",
   atolye: "A work of the by. workshop", atolyeHref: "/en/by", anaSayfa: "/en",
@@ -142,6 +144,7 @@ export function WrittenbySayfa({ m }: { m: WrittenbyMetin }) {
             <p style={{ ...serif, fontSize: "clamp(1.15rem, 2.4vw, 1.45rem)", lineHeight: 1.55, marginTop: "1.4rem", maxWidth: "560px", opacity: 0.85 }}>{m.giris}</p>
             <p style={{ ...mono, color: MOR, marginTop: "1.6rem" }}>{m.deneme}</p>
             <p style={{ ...serif, fontSize: "1.08rem", lineHeight: 1.5, marginTop: "0.9rem" }}><a href={m.herebyHref} style={{ textDecoration: "underline", textUnderlineOffset: "4px" }}>{m.yaz}</a></p>
+            <p style={{ ...serif, fontSize: "0.98rem", lineHeight: 1.5, marginTop: "0.45rem", opacity: 0.72, textWrap: "balance" }}>{m.eskiAd}</p>
           </div>
           <div className="wb-telefon" style={{ transform: "rotate(2deg)" }}><div className="wb-ekran">
             <video src={m.dil === "en" ? "/writtenby/ekran-2027-en.mp4" : "/writtenby/ekran-2027.mp4"} poster={m.dil === "en" ? "/writtenby/poster-2027-en.jpg" : "/writtenby/poster-2027.jpg"} autoPlay muted loop playsInline preload="metadata" aria-label={m.telefon}
