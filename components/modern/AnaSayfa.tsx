@@ -118,6 +118,11 @@ export default function AnaSayfa() {
                 <span><strong>Açık Hava Edebiyat Müzesi</strong> · Duvarı olmayan bir müze</span>
                 <Ok />
               </Link>
+              {/* 1 Oca 2027: yılın ana işi ilk ekranda */}
+              <Link href="/writtenby/" className={s.davetSatir}>
+                <span><strong>Dünya 2027</strong> · Her gün bir soru, yıl bitince bir kitap</span>
+                <Ok />
+              </Link>
               <Link href="/ogrenciler/#soylesi" className={s.davetSatir}>
                 <span><strong>Öğretmenler ve kulüpler</strong> · Okulunuza söyleşiye davet edin</span>
                 <Ok />

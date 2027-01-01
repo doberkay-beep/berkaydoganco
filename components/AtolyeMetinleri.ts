@@ -118,7 +118,7 @@ export const ATOLYE_TR: AtolyeMetin = {
   anaSayfa: "/",
   kanal: {
     etiket: "by. studio · YouTube",
-    baslik: "Atölyeden videolar: her cuma nowby. Dünya Listesi, hereby. rotaları ve uygulamaların tanıtımları.",
+    baslik: "Atölyeden videolar: nowby. Dünya Listesi, hereby. rotaları ve uygulamaların tanıtımları.",
     video: "Ah0DjSb5ihw", videoBaslik: "by. studio — seni dışarı çağıran küçük uygulamalar",
     alt: "Kanal fragmanı, 45 saniye.",
     link: "Kanalı aç: @made.by.berkay", href: "https://www.youtube.com/@made.by.berkay",
@@ -236,7 +236,7 @@ export const ATOLYE_EN: AtolyeMetin = {
   anaSayfa: "/en",
   kanal: {
     etiket: "by. studio · YouTube",
-    baslik: "Videos from the workshop: the nowby. World Chart every Friday, hereby. routes and app introductions.",
+    baslik: "Videos from the workshop: the nowby. World Chart, hereby. routes and app introductions.",
     video: "Ah0DjSb5ihw", videoBaslik: "by. studio — small apps that call you outside",
     alt: "Channel trailer, 45 seconds (in Turkish).",
     link: "Open the channel: @made.by.berkay", href: "https://www.youtube.com/@made.by.berkay",

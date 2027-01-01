@@ -54,7 +54,7 @@ export const WRITTENBY_TR: WrittenbyMetin = {
   kitapMetin: "1 Ocak 2027'de İstanbul'dan başladı, 31 Aralık'ta kapanıyor. Nerede olursan ol yazabilirsin: bir iskeleden, bir mutfaktan, bir gece otobüsünden. Herkese aynı soru, herkes kendi dilinde. Kitaba girmek bir ödül değil, bir derleme kararı.",
   ornekEtiket: "Bir günün sorusu",
   ornekSoru: "Bugün nerede durdun?",
-  yaz: "Yazmak için hereby. uygulamasında Kitap bölümünü aç.",
+  yaz: "Yazmak için hereby. uygulamasını indir, Kitap bölümünü aç.",
   eskiAd: "Uygulamanın eski sürümlerinde adı İstanbul 2027; aynı kitap.",
   yakinda: "writtenby., iPhone'da ve Android'de hereby.'nin içinde.",
   herebyLink: "hereby.'yi tanı", herebyHref: "/hereby",
@@ -98,7 +98,7 @@ export const WRITTENBY_EN: WrittenbyMetin = {
   kitapMetin: "It began in Istanbul on January 1, 2027 and closes on December 31. Wherever you are, you can write: from a pier, a kitchen, a night bus. The same question for everyone, each in their own language. Getting into the book isn't a prize, it's an editorial choice.",
   ornekEtiket: "One day's question",
   ornekSoru: "Where did you stop today?",
-  yaz: "To write, open the Book tab in the hereby. app.",
+  yaz: "To write, download the hereby. app and open the Book tab.",
   eskiAd: "Older versions of the app call it Istanbul 2027; it's the same book.",
   yakinda: "writtenby. is inside hereby., on iPhone and Android.",
   herebyLink: "Meet hereby.", herebyHref: "/en/hereby",
@@ -143,7 +143,13 @@ export function WrittenbySayfa({ m }: { m: WrittenbyMetin }) {
             <p style={{ ...serif, fontStyle: "italic", fontSize: "clamp(1.4rem, 3.4vw, 2.1rem)", marginTop: "0.9rem" }}>{m.alt}</p>
             <p style={{ ...serif, fontSize: "clamp(1.15rem, 2.4vw, 1.45rem)", lineHeight: 1.55, marginTop: "1.4rem", maxWidth: "560px", opacity: 0.85 }}>{m.giris}</p>
             <p style={{ ...mono, color: MOR, marginTop: "1.6rem" }}>{m.deneme}</p>
-            <p style={{ ...serif, fontSize: "1.08rem", lineHeight: 1.5, marginTop: "0.9rem" }}><a href={m.herebyHref} style={{ textDecoration: "underline", textUnderlineOffset: "4px" }}>{m.yaz}</a></p>
+            <p style={{ ...serif, fontSize: "1.08rem", lineHeight: 1.5, marginTop: "0.9rem" }}>{m.yaz}</p>
+            {/* 1 Oca 2027: bağlantı müze sayfasına gidiyordu; yazmak isteyen doğrudan mağazaya ulaşsın */}
+            <p style={{ ...serif, fontSize: "1.08rem", marginTop: "0.5rem", wordSpacing: 0 }}>
+              {([["App Store", "https://apps.apple.com/app/id6825787016"], ["Google Play", "https://play.google.com/store/apps/details?id=co.berkaydogan.hereby"]] as const).map(([ad, href]) => (
+                <a key={ad} href={href} style={{ textDecoration: "underline", textUnderlineOffset: "4px", display: "inline-flex", alignItems: "center", minHeight: "44px", margin: "0 0.7rem" }}>{ad}</a>
+              ))}
+            </p>
             <p style={{ ...serif, fontSize: "0.98rem", lineHeight: 1.5, marginTop: "0.45rem", opacity: 0.72, textWrap: "balance" }}>{m.eskiAd}</p>
           </div>
           <div className="wb-telefon" style={{ transform: "rotate(2deg)" }}><div className="wb-ekran">

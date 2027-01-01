@@ -110,6 +110,10 @@ export default function EnglishPage() {
               <span><strong>Open-Air Museum of Literature</strong> · A museum without walls</span>
               <Ok />
             </a>
+            <a href="/en/writtenby/" className={s.davetSatir}>
+              <span><strong>World 2027</strong> · One question a day, a book once the year is over</span>
+              <Ok />
+            </a>
           </div>
           <figure className={s.foto}>
             <img src={`/goruntu/${kare.no}.jpg`} srcSet={fotoSet(`/goruntu/${kare.no}.jpg`, kare.w)} sizes="(max-width: 900px) 100vw, 640px" alt="Photograph by Berkay Doğan" width={kare.w} height={kare.h} fetchPriority="high" />
