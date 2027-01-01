@@ -55,7 +55,7 @@ export const WRITTENBY_TR: WrittenbyMetin = {
   ornekEtiket: "Bir günün sorusu",
   ornekSoru: "Bugün nerede durdun?",
   yaz: "Yazmak için hereby. uygulamasında Kitap bölümünü aç.",
-  eskiAd: "Uygulamada adı şimdilik İstanbul 2027; aynı kitap.", // hereby 2.1 yayına girince kaldırılacak
+  eskiAd: "Uygulamanın eski sürümlerinde adı İstanbul 2027; aynı kitap.",
   yakinda: "writtenby., iPhone'da ve Android'de hereby.'nin içinde.",
   herebyLink: "hereby.'yi tanı", herebyHref: "/hereby",
   atolye: "by. atölyesinin bir işi", atolyeHref: "/by", anaSayfa: "/",
@@ -99,7 +99,7 @@ export const WRITTENBY_EN: WrittenbyMetin = {
   ornekEtiket: "One day's question",
   ornekSoru: "Where did you stop today?",
   yaz: "To write, open the Book tab in the hereby. app.",
-  eskiAd: "The app still calls it Istanbul 2027; it's the same book.", // remove when hereby 2.1 is live
+  eskiAd: "Older versions of the app call it Istanbul 2027; it's the same book.",
   yakinda: "writtenby. is inside hereby., on iPhone and Android.",
   herebyLink: "Meet hereby.", herebyHref: "/en/hereby",
   atolye: "A work of the by. workshop", atolyeHref: "/en/by", anaSayfa: "/en",
