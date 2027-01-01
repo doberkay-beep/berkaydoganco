@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 
 /* On İki Vuruş · Berkay'ın yeni yıl manifestosu, müzenin duvar yazısı (28 Ara 2026).
-   Saat on iki kez vurur: her ekran bir vuruş, kadranda bir çizgi yanar. On ikincisi Galata Köprüsü'nde açılır. */
+   Saat on iki kez vurur: her ekran bir vuruş, kadranda bir çizgi yanar. On ikincisi önce Galata Köprüsü'nde açıldı (1 Ocak 2027, 00.00). */
 
 export type Vurus = { s: string; kaynak: string };
 
@@ -71,20 +71,16 @@ export function OnIkiVurus({ vuruslar }: { vuruslar: Vurus[] }) {
           <section key={v.s} data-v={i + 1} className={`oiv-sahne${yanan === i + 1 ? " oiv-simdi" : ""}`}>
             <p className={`oiv-cumle ${boy(v.s)}`}>{v.s}</p>
             <p className="oiv-etiket">{v.kaynak}</p>
+            {i === 11 && <p className="oiv-etiket oiv-yer">Galata Köprüsü’nde, Karaköy ucunda da okunur.</p>}
           </section>
         ))}
 
-        <section data-v="12" className={`oiv-sahne${yanan === 12 ? " oiv-simdi" : ""}`}>
-          <p className="oiv-cumle oiv-orta">On ikinci cümle Galata Köprüsü’nde, Karaköy ucunda bekliyor.</p>
-          <p className="oiv-etiket">1 Ocak 2027, 00.00’da açılır. O gece yalnız orada okunur.</p>
-        </section>
       </div>
 
       <section className="oiv-afis" aria-label="On İki Vuruş, tamamı">
         <h2>On İki Vuruş<span style={{ color: KIZIL }}>.</span></h2>
         <ol>
           {vuruslar.map((v) => <li key={v.s}>{v.s}</li>)}
-          <li className="oiv-bos"><span>Galata Köprüsü, 00.00</span></li>
         </ol>
         <p className="oiv-imza">Berkay Doğan</p>
         <p className="oiv-etiket">Cümleler <Link href="/kitaplar/murekkep-ve-koz/">Mürekkep ve Köz</Link> ile <Link href="/kitaplar/tasfiye/">Tasfiye</Link>’den.</p>
@@ -119,7 +115,7 @@ const CSS = `
 .oiv-afis ol{list-style:none;margin:0;padding:0;counter-reset:v}
 .oiv-afis li{counter-increment:v;display:grid;grid-template-columns:2.6rem 1fr;align-items:baseline;border-top:1px solid rgba(234,242,249,.14);padding:1rem 0;font-family:var(--font-sans),Georgia,serif;font-size:clamp(1.08rem,2.4vw,1.3rem);line-height:1.45}
 .oiv-afis li:before{content:counter(v);font-family:var(--font-etiket),system-ui,sans-serif;font-size:.875rem;font-weight:600;color:rgba(234,242,249,.68)}
-.oiv-bos span{font-style:italic;color:#E5382C;filter:brightness(1.35)}
+.oiv-yer{margin-top:.5rem}
 .oiv-imza{font-family:var(--font-manset),Georgia,serif;font-size:1.6rem;margin:2.4rem 0 0}
 @media (max-width:600px){.oiv-once{opacity:0}.oiv-kadran{width:92vw}.oiv-cumle{max-width:66vw;font-size:clamp(1.6rem,7.4vw,2.1rem)}.oiv-orta{font-size:clamp(1.35rem,6.1vw,1.8rem)}.oiv-uzun{font-size:clamp(1.15rem,4.9vw,1.45rem)}.oiv-sahne .oiv-etiket{max-width:52vw}.oiv-giris .oiv-etiket{max-width:none}.oiv-giris .oiv-soz{max-width:78vw}}
 @media (prefers-reduced-motion:reduce){.oiv *{transition:none!important}.oiv-hazir .oiv-sahne:not(.oiv-giris)>*{opacity:1}}

@@ -4,13 +4,13 @@ import { SOZLER } from "@/lib/sozler";
 
 export const metadata: Metadata = {
   title: { absolute: "On İki Vuruş: bir manifesto — Berkay Doğan" },
-  description: "Gece yarısı saat on iki kez vurur. Her vuruşa bir cümle: Mürekkep ve Köz ile Tasfiye'den on bir cümle, on ikincisi Galata Köprüsü'nde.",
+  description: "Gece yarısı saat on iki kez vurur. Her vuruşa bir cümle: Mürekkep ve Köz ile Tasfiye'den on iki cümle. On ikincisi Galata Köprüsü'nde de okunur.",
   alternates: { canonical: "/hereby/muze/manifesto" },
-  openGraph: { title: "On İki Vuruş", description: "Her vuruşa bir cümle. On ikincisi Galata Köprüsü'nde.", type: "article", images: [{ url: "/hereby/manifesto-og.jpg", width: 1200, height: 630 }] },
+  openGraph: { title: "On İki Vuruş", description: "Her vuruşa bir cümle. On ikincisi Galata Köprüsü'nde de okunur.", type: "article", images: [{ url: "/hereby/manifesto-og.jpg", width: 1200, height: 630 }] },
 };
 
 /* Yalnız yayımlanmış cümleler: metin lib/sozler.ts'ten birebir okunur, bulunamazsa derleme durur.
-   Seçim ve sıra 28 Ara 2026, Berkay onayıyla. On ikinci cümle bilerek burada yok (1 Ocak 2027'de eklenir). */
+   Seçim ve sıra 28 Ara 2026, Berkay onayıyla. On ikinci cümle 1 Ocak 2027 00.00'da önce Galata Köprüsü'nde açıldı, sabah buraya eklendi. */
 const SIRA = [
   "Sahne boşaltılmadan, hakikat sahneye çıkamaz.",
   "Prangalarımız demirden değil, kadifeden yapılmıştır.",
@@ -23,12 +23,17 @@ const SIRA = [
   "Sanat için varım, sanat uğruna öleceğim.",
   "Benim ölmek için zamanım yok.",
   "Ve ben yeniden doğdum; şimdi sıra sende.",
+  "Geri dönmüyorum, geleceğime âşığım.",
 ];
+
+/* sozler.ts'te sayfası yazılı olmayan satır; kitabın PDF'inden doğrulandı. */
+const SAYFA: Record<string, number> = { "Geri dönmüyorum, geleceğime âşığım.": 77 };
 
 const vuruslar: Vurus[] = SIRA.map((s) => {
   const x = SOZLER.find((y) => y.s === s);
   if (!x) throw new Error(`On İki Vuruş: sozler.ts'te yok: ${s}`);
-  return { s: x.s, kaynak: `${x.k === "tas" ? "Tasfiye" : "Mürekkep ve Köz"}${x.p ? `, s. ${x.p}` : ""}` };
+  const p = x.p ?? SAYFA[s];
+  return { s: x.s, kaynak: `${x.k === "tas" ? "Tasfiye" : "Mürekkep ve Köz"}${p ? `, s. ${p}` : ""}` };
 });
 
 export default function ManifestoPage() {
