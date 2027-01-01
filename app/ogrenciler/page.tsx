@@ -5,18 +5,18 @@ import { KITAP_ADI } from "@/lib/sozler";
 import { CUMLELER, KONULAR_OGRENCI } from "@/lib/ogrenciler";
 import { Muhur } from "@/components/Muhur";
 import { BreadcrumbSchema } from "@/components/Schema";
-import { VARSAYILAN_OG } from "@/lib/ogVarsayilan";
 
 export const metadata: Metadata = {
   title: { absolute: "Okula yazar davet etme: ücretsiz söyleşi — Berkay Doğan" },
   description: "Okulda ücretsiz yazar söyleşisi, röportaj ödevi için yazarla görüşme, edebiyat dersi etkinlikleri için öğretmen kiti ve Sesin Duyulsun yazma çağrısı.",
   alternates: { canonical: "/ogrenciler" },
+  // 31 Ocak 2027'ye kadar paylaşım kartı yazma çağrısını gösterir; sonra genel başlığa ve VARSAYILAN_OG'ye döner.
   openGraph: {
-    title: "Okula yazar davet etme: ücretsiz söyleşi — Berkay Doğan",
-    description: "Ücretsiz yazar söyleşisi, röportaj ödevi, öğretmen kiti ve Sesin Duyulsun yazma çağrısı.",
+    title: "Sesin Duyulsun: yazdığını bana gönder — Berkay Doğan",
+    description: "Lise ve üniversite öğrencileri için şiir ve deneme çağrısı. Seçilse de seçilmese de cevap yazarım. Son gün 31 Ocak 2027.",
     url: "https://www.berkaydogan.co/ogrenciler",
     type: "website",
-    images: [VARSAYILAN_OG]
+    images: [{ url: "/og/sesin-duyulsun.jpg", width: 1200, height: 630, alt: "Yazdığını bana gönder. Seçilse de seçilmese de cevap yazarım. Sesin Duyulsun, son gün 31 Ocak." }]
   },
 };
 
