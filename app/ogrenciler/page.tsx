@@ -72,7 +72,7 @@ export default function OgrencilerPage() {
             </a>
           </div>
           <p style={{ ...govde, fontSize: "0.95rem", marginTop: "0.9rem" }}>
-            Adın, yaşın ve metnin yeter. Son gün 31 Ocak. Düğme açılmıyorsa: <strong>{EMAIL}</strong>
+            Adın, yaşın ve metnin yeter; seçilse de seçilmese de cevap yazarım. Son gün 31 Ocak. Düğme açılmıyorsa: <strong>{EMAIL}</strong>
           </p>
         </div>
         <div style={{ display: "grid", gap: "0.9rem", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 340px), 1fr))", marginBottom: "1.6rem" }}>
@@ -94,7 +94,7 @@ export default function OgrencilerPage() {
           <li>Metnin hakları sende kalır; bu sitede yayımlama izni isterim. hereby'de iz olması yalnızca sen &quot;evet&quot; dersen olur; istediğin zaman kaldırırım. İz için evini değil, sevdiğin bir yeri seç: bir park, bir sokak, bir iskele.</li>
           <li>18 yaşından küçüksen, metnin yayımlanmadan ya da iz olmadan önce velinin onayını isterim. İstersen adın yerine yalnızca ilk adın ya da bir takma ad görünür.</li>
           <li>Yurt dışında yaşıyorsan da katılabilirsin; imzalı kitaplar bulunduğun ülkeye postayla gönderilir.</li>
-          <li>Her metni kendim okuyorum; seçilenlere e-postayla haber veririm.</li>
+          <li>Her metni kendim okuyorum ve gönderen herkese, kısa da olsa, cevap yazıyorum. Seçilenlere 1 Mart&apos;a kadar ayrıca haber veririm.</li>
         </ul>
       </section>
 
