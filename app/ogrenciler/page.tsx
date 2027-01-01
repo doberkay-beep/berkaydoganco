@@ -51,12 +51,10 @@ export default function OgrencilerPage() {
         On yedi yaşında, lisenin son yılında yazmaya başladım. Bu yüzden bir öğrenciden gelen her soru
         benim için ayrı bir yerde duruyor.
       </p>
-      <p style={{ ...govde, marginTop: "1rem" }}>
-        Bir ödev, bir proje, bir kulüp etkinliği ya da sadece aklına takılan bir soru: yaz, cevap vereyim.
-      </p>
 
       {/* 1 · Yazma çağrısı (önce gencin kendi sesi) */}
-      <section id="cagri" style={secStil}>
+      {/* 2 Oca 2027: Instagram'ın kısa penceresinde de gönderme düğmeleri ilk ekranda kalsın diye üstteki boşluk dar. */}
+      <section id="cagri" style={{ marginTop: "1.8rem" }}>
         <h2 style={secBaslik}>01 · Yazma çağrısı: Sesin Duyulsun</h2>
         <p className="cg-serif" style={{ fontSize: "clamp(1.4rem, 3vw, 1.9rem)", lineHeight: 1.25, fontWeight: 600, maxWidth: "30ch", marginBottom: "1.2rem" }}>
           Bir şiirin ya da bir denemen mi var? Gönder; okuyayım.
@@ -101,6 +99,9 @@ export default function OgrencilerPage() {
       {/* 2 · Röportaj */}
       <section id="roportaj" style={secStil}>
         <h2 style={secBaslik}>02 · Ödevin ya da projen için röportaj</h2>
+        <p style={{ ...govde, marginBottom: "1rem" }}>
+          Bir ödev, bir proje, bir kulüp etkinliği ya da sadece aklına takılan bir soru: yaz, cevap vereyim.
+        </p>
         <p style={govde}>
           Felsefe, edebiyat ya da Türkçe dersi için bir yazarla röportaj yapman gerekiyorsa sorularını e-postayla gönder;
           yazılı olarak yanıtlarım. Okulunu, dersini ve teslim tarihini de yazarsan ona göre zamanında dönerim.
