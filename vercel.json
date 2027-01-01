@@ -35,6 +35,26 @@
       "permanent": false
     },
     {
+      "source": "/muze",
+      "destination": "/hereby/muze/",
+      "permanent": true
+    },
+    {
+      "source": "/muze/",
+      "destination": "/hereby/muze/",
+      "permanent": true
+    },
+    {
+      "source": "/museum",
+      "destination": "/en/hereby/museum/",
+      "permanent": true
+    },
+    {
+      "source": "/museum/",
+      "destination": "/en/hereby/museum/",
+      "permanent": true
+    },
+    {
       "source": "/sozler",
       "destination": "/sozluk/",
       "permanent": true
