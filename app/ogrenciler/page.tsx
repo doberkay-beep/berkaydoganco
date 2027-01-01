@@ -61,6 +61,20 @@ export default function OgrencilerPage() {
         <p className="cg-serif" style={{ fontSize: "clamp(1.4rem, 3vw, 1.9rem)", lineHeight: 1.25, fontWeight: 600, maxWidth: "30ch", marginBottom: "1.2rem" }}>
           Bir şiirin ya da bir denemen mi var? Gönder; okuyayım.
         </p>
+        {/* 1 Oca 2027: gönderme yolu en üstte ve kısa. Okul, şehir, iz izni yalnız seçilenlere sonradan sorulur. */}
+        <div style={{ marginBottom: "2rem" }}>
+          <div style={{ display: "flex", flexWrap: "wrap", gap: "0.8rem" }}>
+            <a href={mailto("Sesin Duyulsun", "Adım: \nYaşım: \n\nMetnim:\n\n")} style={{ ...buton, minHeight: "44px" }}>
+              E-postayla gönder
+            </a>
+            <a href="https://ig.me/m/berkaydgn__" target="_blank" rel="noopener noreferrer" style={{ ...buton, minHeight: "44px", background: "transparent", color: "var(--ink)", border: "1px solid var(--accent)" }}>
+              Instagram&apos;dan yaz
+            </a>
+          </div>
+          <p style={{ ...govde, fontSize: "0.95rem", marginTop: "0.9rem" }}>
+            Adın, yaşın ve metnin yeter. Son gün 31 Ocak. Düğme açılmıyorsa: <strong>{EMAIL}</strong>
+          </p>
+        </div>
         <div style={{ display: "grid", gap: "0.9rem", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 340px), 1fr))", marginBottom: "1.6rem" }}>
           {[
             ["Kimler", "Türkçe yazan lise ve üniversite öğrencileri; Türkiye'de ya da dünyanın herhangi bir yerinde"],
@@ -82,15 +96,6 @@ export default function OgrencilerPage() {
           <li>Yurt dışında yaşıyorsan da katılabilirsin; imzalı kitaplar bulunduğun ülkeye postayla gönderilir.</li>
           <li>Her metni kendim okuyorum; seçilenlere e-postayla haber veririm.</li>
         </ul>
-        <div style={{ marginTop: "1.6rem" }}>
-          <a href={mailto("Sesin Duyulsun — [şiir / deneme]", "Ad soyad: \nOkul ve sınıf: \nÜlke ve şehir: \nYaş: \nYayında görünmesini istediğim ad (ad, ilk ad ya da takma ad): \nSeçilirse hereby'de iz olsun mu (evet / hayır), hangi semtte: \n\nMetnim (şiir ya da deneme):\n\n")} style={buton}>
-            Metnimi gönder
-          </a>
-          <p style={{ ...govde, fontSize: "0.95rem", marginTop: "1rem" }}>
-            Düğme açılmıyorsa metnini <strong>{EMAIL}</strong> adresine yaz ya da{" "}
-            <a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer" style={{ borderBottom: "1px solid var(--accent)" }}>Instagram&apos;dan gönder</a>.
-          </p>
-        </div>
       </section>
 
       {/* 2 · Röportaj */}
